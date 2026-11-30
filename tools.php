@@ -3,7 +3,7 @@ require __DIR__ . '/inc/start.php';
 
 $seite        = 'lerntools';
 $titel        = 'Lerntools';
-$beschreibung = 'Lerntools: Vokaboom, die Vokabelplattform für Fremdsprachen, und Teilmal zum Üben von Mal und Geteilt.';
+$beschreibung = 'Lerntools: Vokaboom, die Vokabelplattform für Fremdsprachen, Teilmal zum Üben von Mal und Geteilt und der Detektiv-Adventskalender «Der Advents-Fall».';
 
 require __DIR__ . '/inc/kopf.php';
 ?>
@@ -73,6 +73,32 @@ require __DIR__ . '/inc/kopf.php';
         <?php else: ?>
           <button type="button" class="knopf knopf-teilmal" data-bald="teilmal-bald" aria-haspopup="dialog"><?= icon('lock') ?> Teilmal öffnen</button>
         <?php endif; ?>
+      </div>
+    </article>
+
+    <!-- Adventskalender «Der Advents-Fall» -->
+    <article class="werkzeug" style="--w:#C8423A" aria-labelledby="advent-titel">
+      <a class="werkzeug-logo" href="<?= e(ADVENTSKALENDER_URL) ?>" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+        <img src="assets/bilder/adventskalender-logo.svg" width="160" height="160" alt="">
+      </a>
+      <div class="werkzeug-text">
+        <h2 id="advent-titel" class="advent-name">Der Advents-<span>Fall</span></h2>
+        <p class="werkzeug-unterzeile">Der Detektiv-Adventskalender für die Klasse</p>
+        <p>24 Fenster, ein spannender Fall: Hinter jedem Fenster steckt ein Teil des Hörspiels und ein Rätsel. Die Klasse hört gemeinsam zu, die Kinder lösen das Rätsel auf dem Tablet – und Tag für Tag wird ein Buchstabe des Lösungssatzes aufgedeckt.</p>
+        <ul class="werkzeug-merkmale">
+          <li><?= icon('calendar-days') ?> 24 Fenster</li>
+          <li><?= icon('headphones') ?> Hörspiel zu jedem Tag</li>
+          <li><?= icon('search') ?> Detektiv-Rätsel</li>
+          <li><?= icon('tablet-smartphone') ?> Rätseln auf dem Tablet</li>
+          <li><?= icon('qr-code') ?> Start per QR-Code</li>
+          <li><?= icon('presentation') ?> Klassenwand für den Beamer</li>
+          <li><?= icon('key-round') ?> Lehrer-Bereich</li>
+          <li><?= icon('shield-check') ?> Ohne Konto</li>
+        </ul>
+        <div class="knopf-reihe">
+          <a class="knopf knopf-advent" href="<?= e(ADVENTSKALENDER_URL) ?>" target="_blank" rel="noopener">Adventskalender öffnen <?= icon('external-link') ?></a>
+          <a class="knopf knopf-hell" href="<?= e(ADVENTSKALENDER_URL) ?>/wand.html" target="_blank" rel="noopener"><?= icon('presentation') ?> Klassenwand</a>
+        </div>
       </div>
     </article>
 

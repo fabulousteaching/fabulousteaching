@@ -373,6 +373,10 @@ button.werkzeug-logo{padding:0;cursor:pointer;font:inherit}
 .advent-name span{background:linear-gradient(100deg,#C8423A,#8E2A25);-webkit-background-clip:text;background-clip:text;color:transparent}
 .knopf-advent{background:linear-gradient(100deg,#0B1526,#1D3456);color:#FFE29A;border-color:var(--tinte)}
 .knopf-advent:hover{color:#FFE29A}
+.tafel-name{font-family:"Bricolage Grotesque",var(--schrift-titel);font-weight:800;font-size:clamp(2.2rem,4.5vw,3rem);letter-spacing:-.03em;color:#101828;line-height:1}
+.tafel-name span{background:linear-gradient(100deg,#2952FF,#1AA3A8);-webkit-background-clip:text;background-clip:text;color:transparent}
+.knopf-tafel{background:linear-gradient(100deg,#2952FF,#1C3EE0);color:#fff;border-color:var(--tinte)}
+.knopf-tafel:hover{color:#fff}
 
 /* «Bald da»-Fenster (z. B. Teilmal noch nicht offen) */
 .bald{border:0;padding:0;background:transparent;max-width:none;max-height:none;overflow:visible;color:var(--tinte)}

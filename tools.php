@@ -3,7 +3,7 @@ require __DIR__ . '/inc/start.php';
 
 $seite        = 'lerntools';
 $titel        = 'Lerntools';
-$beschreibung = 'Lerntools: Vokaboom, die Vokabelplattform für Fremdsprachen, Teilmal zum Üben von Mal und Geteilt und der Detektiv-Adventskalender «Der Advents-Fall».';
+$beschreibung = 'Lerntools: Vokaboom, die Vokabelplattform für Fremdsprachen, Teilmal zum Üben von Mal und Geteilt, der Detektiv-Adventskalender «Der Advents-Fall» und die Klassen-Tafel, ein Classroom-Screen für den Unterricht.';
 
 require __DIR__ . '/inc/kopf.php';
 ?>
@@ -99,6 +99,30 @@ require __DIR__ . '/inc/kopf.php';
           <a class="knopf knopf-advent" href="<?= e(ADVENTSKALENDER_URL) ?>" target="_blank" rel="noopener">Adventskalender öffnen <?= icon('external-link') ?></a>
           <a class="knopf knopf-hell" href="<?= e(ADVENTSKALENDER_URL) ?>/wand.html" target="_blank" rel="noopener"><?= icon('presentation') ?> Klassenwand</a>
         </div>
+      </div>
+    </article>
+
+    <!-- Klassen-Tafel (Classroom-Screen) -->
+    <article class="werkzeug" style="--w:#2952FF" aria-labelledby="tafel-titel">
+      <a class="werkzeug-logo" href="<?= e(KLASSENTAFEL_URL) ?>" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+        <img src="assets/bilder/klassentafel-logo.svg" width="160" height="160" alt="">
+      </a>
+      <div class="werkzeug-text">
+        <h2 id="tafel-titel" class="tafel-name">Klassen-<span>Tafel</span></h2>
+        <p class="werkzeug-unterzeile">Der Classroom-Screen für den Unterricht</p>
+        <p>Alles, was an die Wandtafel gehört, in einem Browserfenster: Aufgaben, Timer, Zufallsnamen, Gruppen, Lärm-Messer und vieles mehr. Die Fenster lassen sich frei verschieben und vergrössern, im Hintergrund läuft auf Wunsch ein Bild oder ein YouTube-Video. Ohne Konto und ohne Installation – alles bleibt auf dem Gerät.</p>
+        <ul class="werkzeug-merkmale">
+          <li><?= icon('timer') ?> Timer &amp; Stoppuhr</li>
+          <li><?= icon('clipboard-list') ?> Aufgabenliste</li>
+          <li><?= icon('shuffle') ?> Zufallsnamen</li>
+          <li><?= icon('users') ?> Gruppen bilden</li>
+          <li><?= icon('mic') ?> Lärm-Messer</li>
+          <li><?= icon('dices') ?> Würfel</li>
+          <li><?= icon('pencil') ?> Zeichnen</li>
+          <li><?= icon('image') ?> Bild oder Video im Hintergrund</li>
+          <li><?= icon('shield-check') ?> Ohne Konto</li>
+        </ul>
+        <a class="knopf knopf-tafel" href="<?= e(KLASSENTAFEL_URL) ?>" target="_blank" rel="noopener">Klassen-Tafel öffnen <?= icon('external-link') ?></a>
       </div>
     </article>
 

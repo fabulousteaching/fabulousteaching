@@ -92,7 +92,6 @@ p{margin:0 0 1em}
 .hauptmenue ul a{display:block;font-family:var(--schrift-titel);font-weight:500;font-size:1rem;color:var(--tinte);text-decoration:none;padding:.5em .72em;white-space:nowrap;border-radius:999px;transition:background-color .15s}
 .hauptmenue ul a:hover{background:var(--orange-zart)}
 .hauptmenue ul a[aria-current="page"]{background:var(--orange);box-shadow:inset 0 0 0 2px var(--tinte)}
-.hauptmenue .menue-extern{width:.8em;height:.8em;margin-left:.3em;vertical-align:-.02em;opacity:.55}
 .konto .knopf[aria-current="page"]{box-shadow:0 0 0 3px var(--orange)}
 
 .menue-knopf{display:none;width:46px;height:46px;border-radius:14px;border:2px solid var(--tinte);background:var(--papier);color:var(--tinte);cursor:pointer;place-items:center;padding:0}

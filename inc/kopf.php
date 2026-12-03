@@ -63,7 +63,7 @@ $menue = [
         <?php foreach ($menue as $menueSchluessel => $menueEintrag): ?>
           <?php [$menueName, $menueLink] = $menueEintrag; $menueExtern = !empty($menueEintrag[2]); ?>
           <?php if ($menueExtern): ?>
-            <li><a href="<?= e($menueLink) ?>" target="_blank" rel="noopener"><?= e($menueName) ?><?= icon('external-link', 'menue-extern') ?><span class="sr"> (öffnet in neuem Tab)</span></a></li>
+            <li><a href="<?= e($menueLink) ?>" target="_blank" rel="noopener"><?= e($menueName) ?><span class="sr"> (öffnet in neuem Tab)</span></a></li>
           <?php else: ?>
             <li><a href="<?= e($menueLink) ?>"<?= $seite === $menueSchluessel ? ' aria-current="page"' : '' ?>><?= e($menueName) ?></a></li>
           <?php endif; ?>

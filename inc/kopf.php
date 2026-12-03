@@ -17,6 +17,8 @@ $menue = [
     'raetsellabor' => ['Rätsellabor', 'raetsellabor.php'],
     'lerntools'    => ['Lerntools', 'tools.php'],
     'uebungslabor' => ['Übungslabor', 'uebungslabor.php'],
+    // drittes Feld true = externe Seite, öffnet in einem neuen Tab
+    'arbeitsblatt' => ['Arbeitsblattgenerator', ARBEITSBLATT_URL, true],
 ];
 ?>
 <!DOCTYPE html>
@@ -58,15 +60,20 @@ $menue = [
 
     <nav class="hauptmenue" id="hauptmenue" aria-label="Hauptmenü">
       <ul>
-        <?php foreach ($menue as $menueSchluessel => [$menueName, $menueLink]): ?>
-          <li><a href="<?= e($menueLink) ?>"<?= $seite === $menueSchluessel ? ' aria-current="page"' : '' ?>><?= e($menueName) ?></a></li>
+        <?php foreach ($menue as $menueSchluessel => $menueEintrag): ?>
+          <?php [$menueName, $menueLink] = $menueEintrag; $menueExtern = !empty($menueEintrag[2]); ?>
+          <?php if ($menueExtern): ?>
+            <li><a href="<?= e($menueLink) ?>" target="_blank" rel="noopener"><?= e($menueName) ?><?= icon('external-link', 'menue-extern') ?><span class="sr"> (öffnet in neuem Tab)</span></a></li>
+          <?php else: ?>
+            <li><a href="<?= e($menueLink) ?>"<?= $seite === $menueSchluessel ? ' aria-current="page"' : '' ?>><?= e($menueName) ?></a></li>
+          <?php endif; ?>
         <?php endforeach; ?>
       </ul>
       <div class="konto">
         <?php if ($wer): ?>
-          <a class="knopf knopf-klein knopf-dunkel" href="bereich.php"<?= $seite === 'login' ? ' aria-current="page"' : '' ?>><?= icon('user') ?> Mein Bereich</a>
+          <a class="knopf knopf-klein knopf-dunkel" href="bereich.php" title="Mein Bereich"<?= $seite === 'login' ? ' aria-current="page"' : '' ?>><?= icon('user') ?> <span class="konto-text">Mein Bereich</span></a>
         <?php else: ?>
-          <a class="knopf knopf-klein knopf-dunkel" href="login.php"<?= $seite === 'login' ? ' aria-current="page"' : '' ?>><?= icon('log-in') ?> Login</a>
+          <a class="knopf knopf-klein knopf-dunkel" href="login.php" title="Login"<?= $seite === 'login' ? ' aria-current="page"' : '' ?>><?= icon('log-in') ?> <span class="konto-text">Login</span></a>
         <?php endif; ?>
       </div>
     </nav>

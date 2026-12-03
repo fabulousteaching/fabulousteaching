@@ -18,6 +18,7 @@ const TEILMAL_URL     = 'https://teilmal.fabulousteaching.ch';
 const TEILMAL_OFFEN   = false;
 const ADVENTSKALENDER_URL = 'https://adventskalender.fabulousteaching.ch';
 const KLASSENTAFEL_URL = 'https://classroomscreen.fabulousteaching.ch';
+const ARBEITSBLATT_URL = 'https://arbeitsblattgenerator.fabulousteaching.ch';
 const BENUTZER_DATEI  = __DIR__ . '/../daten/benutzer.php';
 const MATERIAL_DATEI  = __DIR__ . '/../daten/materialien.php';
 const GESCHUETZT_ORDNER = __DIR__ . '/../daten/dateien';

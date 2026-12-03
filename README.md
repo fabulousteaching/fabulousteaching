@@ -13,6 +13,7 @@ Rätsellabor und Login-Bereich. Farben und Stil kommen aus dem Logo
 | `raetsellabor.php` | Infoseite mit Knopf zu https://raetsellabor.fabulousteaching.ch |
 | `tools.php` | Lerntools: Vokaboom, Teilmal, der Adventskalender «Der Advents-Fall» und die Klassen-Tafel (Classroom-Screen) (`lerntools.php` leitet vorübergehend hierher weiter) |
 | `uebungslabor.php` | Übungslabor: Fach wählen (Mathematik, Englisch, NMG), dann üben |
+| Reiter «Arbeitsblattgenerator» | keine eigene Seite: führt direkt (neuer Tab) zu https://arbeitsblattgenerator.fabulousteaching.ch (`ARBEITSBLATT_URL` in `inc/start.php`) |
 | `login.php` | Anmeldung (beim allerersten Aufruf: eigenes Konto einrichten) |
 | `bereich.php` | «Mein Bereich» nach dem Login: geschützte Materialien, Abmelden |
 | `download.php` | liefert geschützte Dateien nur an angemeldete Personen aus |

@@ -123,13 +123,6 @@ p{margin:0 0 1em}
 
 /* ---------- Startseite: Begrüssung ---------- */
 .held{position:relative;overflow:hidden;padding-block:clamp(32px,6vw,72px) clamp(48px,7vw,88px)}
-.held-innen{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(24px,5vw,64px);align-items:center}
-.held-text .vorzeile{display:inline-flex;align-items:center;gap:.5em;font-family:var(--schrift-titel);font-weight:600;font-size:.95rem;letter-spacing:.06em;text-transform:uppercase;
-  color:var(--orange-text);background:var(--orange-zart);border:1px solid var(--orange-hell);padding:.35em .9em;border-radius:999px;margin-bottom:18px}
-.held-text h1 span{position:relative;white-space:nowrap}
-.held-text h1 span::after{content:"";position:absolute;left:-2%;right:-2%;bottom:.04em;height:.32em;background:var(--orange-hell);border-radius:999px;z-index:-1;transform:rotate(-1.2deg)}
-.held-text h1{position:relative;z-index:0}
-.held-text .lead{font-size:clamp(1.1rem,1.6vw,1.25rem);color:var(--tinte-weich);max-width:34em;margin-bottom:28px}
 .knopf-reihe{display:flex;flex-wrap:wrap;gap:14px}
 .held-bild{position:relative;aspect-ratio:1;max-width:28.75rem;width:100%;justify-self:center}
 .held-bild .klecks{transform:scale(1.18)}
@@ -152,8 +145,17 @@ p{margin:0 0 1em}
 .pfeil-link:hover .icon{transform:translateX(4px)}
 
 /* Über mich */
-.ueber{background:var(--papier);border-block:1px solid var(--linie)}
-.ueber-innen{display:grid;grid-template-columns:minmax(15rem,23.75rem) 1fr;gap:clamp(28px,6vw,80px);align-items:center}
+/* Startseite oben: Foto, Einleitung und schwebendes Logo – ohne Trennlinie zum nächsten Abschnitt */
+.held-ueber{padding-block:clamp(28px,5vw,64px) clamp(8px,2vw,24px)}
+.held-ueber-innen{display:grid;grid-template-columns:minmax(14rem,21rem) minmax(0,1fr) minmax(9rem,15rem);gap:clamp(24px,4vw,64px);align-items:start}
+.held-ueber .foto-buehne{margin-top:clamp(28px,4vw,64px)}
+.held-ueber .ueber-text{max-width:42rem}
+.held-ueber h1{position:relative;z-index:0;font-size:clamp(2rem,3.2vw,3rem);margin:.15em 0 .55em}
+.held-ueber h1 span{position:relative;white-space:nowrap}
+.held-ueber h1 span::after{content:"";position:absolute;left:-2%;right:-2%;bottom:.04em;height:.32em;background:var(--orange-hell);border-radius:999px;z-index:-1;transform:rotate(-1.2deg)}
+.held-ueber .held-bild{max-width:15rem;margin-top:clamp(8px,2vw,32px)}
+@media (max-width:1180px){.held-ueber-innen{grid-template-columns:minmax(14rem,19rem) minmax(0,1fr)}.held-ueber .held-bild{display:none}}
+@media (max-width:800px){.held-ueber-innen{grid-template-columns:1fr}.held-ueber .foto-buehne{margin-top:8px}.held-ueber h1 span{white-space:normal}}
 .foto-rahmen{position:relative;margin:0;background:var(--papier);padding:14px 14px 56px;border-radius:6px;box-shadow:var(--schatten-hoch);transform:rotate(-2.5deg);max-width:23.75rem}
 .foto-rahmen::before{content:"";position:absolute;top:-14px;left:50%;width:110px;height:30px;transform:translateX(-50%) rotate(3deg);background:rgba(247,161,92,.55);border-radius:3px}
 .foto-bild,.foto-platzhalter{display:block;width:100%;aspect-ratio:1;object-fit:cover;border-radius:3px}
@@ -513,8 +515,7 @@ button.werkzeug-logo{padding:0;cursor:pointer;font:inherit}
   .kacheln .kachel:last-child{grid-column:1/-1}
 }
 @media (max-width:800px){
-  .held-innen,.ueber-innen,.labor,.bereich-raster{grid-template-columns:1fr}
-  .held-bild{max-width:250px;order:-1}
+  .labor,.bereich-raster{grid-template-columns:1fr}
   .foto-buehne{max-width:300px;margin-inline:auto}
   .seitenkopf-inhalt{max-width:none}
   .seitenkopf-karte .deko{display:none}
@@ -525,7 +526,6 @@ button.werkzeug-logo{padding:0;cursor:pointer;font:inherit}
   .kacheln .kachel:last-child{grid-column:auto}
   .filterleiste{flex-direction:column;align-items:flex-start}
   .knopf-reihe .knopf{flex:1 1 100%}
-  .held-text h1 span{white-space:normal}
   .seitenkopf-karte{padding:24px 20px;box-shadow:4px 4px 0 var(--tinte)}
   .seitenkopf-karte h1{font-size:min(2rem,6.4vw)}
 }

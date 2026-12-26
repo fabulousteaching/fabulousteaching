@@ -21,29 +21,9 @@ $bein = is_file(__DIR__ . '/assets/bilder/ueber-mich-bein.webp') ? 'assets/bilde
 require __DIR__ . '/inc/kopf.php';
 ?>
 
-<!-- ============ Begrüssung ============ -->
-<section class="held">
-  <div class="huelle held-innen">
-    <div class="held-text">
-      <span class="vorzeile"><?= icon('sparkles') ?> Willkommen</span>
-      <h1>Unterricht, der <span>fabelhaft</span> wirkt.</h1>
-      <p class="lead">Unterrichtsmaterialien, Rätsel und Ideen aus meinem Schulalltag – zum Stöbern, Herunterladen und Ausprobieren.</p>
-      <div class="knopf-reihe">
-        <a class="knopf" href="unterrichtsmaterialien.php"><?= icon('book-open') ?> Materialien entdecken</a>
-        <a class="knopf knopf-hell" href="raetsellabor.php"><?= icon('puzzle') ?> Zum Rätsellabor</a>
-      </div>
-    </div>
-    <div class="held-bild">
-      <?= klecks('held') ?>
-      <img src="assets/bilder/logo-640.webp" width="640" height="640" alt="Logo von fabulous teaching: eine Lehrperson am Labortisch mit bunten Reagenzgläsern">
-      <span class="blase b1"></span><span class="blase b2"></span><span class="blase b3"></span>
-    </div>
-  </div>
-</section>
-
-<!-- ============ Über mich ============ -->
-<section class="abschnitt ueber" id="ueber-mich" aria-labelledby="ueber-titel">
-  <div class="huelle ueber-innen">
+<!-- ============ Begrüssung: Foto, Einleitung und schwebendes Logo ============ -->
+<section class="held held-ueber" id="ueber-mich" aria-labelledby="ueber-titel">
+  <div class="huelle held-ueber-innen">
     <div class="foto-buehne<?= ($foto && $bein) ? ' mit-bein' : '' ?>">
       <figure class="foto-rahmen">
         <?php if ($foto): ?>
@@ -63,7 +43,7 @@ require __DIR__ . '/inc/kopf.php';
 
     <div class="ueber-text">
       <span class="vorzeile-klein">Über mich</span>
-      <h2 id="ueber-titel">Herzlich willkommen auf meiner Seite!</h2>
+      <h1 id="ueber-titel">Herzlich <span>willkommen</span> auf meiner Seite!</h1>
       <div class="ueber-absaetze">
         <p>2025 habe ich fabulous teaching ins Leben gerufen. Angefangen hat alles auf Instagram: Dort zeige ich, was ich mit den Kindern meiner Klasse im Schulzimmer erlebe und ausprobiere. Seither ist das Ganze immer weiter gewachsen – und daraus ist diese Website entstanden.</p>
         <p>Hier findest du Unterrichtsmaterialien zum Kaufen und tolle Lerntools, die deinen Unterricht ergänzen und abwechslungsreicher machen.</p>
@@ -75,6 +55,12 @@ require __DIR__ . '/inc/kopf.php';
         <li><?= icon('users') ?> Praxislehrperson</li>
         <li><?= icon('sparkles') ?> Fachbegleitung für Berufseinsteigende</li>
       </ul>
+    </div>
+
+    <div class="held-bild" aria-hidden="true">
+      <?= klecks('held') ?>
+      <img src="assets/bilder/logo-640.webp" width="640" height="640" alt="">
+      <span class="blase b1"></span><span class="blase b2"></span><span class="blase b3"></span>
     </div>
   </div>
 </section>

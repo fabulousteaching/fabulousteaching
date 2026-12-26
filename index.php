@@ -76,7 +76,7 @@ require __DIR__ . '/inc/kopf.php';
       <a class="kachel" href="unterrichtsmaterialien.php">
         <span class="kachel-symbol" style="background:#e8f6ec"><?= icon('book-open') ?></span>
         <h3>Unterrichtsmaterialien</h3>
-        <p>Arbeitsblätter, Werkstätten und Spiele – sortiert nach Fach und Zyklus.</p>
+        <p>Arbeitsblätter, Werkstätten und Spiele – sortiert nach Fach.</p>
         <span class="pfeil-link">Zu den Materialien <?= icon('arrow-right') ?></span>
       </a>
       <a class="kachel" href="raetsellabor.php">
@@ -85,11 +85,11 @@ require __DIR__ . '/inc/kopf.php';
         <p>Knobeln, tüfteln und Codes knacken – direkt im Browser.</p>
         <span class="pfeil-link">Ins Rätsellabor <?= icon('arrow-right') ?></span>
       </a>
-      <a class="kachel" href="<?= angemeldet() ? 'bereich.php' : 'login.php' ?>">
-        <span class="kachel-symbol" style="background:#e6f1fb"><?= icon('key-round') ?></span>
-        <h3>Login-Bereich</h3>
-        <p>Angemeldet gibt es Zugriff auf zusätzliche, geschützte Materialien.</p>
-        <span class="pfeil-link"><?= angemeldet() ? 'Zu meinem Bereich' : 'Anmelden' ?> <?= icon('arrow-right') ?></span>
+      <a class="kachel" href="tools.php">
+        <span class="kachel-symbol" style="background:#e6f1fb"><?= icon('laptop') ?></span>
+        <h3>Lerntools</h3>
+        <p>Digitale Werkzeuge, die den Unterricht ergänzen und abwechslungsreicher machen.</p>
+        <span class="pfeil-link">Zu den Lerntools <?= icon('arrow-right') ?></span>
       </a>
     </div>
   </div>

@@ -1,7 +1,7 @@
 # fabulousteaching.ch – Lehrerwebseite
 
 Grundlayout der Website mit Startseite («Über mich»), Unterrichtsmaterialien,
-Rätsellabor und Login-Bereich. Farben und Stil kommen aus dem Logo
+Rätsellabor, Lerntools und Verwaltung. Farben und Stil kommen aus dem Logo
 (Aquarell-Orange, Labortisch-Anthrazit, Holzbraun, bunte Kolben).
 
 ## Seiten
@@ -14,7 +14,7 @@ Rätsellabor und Login-Bereich. Farben und Stil kommen aus dem Logo
 | `tools.php` | Lerntools: Vokaboom, Teilmal, der Adventskalender «Der Advents-Fall» und die Klassen-Tafel (Classroom-Screen) (`lerntools.php` leitet vorübergehend hierher weiter) |
 | `uebungslabor.php` | Übungslabor: Fach wählen (Mathematik, Englisch, NMG), dann üben |
 | Reiter «Arbeitsblattgenerator» | keine eigene Seite: führt direkt (neuer Tab) zu https://arbeitsblattgenerator.fabulousteaching.ch (`ARBEITSBLATT_URL` in `inc/start.php`) |
-| `login.php` | Anmeldung (beim allerersten Aufruf: eigenes Konto einrichten) |
+| `login.php` | Anmeldung (beim allerersten Aufruf: eigenes Konto einrichten). Nirgends verlinkt – der Login-Knopf erscheint nur auf Geräten, auf denen du dich schon angemeldet hast |
 | `bereich.php` | «Mein Bereich» nach dem Login: geschützte Materialien, Abmelden |
 | `download.php` | liefert geschützte Dateien nur an angemeldete Personen aus |
 | `verwaltung.php` | **Verwaltung** (nur Administrator): alle Materialien, Reihenfolge, Entwürfe |
@@ -85,7 +85,7 @@ Nach dem Login unter **Mein Bereich → Verwaltung** (nur für Administratoren).
       Audio) – oder einen *Link* angeben.
    2. *Beschreibung*: Titel und Kurzbeschreibung.
    3. *Einordnung*: ein oder mehrere Fächer, Stufe, Materialart, Umfang, Schlagwörter.
-   4. *Vorschau & Sichtbarkeit*: Vorschaubild, «Alle» oder «Nur nach dem Login»,
+   4. *Vorschau & Sichtbarkeit*: Vorschaubild, «Alle», «Nur für mich (nach dem Login)» oder «Kostenpflichtig»,
       «Veröffentlicht» oder «Entwurf», Abzeichen «Neu».
    Rechts zeigt eine Live-Vorschau, wie die Karte aussehen wird.
 2. **Übersicht**: bearbeiten, veröffentlichen/zurückziehen, Reihenfolge ändern, löschen
@@ -171,6 +171,12 @@ in `inc/zahlung.php`). Die E-Mails gehen von `noreply@fabulousteaching.ch` aus.
   Den Hash erzeugt `php -r 'echo password_hash("NeuesPasswort", PASSWORD_DEFAULT);'`.
 - Passwort vergessen: `daten/benutzer.php` per FTP löschen und das Konto neu einrichten.
 - Nach 8 Fehlversuchen innert 15 Minuten wird der Login für dieses Gerät kurz gesperrt.
+- **Login-Knopf nur für dich:** Besucherinnen und Besucher sehen keinen Login-Knopf (weder
+  oben noch in der Fusszeile) und auch keine Materialien «nur nach dem Login». Wer sich
+  anmeldet, kann ankreuzen «Login-Knopf auf diesem Gerät anzeigen»; dann merkt sich das
+  Gerät dies mit dem Cookie `ft_login_knopf` (rund ein Jahr). Auf jedem anderen Gerät
+  erreichst du die Anmeldung über `https://fabulousteaching.ch/login.php`. Der Knopf ist
+  nur Anzeige – geschützt ist die Verwaltung weiterhin durch Benutzername und Passwort.
 
 ## Lokal ansehen
 
@@ -187,6 +193,7 @@ Dann http://localhost:8000 öffnen.
 Schriften (Fredoka, Nunito – SIL Open Font License) und Symbole (Lucide, ISC)
 liegen auf dem eigenen Server. Es werden keine Google-Fonts oder andere
 externen Dienste geladen. Ein Sitzungs-Cookie entsteht nur auf der Login-Seite
-und nach dem Anmelden – normale Besucherinnen und Besucher erhalten keines.
+und nach dem Anmelden – normale Besucherinnen und Besucher erhalten keines
+(ebenso das Cookie `ft_login_knopf`, das nur nach dem Anmelden gesetzt wird).
 Wer etwas in den Warenkorb legt, bekommt das technisch nötige Cookie `ft_korb`
 (nur Material-IDs, 30 Tage).

@@ -18,7 +18,9 @@
         <li><a href="tools.php">Lerntools</a></li>
         <li><a href="uebungslabor.php">Übungslabor</a></li>
         <li><a href="<?= e(ARBEITSBLATT_URL) ?>" target="_blank" rel="noopener">Arbeitsblattgenerator</a></li>
+        <?php if (login_knopf_zeigen()): ?>
         <li><a href="<?= angemeldet() ? 'bereich.php' : 'login.php' ?>"><?= angemeldet() ? 'Mein Bereich' : 'Login' ?></a></li>
+        <?php endif; ?>
       </ul>
     </nav>
     <a class="fuss-insta" href="<?= e(INSTAGRAM_URL) ?>" target="_blank" rel="noopener">

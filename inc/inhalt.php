@@ -44,11 +44,14 @@ function inhalt_laden(bool $neu = false): array
     ];
 }
 
-/** Für die öffentlichen Seiten: nur veröffentlichte Materialien. */
+/** Für die öffentlichen Seiten: nur veröffentlichte Materialien;
+ *  solche «nur nach dem Login» nur für Angemeldete (Besucher haben kein Login). */
 function materialien_laden(): array
 {
     $d = inhalt_laden();
-    $d['materialien'] = array_values(array_filter($d['materialien'], fn($m) => $m['status'] === 'veroeffentlicht'));
+    $wer = angemeldet();
+    $d['materialien'] = array_values(array_filter($d['materialien'],
+        fn($m) => $m['status'] === 'veroeffentlicht' && ($wer !== null || !$m['nur_angemeldet'])));
     return $d;
 }
 

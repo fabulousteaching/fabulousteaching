@@ -176,6 +176,9 @@ p{margin:0 0 1em}
 .ueber-text h2{margin-bottom:.35em}
 .ueber-text .gruss{font-family:var(--schrift-titel);font-size:1.3rem;font-weight:500;color:var(--orange-text);margin-bottom:.3em}
 .ueber-absaetze p{margin:0 0 .9em}
+.login-merken{display:flex;flex-wrap:wrap;align-items:center;gap:.2em .55em;margin:4px 0 18px;font-weight:600;font-size:.95rem;cursor:pointer}
+.login-merken input{width:1.15em;height:1.15em;accent-color:var(--orange-text)}
+.login-merken small{flex-basis:100%;padding-left:1.7em;font-weight:400;color:var(--tinte-weich)}
 .ueber-gruss{font-weight:700;color:var(--orange-text)}
 .platzhalter-text{color:var(--tinte-weich);font-style:italic;border-left:4px solid var(--orange-hell);padding-left:16px}
 .fakten{display:flex;flex-wrap:wrap;gap:10px;margin:24px 0 0;padding:0;list-style:none}
@@ -478,7 +481,6 @@ button.werkzeug-logo{padding:0;cursor:pointer;font:inherit}
 .meldung-fehler{background:#fdecec;color:#9b1c1f;border:1.5px solid #f3b4b5}
 .meldung-ok{background:#e8f6ec;color:#1d6b35;border:1.5px solid #a9dcb7}
 .meldung-info{background:var(--orange-zart);color:#7a3a10;border:1.5px solid var(--orange-hell)}
-.login-fuss{text-align:center;margin:18px 0 0;font-size:.95rem;color:var(--tinte-weich)}
 
 .bereich-raster{display:grid;grid-template-columns:2fr 1fr;gap:24px;align-items:start}
 .box{background:var(--papier);border:2px solid var(--linie);border-radius:var(--radius);padding:24px}

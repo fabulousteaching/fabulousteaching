@@ -77,6 +77,30 @@ function angemeldet(): ?string
     return isset($_SESSION['benutzer']) ? (string) $_SESSION['benutzer'] : null;
 }
 
+// Der Login-Knopf erscheint nur auf Geräten, auf denen du dich schon angemeldet hast.
+// Alle anderen sehen ihn nicht; die Login-Seite bleibt unter /login.php erreichbar.
+// (Reine Anzeige – geschützt bleibt alles durch Benutzername und Passwort.)
+const LOGIN_KNOPF_COOKIE = 'ft_login_knopf';
+
+function login_knopf_zeigen(): bool
+{
+    return angemeldet() !== null || ($_COOKIE[LOGIN_KNOPF_COOKIE] ?? '') === '1';
+}
+
+/** Merkt sich (oder vergisst), dass auf diesem Gerät der Login-Knopf erscheinen soll. */
+function login_knopf_merken(bool $ja): void
+{
+    global $https;
+    setcookie(LOGIN_KNOPF_COOKIE, $ja ? '1' : '', [
+        'expires'  => $ja ? time() + 400 * 86400 : time() - 3600,
+        'path'     => '/',
+        'secure'   => (bool) $https,
+        'httponly' => true,
+        'samesite' => 'Lax',
+    ]);
+    $_COOKIE[LOGIN_KNOPF_COOKIE] = $ja ? '1' : '';
+}
+
 /** Leitet zur Login-Seite weiter, wenn niemand angemeldet ist. */
 function login_erforderlich(): void
 {

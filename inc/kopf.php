@@ -71,6 +71,7 @@ $menue = [
           <?php endif; ?>
         <?php endforeach; ?>
       </ul>
+      <?php if ($wer || login_knopf_zeigen()): ?>
       <div class="konto">
         <?php if ($wer): ?>
           <a class="knopf knopf-klein knopf-dunkel konto-bereich" href="bereich.php" title="Mein Bereich"<?= $seite === 'login' ? ' aria-current="page"' : '' ?>><?= icon('user') ?> <span class="konto-text">Mein Bereich</span></a>
@@ -78,6 +79,7 @@ $menue = [
           <a class="knopf knopf-klein knopf-dunkel" href="login.php" title="Login"<?= $seite === 'login' ? ' aria-current="page"' : '' ?>><?= icon('log-in') ?> <span class="konto-text">Login</span></a>
         <?php endif; ?>
       </div>
+      <?php endif; ?>
     </nav>
     <?php if (verkauf_offen()): $korbAnzahl = count(korb_ids()); ?>
       <a class="korb-link" href="warenkorb.php" title="Warenkorb"<?= $seite === 'warenkorb' ? ' aria-current="page"' : '' ?>>

@@ -70,6 +70,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 fclose($fh);
                 session_regenerate_id(true);
                 $_SESSION['benutzer'] = $name;
+                login_knopf_merken(!empty($_POST['login_knopf']));
                 header('Location: bereich.php?willkommen=1');
                 exit;
             }
@@ -86,6 +87,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             if ($ok && isset($konten[$name])) {
                 session_regenerate_id(true);
                 $_SESSION['benutzer'] = $name;
+                login_knopf_merken(!empty($_POST['login_knopf']));
                 header('Location: ' . $weiter);
                 exit;
             }
@@ -98,7 +100,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
 $seite        = 'login';
 $titel        = $einrichten ? 'Konto einrichten' : 'Login';
-$beschreibung = 'Anmeldung zum geschützten Bereich von fabulous teaching.';
+$beschreibung = 'Anmeldung zur Verwaltung von fabulous teaching.';
+$noindex      = true;
 require __DIR__ . '/inc/kopf.php';
 ?>
 
@@ -111,7 +114,7 @@ require __DIR__ . '/inc/kopf.php';
       <p class="unterzeile">Es gibt noch kein Konto. Lege jetzt dein eigenes an – danach ist diese Einrichtung gesperrt.</p>
     <?php else: ?>
       <h1>Login</h1>
-      <p class="unterzeile">Melde dich an, um geschützte Materialien zu sehen.</p>
+      <p class="unterzeile">Anmeldung für die Verwaltung.</p>
     <?php endif; ?>
 
     <?php if ($fehler): ?>
@@ -138,14 +141,13 @@ require __DIR__ . '/inc/kopf.php';
           <input id="passwort2" name="passwort2" type="password" autocomplete="new-password" required>
         </div>
       <?php endif; ?>
+      <label class="login-merken"><input type="checkbox" name="login_knopf" value="1"<?= ($_SERVER['REQUEST_METHOD'] !== 'POST' || !empty($_POST['login_knopf'])) ? ' checked' : '' ?>>
+        Login-Knopf auf diesem Gerät anzeigen<small>Auf fremden oder gemeinsam genutzten Geräten weglassen.</small></label>
       <button class="knopf knopf-breit" type="submit">
         <?= icon($einrichten ? 'key-round' : 'log-in') ?> <?= $einrichten ? 'Konto anlegen' : 'Anmelden' ?>
       </button>
     </form>
 
-    <?php if (!$einrichten): ?>
-      <p class="login-fuss">Noch keinen Zugang? Melde dich per E-Mail bei mir.</p>
-    <?php endif; ?>
   </div>
 </section>
 

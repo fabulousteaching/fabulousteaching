@@ -23,7 +23,7 @@ require __DIR__ . '/inc/kopf.php';
     <p>Es werden nur technisch notwendige Cookies verwendet:</p>
     <ul>
       <li><strong>Warenkorb</strong> (ft_korb): merkt sich, welche Materialien du in den Warenkorb gelegt hast, höchstens 30 Tage.</li>
-      <li><strong>Anmeldung</strong> (ft_sitzung): nur wenn du dich anmeldest; wird beim Schliessen des Browsers gelöscht.</li>
+      <li><strong>Anmeldung</strong> (ft_sitzung): nur wenn du dich anmeldest; wird beim Schliessen des Browsers gelöscht. Wer sich anmeldet, kann zusätzlich wählen, dass das Gerät den Login-Knopf anzeigt (ft_login_knopf, rund ein Jahr).</li>
     </ul>
 
     <h2>4. Kauf von Materialien</h2>

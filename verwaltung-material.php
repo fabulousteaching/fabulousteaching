@@ -278,7 +278,7 @@ require __DIR__ . '/inc/kopf.php';
               <span class="feld-titel">Wer darf herunterladen?</span>
               <div class="v-umschalter">
                 <label><input type="radio" name="zugriff" value="alle"<?= $zugriff === 'alle' ? ' checked' : '' ?>> Alle (gratis)</label>
-                <label><input type="radio" name="zugriff" value="angemeldet"<?= $zugriff === 'angemeldet' ? ' checked' : '' ?>> <?= icon('lock') ?> Nur nach dem Login</label>
+                <label><input type="radio" name="zugriff" value="angemeldet"<?= $zugriff === 'angemeldet' ? ' checked' : '' ?>> <?= icon('lock') ?> Nur für mich (nach dem Login)</label>
                 <label><input type="radio" name="zugriff" value="kauf"<?= $zugriff === 'kauf' ? ' checked' : '' ?>> <?= icon('shopping-cart') ?> Kostenpflichtig</label>
               </div>
             </div>

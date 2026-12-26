@@ -83,7 +83,7 @@ Nach dem Login unter **Mein Bereich → Verwaltung** (nur für Administratoren).
 1. **Material hochladen** – in vier Schritten:
    1. *Datei* hineinziehen oder auswählen (PDF, Word, PowerPoint, Excel, ZIP, Bilder,
       Audio) – oder einen *Link* angeben.
-   2. *Beschreibung*: Titel und Kurzbeschreibung (mit Formatierungsleiste, siehe unten).
+   2. *Beschreibung*: Titel und Beschreibung (mit Formatierungsleiste, siehe unten).
    3. *Einordnung*: ein oder mehrere Fächer, Stufe, Materialart, Umfang, Schlagwörter.
    4. *Vorschau & Sichtbarkeit*: Vorschaubild (auch mit Ctrl + V aus der Zwischenablage), «Alle», «Nur für mich (nach dem Login)» oder «Kostenpflichtig»,
       «Veröffentlicht» oder «Entwurf», Abzeichen «Neu».
@@ -92,6 +92,12 @@ Nach dem Login unter **Mein Bereich → Verwaltung** (nur für Administratoren).
    (die Datei wird mitgelöscht). «Alle Beispiele löschen» entfernt die Platzhalter.
 3. **Fächer verwalten**: Name, Farbe und Symbol; die Reihenfolge ist die der Reiter.
    Ein Fach lässt sich erst löschen, wenn kein Material mehr dazugehört.
+4. **Materialien übernehmen** (`verwaltung-import.php`): Liegt ein vorbereitetes Paket in
+   `daten/import/` (`materialien.json` und Titelbilder in `bilder/`), zeigt die Übersicht
+   einen Hinweis. Auf der Seite ordnest du die Fächer zu (fehlende werden neu angelegt),
+   wählst Entwurf oder veröffentlicht und legst die Materialien mit einem Klick an.
+   Jedes Material merkt sich seine Herkunft (Feld `quelle`) und wird nie doppelt angelegt.
+   Die Dateien lädst du danach pro Material mit «Bearbeiten» hoch.
 
 Wo die Daten liegen (nur auf dem Server, nie im Repository – der automatische
 Upload überschreibt sie deshalb nicht):
@@ -116,11 +122,12 @@ Veröffentlichung (Häkchen im Formular, standardmässig gesetzt). Danach versch
 Formular trotzdem eine kleinere Grenze, im Infomaniak-Manager bei der Website unter
 den PHP-Einstellungen `upload_max_filesize` und `post_max_size` erhöhen.
 
-**Kurzbeschreibung formatieren:** Die Leiste über dem Textfeld bietet Schriftart (Standard,
+**Beschreibung formatieren:** Die Leiste über dem Textfeld bietet Schriftart (Standard,
 rund, verspielt, Handschrift), Grösse, Fett, Kursiv, Unterstrichen, sieben Schriftfarben,
 vier Textmarker, Aufzählung, nummerierte Liste und «Formatierung entfernen». Die
 Tastenkürzel Ctrl + B / I / U funktionieren auch. Eingefügter Text kommt immer ohne fremde
-Formatierung (z. B. aus Word) an. Gezählt werden nur die sichtbaren Zeichen (höchstens 600).
+Formatierung (z. B. aus Word) an. Gezählt werden nur die sichtbaren Zeichen (höchstens 2000). Lange Beschreibungen
+zeigt die Karte gekürzt mit «Mehr lesen».
 Der Server speichert nur erlaubte Formatierungen (`inc/textformat.php`); alles andere,
 etwa Links, Bilder oder Skripte, wird entfernt. Ältere Beschreibungen ohne Formatierung
 erscheinen unverändert.

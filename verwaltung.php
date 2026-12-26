@@ -62,6 +62,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
 $anzahlEntwurf  = count(array_filter($materialien, fn($m) => $m['status'] === 'entwurf'));
 $anzahlBeispiel = count(array_filter($materialien, fn($m) => $m['beispiel']));
+$anzahlImport   = import_offen($materialien);
 
 $seite = 'login';
 $titel = 'Verwaltung';
@@ -92,6 +93,14 @@ require __DIR__ . '/inc/kopf.php';
 
     <?php if (!$inhalt['gespeichert']): ?>
       <div class="meldung meldung-info"><?= icon('sparkles') ?><span>Hier siehst du die Einträge aus der Grundeinstellung. Sobald du etwas hochlädst oder änderst, werden deine Materialien auf dem Server gespeichert.</span></div>
+    <?php endif; ?>
+
+    <?php if ($anzahlImport): ?>
+      <div class="meldung meldung-info v-beispiele">
+        <?= icon('sparkles') ?>
+        <span><?= $anzahlImport ?> vorbereitete Materialien warten darauf, angelegt zu werden.</span>
+        <a class="knopf knopf-klein" href="verwaltung-import.php">Ansehen und anlegen</a>
+      </div>
     <?php endif; ?>
 
     <?php if ($anzahlBeispiel): ?>

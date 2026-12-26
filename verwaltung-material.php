@@ -38,11 +38,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && empty($_POST) && (int) ($_SERVER['C
         $m['titel']        = $text('titel', 140);
         $roh = (string) ($_POST['beschreibung'] ?? '');
         if (mb_strlen($roh) > 30000) {
-            $fehler[] = 'Die Kurzbeschreibung ist zu lang.';
+            $fehler[] = 'Die Beschreibung ist zu lang.';
         } else {
             $m['beschreibung'] = text_formatiert_bereinigen($roh);
             if (mb_strlen(text_formatiert_klartext($m['beschreibung'])) > BESCHREIBUNG_MAX) {
-                $fehler[] = 'Die Kurzbeschreibung ist zu lang (höchstens ' . BESCHREIBUNG_MAX . ' Zeichen). Bitte etwas kürzen.';
+                $fehler[] = 'Die Beschreibung ist zu lang (höchstens ' . BESCHREIBUNG_MAX . ' Zeichen). Bitte etwas kürzen.';
             }
         }
         $m['typ']          = $text('typ', 40);
@@ -220,7 +220,7 @@ require __DIR__ . '/inc/kopf.php';
               <input id="titel" name="titel" type="text" maxlength="140" required value="<?= e($m['titel']) ?>" placeholder="z. B. Wortarten-Detektive">
             </div>
             <div class="feld">
-              <label for="beschreibung" id="beschreibung-titel">Kurzbeschreibung</label>
+              <label for="beschreibung" id="beschreibung-titel">Beschreibung</label>
               <div class="tf" data-textformat data-max="<?= BESCHREIBUNG_MAX ?>" data-formate="<?= e(json_encode(TEXT_FORMATE, JSON_UNESCAPED_UNICODE)) ?>">
                 <div class="tf-leiste" role="toolbar" aria-label="Text formatieren" aria-controls="beschreibung-editor" hidden>
                   <select data-tf-gruppe="schrift" aria-label="Schriftart" title="Schriftart">

@@ -85,6 +85,7 @@ function material_normalisieren(array $m, int $i = 0): array
         'erstellt'       => (string) ($m['erstellt'] ?? ''),
         'veroeffentlicht_am' => (string) ($m['veroeffentlicht_am'] ?? ''),
         'geaendert'      => (string) ($m['geaendert'] ?? ''),
+        'quelle'         => (string) ($m['quelle'] ?? ''), // Kennung aus dem Import (verhindert doppelte Einträge)
     ];
 }
 
@@ -132,6 +133,29 @@ function material_finden(array $materialien, string $id): ?int
         }
     }
     return null;
+}
+
+// ---------- Import ----------
+
+const IMPORT_ORDNER = __DIR__ . '/../daten/import';
+
+/** Vorbereitetes Import-Paket (daten/import/materialien.json) oder null. */
+function import_paket(): ?array
+{
+    $datei = IMPORT_ORDNER . '/materialien.json';
+    $d = is_file($datei) ? json_decode((string) file_get_contents($datei), true) : null;
+    return is_array($d) && is_array($d['materialien'] ?? null) ? $d : null;
+}
+
+/** Wie viele Materialien aus dem Paket sind noch nicht angelegt? */
+function import_offen(array $materialien): int
+{
+    $paket = import_paket();
+    if (!$paket) {
+        return 0;
+    }
+    $da = array_flip(array_filter(array_column($materialien, 'quelle')));
+    return count(array_filter($paket['materialien'], fn($p) => !isset($da[(string) ($p['quelle'] ?? '')])));
 }
 
 // ---------- Speichern ----------

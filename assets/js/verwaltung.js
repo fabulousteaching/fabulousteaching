@@ -68,7 +68,7 @@
     if (feld) feld.addEventListener('input', function () { z.textContent = feld.value.length; });
   });
 
-  // ---------- Kurzbeschreibung mit Formatierungsleiste ----------
+  // ---------- Beschreibung mit Formatierungsleiste ----------
   (function () {
     var box = document.querySelector('[data-textformat]');
     if (!box || typeof document.execCommand !== 'function') return;
@@ -576,7 +576,7 @@
         ? faecher.map(function (f) { return f.getAttribute('data-name'); }).join(' · ') : 'Fach wählen';
       karte.querySelector('h3').textContent = wert('titel') || 'Titel des Materials';
       var beschr = karte.querySelector('.karte-beschr');
-      beschr.innerHTML = wert('beschreibung') || '<p>Kurzbeschreibung …</p>';
+      beschr.innerHTML = wert('beschreibung') || '<p>Beschreibung …</p>';
 
       var meta = karte.querySelector('.karte-meta');
       if (!meta) { meta = document.createElement('ul'); meta.className = 'karte-meta'; beschr.after(meta); }
@@ -607,4 +607,38 @@
     if (!auswahl) return;
     farbe.addEventListener('input', function () { auswahl.style.setProperty('--f', farbe.value); });
   });
+})();
+
+// ---------- Materialien übernehmen: Auswahl ----------
+(function () {
+  var formular = document.querySelector('[data-import]');
+  if (!formular) return;
+  var alle = formular.querySelector('[data-alle]');
+  var kaestchen = Array.prototype.slice.call(formular.querySelectorAll('[data-auswahl]:not(:disabled)'));
+  var anzahl = formular.querySelector('[data-anzahl]');
+  var knopf = formular.querySelector('button[type=submit]');
+
+  function zaehlen() {
+    var n = kaestchen.filter(function (k) { return k.checked; }).length;
+    if (anzahl) anzahl.textContent = n;
+    if (knopf) knopf.disabled = n === 0;
+    if (alle) {
+      alle.checked = n === kaestchen.length;
+      alle.indeterminate = n > 0 && n < kaestchen.length;
+    }
+  }
+  if (alle) {
+    alle.addEventListener('change', function () {
+      kaestchen.forEach(function (k) { k.checked = alle.checked; });
+      zaehlen();
+    });
+  }
+  kaestchen.forEach(function (k) { k.addEventListener('change', zaehlen); });
+  formular.addEventListener('submit', function () {
+    if (knopf) {
+      knopf.disabled = true;
+      knopf.lastChild.textContent = '\u00a0Materialien werden angelegt …';
+    }
+  });
+  zaehlen();
 })();

@@ -1,6 +1,6 @@
 <?php
 /**
- * Formatierter Text (Kurzbeschreibung der Materialien).
+ * Formatierter Text (Beschreibung der Materialien).
  *
  * Die Verwaltung schreibt mit einer kleinen Formatierungsleiste. Der Browser liefert
  * dabei <font face|size|color>, <span style="background-color">, <b>, <i>, <u>, Listen
@@ -41,7 +41,7 @@ const TEXT_FORMATE = [
 ];
 
 /** Höchstlänge der Kurzbeschreibung (sichtbare Zeichen) */
-const BESCHREIBUNG_MAX = 600;
+const BESCHREIBUNG_MAX = 2000;
 
 /** Ist der gespeicherte Text schon formatiert (neues Format)? */
 function text_ist_formatiert(string $s): bool

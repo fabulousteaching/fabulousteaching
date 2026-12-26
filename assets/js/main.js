@@ -258,3 +258,18 @@
 
   anwenden(false);
 })();
+
+// ---------- Lange Beschreibungen auf den Karten auf- und zuklappen ----------
+(function () {
+  Array.prototype.forEach.call(document.querySelectorAll('.karte-mehr'), function (knopf) {
+    var text = document.getElementById(knopf.getAttribute('aria-controls'));
+    if (!text) return;
+    text.classList.add('gekuerzt');
+    knopf.hidden = false;
+    knopf.addEventListener('click', function () {
+      var offen = text.classList.toggle('offen');
+      knopf.setAttribute('aria-expanded', String(offen));
+      knopf.textContent = offen ? 'Weniger anzeigen' : 'Mehr lesen';
+    });
+  });
+})();

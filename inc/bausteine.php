@@ -62,9 +62,12 @@ function material_karte(array $m, array $faecher, array $zyklen): string
     $wer    = angemeldet();
 
     // Suchtext für die Filterfunktion (inkl. Schlagwörter)
+    $klartext = text_formatiert_klartext($m['beschreibung']);
     $suche = mb_strtolower(implode(' ', [
-        $m['titel'], text_formatiert_klartext($m['beschreibung']), $fachText, $m['typ'], implode(' ', $m['schlagwoerter']),
+        $m['titel'], $klartext, $fachText, $m['typ'], implode(' ', $m['schlagwoerter']),
     ]), 'UTF-8');
+    // Lange Beschreibungen werden auf der Karte gekürzt und lassen sich aufklappen
+    $lang = mb_strlen($klartext) > 240 || substr_count($m['beschreibung'], '<li>') + substr_count($m['beschreibung'], '<p>') > 4;
 
     // Knopf: Link, Download, Login oder "folgt"
     if (!RAETSELLABOR_OFFEN && $m['link'] !== '' && str_starts_with($m['link'], RAETSELLABOR_URL)) {
@@ -120,7 +123,8 @@ function material_karte(array $m, array $faecher, array $zyklen): string
   <div class="karte-text">
     <span class="karte-fach"><?= e($fachText) ?></span>
     <h3><?= e($m['titel'] ?? '') ?></h3>
-    <div class="karte-beschr formatiert"><?= text_formatiert_html($m['beschreibung'] ?? '') ?></div>
+    <div class="karte-beschr formatiert<?= $lang ? ' lang' : '' ?>" id="beschr-<?= e($m['id']) ?>"><?= text_formatiert_html($m['beschreibung'] ?? '') ?></div>
+    <?php if ($lang): ?><button class="karte-mehr" type="button" aria-expanded="false" aria-controls="beschr-<?= e($m['id']) ?>" hidden>Mehr lesen</button><?php endif; ?>
     <?php if ($meta): ?><ul class="karte-meta"><?= $meta ?></ul><?php endif; ?>
     <?= $knopf ?>
   </div>

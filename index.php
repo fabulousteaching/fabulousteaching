@@ -41,11 +41,6 @@ require __DIR__ . '/inc/kopf.php';
         <p>Ich unterrichte im achten Jahr als Primarlehrperson im Kanton Zürich, auf der 5. und 6. Klasse. In meiner Laufbahn durfte ich schon viele Erfahrungen sammeln: Als Praxislehrperson unterrichte und begleite ich Studentinnen und Studenten, und ich habe die Fachbegleitung von neu einsteigenden Lehrpersonen übernommen.</p>
         <p class="ueber-gruss">Ich freue mich sehr, dass du den Weg hierher gefunden hast, und hoffe, du entdeckst das eine oder andere für dich und deinen Unterricht.</p>
       </div>
-      <ul class="fakten">
-        <li><?= icon('graduation-cap') ?> Primarlehrperson 5./6. Klasse</li>
-        <li><?= icon('users') ?> Praxislehrperson</li>
-        <li><?= icon('sparkles') ?> Fachbegleitung für Berufseinsteigende</li>
-      </ul>
     </div>
 
     <div class="held-bild" aria-hidden="true">

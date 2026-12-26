@@ -181,9 +181,6 @@ p{margin:0 0 1em}
 .login-merken small{flex-basis:100%;padding-left:1.7em;font-weight:400;color:var(--tinte-weich)}
 .ueber-gruss{font-weight:700;color:var(--orange-text)}
 .platzhalter-text{color:var(--tinte-weich);font-style:italic;border-left:4px solid var(--orange-hell);padding-left:16px}
-.fakten{display:flex;flex-wrap:wrap;gap:10px;margin:24px 0 0;padding:0;list-style:none}
-.fakten li{display:inline-flex;align-items:center;gap:.5em;background:var(--creme);border:1px solid var(--linie);border-radius:999px;padding:.45em .95em;font-weight:700;font-size:.95rem}
-.fakten .icon{color:var(--orange-text)}
 
 /* Kacheln "Was du hier findest" */
 .kacheln{display:grid;grid-template-columns:repeat(6,1fr);gap:22px}

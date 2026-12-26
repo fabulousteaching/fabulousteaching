@@ -10,7 +10,7 @@ $vorschau = $daten['materialien'];
 usort($vorschau, fn($a, $b) => (int) material_ist_neu($b) <=> (int) material_ist_neu($a));
 $neu = array_slice($vorschau, 0, 3);
 
-// Foto für "Über mich" (Hochformat 4:5): assets/bilder/ueber-mich.webp (oder .jpg)
+// Foto für "Über mich" (quadratisch, z. B. 1000 × 1000 px): assets/bilder/ueber-mich.webp (oder .jpg)
 // Optional: ueber-mich-bein.webp = freigestelltes Bein, das unten aus dem Rahmen hängt
 $foto = null;
 foreach (['ueber-mich.webp', 'ueber-mich.jpg'] as $datei) {
@@ -48,8 +48,8 @@ require __DIR__ . '/inc/kopf.php';
       <figure class="foto-rahmen">
         <?php if ($foto): ?>
           <div class="foto-fenster">
-            <img class="foto-bild" src="<?= e($foto) ?>" width="800" height="1000"
-                 alt="Porträtfoto: Ich sitze in einem weissen Kasten, ein Bein baumelt heraus.">
+            <img class="foto-bild" src="<?= e($foto) ?>" width="1000" height="1000"
+                 alt="Porträtfoto: Ich sitze lächelnd in einer weissen Kiste.">
             <?php if ($bein): ?>
               <img class="foto-bein" src="<?= e($bein) ?>" width="800" height="579" alt="">
             <?php endif; ?>
@@ -63,16 +63,17 @@ require __DIR__ . '/inc/kopf.php';
 
     <div class="ueber-text">
       <span class="vorzeile-klein">Über mich</span>
-      <h2 id="ueber-titel">Hallo und herzlich willkommen!</h2>
-      <!-- TODO: Platzhalter durch deinen eigenen Text ersetzen -->
-      <div class="platzhalter-text">
-        <p>Hier steht bald ein kurzer Text über mich: wer ich bin, wo und was ich unterrichte und was mich an meinem Beruf begeistert.</p>
-        <p>Und warum es diese Website gibt: um Materialien und Ideen zu teilen, die sich in meinem Unterricht bewährt haben.</p>
+      <h2 id="ueber-titel">Herzlich willkommen auf meiner Seite!</h2>
+      <div class="ueber-absaetze">
+        <p>2025 habe ich fabulous teaching ins Leben gerufen. Angefangen hat alles auf Instagram: Dort zeige ich, was ich mit den Kindern meiner Klasse im Schulzimmer erlebe und ausprobiere. Seither ist das Ganze immer weiter gewachsen – und daraus ist diese Website entstanden.</p>
+        <p>Hier findest du Unterrichtsmaterialien zum Kaufen und tolle Lerntools, die deinen Unterricht ergänzen und abwechslungsreicher machen.</p>
+        <p>Ich unterrichte im achten Jahr als Primarlehrperson im Kanton Zürich, auf der 5. und 6. Klasse. In meiner Laufbahn durfte ich schon viele Erfahrungen sammeln: Als Praxislehrperson unterrichte und begleite ich Studentinnen und Studenten, und ich habe die Fachbegleitung von neu einsteigenden Lehrpersonen übernommen.</p>
+        <p class="ueber-gruss">Ich freue mich sehr, dass du den Weg hierher gefunden hast, und hoffe, du entdeckst das eine oder andere für dich und deinen Unterricht.</p>
       </div>
       <ul class="fakten">
-        <li><?= icon('graduation-cap') ?> Lehrperson</li>
-        <li><?= icon('flask-conical') ?> Experimentierfreudig</li>
-        <li><?= icon('puzzle') ?> Rätselfan</li>
+        <li><?= icon('graduation-cap') ?> Primarlehrperson 5./6. Klasse</li>
+        <li><?= icon('users') ?> Praxislehrperson</li>
+        <li><?= icon('sparkles') ?> Fachbegleitung für Berufseinsteigende</li>
       </ul>
     </div>
   </div>

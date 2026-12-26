@@ -156,7 +156,7 @@ p{margin:0 0 1em}
 .ueber-innen{display:grid;grid-template-columns:minmax(15rem,23.75rem) 1fr;gap:clamp(28px,6vw,80px);align-items:center}
 .foto-rahmen{position:relative;margin:0;background:var(--papier);padding:14px 14px 56px;border-radius:6px;box-shadow:var(--schatten-hoch);transform:rotate(-2.5deg);max-width:23.75rem}
 .foto-rahmen::before{content:"";position:absolute;top:-14px;left:50%;width:110px;height:30px;transform:translateX(-50%) rotate(3deg);background:rgba(247,161,92,.55);border-radius:3px}
-.foto-bild,.foto-platzhalter{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:3px}
+.foto-bild,.foto-platzhalter{display:block;width:100%;aspect-ratio:1;object-fit:cover;border-radius:3px}
 /* Foto-Bühne: Das Bein hängt unten aus dem Rahmen heraus */
 .foto-buehne{width:100%;max-width:23.75rem;container-type:inline-size}
 .foto-fenster{position:relative}
@@ -173,6 +173,8 @@ p{margin:0 0 1em}
 .ueber-text{max-width:44rem}
 .ueber-text h2{margin-bottom:.35em}
 .ueber-text .gruss{font-family:var(--schrift-titel);font-size:1.3rem;font-weight:500;color:var(--orange-text);margin-bottom:.3em}
+.ueber-absaetze p{margin:0 0 .9em}
+.ueber-gruss{font-weight:700;color:var(--orange-text)}
 .platzhalter-text{color:var(--tinte-weich);font-style:italic;border-left:4px solid var(--orange-hell);padding-left:16px}
 .fakten{display:flex;flex-wrap:wrap;gap:10px;margin:24px 0 0;padding:0;list-style:none}
 .fakten li{display:inline-flex;align-items:center;gap:.5em;background:var(--creme);border:1px solid var(--linie);border-radius:999px;padding:.45em .95em;font-weight:700;font-size:.95rem}

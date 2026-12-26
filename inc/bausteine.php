@@ -52,7 +52,7 @@ function material_karte(array $m, array $faecher, array $zyklen): string
 
     // Suchtext für die Filterfunktion (inkl. Schlagwörter)
     $suche = mb_strtolower(implode(' ', [
-        $m['titel'], $m['beschreibung'], $fachText, $m['typ'], implode(' ', $m['schlagwoerter']),
+        $m['titel'], text_formatiert_klartext($m['beschreibung']), $fachText, $m['typ'], implode(' ', $m['schlagwoerter']),
     ]), 'UTF-8');
 
     // Knopf: Link, Download, Login oder "folgt"
@@ -109,7 +109,7 @@ function material_karte(array $m, array $faecher, array $zyklen): string
   <div class="karte-text">
     <span class="karte-fach"><?= e($fachText) ?></span>
     <h3><?= e($m['titel'] ?? '') ?></h3>
-    <p><?= e($m['beschreibung'] ?? '') ?></p>
+    <div class="karte-beschr formatiert"><?= text_formatiert_html($m['beschreibung'] ?? '') ?></div>
     <?php if ($meta): ?><ul class="karte-meta"><?= $meta ?></ul><?php endif; ?>
     <?= $knopf ?>
   </div>

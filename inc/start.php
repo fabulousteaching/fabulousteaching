@@ -28,6 +28,7 @@ const SICHERUNG_ORDNER = __DIR__ . '/../daten/sicherung';
 const UPLOAD_ORDNER    = __DIR__ . '/../uploads';
 
 require_once __DIR__ . '/icons.php';
+require_once __DIR__ . '/textformat.php';
 require_once __DIR__ . '/bausteine.php';
 require_once __DIR__ . '/inhalt.php';
 require_once __DIR__ . '/zahlung.php';

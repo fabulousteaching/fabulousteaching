@@ -83,9 +83,9 @@ Nach dem Login unter **Mein Bereich → Verwaltung** (nur für Administratoren).
 1. **Material hochladen** – in vier Schritten:
    1. *Datei* hineinziehen oder auswählen (PDF, Word, PowerPoint, Excel, ZIP, Bilder,
       Audio) – oder einen *Link* angeben.
-   2. *Beschreibung*: Titel und Kurzbeschreibung.
+   2. *Beschreibung*: Titel und Kurzbeschreibung (mit Formatierungsleiste, siehe unten).
    3. *Einordnung*: ein oder mehrere Fächer, Stufe, Materialart, Umfang, Schlagwörter.
-   4. *Vorschau & Sichtbarkeit*: Vorschaubild, «Alle», «Nur für mich (nach dem Login)» oder «Kostenpflichtig»,
+   4. *Vorschau & Sichtbarkeit*: Vorschaubild (auch mit Ctrl + V aus der Zwischenablage), «Alle», «Nur für mich (nach dem Login)» oder «Kostenpflichtig»,
       «Veröffentlicht» oder «Entwurf», Abzeichen «Neu».
    Rechts zeigt eine Live-Vorschau, wie die Karte aussehen wird.
 2. **Übersicht**: bearbeiten, veröffentlichen/zurückziehen, Reihenfolge ändern, löschen
@@ -115,6 +115,22 @@ Veröffentlichung (Häkchen im Formular, standardmässig gesetzt). Danach versch
 **Grösse der Dateien:** Die Datei `.user.ini` erlaubt Uploads bis 64 MB. Zeigt das
 Formular trotzdem eine kleinere Grenze, im Infomaniak-Manager bei der Website unter
 den PHP-Einstellungen `upload_max_filesize` und `post_max_size` erhöhen.
+
+**Kurzbeschreibung formatieren:** Die Leiste über dem Textfeld bietet Schriftart (Standard,
+rund, verspielt, Handschrift), Grösse, Fett, Kursiv, Unterstrichen, sieben Schriftfarben,
+vier Textmarker, Aufzählung, nummerierte Liste und «Formatierung entfernen». Die
+Tastenkürzel Ctrl + B / I / U funktionieren auch. Eingefügter Text kommt immer ohne fremde
+Formatierung (z. B. aus Word) an. Gezählt werden nur die sichtbaren Zeichen (höchstens 600).
+Der Server speichert nur erlaubte Formatierungen (`inc/textformat.php`); alles andere,
+etwa Links, Bilder oder Skripte, wird entfernt. Ältere Beschreibungen ohne Formatierung
+erscheinen unverändert.
+
+**Titelbild einfügen:** Ein Bild kopieren (z. B. Rechtsklick → «Bild kopieren» oder ein
+Bildschirmfoto), im Formular auf «Titelbild einfügen» klicken und Ctrl + V drücken
+(Mac: ⌘ + V). Ctrl + V funktioniert auch irgendwo auf der Formularseite, solange kein
+Textfeld aktiv ist. Ein Bild lässt sich ausserdem auf das Feld ziehen. Die Karte rechts
+zeigt das Bild sofort; hochgeladen wird es beim Speichern. Sehr grosse Bilder verkleinert
+der Browser vorher auf höchstens 2000 Pixel, der Server danach auf 900 Pixel (WebP).
 
 **Vorschaubild aus PDF:** Ohne eigenes Bild versucht die Website, die erste PDF-Seite
 als Vorschau zu verwenden. Das klappt nur, wenn auf dem Server die PHP-Erweiterung
@@ -191,7 +207,8 @@ Dann http://localhost:8000 öffnen.
 ## Datenschutz
 
 Schriften (Nunito für Überschriften, Schriftzug und Spiele, Figtree für Text; Fredoka und
-Bricolage Grotesque nur in Marken-Schriftzügen – alle SIL Open Font License) und Symbole (Lucide, ISC)
+Bricolage Grotesque in Marken-Schriftzügen, Fredoka und Patrick Hand auch als Auswahl in
+den Kurzbeschreibungen – alle SIL Open Font License) und Symbole (Lucide, ISC)
 liegen auf dem eigenen Server. Es werden keine Google-Fonts oder andere
 externen Dienste geladen. Ein Sitzungs-Cookie entsteht nur auf der Login-Seite
 und nach dem Anmelden – normale Besucherinnen und Besucher erhalten keines

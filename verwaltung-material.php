@@ -36,7 +36,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && empty($_POST) && (int) ($_SERVER['C
         // ---------- Eingaben übernehmen ----------
         $text = fn(string $feld, int $max) => trim(mb_substr((string) ($_POST[$feld] ?? ''), 0, $max));
         $m['titel']        = $text('titel', 140);
-        $m['beschreibung'] = $text('beschreibung', 600);
+        $roh = (string) ($_POST['beschreibung'] ?? '');
+        if (mb_strlen($roh) > 30000) {
+            $fehler[] = 'Die Kurzbeschreibung ist zu lang.';
+        } else {
+            $m['beschreibung'] = text_formatiert_bereinigen($roh);
+            if (mb_strlen(text_formatiert_klartext($m['beschreibung'])) > BESCHREIBUNG_MAX) {
+                $fehler[] = 'Die Kurzbeschreibung ist zu lang (höchstens ' . BESCHREIBUNG_MAX . ' Zeichen). Bitte etwas kürzen.';
+            }
+        }
         $m['typ']          = $text('typ', 40);
         $m['umfang']       = $text('umfang', 40);
         $m['faecher']      = array_values(array_intersect(array_keys($faecher), array_map('strval', (array) ($_POST['faecher'] ?? []))));
@@ -212,9 +220,52 @@ require __DIR__ . '/inc/kopf.php';
               <input id="titel" name="titel" type="text" maxlength="140" required value="<?= e($m['titel']) ?>" placeholder="z. B. Wortarten-Detektive">
             </div>
             <div class="feld">
-              <label for="beschreibung">Kurzbeschreibung</label>
-              <textarea id="beschreibung" name="beschreibung" rows="4" maxlength="600" placeholder="Worum geht es? Was machen die Kinder damit?"><?= e($m['beschreibung']) ?></textarea>
-              <small><span data-zaehler="beschreibung"><?= mb_strlen($m['beschreibung']) ?></span> / 600 Zeichen</small>
+              <label for="beschreibung" id="beschreibung-titel">Kurzbeschreibung</label>
+              <div class="tf" data-textformat data-max="<?= BESCHREIBUNG_MAX ?>" data-formate="<?= e(json_encode(TEXT_FORMATE, JSON_UNESCAPED_UNICODE)) ?>">
+                <div class="tf-leiste" role="toolbar" aria-label="Text formatieren" aria-controls="beschreibung-editor" hidden>
+                  <select data-tf-gruppe="schrift" aria-label="Schriftart" title="Schriftart">
+                    <option value="tx-standard">Standardschrift</option>
+                    <option value="tx-rund">Runde Schrift</option>
+                    <option value="tx-verspielt">Verspielte Schrift</option>
+                    <option value="tx-hand">Handschrift</option>
+                  </select>
+                  <select data-tf-gruppe="groesse" aria-label="Schriftgrösse" title="Schriftgrösse">
+                    <option value="tx-klein">Klein</option>
+                    <option value="tx-normal">Normale Grösse</option>
+                    <option value="tx-gross">Gross</option>
+                    <option value="tx-riesig">Sehr gross</option>
+                  </select>
+                  <span class="tf-trenner" aria-hidden="true"></span>
+                  <button class="tf-knopf" type="button" data-tf-befehl="bold" aria-pressed="false" title="Fett (Ctrl + B)" aria-label="Fett"><?= icon('bold') ?></button>
+                  <button class="tf-knopf" type="button" data-tf-befehl="italic" aria-pressed="false" title="Kursiv (Ctrl + I)" aria-label="Kursiv"><?= icon('italic') ?></button>
+                  <button class="tf-knopf" type="button" data-tf-befehl="underline" aria-pressed="false" title="Unterstrichen (Ctrl + U)" aria-label="Unterstrichen"><?= icon('underline') ?></button>
+                  <span class="tf-gruppe">
+                    <button class="tf-knopf tf-farbknopf" type="button" data-tf-palette="farbe" aria-expanded="false" title="Schriftfarbe" aria-label="Schriftfarbe"><?= icon('baseline') ?><span class="tf-balken"></span></button>
+                    <span class="tf-palette" data-tf-palette-fuer="farbe" role="group" aria-label="Schriftfarbe wählen" hidden>
+                      <?php foreach (['tx-tinte' => 'Standard', 'tx-schwarz' => 'Schwarz', 'tx-orange' => 'Orange', 'tx-rot' => 'Rot', 'tx-gruen' => 'Grün', 'tx-blau' => 'Blau', 'tx-lila' => 'Lila'] as $k => $n): ?>
+                        <button class="tf-farbe" type="button" data-tf-wert="<?= $k ?>" style="--c:<?= e(TEXT_FORMATE[$k][1]) ?>" title="<?= $n ?>" aria-label="<?= $n ?>"></button>
+                      <?php endforeach; ?>
+                    </span>
+                  </span>
+                  <span class="tf-gruppe">
+                    <button class="tf-knopf tf-farbknopf" type="button" data-tf-palette="marker" aria-expanded="false" title="Textmarker" aria-label="Textmarker"><?= icon('highlighter') ?><span class="tf-balken"></span></button>
+                    <span class="tf-palette" data-tf-palette-fuer="marker" role="group" aria-label="Textmarker wählen" hidden>
+                      <?php foreach (['tx-mark-gelb' => 'Gelb', 'tx-mark-gruen' => 'Grün', 'tx-mark-rosa' => 'Rosa', 'tx-mark-blau' => 'Blau'] as $k => $n): ?>
+                        <button class="tf-farbe" type="button" data-tf-wert="<?= $k ?>" style="--c:<?= e(TEXT_FORMATE[$k][1]) ?>" title="<?= $n ?>" aria-label="<?= $n ?>"></button>
+                      <?php endforeach; ?>
+                      <button class="tf-farbe tf-farbe-keine" type="button" data-tf-wert="" title="Kein Textmarker" aria-label="Kein Textmarker"></button>
+                    </span>
+                  </span>
+                  <span class="tf-trenner" aria-hidden="true"></span>
+                  <button class="tf-knopf" type="button" data-tf-befehl="insertUnorderedList" aria-pressed="false" title="Aufzählung" aria-label="Aufzählung"><?= icon('list') ?></button>
+                  <button class="tf-knopf" type="button" data-tf-befehl="insertOrderedList" aria-pressed="false" title="Nummerierte Liste" aria-label="Nummerierte Liste"><?= icon('list-ordered') ?></button>
+                  <span class="tf-trenner" aria-hidden="true"></span>
+                  <button class="tf-knopf" type="button" data-tf-befehl="removeFormat" title="Formatierung entfernen" aria-label="Formatierung entfernen"><?= icon('remove-formatting') ?></button>
+                </div>
+                <div class="tf-editor formatiert" id="beschreibung-editor" contenteditable="true" role="textbox" aria-multiline="true" aria-labelledby="beschreibung-titel" spellcheck="true" data-platzhalter="Worum geht es? Was machen die Kinder damit?" hidden></div>
+                <textarea id="beschreibung" name="beschreibung" rows="5" placeholder="Worum geht es? Was machen die Kinder damit?"><?= e(text_formatiert_html($m['beschreibung'])) ?></textarea>
+              </div>
+              <small class="tf-zaehler"><span data-tf-zaehler><?= mb_strlen(text_formatiert_klartext($m['beschreibung'])) ?></span> / <?= BESCHREIBUNG_MAX ?> Zeichen</small>
             </div>
           </fieldset>
 
@@ -267,8 +318,19 @@ require __DIR__ . '/inc/kopf.php';
             <legend><span class="v-nr">4</span> Vorschau &amp; Sichtbarkeit</legend>
             <div class="feld">
               <label for="bild">Vorschaubild</label>
+              <div class="v-einfuegen" data-bild-einfuegen hidden>
+                <div class="v-einfuegen-zone" contenteditable="true" spellcheck="false" autocorrect="off" autocapitalize="off" aria-label="Titelbild einfügen: Bild kopieren, hier klicken und mit Ctrl + V einfügen" data-zone><span class="v-einfuegen-cursor" data-zone-cursor aria-hidden="true">&#8203;</span>
+                  <span class="v-einfuegen-symbol" contenteditable="false"><?= icon('image') ?></span>
+                  <span class="v-einfuegen-text" contenteditable="false">
+                    <strong data-zone-titel>Titelbild einfügen</strong>
+                    <span data-zone-text>Bild kopieren, hier klicken und <kbd data-taste>Ctrl</kbd> + <kbd>V</kbd> drücken. Du kannst ein Bild auch hierher ziehen.</span>
+                  </span>
+                </div>
+                <p class="v-einfuegen-status" data-zone-status aria-live="polite" hidden></p>
+                <small class="v-einfuegen-oder">Oder eine Bilddatei auswählen:</small>
+              </div>
               <input id="bild" name="bild" type="file" accept="image/jpeg,image/png,image/webp,image/gif">
-              <small>JPG, PNG oder WebP – z. B. ein Foto oder die erste Seite des Materials.</small>
+              <small>JPG, PNG oder WebP – z. B. ein Foto, ein Bildschirmfoto oder die erste Seite des Materials.</small>
               <label class="v-check"><input type="checkbox" name="auto_vorschau" value="1" checked> Ohne eigenes Bild: Vorschau aus der ersten PDF-Seite erstellen (falls der Server das kann)</label>
               <?php if ($m['bild']): ?>
                 <label class="v-check"><input type="checkbox" name="bild_entfernen" value="1" id="bild_entfernen"> Aktuelles Vorschaubild entfernen</label>

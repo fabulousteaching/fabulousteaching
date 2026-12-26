@@ -2,7 +2,7 @@
 require __DIR__ . '/inc/start.php';
 
 $seite        = 'home';
-$beschreibung = 'fabulous teaching – Unterrichtsmaterialien, Rätsel und Ideen aus dem Schulalltag.';
+$beschreibung = 'fabulousteaching – Unterrichtsmaterialien, Rätsel und Ideen aus dem Schulalltag.';
 
 // Foto für "Über mich" (quadratisch, z. B. 1000 × 1000 px): assets/bilder/ueber-mich.webp (oder .jpg)
 // ?v=… sorgt dafür, dass Browser ein neues Foto sofort laden (nicht das alte aus dem Zwischenspeicher)
@@ -33,10 +33,9 @@ require __DIR__ . '/inc/kopf.php';
     </div>
 
     <div class="ueber-text">
-      <span class="vorzeile-klein">Über mich</span>
-      <h1 id="ueber-titel">Herzlich <span>willkommen</span> auf meiner Seite!</h1>
+      <h1 id="ueber-titel">Herzlich willkommen auf meiner Seite!</h1>
       <div class="ueber-absaetze">
-        <p>2025 habe ich fabulous teaching ins Leben gerufen. Angefangen hat alles auf Instagram: Dort zeige ich, was ich mit den Kindern meiner Klasse im Schulzimmer erlebe und ausprobiere. Seither ist das Ganze immer weiter gewachsen – und daraus ist diese Website entstanden.</p>
+        <p>2025 habe ich fabulousteaching ins Leben gerufen. Angefangen hat alles auf Instagram: Dort zeige ich, was ich mit den Kindern meiner Klasse im Schulzimmer erlebe und ausprobiere. Seither ist das Ganze immer weiter gewachsen – und daraus ist diese Website entstanden.</p>
         <p>Hier findest du Unterrichtsmaterialien zum Kaufen und tolle Lerntools, die deinen Unterricht ergänzen und abwechslungsreicher machen.</p>
         <p>Ich unterrichte im achten Jahr als Primarlehrperson im Kanton Zürich, auf der 5. und 6. Klasse. In meiner Laufbahn durfte ich schon viele Erfahrungen sammeln: Als Praxislehrperson unterrichte und begleite ich Studentinnen und Studenten, und ich habe die Fachbegleitung von neu einsteigenden Lehrpersonen übernommen.</p>
         <p class="ueber-gruss">Ich freue mich sehr, dass du den Weg hierher gefunden hast, und hoffe, du entdeckst das eine oder andere für dich und deinen Unterricht.</p>

@@ -1,4 +1,4 @@
-/* fabulous teaching – kleine Helfer */
+/* fabulousteaching – kleine Helfer */
 (function () {
   'use strict';
   document.documentElement.classList.remove('no-js');

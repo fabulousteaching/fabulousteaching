@@ -104,7 +104,7 @@ require __DIR__ . '/inc/kopf.php';
   </div>
 </section>
 
-<section class="abschnitt" style="padding-top:8px">
+<section class="abschnitt" style="padding-top:28px">
   <div class="huelle">
     <?php if ($hinweis): ?>
       <div class="meldung meldung-info" role="status"><?= icon('credit-card') ?><span><?= e($hinweis) ?></span></div>

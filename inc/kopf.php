@@ -36,8 +36,8 @@ $menue = [
 <meta property="og:image" content="https://fabulousteaching.ch/assets/bilder/logo-teilen.jpg">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="preload" href="assets/fonts/fredoka-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/fonts/nunito-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/fraunces-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/figtree-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/stil.css?v=<?= filemtime(__DIR__ . '/../assets/css/stil.css') ?>">
 <script src="assets/js/main.js?v=<?= filemtime(__DIR__ . '/../assets/js/main.js') ?>" defer></script>
 <?php foreach (($skripte ?? []) as $skript): ?>
@@ -51,7 +51,7 @@ $menue = [
   <div class="kopf-innen<?= verkauf_offen() ? ' mit-korb' : '' ?>">
     <a class="marke" href="index.php" aria-label="<?= e(SEITENNAME) ?> – zur Startseite">
       <img class="marke-logo" src="assets/bilder/logo-192.webp" width="56" height="56" alt="">
-      <span class="marke-text">fabulous <b>teaching</b></span>
+      <span class="marke-text">fabulous<b>teaching</b></span>
     </a>
 
     <button class="menue-knopf" type="button" aria-expanded="false" aria-controls="hauptmenue">

@@ -6,7 +6,7 @@
     <div class="fuss-marke">
       <img src="assets/bilder/logo-192.webp" width="64" height="64" alt="">
       <div>
-        <strong>fabulous teaching</strong>
+        <strong>fabulous<span>teaching</span></strong>
         <span>Ideen und Materialien für den Unterricht</span>
       </div>
     </div>

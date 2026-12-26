@@ -1,4 +1,4 @@
-/* fabulous teaching – Verwaltung: Hochladen, Live-Vorschau, Fächer */
+/* fabulousteaching – Verwaltung: Hochladen, Live-Vorschau, Fächer */
 (function () {
   'use strict';
 

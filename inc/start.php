@@ -7,7 +7,7 @@
 declare(strict_types=1);
 
 // ---------- Einstellungen ----------
-const SEITENNAME      = 'fabulous teaching';
+const SEITENNAME      = 'fabulousteaching';
 const RAETSELLABOR_URL = 'https://raetsellabor.fabulousteaching.ch';
 // Rätsellabor freigeben: auf true stellen, dann geht die Labortür wieder auf.
 const RAETSELLABOR_OFFEN = false;

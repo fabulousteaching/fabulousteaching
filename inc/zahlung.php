@@ -324,7 +324,7 @@ function payrexx_zahlungsseite(array $b): array
     return payrexx_anfrage('POST', 'Gateway', 0, [
         'amount'             => (int) $b['betrag'],
         'currency'           => 'CHF',
-        'purpose'            => 'fabulous teaching ' . $b['nr'] . ': ' . $titel,
+        'purpose'            => 'fabulousteaching ' . $b['nr'] . ': ' . $titel,
         'referenceId'        => $b['nr'],
         'successRedirectUrl' => bestellung_link($b),
         'failedRedirectUrl'  => $basis . '/warenkorb.php?zahlung=fehlgeschlagen',
@@ -481,7 +481,7 @@ function mail_senden(string $an, string $betreff, string $text, string $antwortA
         return false;
     }
     $kopf = [
-        'From'                      => 'fabulous teaching <' . ABSENDER . '>',
+        'From'                      => 'fabulousteaching <' . ABSENDER . '>',
         'MIME-Version'              => '1.0',
         'Content-Type'              => 'text/plain; charset=UTF-8',
         'Content-Transfer-Encoding' => '8bit',
@@ -511,7 +511,7 @@ function kauf_mail_senden(array $b): bool
         ? "Bei Fragen antworte einfach auf diese E-Mail oder schreib an {$e['kontakt']}."
         : 'Bei Fragen melde dich über fabulousteaching.ch.';
     $text = "Grüezi\n\n"
-        . "Vielen Dank für deinen Einkauf bei fabulous teaching!\n\n"
+        . "Vielen Dank für deinen Einkauf bei fabulousteaching!\n\n"
         . "Bestellung: {$b['nr']}\n"
         . 'Bezahlt: ' . chf((int) $b['betrag']) . ' am ' . date('d.m.Y', strtotime((string) $b['bezahlt_am'])) . "\n\n"
         . $liste . "\n\n"
@@ -519,8 +519,8 @@ function kauf_mail_senden(array $b): bool
         . 'Der Link gilt bis am ' . $bis . '. Jede Datei kannst du bis zu ' . DOWNLOAD_MAX . " Mal herunterladen.\n"
         . "Die Materialien sind für deinen eigenen Unterricht bestimmt (siehe AGB: " . seiten_url() . "/agb.php).\n\n"
         . $fragen . "\n\n"
-        . "Herzliche Grüsse\nfabulous teaching\n";
-    $ok = mail_senden((string) $b['email'], 'Deine Materialien von fabulous teaching (' . $b['nr'] . ')', $text, $e['kontakt']);
+        . "Herzliche Grüsse\nfabulousteaching\n";
+    $ok = mail_senden((string) $b['email'], 'Deine Materialien von fabulousteaching (' . $b['nr'] . ')', $text, $e['kontakt']);
     if (!$ok) {
         zahlung_log($b['nr'] . ' E-Mail an die Käuferin konnte nicht verschickt werden');
     }

@@ -100,7 +100,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
 $seite        = 'login';
 $titel        = $einrichten ? 'Konto einrichten' : 'Login';
-$beschreibung = 'Anmeldung zur Verwaltung von fabulous teaching.';
+$beschreibung = 'Anmeldung zur Verwaltung von fabulousteaching.';
 $noindex      = true;
 require __DIR__ . '/inc/kopf.php';
 ?>

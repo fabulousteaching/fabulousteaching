@@ -190,7 +190,8 @@ Dann http://localhost:8000 öffnen.
 
 ## Datenschutz
 
-Schriften (Fredoka, Nunito – SIL Open Font License) und Symbole (Lucide, ISC)
+Schriften (Fraunces für Überschriften, Figtree für Text; Fredoka und Bricolage Grotesque nur
+in Marken-Schriftzügen, Nunito in den Spielen – alle SIL Open Font License) und Symbole (Lucide, ISC)
 liegen auf dem eigenen Server. Es werden keine Google-Fonts oder andere
 externen Dienste geladen. Ein Sitzungs-Cookie entsteht nur auf der Login-Seite
 und nach dem Anmelden – normale Besucherinnen und Besucher erhalten keines

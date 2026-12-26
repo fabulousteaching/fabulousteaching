@@ -85,7 +85,7 @@
       if (!links) { links = document.createElement('div'); links.className = 'abzeichen links'; bildBox.appendChild(links); }
       if (!rechts) { rechts = document.createElement('div'); rechts.className = 'abzeichen rechts'; bildBox.appendChild(rechts); }
       links.innerHTML = '';
-      if (form.elements.neu && form.elements.neu.checked) links.insertAdjacentHTML('beforeend', '<span class="badge badge-neu">Neu</span>');
+      if (form.elements.neu && form.elements.neu.checked && !form.elements.neu.hasAttribute('data-abgelaufen')) links.insertAdjacentHTML('beforeend', '<span class="badge badge-neu">Neu</span>');
       var status = gewaehlt('status')[0];
       if (status && status.value === 'entwurf') links.insertAdjacentHTML('beforeend', '<span class="badge badge-entwurf">Entwurf</span>');
       var zugriff = gewaehlt('zugriff')[0];

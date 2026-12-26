@@ -19,7 +19,7 @@ if ($id !== '' && $index === null && $_SERVER['REQUEST_METHOD'] !== 'POST') {
     exit;
 }
 $alt = $index !== null ? $materialien[$index] : null;
-$m   = $alt ?? material_normalisieren(['id' => bin2hex(random_bytes(6)), 'status' => 'veroeffentlicht']);
+$m   = $alt ?? material_normalisieren(['id' => bin2hex(random_bytes(6)), 'status' => 'veroeffentlicht', 'neu' => true]);
 $quelle = $m['link'] !== '' ? 'link' : 'datei';
 $zugriff = $m['preis'] > 0 ? 'kauf' : ($m['nur_angemeldet'] ? 'angemeldet' : 'alle');
 $preisEingabe = $m['preis'] > 0 ? number_format($m['preis'] / 100, 2, '.', '') : '';
@@ -128,6 +128,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && empty($_POST) && (int) ($_SERVER['C
 
             $m['beispiel']  = false;
             $m['geaendert'] = date('c');
+            if ($m['status'] === 'veroeffentlicht' && $m['veroeffentlicht_am'] === '') {
+                $m['veroeffentlicht_am'] = date('c'); // ab jetzt läuft der Monat mit «Neu»
+            }
             if ($m['erstellt'] === '') {
                 $m['erstellt'] = date('c');
             }
@@ -294,7 +297,11 @@ require __DIR__ . '/inc/kopf.php';
                 <label><input type="radio" name="status" value="entwurf"<?= $m['status'] === 'entwurf' ? ' checked' : '' ?>> Entwurf (nur für mich sichtbar)</label>
               </div>
             </div>
-            <label class="v-check"><input type="checkbox" name="neu" value="1"<?= $m['neu'] ? ' checked' : '' ?>> Als «Neu» markieren</label>
+            <?php $neuBis = $m['status'] === 'veroeffentlicht' || $m['veroeffentlicht_am'] !== '' ? material_neu_bis($m) : null;
+              $neuAbgelaufen = $neuBis !== null && time() >= $neuBis; ?>
+            <label class="v-check"><input type="checkbox" name="neu" value="1"<?= $m['neu'] ? ' checked' : '' ?><?= $neuAbgelaufen ? ' data-abgelaufen="1"' : '' ?>>
+              <span>«Neu» im ersten Monat nach dem Veröffentlichen anzeigen
+                <small class="v-neu-hinweis"><?php if ($neuBis === null): ?>(der Monat beginnt, sobald das Material veröffentlicht ist)<?php elseif ($neuAbgelaufen): ?>(der Monat ist am <?= e(date('d.m.Y', $neuBis)) ?> abgelaufen)<?php else: ?>(bis am <?= e(date('d.m.Y', $neuBis)) ?>)<?php endif; ?></small></span></label>
           </fieldset>
 
           <div class="v-speichern">

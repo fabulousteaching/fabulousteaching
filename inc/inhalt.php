@@ -80,8 +80,33 @@ function material_normalisieren(array $m, int $i = 0): array
         'beispiel'       => !empty($m['beispiel']),
         'status'         => ($m['status'] ?? 'veroeffentlicht') === 'entwurf' ? 'entwurf' : 'veroeffentlicht',
         'erstellt'       => (string) ($m['erstellt'] ?? ''),
+        'veroeffentlicht_am' => (string) ($m['veroeffentlicht_am'] ?? ''),
         'geaendert'      => (string) ($m['geaendert'] ?? ''),
     ];
+}
+
+/**
+ * Das Abzeichen «Neu» gilt einen Monat ab der ersten Veröffentlichung
+ * (bei älteren Einträgen ohne dieses Datum ab dem Erstellen). Ohne Datum: unbegrenzt.
+ */
+function material_neu_bis(array $m): ?int
+{
+    $start = $m['veroeffentlicht_am'] !== '' ? $m['veroeffentlicht_am'] : $m['erstellt'];
+    $zeit = $start !== '' ? strtotime($start) : false;
+    return $zeit ? (int) strtotime('+1 month', $zeit) : null;
+}
+
+/** Zeigt das Material (gerade) das Abzeichen «Neu»? */
+function material_ist_neu(array $m): bool
+{
+    if (!$m['neu']) {
+        return false;
+    }
+    if ($m['status'] !== 'veroeffentlicht' && $m['veroeffentlicht_am'] === '') {
+        return true; // Entwurf: der Monat beginnt erst mit dem Veröffentlichen
+    }
+    $bis = material_neu_bis($m);
+    return $bis === null || time() < $bis;
 }
 
 /** Namen der Fächer eines Materials, z. B. «Deutsch · NMG». */

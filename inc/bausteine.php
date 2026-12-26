@@ -87,7 +87,7 @@ function material_karte(array $m, array $faecher, array $zyklen): string
         : icon($fach['icon']);
 
     $links = '';
-    if (!empty($m['neu']))      { $links .= '<span class="badge badge-neu">Neu</span>'; }
+    if (material_ist_neu($m))   { $links .= '<span class="badge badge-neu">Neu</span>'; }
     if (!empty($m['beispiel'])) { $links .= '<span class="badge badge-beispiel">Beispiel</span>'; }
     $rechts = $schutz ? '<span class="badge" title="Nur nach dem Login">' . icon($wer ? 'lock-open' : 'lock') . ' Login</span>' : '';
     if ($m['preis'] > 0) {

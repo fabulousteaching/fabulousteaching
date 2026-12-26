@@ -30,6 +30,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $m = &$materialien[$i];
             $m['status'] = $m['status'] === 'entwurf' ? 'veroeffentlicht' : 'entwurf';
             $m['geaendert'] = date('c');
+            if ($m['status'] === 'veroeffentlicht' && empty($m['veroeffentlicht_am'])) {
+                $m['veroeffentlicht_am'] = date('c'); // ab jetzt läuft der Monat mit «Neu»
+            }
             $text = '«' . $m['titel'] . '» ist jetzt ' . ($m['status'] === 'entwurf' ? 'ein Entwurf (nicht sichtbar).' : 'veröffentlicht.');
             unset($m);
             $ok = inhalt_speichern($faecher, $materialien);
@@ -121,7 +124,7 @@ require __DIR__ . '/inc/kopf.php';
                 <strong><?= e($m['titel'] ?: '(ohne Titel)') ?></strong>
                 <?php if ($m['status'] === 'entwurf'): ?><span class="badge badge-entwurf">Entwurf</span><?php endif; ?>
                 <?php if ($m['beispiel']): ?><span class="badge badge-beispiel">Beispiel</span><?php endif; ?>
-                <?php if ($m['neu']): ?><span class="badge badge-neu">Neu</span><?php endif; ?>
+                <?php if (material_ist_neu($m)): $bis = material_neu_bis($m); ?><span class="badge badge-neu"<?= $bis && $m['status'] === 'veroeffentlicht' ? ' title="Neu bis am ' . e(date('d.m.Y', $bis)) . '"' : '' ?>>Neu</span><?php endif; ?>
                 <?php if ($m['nur_angemeldet']): ?><span class="badge"><?= icon('lock') ?> Login</span><?php endif; ?>
                 <?php if ($m['preis'] > 0): ?><span class="badge badge-preis"><?= e(chf($m['preis'])) ?></span><?php endif; ?>
               </div>

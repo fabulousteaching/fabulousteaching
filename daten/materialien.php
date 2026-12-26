@@ -18,7 +18,7 @@
  *                    geschützte (siehe nur_angemeldet) im Ordner daten/dateien/
  *   'link'           statt 'datei': eine Webadresse
  *   'nur_angemeldet' true = Download nur nach dem Login
- *   'neu'            true = zeigt das Abzeichen «Neu»
+ *   'neu'            true = zeigt das Abzeichen «Neu» (einen Monat ab der Veröffentlichung; ohne Datum unbegrenzt)
  *   'beispiel'       true = Platzhalter-Eintrag (zeigt «Beispiel»). Löschen, sobald echt.
  */
 

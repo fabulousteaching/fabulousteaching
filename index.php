@@ -5,9 +5,9 @@ $seite        = 'home';
 $beschreibung = 'fabulous teaching – Unterrichtsmaterialien, Rätsel und Ideen aus dem Schulalltag.';
 
 $daten = materialien_laden();
-// Vorschau: bis zu drei Materialien – zuerst die mit 'neu' => true, dann die obersten der Liste
+// Vorschau: bis zu drei Materialien – zuerst die mit dem Abzeichen «Neu», dann die obersten der Liste
 $vorschau = $daten['materialien'];
-usort($vorschau, fn($a, $b) => (int) !empty($b['neu']) <=> (int) !empty($a['neu']));
+usort($vorschau, fn($a, $b) => (int) material_ist_neu($b) <=> (int) material_ist_neu($a));
 $neu = array_slice($vorschau, 0, 3);
 
 // Foto für "Über mich" (Hochformat 4:5): assets/bilder/ueber-mich.webp (oder .jpg)

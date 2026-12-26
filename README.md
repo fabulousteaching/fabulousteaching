@@ -109,6 +109,9 @@ Upload überschreibt sie deshalb nicht):
 
 Für eine Sicherung diese Ordner gelegentlich per FTP herunterladen.
 
+**Abzeichen «Neu»:** Neue Materialien zeigen es automatisch einen Monat lang ab der ersten
+Veröffentlichung (Häkchen im Formular, standardmässig gesetzt). Danach verschwindet es von selbst.
+
 **Grösse der Dateien:** Die Datei `.user.ini` erlaubt Uploads bis 64 MB. Zeigt das
 Formular trotzdem eine kleinere Grenze, im Infomaniak-Manager bei der Website unter
 den PHP-Einstellungen `upload_max_filesize` und `post_max_size` erhöhen.

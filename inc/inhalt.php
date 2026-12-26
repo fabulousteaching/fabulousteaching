@@ -331,15 +331,12 @@ function vorschaubild_annehmen(array $upload, string $id, ?string &$fehler = nul
             if ($b > 900) {
                 $neu = imagescale($bild, 900, (int) round($h * 900 / $b));
                 if ($neu) {
-                    imagedestroy($bild);
-                    $bild = $neu;
+                    $bild = $neu; // das alte Bild gibt PHP selbst frei
                 }
             }
             if (@imagewebp($bild, $ziel . '.webp', 82)) {
-                imagedestroy($bild);
                 return $basis . '.webp';
             }
-            imagedestroy($bild);
         }
     }
     // Sonst unverändert übernehmen (Bild wurde oben geprüft)

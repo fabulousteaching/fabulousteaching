@@ -185,7 +185,7 @@ function payrexx_anfrage(string $methode, string $modell, $id = 0, array $daten 
     $antwort = curl_exec($ch);
     $code = (int) curl_getinfo($ch, CURLINFO_HTTP_CODE);
     $fehler = curl_error($ch);
-    curl_close($ch);
+    unset($ch); // curl_close() ist seit PHP 8.5 veraltet; die Verbindung schliesst sich von selbst
 
     if ($antwort === false) {
         return ['ok' => false, 'fehler' => 'Keine Verbindung zu Payrexx (' . $fehler . ').'];

@@ -21,12 +21,28 @@ $daten = json_decode((string) file_get_contents('php://input'), true);
 if (!is_array($daten)) {
     $daten = $_POST;
 }
-$t = is_array($daten['transaction'] ?? null) ? $daten['transaction'] : $daten;
-$nr = (string) ($t['referenceId'] ?? ($t['invoice']['referenceId'] ?? ''));
+// Die Bestellnummer überall in der Meldung suchen (der Aufbau unterscheidet sich je nach Webhook-Version).
+// Gefundene Nummern sind nur ein Hinweis: bezahlt ist erst, was Payrexx auf Nachfrage bestätigt.
+$nummern = [];
+$suchen = function ($wert, int $tiefe = 0) use (&$suchen, &$nummern): void {
+    if ($tiefe > 8 || count($nummern) > 5) {
+        return;
+    }
+    if (is_array($wert)) {
+        foreach ($wert as $teil) {
+            $suchen($teil, $tiefe + 1);
+        }
+    } elseif (is_string($wert) && preg_match('/^FT-\d{6}-[A-Z0-9]{5}$/', $wert)) {
+        $nummern[$wert] = true;
+    }
+};
+$suchen(is_array($daten) ? $daten : []);
 
-if (bestellung_pfad($nr) !== null && bestellung_laden($nr) !== null) {
-    $b = bestellung_bestaetigen($nr);
-    zahlung_log($nr . ' Meldung von Payrexx (' . preg_replace('/[^a-z_-]/', '', (string) ($t['status'] ?? '?')) . '), Bestellung jetzt: ' . ($b['status'] ?? '?'));
+foreach (array_keys($nummern) as $nr) {
+    if (bestellung_laden($nr) !== null) {
+        $b = bestellung_bestaetigen($nr);
+        zahlung_log($nr . ' Meldung von Payrexx, Bestellung jetzt: ' . ($b['status'] ?? '?'));
+    }
 }
 
 echo 'OK';

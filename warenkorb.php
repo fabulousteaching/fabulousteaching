@@ -126,7 +126,7 @@ require __DIR__ . '/inc/kopf.php';
           <?php foreach ($materialien as $m):
             $fach = $faecher[$m['faecher'][0] ?? ''] ?? ['icon' => 'file-text', 'farbe' => '#f7a15c']; ?>
             <li class="korb-eintrag" style="--f:<?= e($fach['farbe']) ?>">
-              <div class="korb-bild"><?php if ($m['bild']): ?><img src="<?= e($m['bild']) ?>" alt="" loading="lazy"><?php else: ?><?= icon($fach['icon']) ?><?php endif; ?></div>
+              <div class="korb-bild"><?php if ($m['bild']): ?><?= vorschaubild_html($m['bild']) ?><?php else: ?><?= icon($fach['icon']) ?><?php endif; ?></div>
               <div class="korb-info">
                 <strong><?= e($m['titel']) ?></strong>
                 <span><?= e(implode(' · ', array_filter([fach_namen($m, $faecher), $m['typ'], $m['umfang']]))) ?></span>

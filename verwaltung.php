@@ -117,7 +117,7 @@ require __DIR__ . '/inc/kopf.php';
           $stufen = array_map(fn($z) => $zyklen[$z] ?? '', $m['zyklen']); ?>
           <li class="v-eintrag<?= $m['status'] === 'entwurf' ? ' ist-entwurf' : '' ?>" style="--f:<?= e($erstes['farbe']) ?>">
             <div class="v-daumen">
-              <?php if ($m['bild']): ?><img src="<?= e($m['bild']) ?>" alt="" loading="lazy"><?php else: ?><?= icon($erstes['icon']) ?><?php endif; ?>
+              <?php if ($m['bild']): ?><?= vorschaubild_html($m['bild']) ?><?php else: ?><?= icon($erstes['icon']) ?><?php endif; ?>
             </div>
             <div class="v-info">
               <div class="v-titelzeile">

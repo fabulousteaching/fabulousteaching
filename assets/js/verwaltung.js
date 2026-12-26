@@ -536,19 +536,32 @@
     }
 
     function bild(fach) {
-      var img = bildBox.querySelector('img');
+      var bilder = alle(':scope > img', bildBox);
       var entfernen = document.getElementById('bild_entfernen');
       var datei = form.elements.bild && form.elements.bild.files && form.elements.bild.files[0];
       if (datei) {
         if (bildUrl) URL.revokeObjectURL(bildUrl);
         bildUrl = URL.createObjectURL(datei);
-        if (!img) { img = document.createElement('img'); img.alt = ''; bildBox.insertBefore(img, bildBox.firstChild); }
-        img.src = bildUrl;
-      } else if (img && entfernen && entfernen.checked) {
-        img.remove(); img = null;
+        if (bilder.length !== 2) {
+          // wie auf der Website: weichgezeichneter Hintergrund + ganzes Bild
+          bilder.forEach(function (i) { i.remove(); });
+          var vor = bildBox.firstChild;
+          bilder = ['bild-grund', 'bild-ganz'].map(function (k) {
+            var i = document.createElement('img');
+            i.alt = '';
+            i.className = k;
+            if (k === 'bild-grund') i.setAttribute('aria-hidden', 'true');
+            bildBox.insertBefore(i, vor);
+            return i;
+          });
+        }
+        bilder.forEach(function (i) { i.src = bildUrl; });
+      } else if (bilder.length && entfernen && entfernen.checked) {
+        bilder.forEach(function (i) { i.remove(); });
+        bilder = [];
       }
       var symbol = bildBox.querySelector(':scope > svg.icon');
-      if (img) { if (symbol) symbol.remove(); return; }
+      if (bilder.length) { if (symbol) symbol.remove(); return; }
       if (fach) {
         var neues = fach.parentNode.querySelector('svg.icon').cloneNode(true);
         if (symbol) bildBox.replaceChild(neues, symbol); else bildBox.insertBefore(neues, bildBox.firstChild);

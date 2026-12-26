@@ -37,6 +37,17 @@ SVG;
 }
 
 /**
+ * Vorschaubild ganz zeigen (nichts abgeschnitten). Die freie Fläche füllt eine
+ * weichgezeichnete Kopie desselben Bildes (der Browser lädt es nur einmal).
+ */
+function vorschaubild_html(string $src): string
+{
+    $s = e($src);
+    return '<img class="bild-grund" src="' . $s . '" alt="" aria-hidden="true" loading="lazy">'
+        . '<img class="bild-ganz" src="' . $s . '" alt="" loading="lazy">';
+}
+
+/**
  * Eine Materialkarte.
  * $m = ein Eintrag aus daten/materialien.php
  */
@@ -83,7 +94,7 @@ function material_karte(array $m, array $faecher, array $zyklen): string
     }
 
     $bild = !empty($m['bild'])
-        ? '<img src="' . e($m['bild']) . '" alt="" loading="lazy">'
+        ? vorschaubild_html($m['bild'])
         : icon($fach['icon']);
 
     $links = '';

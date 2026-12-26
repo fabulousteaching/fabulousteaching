@@ -186,7 +186,9 @@ p{margin:0 0 1em}
 .fakten .icon{color:var(--orange-text)}
 
 /* Kacheln "Was du hier findest" */
-.kacheln{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.kacheln{display:grid;grid-template-columns:repeat(6,1fr);gap:22px}
+.kacheln .kachel{grid-column:span 2}
+.kacheln .kachel:nth-child(n+4){grid-column:span 3}
 .kachel{position:relative;display:flex;flex-direction:column;gap:10px;background:var(--papier);border:2px solid var(--tinte);border-radius:var(--radius);padding:26px 24px 24px;
   text-decoration:none;color:var(--tinte);box-shadow:5px 5px 0 var(--tinte);transition:transform .18s ease,box-shadow .18s ease}
 .kachel:hover{color:var(--tinte);transform:translate(-3px,-3px);box-shadow:8px 8px 0 var(--tinte)}
@@ -514,6 +516,7 @@ button.werkzeug-logo{padding:0;cursor:pointer;font:inherit}
 @media (max-width:980px){
   .raster{grid-template-columns:repeat(2,1fr)}
   .kacheln{grid-template-columns:1fr 1fr}
+  .kacheln .kachel,.kacheln .kachel:nth-child(n+4){grid-column:auto}
   .kacheln .kachel:last-child{grid-column:1/-1}
 }
 @media (max-width:800px){

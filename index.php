@@ -4,19 +4,13 @@ require __DIR__ . '/inc/start.php';
 $seite        = 'home';
 $beschreibung = 'fabulous teaching – Unterrichtsmaterialien, Rätsel und Ideen aus dem Schulalltag.';
 
-$daten = materialien_laden();
-// Vorschau: bis zu drei Materialien – zuerst die mit dem Abzeichen «Neu», dann die obersten der Liste
-$vorschau = $daten['materialien'];
-usort($vorschau, fn($a, $b) => (int) material_ist_neu($b) <=> (int) material_ist_neu($a));
-$neu = array_slice($vorschau, 0, 3);
-
 // Foto für "Über mich" (quadratisch, z. B. 1000 × 1000 px): assets/bilder/ueber-mich.webp (oder .jpg)
-// Optional: ueber-mich-bein.webp = freigestelltes Bein, das unten aus dem Rahmen hängt
+// ?v=… sorgt dafür, dass Browser ein neues Foto sofort laden (nicht das alte aus dem Zwischenspeicher)
 $foto = null;
 foreach (['ueber-mich.webp', 'ueber-mich.jpg'] as $datei) {
-    if (is_file(__DIR__ . '/assets/bilder/' . $datei)) { $foto = 'assets/bilder/' . $datei; break; }
+    $pfad = __DIR__ . '/assets/bilder/' . $datei;
+    if (is_file($pfad)) { $foto = 'assets/bilder/' . $datei . '?v=' . filemtime($pfad); break; }
 }
-$bein = is_file(__DIR__ . '/assets/bilder/ueber-mich-bein.webp') ? 'assets/bilder/ueber-mich-bein.webp' : null;
 
 require __DIR__ . '/inc/kopf.php';
 ?>
@@ -24,15 +18,12 @@ require __DIR__ . '/inc/kopf.php';
 <!-- ============ Begrüssung: Foto, Einleitung und schwebendes Logo ============ -->
 <section class="held held-ueber" id="ueber-mich" aria-labelledby="ueber-titel">
   <div class="huelle held-ueber-innen">
-    <div class="foto-buehne<?= ($foto && $bein) ? ' mit-bein' : '' ?>">
+    <div class="foto-buehne">
       <figure class="foto-rahmen">
         <?php if ($foto): ?>
           <div class="foto-fenster">
             <img class="foto-bild" src="<?= e($foto) ?>" width="1000" height="1000"
                  alt="Porträtfoto: Ich sitze lächelnd in einer weissen Kiste.">
-            <?php if ($bein): ?>
-              <img class="foto-bein" src="<?= e($bein) ?>" width="800" height="579" alt="">
-            <?php endif; ?>
           </div>
         <?php else: ?>
           <div class="foto-platzhalter"><?= icon('user') ?><span>Hier kommt<br>dein Foto hin</span></div>
@@ -65,12 +56,11 @@ require __DIR__ . '/inc/kopf.php';
   </div>
 </section>
 
-<!-- ============ Was du hier findest ============ -->
+<!-- ============ Was du hier findest: alle Bereiche ============ -->
 <section class="abschnitt" aria-labelledby="angebot-titel">
   <div class="huelle">
     <div class="abschnitt-kopf">
-      <span class="vorzeile">Was du hier findest</span>
-      <h2 id="angebot-titel">Drei Türen ins Klassenzimmer</h2>
+      <h2 id="angebot-titel">Was du hier findest</h2>
     </div>
     <div class="kacheln">
       <a class="kachel" href="unterrichtsmaterialien.php">
@@ -91,26 +81,20 @@ require __DIR__ . '/inc/kopf.php';
         <p>Digitale Werkzeuge, die den Unterricht ergänzen und abwechslungsreicher machen.</p>
         <span class="pfeil-link">Zu den Lerntools <?= icon('arrow-right') ?></span>
       </a>
+      <a class="kachel" href="uebungslabor.php">
+        <span class="kachel-symbol" style="background:#fdf3d0"><?= icon('gamepad-2') ?></span>
+        <h3>Übungslabor</h3>
+        <p>Spiele und Übungen zum Festigen – nach Fach geordnet und direkt im Browser spielbar.</p>
+        <span class="pfeil-link">Ins Übungslabor <?= icon('arrow-right') ?></span>
+      </a>
+      <a class="kachel" href="<?= e(ARBEITSBLATT_URL) ?>" target="_blank" rel="noopener">
+        <span class="kachel-symbol" style="background:#f1e9fb"><?= icon('file-text') ?></span>
+        <h3>Arbeitsblattgenerator</h3>
+        <p>Eigene Arbeitsblätter schnell und einfach selbst erstellen.</p>
+        <span class="pfeil-link">Zum Arbeitsblattgenerator <?= icon('arrow-right') ?><span class="sr"> (öffnet in neuem Tab)</span></span>
+      </a>
     </div>
   </div>
 </section>
-
-<?php if ($neu): ?>
-<!-- ============ Neu im Materialschrank ============ -->
-<section class="abschnitt" style="padding-top:0" aria-labelledby="neu-titel">
-  <div class="huelle">
-    <div class="abschnitt-kopf zeile-mit-link">
-      <div>
-        <span class="vorzeile">Frisch aus dem Labor</span>
-        <h2 id="neu-titel" style="margin:0">Aus dem Materialschrank</h2>
-      </div>
-      <a class="pfeil-link" href="unterrichtsmaterialien.php">Alle Materialien <?= icon('arrow-right') ?></a>
-    </div>
-    <div class="raster">
-      <?php foreach ($neu as $m) { echo material_karte($m, $daten['faecher'], $daten['zyklen']); } ?>
-    </div>
-  </div>
-</section>
-<?php endif; ?>
 
 <?php require __DIR__ . '/inc/fuss.php'; ?>

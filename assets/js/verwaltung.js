@@ -14,6 +14,15 @@
   quellen.forEach(function (r) { r.addEventListener('change', quelleZeigen); });
   if (quellen.length) quelleZeigen();
 
+  // ---------- Preisfeld nur bei «Kostenpflichtig» ----------
+  var zugriffe = alle('input[name="zugriff"]');
+  function preisZeigen() {
+    var wahl = (zugriffe.filter(function (r) { return r.checked; })[0] || {}).value || 'alle';
+    alle('.v-preis').forEach(function (f) { f.hidden = wahl !== 'kauf'; });
+  }
+  zugriffe.forEach(function (r) { r.addEventListener('change', preisZeigen); });
+  if (zugriffe.length) preisZeigen();
+
   // ---------- Ablagefeld (Drag & Drop) ----------
   alle('.dropzone').forEach(function (zone) {
     var input = zone.querySelector('input[type="file"]');
@@ -80,7 +89,13 @@
       var status = gewaehlt('status')[0];
       if (status && status.value === 'entwurf') links.insertAdjacentHTML('beforeend', '<span class="badge badge-entwurf">Entwurf</span>');
       var zugriff = gewaehlt('zugriff')[0];
-      rechts.innerHTML = zugriff && zugriff.value === 'angemeldet' ? '<span class="badge">Login</span>' : '';
+      rechts.innerHTML = '';
+      if (zugriff && zugriff.value === 'angemeldet') rechts.innerHTML = '<span class="badge">Login</span>';
+      if (zugriff && zugriff.value === 'kauf') {
+        var roh = wert('preis').replace(',', '.').replace(/[^0-9.]/g, '');
+        var betrag = parseFloat(roh);
+        rechts.innerHTML = '<span class="badge badge-preis">' + (isFinite(betrag) && betrag > 0 ? 'CHF ' + betrag.toFixed(2) : 'Preis') + '</span>';
+      }
     }
 
     function bild(fach) {

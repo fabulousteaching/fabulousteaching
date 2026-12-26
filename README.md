@@ -20,6 +20,13 @@ Rätsellabor und Login-Bereich. Farben und Stil kommen aus dem Logo
 | `verwaltung.php` | **Verwaltung** (nur Administrator): alle Materialien, Reihenfolge, Entwürfe |
 | `verwaltung-material.php` | Material hochladen bzw. bearbeiten |
 | `verwaltung-faecher.php` | Fächer anlegen, umbenennen, sortieren (= Reiter) |
+| `verwaltung-zahlung.php` | **Zahlungen einrichten** (Payrexx, Angaben zur Anbieterin, Verkauf aus/Test/an) |
+| `verwaltung-verkaeufe.php` | Alle Verkäufe, Umsatz, Download-Link nochmals schicken |
+| `warenkorb.php` | Warenkorb und Kasse (E-Mail, AGB) → Weiterleitung zu Payrexx |
+| `bestellung.php` | Nach der Zahlung: Downloads und Quittung (Link mit geheimem Schlüssel) |
+| `kauf-download.php` | Liefert gekaufte Dateien aus (Frist und Höchstzahl) |
+| `zahlung-meldung.php` | Webhook für Payrexx |
+| `agb.php`, `datenschutz.php`, `impressum.php` | Rechtliche Seiten (Name und Adresse kommen aus den Zahlungs-Einstellungen) |
 
 Gemeinsame Teile liegen in `inc/` (Kopf mit Navigation, Fusszeile, Symbole),
 die Gestaltung in `assets/css/stil.css`.
@@ -96,6 +103,9 @@ Upload überschreibt sie deshalb nicht):
 | Öffentliche Dateien | `uploads/materialien/` |
 | Geschützte Dateien | `daten/dateien/` |
 | Vorschaubilder | `uploads/vorschau/` |
+| Zahlungs-Einstellungen inkl. Payrexx-Schlüssel | `daten/zahlung.php` |
+| Bestellungen | `daten/bestellungen/` |
+| Protokoll der Zahlungen (ohne Schlüssel) | `daten/zahlung.log` |
 
 Für eine Sicherung diese Ordner gelegentlich per FTP herunterladen.
 
@@ -106,6 +116,33 @@ den PHP-Einstellungen `upload_max_filesize` und `post_max_size` erhöhen.
 **Vorschaubild aus PDF:** Ohne eigenes Bild versucht die Website, die erste PDF-Seite
 als Vorschau zu verwenden. Das klappt nur, wenn auf dem Server die PHP-Erweiterung
 Imagick aktiv ist; sonst einfach ein Bild hochladen.
+
+## Materialien verkaufen (Payrexx)
+
+Bezahlt wird mit TWINT, Kredit- oder Debitkarte (je nachdem, was im Payrexx-Konto aktiv ist).
+Einen Kauf auf Rechnung gibt es nicht.
+
+**Ablauf:** Material mit Preis → «In den Warenkorb» → Warenkorb (E-Mail, AGB) → Zahlungsseite
+von Payrexx → zurück auf `bestellung.php` mit den Downloads → E-Mail mit dem Download-Link.
+Eine Bestellung gilt erst als bezahlt, wenn Payrexx sie auf Nachfrage der Website als
+«confirmed» meldet. Die Meldung (Webhook) liefert nur die Bestellnummer.
+
+**Einrichten (einmalig, in der Verwaltung unter «Zahlungen»):**
+1. Instanz-Name (Teil vor `.payrexx.com`) und API-Schlüssel (Payrexx → Einstellungen → API) eintragen.
+   Der Schlüssel liegt nur auf dem Server in `daten/zahlung.php`, nie im Repository.
+2. «Verbindung prüfen».
+3. In Payrexx einen Webhook anlegen: `https://fabulousteaching.ch/zahlung-meldung.php` (Format JSON).
+4. Name, Adresse und Kontakt-E-Mail eintragen (Impressum, AGB, Quittung).
+5. Verkauf: «Test – nur ich» zum Ausprobieren (dazu in Payrexx den Testmodus einschalten), danach «An».
+
+**Preise:** Beim Material unter «Wer darf herunterladen?» → «Kostenpflichtig» und Preis eingeben.
+Die Datei liegt dann geschützt in `daten/dateien/` und ist nur nach dem Kauf erhältlich.
+
+**Downloads:** Der Link gilt 60 Tage, jede Datei bis zu 20 Mal (`DOWNLOAD_TAGE`, `DOWNLOAD_MAX`
+in `inc/zahlung.php`). Die E-Mails gehen von `noreply@fabulousteaching.ch` aus.
+
+**Lokal testen:** Mit den Umgebungsvariablen `FT_PAYREXX_API` (eigene Test-Schnittstelle) und
+`FT_MAIL_ORDNER` (E-Mails als Dateien statt verschicken). Auf dem Server sind sie nicht gesetzt.
 
 ## Inhalte anpassen
 
@@ -148,3 +185,5 @@ Schriften (Fredoka, Nunito – SIL Open Font License) und Symbole (Lucide, ISC)
 liegen auf dem eigenen Server. Es werden keine Google-Fonts oder andere
 externen Dienste geladen. Ein Sitzungs-Cookie entsteht nur auf der Login-Seite
 und nach dem Anmelden – normale Besucherinnen und Besucher erhalten keines.
+Wer etwas in den Warenkorb legt, bekommt das technisch nötige Cookie `ft_korb`
+(nur Material-IDs, 30 Tage).

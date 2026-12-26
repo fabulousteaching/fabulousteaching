@@ -80,6 +80,8 @@ require __DIR__ . '/inc/kopf.php';
       <div class="knopf-reihe">
         <a class="knopf" href="verwaltung-material.php"><?= icon('download', 'icon-hoch') ?> Material hochladen</a>
         <a class="knopf knopf-hell" href="verwaltung-faecher.php"><?= icon('book-open') ?> Fächer verwalten</a>
+        <a class="knopf knopf-hell" href="verwaltung-verkaeufe.php"><?= icon('receipt') ?> Verkäufe</a>
+        <a class="knopf knopf-hell" href="verwaltung-zahlung.php"><?= icon('credit-card') ?> Zahlungen</a>
       </div>
     </div>
 
@@ -121,6 +123,7 @@ require __DIR__ . '/inc/kopf.php';
                 <?php if ($m['beispiel']): ?><span class="badge badge-beispiel">Beispiel</span><?php endif; ?>
                 <?php if ($m['neu']): ?><span class="badge badge-neu">Neu</span><?php endif; ?>
                 <?php if ($m['nur_angemeldet']): ?><span class="badge"><?= icon('lock') ?> Login</span><?php endif; ?>
+                <?php if ($m['preis'] > 0): ?><span class="badge badge-preis"><?= e(chf($m['preis'])) ?></span><?php endif; ?>
               </div>
               <span class="v-meta">
                 <?= e(fach_namen($m, $faecher) ?: 'Kein Fach') ?>

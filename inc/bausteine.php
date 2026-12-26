@@ -62,6 +62,16 @@ function material_karte(array $m, array $faecher, array $zyklen): string
         $knopf = '<a class="knopf knopf-klein" href="' . e($m['link']) . '" target="_blank" rel="noopener">Öffnen ' . icon('external-link') . '</a>';
     } elseif (empty($m['datei'])) {
         $knopf = '<span class="knopf knopf-klein aus" aria-disabled="true">Folgt bald</span>';
+    } elseif ($m['preis'] > 0) {
+        if (verkauf_offen()) {
+            $imKorb = in_array($m['id'], korb_ids(), true);
+            $knopf = '<form class="korb-form" method="post" action="warenkorb.php">'
+                . '<input type="hidden" name="aktion" value="dazu"><input type="hidden" name="id" value="' . e($m['id']) . '">'
+                . '<button class="knopf knopf-klein korb-knopf' . ($imKorb ? ' im-korb' : '') . '" type="submit" data-id="' . e($m['id']) . '">'
+                . ($imKorb ? icon('circle-check') . ' Im Warenkorb' : icon('shopping-cart') . ' In den Warenkorb') . '</button></form>';
+        } else {
+            $knopf = '<span class="knopf knopf-klein aus" aria-disabled="true">' . icon('shopping-cart') . ' Bald erhältlich</span>';
+        }
     } elseif ($schutz && !$wer) {
         $weiter = rawurlencode($_SERVER['REQUEST_URI'] ?? '/unterrichtsmaterialien.php');
         $knopf = '<a class="knopf knopf-klein knopf-hell" href="login.php?weiter=' . $weiter . '">' . icon('lock') . ' Anmelden zum Download</a>';
@@ -80,6 +90,9 @@ function material_karte(array $m, array $faecher, array $zyklen): string
     if (!empty($m['neu']))      { $links .= '<span class="badge badge-neu">Neu</span>'; }
     if (!empty($m['beispiel'])) { $links .= '<span class="badge badge-beispiel">Beispiel</span>'; }
     $rechts = $schutz ? '<span class="badge" title="Nur nach dem Login">' . icon($wer ? 'lock-open' : 'lock') . ' Login</span>' : '';
+    if ($m['preis'] > 0) {
+        $rechts = '<span class="badge badge-preis">' . e(chf($m['preis'])) . '</span>';
+    }
 
     $meta = '';
     if (!empty($m['typ']))    { $meta .= '<li>' . e($m['typ']) . '</li>'; }

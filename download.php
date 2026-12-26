@@ -2,6 +2,9 @@
 /**
  * Liefert geschützte Dateien aus daten/dateien/ – nur nach dem Login.
  * Aufruf: download.php?datei=arbeitsblatt.pdf
+ *
+ * Mitglieder bekommen nur Materialien «nur nach dem Login». Gekaufte Materialien gibt es
+ * über kauf-download.php; die Administratorin darf alles herunterladen (zum Prüfen).
  */
 require __DIR__ . '/inc/start.php';
 login_erforderlich();
@@ -9,8 +12,10 @@ login_erforderlich();
 $name = basename((string) ($_GET['datei'] ?? ''));
 $pfad = realpath(GESCHUETZT_ORDNER . '/' . $name);
 $ordner = realpath(GESCHUETZT_ORDNER);
+$material = $name !== '' ? material_zur_datei($name) : null;
+$erlaubt = ist_admin() || ($material !== null && $material['nur_angemeldet'] && $material['preis'] === 0);
 
-if ($name === '' || $name[0] === '.' || !$pfad || !$ordner || !str_starts_with($pfad, $ordner . DIRECTORY_SEPARATOR) || !is_file($pfad)) {
+if (!$erlaubt || $name === '' || $name[0] === '.' || !$pfad || !$ordner || !str_starts_with($pfad, $ordner . DIRECTORY_SEPARATOR) || !is_file($pfad)) {
     http_response_code(404);
     $seite = 'materialien';
     $titel = 'Datei nicht gefunden';
@@ -22,21 +27,4 @@ if ($name === '' || $name[0] === '.' || !$pfad || !$ordner || !str_starts_with($
     exit;
 }
 
-$typen = [
-    'pdf'  => 'application/pdf',
-    'docx' => 'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
-    'pptx' => 'application/vnd.openxmlformats-officedocument.presentationml.presentation',
-    'xlsx' => 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
-    'zip'  => 'application/zip',
-    'png'  => 'image/png',
-    'jpg'  => 'image/jpeg',
-    'mp3'  => 'audio/mpeg',
-];
-$endung = strtolower(pathinfo($pfad, PATHINFO_EXTENSION));
-
-header('Content-Type: ' . ($typen[$endung] ?? 'application/octet-stream'));
-header('Content-Length: ' . filesize($pfad));
-header('Content-Disposition: attachment; filename="' . str_replace('"', '', $name) . '"; filename*=UTF-8\'\'' . rawurlencode($name));
-header('Cache-Control: private, no-store');
-readfile($pfad);
-exit;
+datei_senden($pfad, $material !== null && $material['datei_name'] !== '' ? $material['datei_name'] : $name);

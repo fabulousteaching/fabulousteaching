@@ -33,11 +33,13 @@ require __DIR__ . '/inc/kopf.php';
     <?php if (ist_admin()): ?>
       <div class="box box-admin" style="margin-bottom:24px">
         <h2><?= icon('key-round') ?> Verwaltung</h2>
-        <p>Materialien hochladen, bearbeiten und Fächer verwalten.</p>
+        <p>Materialien hochladen, bearbeiten, Fächer verwalten und Verkäufe ansehen.</p>
         <div class="knopf-reihe">
           <a class="knopf knopf-klein" href="verwaltung-material.php"><?= icon('download', 'icon-hoch') ?> Material hochladen</a>
           <a class="knopf knopf-klein knopf-hell" href="verwaltung.php"><?= icon('folder-lock') ?> Alle Materialien</a>
           <a class="knopf knopf-klein knopf-hell" href="verwaltung-faecher.php"><?= icon('book-open') ?> Fächer</a>
+          <a class="knopf knopf-klein knopf-hell" href="verwaltung-verkaeufe.php"><?= icon('receipt') ?> Verkäufe</a>
+          <a class="knopf knopf-klein knopf-hell" href="verwaltung-zahlung.php"><?= icon('credit-card') ?> Zahlungen</a>
         </div>
       </div>
     <?php endif; ?>

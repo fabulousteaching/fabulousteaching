@@ -11,3 +11,10 @@ daten/inhalt.json.lock
 daten/sicherung/
 uploads/*
 !uploads/.htaccess
+# Verkauf: Zugangsdaten, Bestellungen und Protokolle nur auf dem Server
+daten/zahlung.php
+daten/zahlung.php.tmp
+daten/geheim.php
+daten/bestellungen/
+daten/zahlung.log
+daten/kasse-zaehler.json

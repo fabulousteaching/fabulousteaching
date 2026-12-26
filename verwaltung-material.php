@@ -21,6 +21,8 @@ if ($id !== '' && $index === null && $_SERVER['REQUEST_METHOD'] !== 'POST') {
 $alt = $index !== null ? $materialien[$index] : null;
 $m   = $alt ?? material_normalisieren(['id' => bin2hex(random_bytes(6)), 'status' => 'veroeffentlicht']);
 $quelle = $m['link'] !== '' ? 'link' : 'datei';
+$zugriff = $m['preis'] > 0 ? 'kauf' : ($m['nur_angemeldet'] ? 'angemeldet' : 'alle');
+$preisEingabe = $m['preis'] > 0 ? number_format($m['preis'] / 100, 2, '.', '') : '';
 $fehler = [];
 $limit  = upload_limit();
 
@@ -43,7 +45,18 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && empty($_POST) && (int) ($_SERVER['C
         $m['schlagwoerter'] = array_slice(array_values(array_unique(array_filter($tags, 'strlen'))), 0, 20);
         $quelle            = ($_POST['quelle'] ?? '') === 'link' ? 'link' : 'datei';
         $neuerLink         = $text('link', 500);
-        $m['nur_angemeldet'] = ($_POST['zugriff'] ?? '') === 'angemeldet';
+        $zugriff           = (string) ($_POST['zugriff'] ?? 'alle');
+        $m['nur_angemeldet'] = $zugriff === 'angemeldet';
+        $preisEingabe      = $text('preis', 20);
+        $m['preis']        = 0;
+        if ($zugriff === 'kauf') {
+            $preis = preis_lesen($preisEingabe);
+            if ($preis === null || $preis < PREIS_MIN || $preis > PREIS_MAX) {
+                $fehler[] = 'Bitte gib einen Preis zwischen ' . chf(PREIS_MIN) . ' und ' . chf(PREIS_MAX) . ' ein (z. B. 4.50).';
+            } else {
+                $m['preis'] = $preis;
+            }
+        }
         $m['neu']          = !empty($_POST['neu']);
         $m['status']       = ($_POST['status'] ?? '') === 'entwurf' ? 'entwurf' : 'veroeffentlicht';
 
@@ -57,13 +70,16 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && empty($_POST) && (int) ($_SERVER['C
         if ($quelle === 'link' && !preg_match('#^https?://[^\s]+$#i', $neuerLink)) {
             $fehler[] = 'Bitte gib eine vollständige Webadresse ein (beginnt mit https://).';
         }
+        if ($quelle === 'link' && $zugriff === 'kauf') {
+            $fehler[] = 'Verkaufen kannst du nur Materialien mit einer Datei, nicht mit einem Link.';
+        }
         $upload = $_FILES['datei'] ?? null;
         $hatUpload = $quelle === 'datei' && $upload && ($upload['error'] ?? UPLOAD_ERR_NO_FILE) !== UPLOAD_ERR_NO_FILE;
 
         // ---------- Dateien ----------
         if (!$fehler) {
             if ($hatUpload) {
-                $r = material_datei_annehmen($upload, $m['id'], $m['nur_angemeldet']);
+                $r = material_datei_annehmen($upload, $m['id'], material_geschuetzt($m));
                 if ($r['ok']) {
                     if ($alt) {
                         eigene_datei_loeschen(material_datei_pfad($alt));
@@ -258,9 +274,18 @@ require __DIR__ . '/inc/kopf.php';
             <div class="feld">
               <span class="feld-titel">Wer darf herunterladen?</span>
               <div class="v-umschalter">
-                <label><input type="radio" name="zugriff" value="alle"<?= !$m['nur_angemeldet'] ? ' checked' : '' ?>> Alle</label>
-                <label><input type="radio" name="zugriff" value="angemeldet"<?= $m['nur_angemeldet'] ? ' checked' : '' ?>> <?= icon('lock') ?> Nur nach dem Login</label>
+                <label><input type="radio" name="zugriff" value="alle"<?= $zugriff === 'alle' ? ' checked' : '' ?>> Alle (gratis)</label>
+                <label><input type="radio" name="zugriff" value="angemeldet"<?= $zugriff === 'angemeldet' ? ' checked' : '' ?>> <?= icon('lock') ?> Nur nach dem Login</label>
+                <label><input type="radio" name="zugriff" value="kauf"<?= $zugriff === 'kauf' ? ' checked' : '' ?>> <?= icon('shopping-cart') ?> Kostenpflichtig</label>
               </div>
+            </div>
+            <div class="feld v-preis" data-zugriff="kauf">
+              <label for="preis">Preis in Franken</label>
+              <div class="v-preis-eingabe"><span>CHF</span><input id="preis" name="preis" type="text" inputmode="decimal" maxlength="10" placeholder="z. B. 4.50" value="<?= e($preisEingabe) ?>"></div>
+              <small>Die Datei ist dann nur nach dem Kauf erhältlich (TWINT, Karte oder PostFinance). Pro Zahlung zieht Payrexx eine kleine Gebühr ab.</small>
+              <?php if (!zahlung_eingerichtet()): ?>
+                <small class="v-hinweis-zahlung"><?= icon('lock') ?> Kaufen ist erst möglich, wenn du unter <a href="verwaltung-zahlung.php">Zahlungen</a> Payrexx eingerichtet hast.</small>
+              <?php endif; ?>
             </div>
             <div class="feld">
               <span class="feld-titel">Status</span>

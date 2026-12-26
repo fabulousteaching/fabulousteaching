@@ -26,7 +26,8 @@
       <span><small>Folge mir auf Instagram</small>@fabulous_teaching</span>
     </a>
   </div>
-  <p class="fuss-copy">© <?= date('Y') ?> fabulousteaching.ch</p>
+  <p class="fuss-copy">© <?= date('Y') ?> fabulousteaching.ch
+    <span class="fuss-recht"><a href="impressum.php">Impressum</a> · <a href="datenschutz.php">Datenschutz</a> · <a href="agb.php">AGB</a></span></p>
 </footer>
 </body>
 </html>

@@ -30,6 +30,7 @@ const UPLOAD_ORDNER    = __DIR__ . '/../uploads';
 require_once __DIR__ . '/icons.php';
 require_once __DIR__ . '/bausteine.php';
 require_once __DIR__ . '/inhalt.php';
+require_once __DIR__ . '/zahlung.php';
 
 // ---------- Sitzung ----------
 $https = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off')

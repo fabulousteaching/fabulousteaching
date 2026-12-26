@@ -651,3 +651,119 @@ button.werkzeug-logo{padding:0;cursor:pointer;font:inherit}
   .feld-reihe{grid-template-columns:1fr}
   .v-schritt{padding:14px 14px 16px}
 }
+
+/* ---------- Verkauf: Preis, Warenkorb, Kasse, Bestellung ---------- */
+.badge-preis{background:var(--orange);font-weight:700}
+.karte .korb-form{margin-top:auto;align-self:flex-start}
+.karte .korb-form .knopf{margin-top:0}
+.korb-knopf.im-korb{background:#e8f6ec;border-color:#1d6b35;color:#1d6b35;box-shadow:0 3px 0 #1d6b35}
+.korb-knopf.im-korb:hover{color:#1d6b35;box-shadow:0 5px 0 #1d6b35}
+
+.korb-link{position:relative;display:grid;place-items:center;flex:none;width:46px;height:46px;border-radius:14px;border:2px solid var(--tinte);background:var(--papier);color:var(--tinte);text-decoration:none}
+.korb-link:hover{background:var(--orange-zart);color:var(--tinte)}
+.korb-link[aria-current="page"]{background:var(--orange)}
+.korb-link .icon{width:22px;height:22px}
+.korb-zahl{position:absolute;top:-9px;right:-9px;min-width:22px;height:22px;padding:0 6px;border-radius:999px;background:var(--orange-text);color:#fff;font:700 .8rem/18px var(--schrift);text-align:center;border:2px solid var(--creme)}
+.korb-zahl[hidden]{display:none}
+.korb-zahl.hupf{animation:korb-hupf .45s cubic-bezier(.2,1.6,.4,1)}
+@keyframes korb-hupf{40%{transform:scale(1.35)}}
+@media (max-width:1240px){.korb-link{order:2;width:46px}.menue-knopf{order:3}}
+/* Mit Warenkorb im Kopf: «Mein Bereich» nur als Symbol, damit alle Reiter Platz haben */
+@media (min-width:1241px){.mit-korb .konto-bereich{padding:.6em;gap:0}.mit-korb .konto-bereich .konto-text{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}}
+
+.korb-toast{position:fixed;left:50%;bottom:24px;z-index:80;display:flex;gap:14px;align-items:center;padding:12px 16px;border-radius:16px;background:var(--tinte);color:#fff;font-weight:700;box-shadow:var(--schatten-hoch);transform:translate(-50%,160%);transition:transform .3s ease;max-width:calc(100vw - 32px)}
+.korb-toast.sichtbar{transform:translate(-50%,0)}
+.korb-toast a{color:var(--orange);white-space:nowrap}
+
+.korb{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:28px;align-items:start}
+.korb-liste{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.korb-eintrag{display:grid;grid-template-columns:72px minmax(0,1fr) auto auto;gap:14px;align-items:center;background:var(--papier);border:2px solid var(--linie);border-radius:var(--radius);padding:12px}
+.korb-bild{width:72px;height:72px;border-radius:14px;overflow:hidden;display:grid;place-items:center;background:color-mix(in srgb,var(--f) 18%,#fff);color:var(--f)}
+.korb-bild img{width:100%;height:100%;object-fit:cover}
+.korb-bild .icon{width:32px;height:32px}
+.korb-info{display:grid;gap:2px}
+.korb-info strong{font-family:var(--schrift-titel);font-weight:600;font-size:1.1rem;line-height:1.25}
+.korb-info span{color:var(--tinte-weich);font-size:.92rem}
+.korb-preis{font-family:var(--schrift-titel);font-weight:600;font-size:1.1rem;white-space:nowrap}
+.korb-entfernen{width:40px;height:40px;display:grid;place-items:center;border-radius:12px;border:1.5px solid var(--linie);background:#fff;color:var(--tinte-weich);cursor:pointer}
+.korb-entfernen:hover{border-color:var(--rot);color:var(--rot)}
+.korb-entfernen .icon{width:19px;height:19px}
+.korb-kasse{position:sticky;top:100px;display:grid;gap:12px;border-color:var(--tinte);box-shadow:4px 4px 0 var(--orange)}
+.korb-kasse .feld{margin-bottom:0}
+.korb-total{display:flex;justify-content:space-between;align-items:baseline;font-family:var(--schrift-titel);font-size:1.2rem;padding-bottom:12px;border-bottom:1.5px dashed var(--linie)}
+.korb-total strong{font-size:1.6rem}
+.korb-agb{font-size:.9rem;line-height:1.45;margin-top:0}
+.korb-sicher{display:flex;gap:8px;margin:0;font-size:.85rem;color:var(--tinte-weich)}
+.korb-sicher .icon{flex:none;margin-top:.2em;color:var(--gruen)}
+.korb-falle{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+@media (max-width:900px){.korb{grid-template-columns:1fr}.korb-kasse{position:static}}
+@media (max-width:560px){.korb-knopf-preis{display:none}.fuss-recht{display:block;margin:6px 0 0}.korb-eintrag{grid-template-columns:56px minmax(0,1fr) auto;gap:10px}.korb-bild{width:56px;height:56px}.korb-preis{grid-column:2;grid-row:2;font-size:1rem}.korb-eintrag form{grid-column:3;grid-row:1/3}}
+
+.bestellung .huelle{max-width:820px}
+.bestellung-kopf{display:flex;gap:18px;align-items:flex-start;margin-bottom:24px}
+.bestellung-kopf h1{font-size:clamp(1.6rem,4vw,2.2rem);margin:0 0 .3em}
+.bestellung-kopf p{margin:0 0 .8em;color:var(--tinte-weich)}
+.bestellung-symbol{flex:none;width:64px;height:64px;border-radius:50%;display:grid;place-items:center;background:var(--orange-zart);color:var(--orange-text);border:2px solid var(--tinte)}
+.ist-bezahlt .bestellung-symbol{background:#e8f6ec;color:#1d6b35}
+.bestellung-symbol .icon{width:32px;height:32px}
+.bestellung-symbol.warten .icon{animation:drehen 2.4s linear infinite}
+@keyframes drehen{to{transform:rotate(360deg)}}
+.bestellung-downloads{list-style:none;margin:0 0 12px;padding:0;display:grid;gap:10px}
+.bestellung-downloads li{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;background:var(--papier);border:2px solid var(--linie);border-radius:var(--radius-klein);padding:12px 14px}
+.bestellung-datei{display:flex;align-items:center;gap:8px}
+.bestellung-datei .icon{color:var(--orange-text);flex:none}
+.bestellung-hinweis{font-size:.92rem;color:var(--tinte-weich);margin:0 0 24px}
+.quittung dl{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;margin:0 0 14px}
+.quittung dt{font-weight:700}
+.quittung dd{margin:0;overflow-wrap:anywhere}
+.quittung-tabelle{width:100%;border-collapse:collapse;margin-bottom:16px}
+.quittung-tabelle td,.quittung-tabelle th{padding:8px 0;border-bottom:1px solid var(--linie);text-align:left}
+.quittung-tabelle td:last-child,.quittung-tabelle th:last-child{text-align:right;white-space:nowrap;padding-left:12px}
+.quittung-tabelle tfoot th{border-bottom:0;font-family:var(--schrift-titel);font-size:1.1rem}
+@media print{.kopf,.fuss,.nicht-drucken,.bestellung-downloads,.bestellung-hinweis,.korb-toast{display:none!important}.quittung{border:0;box-shadow:none;padding:0}}
+
+/* Verwaltung: Preis, Zahlungen, Verkäufe */
+.v-preis-eingabe{display:flex;align-items:center;gap:8px;max-width:220px}
+.v-preis-eingabe span{font-weight:800}
+.v-hinweis-zahlung{display:flex;gap:6px;align-items:center;color:var(--orange-text);font-weight:700}
+.v-hinweis-zahlung .icon{width:1em;height:1em;flex:none}
+.v-umschalter-senkrecht{flex-direction:column;align-items:flex-start}
+.v-umschalter-senkrecht label{border-radius:14px}
+.v-erklaerung{color:var(--tinte-weich);font-size:.95rem;margin:0 0 14px}
+.zahlung-raster{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:24px;align-items:start}
+.zahlung-raster .v-formular h2{margin:18px 0 10px}
+.zahlung-raster .v-formular h2:first-of-type{margin-top:0}
+.zahlung-raster textarea{font:inherit;width:100%;padding:.75em .95em;border-radius:var(--radius-klein);border:2px solid var(--linie);background:var(--creme);color:var(--tinte);resize:vertical}
+.zahlung-hilfe{display:grid;gap:16px}
+.zahlung-hilfe .box{padding:18px 20px}
+.zahlung-hilfe .box h2{font-size:1.1rem}
+.zahlung-hilfe .box p{margin:.4em 0}
+.zahlung-adresse code{display:block;padding:10px 12px;background:var(--creme);border:1.5px dashed var(--holz-hell);border-radius:10px;word-break:break-all;font-size:.9rem}
+.zahlung-schritte{margin:0;padding-left:1.2em;display:grid;gap:6px}
+.zahlung-links{margin:0;padding-left:1.2em}
+@media (max-width:900px){.zahlung-raster{grid-template-columns:1fr}}
+.verkauf-zahlen{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:12px}
+.verkauf-zahlen .box{padding:16px 18px;display:grid;gap:2px}
+.verkauf-zahlen span{color:var(--tinte-weich);font-weight:700;font-size:.9rem}
+.verkauf-zahlen strong{font-family:var(--schrift-titel);font-weight:600;font-size:1.5rem}
+.tabelle-huelle{overflow-x:auto;background:var(--papier);border:2px solid var(--linie);border-radius:var(--radius)}
+.verkauf-tabelle{width:100%;border-collapse:collapse;font-size:.95rem}
+.verkauf-tabelle th,.verkauf-tabelle td{padding:10px 12px;border-bottom:1px solid var(--linie);text-align:left;vertical-align:top}
+.verkauf-tabelle thead th{background:var(--creme);font-family:var(--schrift-titel);font-weight:600;white-space:nowrap}
+.verkauf-tabelle tbody tr:last-child td{border-bottom:0}
+.verkauf-tabelle tr.status-offen,.verkauf-tabelle tr.status-fehler{color:var(--tinte-weich)}
+.verkauf-tabelle form{margin:0}
+.badge-bezahlt{background:#e8f6ec;border-color:#1d6b35;color:#1d6b35}
+.badge-offen{background:var(--orange-zart)}
+.badge-fehler{background:#fdecec;border-color:#9b1c1f;color:#9b1c1f}
+@media (max-width:640px){.verkauf-zahlen{grid-template-columns:1fr}}
+
+/* Rechtliche Seiten */
+.rechtstext{max-width:780px}
+.rechtstext h1{font-size:clamp(1.8rem,4vw,2.4rem);margin-bottom:.2em}
+.rechtstext h2{font-size:1.25rem;margin:1.6em 0 .4em}
+.rechtstext-stand{color:var(--tinte-weich);margin-top:0}
+.rechtstext ul{padding-left:1.2em}
+.anbieter{background:var(--papier);border:2px solid var(--linie);border-radius:var(--radius-klein);padding:12px 16px;display:inline-block;margin:.2em 0 .6em}
+.fuss-recht{margin-left:14px;white-space:nowrap}
+.fuss-copy a{color:#d8ccbf;font-weight:600}

@@ -4,6 +4,7 @@
  *   $seite        – 'home' | 'materialien' | 'raetsellabor' | 'login'
  *   $titel        – Titel im Browser-Tab (optional)
  *   $beschreibung – Kurzbeschreibung für Suchmaschinen (optional)
+ *   $noindex      – true: Seite nicht in Suchmaschinen aufnehmen (z. B. Warenkorb, Bestellung)
  */
 
 $seite        = $seite ?? '';
@@ -29,7 +30,8 @@ $menue = [
 <title><?= e($tabTitel) ?></title>
 <meta name="description" content="<?= e($beschreibung) ?>">
 <meta name="theme-color" content="#f7a15c">
-<meta property="og:title" content="<?= e($tabTitel) ?>">
+<?php if (!empty($noindex)): ?><meta name="robots" content="noindex, nofollow">
+<?php endif; ?><meta property="og:title" content="<?= e($tabTitel) ?>">
 <meta property="og:description" content="<?= e($beschreibung) ?>">
 <meta property="og:image" content="https://fabulousteaching.ch/assets/bilder/logo-teilen.jpg">
 <link rel="icon" type="image/png" href="favicon.png">
@@ -46,7 +48,7 @@ $menue = [
 <a class="skip" href="#inhalt">Zum Inhalt springen</a>
 
 <header class="kopf">
-  <div class="kopf-innen">
+  <div class="kopf-innen<?= verkauf_offen() ? ' mit-korb' : '' ?>">
     <a class="marke" href="index.php" aria-label="<?= e(SEITENNAME) ?> – zur Startseite">
       <img class="marke-logo" src="assets/bilder/logo-192.webp" width="56" height="56" alt="">
       <span class="marke-text">fabulous <b>teaching</b></span>
@@ -71,12 +73,18 @@ $menue = [
       </ul>
       <div class="konto">
         <?php if ($wer): ?>
-          <a class="knopf knopf-klein knopf-dunkel" href="bereich.php" title="Mein Bereich"<?= $seite === 'login' ? ' aria-current="page"' : '' ?>><?= icon('user') ?> <span class="konto-text">Mein Bereich</span></a>
+          <a class="knopf knopf-klein knopf-dunkel konto-bereich" href="bereich.php" title="Mein Bereich"<?= $seite === 'login' ? ' aria-current="page"' : '' ?>><?= icon('user') ?> <span class="konto-text">Mein Bereich</span></a>
         <?php else: ?>
           <a class="knopf knopf-klein knopf-dunkel" href="login.php" title="Login"<?= $seite === 'login' ? ' aria-current="page"' : '' ?>><?= icon('log-in') ?> <span class="konto-text">Login</span></a>
         <?php endif; ?>
       </div>
     </nav>
+    <?php if (verkauf_offen()): $korbAnzahl = count(korb_ids()); ?>
+      <a class="korb-link" href="warenkorb.php" title="Warenkorb"<?= $seite === 'warenkorb' ? ' aria-current="page"' : '' ?>>
+        <?= icon('shopping-cart') ?><span class="sr">Warenkorb</span>
+        <span class="korb-zahl" data-korb-zahl<?= $korbAnzahl ? '' : ' hidden' ?>><?= $korbAnzahl ?></span>
+      </a>
+    <?php endif; ?>
   </div>
 </header>
 

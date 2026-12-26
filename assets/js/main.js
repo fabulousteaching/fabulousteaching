@@ -111,6 +111,71 @@
     ulZeigen(false);
   }
 
+  // ---------- Warenkorb: «In den Warenkorb» ohne Seitenwechsel (Cookie ft_korb mit Material-IDs) ----------
+  var korbLesen = function () {
+    var m = document.cookie.match(/(?:^|;\s*)ft_korb=([^;]*)/);
+    return m && m[1] ? decodeURIComponent(m[1]).split('.').filter(function (id) { return /^[a-z0-9]{4,32}$/.test(id); }) : [];
+  };
+  var korbSchreiben = function (ids) {
+    var sicher = location.protocol === 'https:' ? '; secure' : '';
+    document.cookie = 'ft_korb=' + ids.join('.') + '; path=/; max-age=' + (ids.length ? 2592000 : 0) + '; samesite=lax' + sicher;
+  };
+  var korbZahlZeigen = function (anzahl) {
+    Array.prototype.forEach.call(document.querySelectorAll('[data-korb-zahl]'), function (el) {
+      el.textContent = anzahl;
+      el.hidden = !anzahl;
+      el.classList.remove('hupf'); void el.offsetWidth; el.classList.add('hupf');
+    });
+  };
+  var korbMeldung = function (text) {
+    var box = document.querySelector('.korb-toast');
+    if (!box) {
+      box = document.createElement('div');
+      box.className = 'korb-toast';
+      box.setAttribute('role', 'status');
+      document.body.appendChild(box);
+    }
+    box.innerHTML = '';
+    var span = document.createElement('span'); span.textContent = text;
+    var link = document.createElement('a'); link.href = 'warenkorb.php'; link.textContent = 'Zum Warenkorb';
+    box.appendChild(span); box.appendChild(link);
+    box.classList.add('sichtbar');
+    clearTimeout(korbMeldung.t);
+    korbMeldung.t = setTimeout(function () { box.classList.remove('sichtbar'); }, 3500);
+  };
+  Array.prototype.forEach.call(document.querySelectorAll('.korb-form'), function (form) {
+    var knopf = form.querySelector('.korb-knopf');
+    if (!knopf) return;
+    var markieren = function () {
+      knopf.classList.add('im-korb');
+      knopf.innerHTML = '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg> Im Warenkorb';
+    };
+    if (korbLesen().indexOf(knopf.getAttribute('data-id')) !== -1) markieren();
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (knopf.classList.contains('im-korb')) { location.href = 'warenkorb.php'; return; }
+      var ids = korbLesen();
+      var id = knopf.getAttribute('data-id');
+      if (ids.indexOf(id) === -1) ids.push(id);
+      korbSchreiben(ids);
+      markieren();
+      korbZahlZeigen(ids.length);
+      var titel = form.closest('.karte') && form.closest('.karte').querySelector('h3');
+      korbMeldung('«' + (titel ? titel.textContent : 'Material') + '» liegt im Warenkorb.');
+    });
+  });
+
+  // ---------- Bestellung: auf die Bestätigung der Zahlung warten ----------
+  var warten = document.querySelector('[data-zahlung-warten]');
+  if (warten) {
+    setTimeout(function () { location.replace(warten.getAttribute('data-zahlung-warten')); }, 4000);
+  }
+
+  // ---------- Quittung drucken ----------
+  Array.prototype.forEach.call(document.querySelectorAll('[data-drucken]'), function (k) {
+    k.addEventListener('click', function () { window.print(); });
+  });
+
   // ---------- Filter bei den Unterrichtsmaterialien ----------
   var raster = document.getElementById('raster');
   if (!raster) return;

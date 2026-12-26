@@ -74,7 +74,8 @@ function material_normalisieren(array $m, int $i = 0): array
         'datei_pfad'     => (string) ($m['datei_pfad'] ?? ''),
         'datei_name'     => (string) ($m['datei_name'] ?? ($m['datei'] ?? '')),
         'link'           => (string) ($m['link'] ?? ''),
-        'nur_angemeldet' => !empty($m['nur_angemeldet']),
+        'nur_angemeldet' => !empty($m['nur_angemeldet']) && empty($m['preis']),
+        'preis'          => max(0, (int) ($m['preis'] ?? 0)), // in Rappen, 0 = gratis
         'neu'            => !empty($m['neu']),
         'beispiel'       => !empty($m['beispiel']),
         'status'         => ($m['status'] ?? 'veroeffentlicht') === 'entwurf' ? 'entwurf' : 'veroeffentlicht',
@@ -194,13 +195,19 @@ function upload_fehler_text(int $code): string
     };
 }
 
+/** Liegt die Datei geschützt (nur nach dem Login oder nach dem Kauf erhältlich)? */
+function material_geschuetzt(array $m): bool
+{
+    return $m['nur_angemeldet'] || $m['preis'] > 0;
+}
+
 /** Ordner + Dateiname einer Materialdatei auf dem Server. */
 function material_datei_pfad(array $m): ?string
 {
     if ($m['datei'] === '') {
         return null;
     }
-    if ($m['nur_angemeldet']) {
+    if (material_geschuetzt($m)) {
         return GESCHUETZT_ORDNER . '/' . basename($m['datei']);
     }
     if ($m['datei_pfad'] !== '') {
@@ -231,7 +238,7 @@ function eigene_datei_loeschen(?string $pfad): void
  */
 function material_zugriff_wechseln(array $alt, array $neu): array
 {
-    if ($neu['datei'] === '' || $alt['nur_angemeldet'] === $neu['nur_angemeldet']) {
+    if ($neu['datei'] === '' || material_geschuetzt($alt) === material_geschuetzt($neu)) {
         return $neu;
     }
     $von = material_datei_pfad($alt);
@@ -239,7 +246,7 @@ function material_zugriff_wechseln(array $alt, array $neu): array
         return $neu;
     }
     $name = basename($von);
-    if ($neu['nur_angemeldet']) {
+    if (material_geschuetzt($neu)) {
         ordner_sicherstellen(GESCHUETZT_ORDNER);
         $ziel = GESCHUETZT_ORDNER . '/' . $name;
         $pfad = '';
@@ -254,6 +261,7 @@ function material_zugriff_wechseln(array $alt, array $neu): array
     } else {
         // Verschieben ging nicht: Zugriff bleibt wie bisher, damit Datei und Eintrag zusammenpassen
         $neu['nur_angemeldet'] = $alt['nur_angemeldet'];
+        $neu['preis'] = $alt['preis'];
     }
     return $neu;
 }
@@ -372,4 +380,49 @@ function vorschaubild_loeschen(string $bild): void
     if ($bild !== '' && str_starts_with($bild, 'uploads/vorschau/')) {
         eigene_datei_loeschen(__DIR__ . '/../' . $bild);
     }
+}
+
+/** Material, zu dem eine (geschützte) Datei gehört, oder null. */
+function material_zur_datei(string $datei): ?array
+{
+    foreach (inhalt_laden()['materialien'] as $m) {
+        if ($m['datei'] !== '' && basename($m['datei']) === $datei) {
+            return $m;
+        }
+    }
+    return null;
+}
+
+/** Schickt eine Datei zum Herunterladen an den Browser und beendet das Skript. */
+function datei_senden(string $pfad, string $anzeigeName): void
+{
+    $typen = [
+        'pdf'  => 'application/pdf',
+        'doc'  => 'application/msword',
+        'docx' => 'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+        'ppt'  => 'application/vnd.ms-powerpoint',
+        'pptx' => 'application/vnd.openxmlformats-officedocument.presentationml.presentation',
+        'xls'  => 'application/vnd.ms-excel',
+        'xlsx' => 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+        'odt'  => 'application/vnd.oasis.opendocument.text',
+        'zip'  => 'application/zip',
+        'png'  => 'image/png',
+        'jpg'  => 'image/jpeg',
+        'jpeg' => 'image/jpeg',
+        'mp3'  => 'audio/mpeg',
+        'm4a'  => 'audio/mp4',
+        'mp4'  => 'video/mp4',
+    ];
+    $endung = strtolower(pathinfo($pfad, PATHINFO_EXTENSION));
+    $name = str_replace(['"', "\r", "\n", '/', '\\'], '', $anzeigeName);
+    if (strtolower(pathinfo($name, PATHINFO_EXTENSION)) !== $endung) {
+        $name .= '.' . $endung;
+    }
+    $ascii = preg_replace('/[^A-Za-z0-9._ -]/', '_', strtr($name, ['ä' => 'ae', 'ö' => 'oe', 'ü' => 'ue', 'Ä' => 'Ae', 'Ö' => 'Oe', 'Ü' => 'Ue']));
+    header('Content-Type: ' . ($typen[$endung] ?? 'application/octet-stream'));
+    header('Content-Length: ' . filesize($pfad));
+    header('Content-Disposition: attachment; filename="' . $ascii . '"; filename*=UTF-8\'\'' . rawurlencode($name));
+    header('Cache-Control: private, no-store');
+    readfile($pfad);
+    exit;
 }

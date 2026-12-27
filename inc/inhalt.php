@@ -318,11 +318,6 @@ function ordner_sicherstellen(string $pfad): bool
     return is_dir($pfad) || @mkdir($pfad, 0755, true);
 }
 
-/**
- * Speichert Fächer und Materialien. Legt vorher eine Sicherung an (die letzten 30 bleiben).
- * $sparsam: keine neue Sicherung, wenn die letzte weniger als 30 Minuten alt ist – für Seiten, die
- * viele Materialien nacheinander speichern (sonst wären danach alle älteren Fassungen verdrängt).
- */
 /** Läuft gerade inhalt_speichern()? (mit $an setzen) */
 function speichern_laeuft(?bool $an = null): bool
 {
@@ -332,6 +327,12 @@ function speichern_laeuft(?bool $an = null): bool
     }
     return $laeuft;
 }
+
+/**
+ * Speichert Fächer und Materialien. Legt vorher eine Sicherung an (die letzten 30 bleiben).
+ * $sparsam: keine neue Sicherung, wenn die letzte weniger als 30 Minuten alt ist – für Seiten, die
+ * viele Materialien nacheinander speichern (sonst wären danach alle älteren Fassungen verdrängt).
+ */
 
 function inhalt_speichern(array $faecher, array $materialien, bool $sparsam = false): bool
 {

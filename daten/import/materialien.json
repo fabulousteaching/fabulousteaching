@@ -4004,7 +4004,10 @@
             ],
             "preis": 399,
             "bild": "bilder/1741692.webp",
-            "bild_klein": false
+            "bild_klein": false,
+            "dateien": [
+                "Zeitformenspiel komplett.pdf"
+            ]
         },
         {
             "quelle": "import-1476133",
@@ -5455,7 +5458,11 @@
             ],
             "preis": 199,
             "bild": "bilder/1691767.webp",
-            "bild_klein": false
+            "bild_klein": false,
+            "dateien": [
+                "AB Perfekt 3 Niveaus.pdf",
+                "AB Perfekt 3 Niveaus - Lösung.pdf"
+            ]
         },
         {
             "quelle": "import-1691798",
@@ -5489,7 +5496,11 @@
             ],
             "preis": 199,
             "bild": "bilder/1691798.webp",
-            "bild_klein": false
+            "bild_klein": false,
+            "dateien": [
+                "AB Futur 3 Niveaus.pdf",
+                "AB Futur 3 Niveaus - Lösung.pdf"
+            ]
         },
         {
             "quelle": "import-1691784",
@@ -5520,7 +5531,11 @@
             ],
             "preis": 199,
             "bild": "bilder/1691784.webp",
-            "bild_klein": false
+            "bild_klein": false,
+            "dateien": [
+                "AB Plusquamperfekt 3 Niveaus.pdf",
+                "AB Plusquamperfekt 3 Niveaus - Lösung.pdf"
+            ]
         },
         {
             "quelle": "import-1691729",
@@ -5550,7 +5565,11 @@
             ],
             "preis": 199,
             "bild": "bilder/1691729.webp",
-            "bild_klein": false
+            "bild_klein": false,
+            "dateien": [
+                "AB Präsens 3 Niveaus.pdf",
+                "AB Präsens 3 Niveaus - Lösung.pdf"
+            ]
         },
         {
             "quelle": "import-1691760",
@@ -5583,7 +5602,11 @@
             ],
             "preis": 199,
             "bild": "bilder/1691760.webp",
-            "bild_klein": false
+            "bild_klein": false,
+            "dateien": [
+                "AB Präteritum 3 Niveaus.pdf",
+                "AB Präteritum 3 Niveaus - Lösung.pdf"
+            ]
         },
         {
             "quelle": "import-1689131",
@@ -5645,7 +5668,10 @@
             ],
             "preis": 150,
             "bild": "bilder/1674179.webp",
-            "bild_klein": true
+            "bild_klein": true,
+            "dateien": [
+                "Plusquamperfekt Konjugationen.pdf"
+            ]
         },
         {
             "quelle": "import-1674118",
@@ -5674,7 +5700,10 @@
             ],
             "preis": 150,
             "bild": "bilder/1674118.webp",
-            "bild_klein": true
+            "bild_klein": true,
+            "dateien": [
+                "Theorieblatt Plusquamperfekt.pdf"
+            ]
         },
         {
             "quelle": "import-1674112",
@@ -5702,7 +5731,10 @@
             ],
             "preis": 150,
             "bild": "bilder/1674112.webp",
-            "bild_klein": true
+            "bild_klein": true,
+            "dateien": [
+                "Theorieblatt Perfekt.pdf"
+            ]
         },
         {
             "quelle": "import-1674129",
@@ -5734,7 +5766,10 @@
             ],
             "preis": 150,
             "bild": "bilder/1674129.webp",
-            "bild_klein": true
+            "bild_klein": true,
+            "dateien": [
+                "Präteritum Konjugationen.pdf"
+            ]
         },
         {
             "quelle": "import-1674156",
@@ -5798,7 +5833,10 @@
             ],
             "preis": 150,
             "bild": "bilder/1674173.webp",
-            "bild_klein": true
+            "bild_klein": true,
+            "dateien": [
+                "Futur Konjugationen.pdf"
+            ]
         },
         {
             "quelle": "import-1674176",
@@ -5829,7 +5867,10 @@
             ],
             "preis": 150,
             "bild": "bilder/1674176.webp",
-            "bild_klein": true
+            "bild_klein": true,
+            "dateien": [
+                "Perfekt Konjugationen.pdf"
+            ]
         },
         {
             "quelle": "import-1674191",
@@ -5892,7 +5933,10 @@
             ],
             "preis": 150,
             "bild": "bilder/1674104.webp",
-            "bild_klein": true
+            "bild_klein": true,
+            "dateien": [
+                "Theorieblatt Präsens.pdf"
+            ]
         },
         {
             "quelle": "import-1674120",
@@ -5922,7 +5966,10 @@
             ],
             "preis": 150,
             "bild": "bilder/1674120.webp",
-            "bild_klein": true
+            "bild_klein": true,
+            "dateien": [
+                "Theorieblatt Futur.pdf"
+            ]
         },
         {
             "quelle": "import-1674109",
@@ -5952,7 +5999,10 @@
             ],
             "preis": 150,
             "bild": "bilder/1674109.webp",
-            "bild_klein": true
+            "bild_klein": true,
+            "dateien": [
+                "Theorieblatt Präteritum.pdf"
+            ]
         },
         {
             "quelle": "import-1674123",
@@ -5982,7 +6032,10 @@
             ],
             "preis": 150,
             "bild": "bilder/1674123.webp",
-            "bild_klein": true
+            "bild_klein": true,
+            "dateien": [
+                "Präsens Konjugationen.pdf"
+            ]
         },
         {
             "quelle": "import-1674133",
@@ -6014,7 +6067,10 @@
             ],
             "preis": 150,
             "bild": "bilder/1674133.webp",
-            "bild_klein": true
+            "bild_klein": true,
+            "dateien": [
+                "Zeitstrahl.pdf"
+            ]
         },
         {
             "quelle": "import-1674181",

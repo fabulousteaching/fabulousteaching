@@ -88,11 +88,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             if (!$r['ok']) {
                 $abbruch(500, $r['fehler']);
             }
-            $teil = ['datei' => $r['datei'], 'datei_pfad' => $r['datei_pfad'], 'datei_name' => $name];
+            $teil = ['datei' => $r['datei'], 'datei_pfad' => $r['datei_pfad'], 'datei_name' => $name] + datei_einblick_vorgabe($name);
             $quelle = teil_ort($teil, $geschuetzt);
         } else {
             $server = $m['id'] . '-' . substr(datei_slug(pathinfo($name, PATHINFO_FILENAME)), 0, 50) . '-' . bin2hex(random_bytes(3)) . '.pdf';
-            $teil = ['datei' => $server, 'datei_pfad' => $geschuetzt ? '' : 'uploads/materialien/' . $server, 'datei_name' => $name];
+            $teil = ['datei' => $server, 'datei_pfad' => $geschuetzt ? '' : 'uploads/materialien/' . $server, 'datei_name' => $name] + datei_einblick_vorgabe($name);
             $ziel = teil_ort($teil, $geschuetzt);
             if (!ordner_sicherstellen(dirname($ziel)) || !@copy($quelle, $ziel)) {
                 foreach ($neu as $pfad) {

@@ -4135,7 +4135,11 @@
             ],
             "preis": 199,
             "bild": "bilder/1637696.webp",
-            "bild_klein": true
+            "bild_klein": true,
+            "dateien": [
+                "4. Schallgeschwindigkeit.pdf",
+                "4. Schallgeschwindigkeit - Lösung.pdf"
+            ]
         },
         {
             "quelle": "import-1634652",
@@ -4168,7 +4172,11 @@
             ],
             "preis": 150,
             "bild": "bilder/1634652.webp",
-            "bild_klein": true
+            "bild_klein": true,
+            "dateien": [
+                "2.Der Weg des Lichts.pdf",
+                "2. Der Weg des Lichts - Lösung.pdf"
+            ]
         },
         {
             "quelle": "import-1637643",
@@ -4201,7 +4209,11 @@
             ],
             "preis": 199,
             "bild": "bilder/1637643.webp",
-            "bild_klein": true
+            "bild_klein": true,
+            "dateien": [
+                "1. Unser Ohr.pdf",
+                "1. Unser Ohr - Lösungen.pdf"
+            ]
         },
         {
             "quelle": "import-1474505",
@@ -6070,7 +6082,11 @@
             ],
             "preis": 150,
             "bild": "bilder/1635943.webp",
-            "bild_klein": true
+            "bild_klein": true,
+            "dateien": [
+                "12.Hören & Sehen bei Katze und Mensch.pdf",
+                "12. Hören & Sehen bei Katze und Mensch - Lösung.pdf"
+            ]
         },
         {
             "quelle": "import-1635949",
@@ -6104,7 +6120,11 @@
             ],
             "preis": 150,
             "bild": "bilder/1635949.webp",
-            "bild_klein": true
+            "bild_klein": true,
+            "dateien": [
+                "13.Licht und Schall vergleichen V2.pdf",
+                "13. Licht und Schall vergleichen - Lösung V2.pdf"
+            ]
         },
         {
             "quelle": "import-1637682",
@@ -6138,7 +6158,11 @@
             ],
             "preis": 199,
             "bild": "bilder/1637682.webp",
-            "bild_klein": true
+            "bild_klein": true,
+            "dateien": [
+                "3. Schallausbreitung.pdf",
+                "3. Schallausbreitung - Lösung.pdf"
+            ]
         },
         {
             "quelle": "import-1637711",
@@ -6169,7 +6193,11 @@
             ],
             "preis": 150,
             "bild": "bilder/1637711.webp",
-            "bild_klein": true
+            "bild_klein": true,
+            "dateien": [
+                "5. Schall unter Wasser.pdf",
+                "5. Schall unter Wasser - Lösung.pdf"
+            ]
         },
         {
             "quelle": "import-1637665",
@@ -6200,7 +6228,11 @@
             ],
             "preis": 150,
             "bild": "bilder/1637665.webp",
-            "bild_klein": true
+            "bild_klein": true,
+            "dateien": [
+                "2. Was ist Schall?.pdf",
+                "2. Was ist Schall - Lösung.pdf"
+            ]
         },
         {
             "quelle": "import-1637633",
@@ -6234,7 +6266,12 @@
             ],
             "preis": 299,
             "bild": "bilder/1637633.webp",
-            "bild_klein": true
+            "bild_klein": true,
+            "dateien": [
+                "7. Schall-Postenlauf - Erkenntnisgewinnung.pdf",
+                "Schall-Postenblätter.pdf",
+                "7. Schall-Postenlauf - Erklärungen für Lehrperson.pdf"
+            ]
         },
         {
             "quelle": "import-1637741",
@@ -6301,7 +6338,11 @@
             ],
             "preis": 150,
             "bild": "bilder/1637727.webp",
-            "bild_klein": true
+            "bild_klein": true,
+            "dateien": [
+                "6. Schallleiter.pdf",
+                "6. Schallleiter - Lösung.pdf"
+            ]
         },
         {
             "quelle": "import-1635952",
@@ -6367,7 +6408,11 @@
             ],
             "preis": 199,
             "bild": "bilder/1634959.webp",
-            "bild_klein": true
+            "bild_klein": true,
+            "dateien": [
+                "9.Wie funktioniert ein Laser?.pdf",
+                "9. Wie funktioniert ein Laser - Lösungen.pdf"
+            ]
         },
         {
             "quelle": "import-1634972",
@@ -6401,7 +6446,11 @@
             ],
             "preis": 199,
             "bild": "bilder/1634972.webp",
-            "bild_klein": true
+            "bild_klein": true,
+            "dateien": [
+                "10.Ballon-Experimente mit Laserlicht Teil 1.pdf",
+                "10 Ballon-Experimente mit Laserlicht Teil 1 - Lösung.pdf"
+            ]
         },
         {
             "quelle": "import-1634983",
@@ -6435,7 +6484,11 @@
             ],
             "preis": 150,
             "bild": "bilder/1634983.webp",
-            "bild_klein": true
+            "bild_klein": true,
+            "dateien": [
+                "11.Ballon-Experimente mit Laserlicht Teil 2.pdf",
+                "11. Ballon-Experimente mit Laserlicht Teil 2 - Lösung.pdf"
+            ]
         },
         {
             "quelle": "import-1634630",
@@ -6469,7 +6522,11 @@
             ],
             "preis": 199,
             "bild": "bilder/1634630.webp",
-            "bild_klein": true
+            "bild_klein": true,
+            "dateien": [
+                "1.Unser Auge.pdf",
+                "1. Unser Auge - Lösung.pdf"
+            ]
         },
         {
             "quelle": "import-1634742",
@@ -6501,7 +6558,11 @@
             ],
             "preis": 150,
             "bild": "bilder/1634742.webp",
-            "bild_klein": true
+            "bild_klein": true,
+            "dateien": [
+                "8.Lichtbrechung im Prisma.pdf",
+                "8. Lichtbrechung im Prisma - Lösung.pdf"
+            ]
         },
         {
             "quelle": "import-1634668",
@@ -6535,7 +6596,11 @@
             ],
             "preis": 199,
             "bild": "bilder/1634668.webp",
-            "bild_klein": true
+            "bild_klein": true,
+            "dateien": [
+                "3.Den Lichtstrahlen auf der Spur.pdf",
+                "3. Den Lichtstrahlen auf der Spur - Lösung.pdf"
+            ]
         },
         {
             "quelle": "import-1634716",
@@ -6569,7 +6634,12 @@
             ],
             "preis": 199,
             "bild": "bilder/1634716.webp",
-            "bild_klein": true
+            "bild_klein": true,
+            "dateien": [
+                "5.Spiegelrätsel.pdf",
+                "Das Spiegelrätsel - Farbstrahler-Vorlage.pdf",
+                "5. Das Spiegelrätsel - Lösung.pdf"
+            ]
         },
         {
             "quelle": "import-1634699",
@@ -6601,7 +6671,11 @@
             ],
             "preis": 150,
             "bild": "bilder/1634699.webp",
-            "bild_klein": true
+            "bild_klein": true,
+            "dateien": [
+                "4.Das Reflexionsgesetz.pdf",
+                "4. Das Reflexionsgesetz - Lösung.pdf"
+            ]
         },
         {
             "quelle": "import-1634729",
@@ -6634,7 +6708,11 @@
             ],
             "preis": 150,
             "bild": "bilder/1634729.webp",
-            "bild_klein": true
+            "bild_klein": true,
+            "dateien": [
+                "6.Münze im Wasser.pdf",
+                "6. Münze im Wasser - Lösung.pdf"
+            ]
         },
         {
             "quelle": "import-1634737",
@@ -6666,7 +6744,12 @@
             ],
             "preis": 199,
             "bild": "bilder/1634737.webp",
-            "bild_klein": true
+            "bild_klein": true,
+            "dateien": [
+                "7.Lichtbündelung mit der Lupe.pdf",
+                "Lichtbündelung mit der Lupe - Erklärung zum Einkleben.pdf",
+                "7. Lichtbündelung mit der Lupe - Lösung.pdf"
+            ]
         },
         {
             "quelle": "import-1512904",

@@ -1046,7 +1046,8 @@
 
   // gespeicherte Dateien (vom Server gerendert)
   alle('.v-dok[data-gespeichert]', liste).forEach(function (zeile) {
-    var scharf = (zeile.getAttribute('data-scharf') || '1').split(',').filter(Boolean).map(Number);
+    var roh = zeile.getAttribute('data-scharf'); // leer = keine Seite lesbar (z. B. Lösungen)
+    var scharf = (roh === null ? '1' : roh).split(',').filter(Boolean).map(Number);
     eintraege.push(eintragZeile({ el: zeile, name: zeile.getAttribute('data-name'), gespeichert: parseInt(zeile.getAttribute('data-gespeichert'), 10), pdf: zeile.hasAttribute('data-pdf'), weg: new Set(), scharf: new Set(scharf), scharfAnfang: scharf.join(',') }));
   });
 

@@ -266,6 +266,18 @@ function import_dateiname(string $name): string
 }
 
 /**
+ * Lösungen (z. B. «… - Lösung.pdf», «… Erklärungen für Lehrperson.pdf») zeigt der Einblick nur verschwommen,
+ * damit niemand die Antworten vor dem Kauf lesen kann. Rückgabe: Zusatzfelder für den Dateieintrag.
+ */
+function datei_einblick_vorgabe(string $name): array
+{
+    if (class_exists('Normalizer')) {
+        $name = (string) Normalizer::normalize($name, Normalizer::FORM_C);
+    }
+    return preg_match('~l(ö|oe)sung|lehrperson~iu', $name) ? ['scharf' => []] : [];
+}
+
+/**
  * Angelegte Materialien, zu denen das Paket Dateinamen kennt (Feld «dateien»).
  * Rückgabe: Index in $materialien → ['soll' => Dateinamen, 'fehlt' => noch fehlende Dateinamen]
  */

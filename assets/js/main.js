@@ -313,19 +313,120 @@
   window.addEventListener('popstate', schliessen); // «Zurück» auf dem Handy schliesst das Fenster
 })();
 
-// ---------- Einblick: Seite 1 grösser ansehen; Bilder nicht einfach speichern ----------
+// ---------- Detailbild als Slider: Titelbild, Seite 1 jeder PDF, verschwommene Seiten ----------
 (function () {
+  function stelle(spur) { return Math.round(spur.scrollLeft / Math.max(1, spur.clientWidth)); }
+  function zahlAktualisieren(spur) {
+    var slider = spur.closest('[data-slider]');
+    var zahl = slider && slider.querySelector('[data-slider-zahl]');
+    if (zahl) zahl.textContent = (stelle(spur) + 1) + ' / ' + spur.children.length;
+  }
+  function gehe(spur, nr) {
+    var n = spur.children.length;
+    nr = (nr + n) % n; // am Ende wieder von vorn
+    spur.scrollTo({ left: nr * spur.clientWidth, behavior: 'smooth' });
+  }
+  document.addEventListener('scroll', function (e) {
+    if (e.target.matches && e.target.matches('[data-slider-spur]')) zahlAktualisieren(e.target);
+  }, true);
   document.addEventListener('click', function (e) {
-    var knopf = e.target.closest && e.target.closest('.einblick-erste');
-    if (!knopf) return;
-    var gross = knopf.classList.toggle('gross');
-    knopf.setAttribute('aria-expanded', String(gross));
-    knopf.title = gross ? 'Kleiner anzeigen' : 'Grösser anzeigen';
+    var pfeil = e.target.closest && e.target.closest('[data-slider-schritt]');
+    if (pfeil) {
+      var spur = pfeil.closest('[data-slider]').querySelector('[data-slider-spur]');
+      gehe(spur, stelle(spur) + Number(pfeil.getAttribute('data-slider-schritt')));
+      return;
+    }
+    var zoom = e.target.closest && e.target.closest('[data-zoom]');
+    if (zoom) grossZeigen(zoom.getAttribute('data-zoom'), zoom.querySelector('img').alt, zoom);
   });
-  document.addEventListener('contextmenu', function (e) {
-    if (e.target.closest && e.target.closest('.einblick')) e.preventDefault();
-  });
-  document.addEventListener('dragstart', function (e) {
-    if (e.target.closest && e.target.closest('.einblick')) e.preventDefault();
+
+  // Seite 1 gross ansehen (eigenes Fenster über allem, auch über dem Detailfenster)
+  var gross = null, zurueck = null;
+  function grossZeigen(src, alt, ausloeser) {
+    if (!gross) {
+      gross = document.createElement('dialog');
+      gross.className = 'bild-gross';
+      gross.innerHTML = '<button class="detail-zu" type="button" aria-label="Schliessen"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button><img alt="" draggable="false">';
+      gross.addEventListener('click', function () { gross.close(); }); // Klick irgendwo schliesst
+      gross.addEventListener('close', function () { if (zurueck) zurueck.focus({ preventScroll: true }); });
+      document.body.appendChild(gross);
+    }
+    var img = gross.querySelector('img');
+    img.src = src; img.alt = alt || '';
+    zurueck = ausloeser;
+    gross.showModal();
+  }
+
+  // Bilder nicht einfach speichern oder herausziehen
+  function geschuetzt(t) { return t.closest && t.closest('[data-slider], .mat-spur, .bild-gross'); }
+  document.addEventListener('contextmenu', function (e) { if (geschuetzt(e.target)) e.preventDefault(); });
+  document.addEventListener('dragstart', function (e) { if (geschuetzt(e.target)) e.preventDefault(); });
+})();
+
+// ---------- Kacheln: beim Darüberfahren mit der Maus durch die Seiten blättern ----------
+(function () {
+  if (!window.matchMedia || !matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+  var TAKT = 1500;
+  Array.prototype.forEach.call(document.querySelectorAll('.mat-kachel[data-folien]'), function (kachel) {
+    var bild = kachel.querySelector('.mat-bild');
+    var spur = null, punkte = null, nr = 0, anzahl = 1, uhr = null, warte = null;
+
+    function aufbauen() {
+      var folien;
+      try { folien = JSON.parse(kachel.getAttribute('data-folien')) || []; } catch (x) { folien = []; }
+      spur = document.createElement('span');
+      spur.className = 'mat-spur';
+      spur.setAttribute('aria-hidden', 'true');
+      var titel = document.createElement('span');
+      titel.className = 'mat-folie titel';
+      Array.prototype.slice.call(bild.childNodes).forEach(function (n) {
+        if (!(n.classList && n.classList.contains('abzeichen'))) titel.appendChild(n);
+      });
+      spur.appendChild(titel);
+      folien.forEach(function (f) {
+        var folie = document.createElement('span');
+        folie.className = 'mat-folie seite' + (f[1] ? ' unscharf' : '');
+        var img = new Image();
+        img.alt = ''; img.draggable = false; img.decoding = 'async';
+        img.src = f[0];
+        folie.appendChild(img);
+        spur.appendChild(folie);
+      });
+      bild.insertBefore(spur, bild.firstChild);
+      anzahl = folien.length + 1;
+      punkte = document.createElement('span');
+      punkte.className = 'mat-punkte';
+      for (var i = 0; i < anzahl; i++) punkte.appendChild(document.createElement('i'));
+      bild.appendChild(punkte);
+    }
+    function zeigen(n) {
+      nr = n;
+      spur.style.transform = 'translateX(' + (-100 * n) + '%)';
+      Array.prototype.forEach.call(punkte.children, function (p, i) { p.className = i === n ? 'an' : ''; });
+    }
+    function stopp() { clearInterval(uhr); clearTimeout(warte); uhr = warte = null; }
+
+    kachel.addEventListener('pointerenter', function (e) {
+      if (e.pointerType && e.pointerType !== 'mouse') return;
+      if (!spur) aufbauen();
+      stopp();
+      bild.classList.add('blaettert');
+      var erstes = spur.children[1].querySelector('img');
+      var los = function () {
+        if (!warte) return;
+        clearTimeout(warte);
+        warte = null;
+        zeigen(1); // sofort eine Seite weiter …
+        uhr = setInterval(function () { zeigen((nr + 1) % anzahl); }, TAKT); // … und dann immer weiter
+      };
+      warte = setTimeout(los, 350); // höchstens kurz auf das erste Bild warten
+      if (erstes.complete) los(); else erstes.addEventListener('load', los, { once: true });
+    });
+    kachel.addEventListener('pointerleave', function () {
+      if (!spur) return;
+      stopp();
+      bild.classList.remove('blaettert');
+      zeigen(0);
+    });
   });
 })();

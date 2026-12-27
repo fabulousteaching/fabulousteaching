@@ -97,7 +97,9 @@ Nach dem Login unter **Mein Bereich → Verwaltung** (nur für Administratoren).
 
    **Einblick:** Beim Speichern erzeugt der Browser aus jeder PDF ein Bild der ersten Seite
    mit grossem «© fabulousteaching» darüber und winzige, verschwommene Bildchen der weiteren
-   Seiten (`uploads/seiten/`). Diese erscheinen in der Detailansicht. Abschalten mit dem
+   Seiten (`uploads/seiten/`). In der Detailansicht folgen sie als Slides nach dem Titelbild
+   (Pfeile oder wischen, Seite 1 lässt sich gross ansehen); auf der Kachel blättert das Bild
+   beim Darüberfahren mit der Maus durch diese Seiten. Abschalten mit dem
    Häkchen «Einblick zeigen». Für Materialien, die schon vorher eine PDF hatten, zeigt die
    Übersicht «Einblick erstellen» (`verwaltung-einblick.php`): ein Klick erstellt ihn für alle
    (Seite offen lassen, bis «Fertig» erscheint); «Alle Einblicke neu erstellen» ersetzt bestehende.

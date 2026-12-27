@@ -931,33 +931,68 @@ img.bild-ganz{position:absolute;inset:0;width:100%;height:100%;object-fit:contai
 .detail-zu .icon{width:20px;height:20px}
 body:has(.detail-fenster[open]){overflow:hidden}
 
-/* Einblick: Seite 1 mit Schriftzug, weitere Seiten verschwommen */
-.einblick{margin-top:26px;border-top:1px solid var(--linie);padding-top:18px;-webkit-user-select:none;user-select:none}
-.einblick h3{margin:0 0 10px;font-size:1.1rem}
-.einblick-datei+.einblick-datei{margin-top:18px}
-.einblick-name{display:flex;align-items:center;gap:.4em;margin:0 0 8px;font-weight:700;font-size:.92rem;overflow-wrap:anywhere}
-.einblick-name .icon{flex:none;width:1em;height:1em}
-.einblick-name span{font-weight:600;color:var(--tinte-weich)}
-.einblick-seiten{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end}
-.einblick-seiten img{display:block;border-radius:6px;border:1px solid var(--linie);background:#fff;-webkit-user-drag:none;-webkit-touch-callout:none}
-.einblick-erste{padding:0;border:0;background:none;cursor:zoom-in;flex:0 0 auto;width:min(100%,15rem);border-radius:6px}
-.einblick-erste img{width:100%;height:auto;box-shadow:var(--schatten)}
-.einblick-erste.gross{width:100%;cursor:zoom-out}
-.einblick-unscharf{width:4.6rem;aspect-ratio:1/1.414;object-fit:cover;filter:blur(2.5px);opacity:.85;pointer-events:none}
-.einblick-mehr{align-self:center;font-size:.85rem;font-weight:700;color:var(--tinte-weich);background:var(--creme);border:1px solid var(--linie);border-radius:8px;padding:.35em .7em}
+/* Detailbild als Slider: Titelbild, Seite 1 jeder PDF (mit Schriftzug), weitere Seiten verschwommen */
+.detail-bild.slider{display:block;place-items:normal;-webkit-user-select:none;user-select:none}
+.slider-spur{display:flex;width:100%;height:100%;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;overscroll-behavior-x:contain;outline:none}
+.slider-spur::-webkit-scrollbar{display:none}
+.slider-spur:focus-visible{box-shadow:inset 0 0 0 3px var(--orange)}
+.folie{flex:0 0 100%;height:100%;margin:0;position:relative;display:grid;place-items:center;scroll-snap-align:center;scroll-snap-stop:always;overflow:hidden}
+.folie-seite,.folie-unscharf{background:color-mix(in srgb,var(--f) 9%,#fff)}
+.folie img,.mat-folie img{-webkit-user-drag:none;-webkit-touch-callout:none}
+.seite-bild{position:absolute;left:7%;right:7%;top:5%;width:86%;height:80%;object-fit:contain;filter:drop-shadow(0 3px 8px rgba(0,0,0,.16))}
+.folie-unscharf .seite-bild{filter:blur(4px) drop-shadow(0 3px 8px rgba(0,0,0,.16));opacity:.9;transform:scale(.98)}
+.folie-zoom{position:absolute;inset:0;padding:0;border:0;background:none;cursor:zoom-in}
+.folie-lupe{position:absolute;right:10px;bottom:46px;width:32px;height:32px;display:grid;place-items:center;border-radius:50%;background:rgba(255,255,255,.92);border:1px solid var(--linie);color:var(--tinte);box-shadow:var(--schatten);opacity:0;transition:opacity .2s}
+.folie-zoom:hover .folie-lupe,.folie-zoom:focus-visible .folie-lupe{opacity:1}
+.folie-lupe .icon{width:16px;height:16px}
+.folie figcaption{position:absolute;left:8px;right:8px;bottom:8px;text-align:center;font-size:.76rem;font-weight:700;line-height:1.3;color:var(--tinte-weich);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.folie figcaption span{color:var(--tinte)}
+.folie-unscharf figcaption{bottom:12px;left:14%;right:14%;padding:.6em .7em;border-radius:10px;background:rgba(255,255,255,.93);border:1px solid var(--linie);box-shadow:var(--schatten);white-space:normal;color:var(--tinte-weich);font-weight:600}
+.folie-unscharf figcaption strong{display:block;color:var(--tinte);font-weight:800}
+.slider-pfeil{position:absolute;top:50%;transform:translateY(-50%);z-index:2;width:34px;height:34px;display:grid;place-items:center;padding:0;border-radius:50%;border:1px solid var(--linie-stark);background:rgba(255,255,255,.94);color:var(--tinte);cursor:pointer;box-shadow:var(--schatten);transition:background .15s,transform .15s}
+.slider-pfeil:hover{background:#fff;transform:translateY(-50%) scale(1.06)}
+.slider-pfeil .icon{width:18px;height:18px}
+.slider-pfeil.zurueck{left:8px}
+.slider-pfeil.weiter{right:8px}
+.slider-zahl{position:absolute;top:8px;right:8px;z-index:2;padding:.15em .55em;border-radius:999px;background:rgba(30,30,30,.62);color:#fff;font-size:.74rem;font-weight:800;pointer-events:none}
+
+.bild-gross{width:fit-content;height:fit-content;max-width:calc(100vw - 24px);max-height:calc(100dvh - 24px);padding:0;border:0;background:transparent;overflow:visible;cursor:zoom-out}
+.bild-gross::backdrop{background:rgba(20,24,22,.78)}
+.bild-gross img{display:block;max-width:calc(100vw - 24px);max-height:calc(100dvh - 24px);width:auto;height:auto;border-radius:8px;background:#fff;box-shadow:0 30px 80px rgba(0,0,0,.45);-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.bild-gross .detail-zu{position:absolute;top:10px;right:10px;float:none;margin:0}
+
+/* Kachel: beim Darüberfahren blättern */
+.mat-spur{position:absolute;inset:0;display:flex;transition:transform .5s cubic-bezier(.4,0,.2,1)}
+.mat-folie{flex:0 0 100%;height:100%;position:relative;display:grid;place-items:center;overflow:hidden}
+.mat-folie.titel>.icon{width:52px;height:52px;color:color-mix(in srgb,var(--f) 75%,#000);stroke-width:1.6}
+.mat-folie.seite{background:color-mix(in srgb,var(--f) 9%,#fff)}
+.mat-folie.seite img{position:absolute;inset:6% 8%;width:84%;height:88%;object-fit:contain;filter:drop-shadow(0 2px 6px rgba(0,0,0,.16))}
+.mat-folie.unscharf img{filter:blur(3px) drop-shadow(0 2px 6px rgba(0,0,0,.16))}
+.mat-punkte{position:absolute;left:0;right:0;bottom:7px;z-index:2;display:flex;justify-content:center;gap:4px;opacity:0;transition:opacity .2s;pointer-events:none}
+.mat-bild.blaettert .mat-punkte{opacity:1}
+.mat-punkte i{width:6px;height:6px;border-radius:50%;background:rgba(40,40,40,.28)}
+.mat-punkte i.an{background:var(--orange)}
+@media (prefers-reduced-motion:reduce){.mat-spur{transition:none}.slider-spur{scroll-behavior:auto}}
 
 @media (max-width:760px){
-  .detail{grid-template-columns:1fr;gap:18px}
-  .detail-seite{position:static;grid-template-columns:minmax(0,9rem) minmax(0,1fr);align-items:start}
-  .detail-seite>:not(.detail-bild){grid-column:2}
-  .detail-bild{grid-row:span 3}
+  /* Handy: Fach und Titel zuerst, dann das Bild (Slider) gross, Knopf, Angaben, Beschreibung */
+  .detail{display:flex;flex-direction:column;gap:14px}
+  .detail-seite,.detail-haupt{display:contents}
+  .detail .karte-fach{order:1}
+  .detail-titel{order:2;margin:-8px 0 0}
+  .detail-bild{order:3;align-self:center;width:min(100%,15rem)}
+  .detail-bild.slider{width:min(100%,21rem)}
+  .detail-kauf{order:4}
+  .detail .karte-meta{order:5}
+  .detail-dateien{order:6}
+  .detail-beschr{order:7}
   .detail-inhalt{padding:20px 18px 26px}
-  .einblick-erste{width:min(100%,12rem)}
+  .slider-pfeil{width:28px;height:28px}
+  .slider-pfeil .icon{width:15px;height:15px}
 }
 @media (max-width:420px){
   .mat-raster{grid-template-columns:1fr 1fr;gap:12px}
   .mat-text{padding:8px 9px 10px}
-  .detail-seite{grid-template-columns:minmax(0,6.5rem) minmax(0,1fr);gap:10px 12px}
 }
 
 /* ---------- Verwaltung: Dateien, Seitenvorschau ---------- */

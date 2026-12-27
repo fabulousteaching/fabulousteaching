@@ -175,8 +175,10 @@ function material_kachel(array $m, array $faecher): string
     if ($m['beispiel'])         { $abzeichen .= '<span class="badge badge-beispiel">Beispiel</span>'; }
     if ($m['status'] === 'entwurf') { $abzeichen .= '<span class="badge badge-entwurf">Entwurf</span>'; }
 
+    $folien = array_map(fn($f) => [$f['src'], $f['unscharf'] ? 1 : 0], array_slice(material_folien($m), 0, 10));
+
     ob_start(); ?>
-<a class="mat-kachel" href="material.php?id=<?= e(rawurlencode($m['id'])) ?>" data-id="<?= e($m['id']) ?>" style="--f:<?= e($fach['farbe']) ?>" data-fach="<?= e(implode(' ', $schluessel)) ?>" data-suche="<?= e($suche) ?>">
+<a class="mat-kachel" href="material.php?id=<?= e(rawurlencode($m['id'])) ?>" data-id="<?= e($m['id']) ?>"<?= $folien ? ' data-folien="' . e(json_encode($folien, JSON_UNESCAPED_SLASHES)) . '"' : '' ?> style="--f:<?= e($fach['farbe']) ?>" data-fach="<?= e(implode(' ', $schluessel)) ?>" data-suche="<?= e($suche) ?>">
   <span class="mat-bild"><?= $bild ?><?php if ($abzeichen): ?><span class="abzeichen links"><?= $abzeichen ?></span><?php endif; ?></span>
   <span class="mat-text">
     <span class="mat-fach"><?= e($fachText) ?></span>
@@ -189,32 +191,59 @@ function material_kachel(array $m, array $faecher): string
     return (string) ob_get_clean();
 }
 
-/** Einblick in die Seiten: Seite 1 jeder PDF mit Schutz-Schriftzug, die weiteren verschwommen. */
-function material_einblick(array $m): string
+/** Bilder des Einblicks der Reihe nach: [['src' => …, 'unscharf' => bool, 'name' => …, 'nr' => Seite, 'anzahl' => Seiten der PDF], …] */
+function material_folien(array $m): array
 {
-    if (!$m['seiten']) {
-        return '';
-    }
-    $html = '<section class="einblick" aria-label="Einblick in das Material"><h3>Einblick</h3>';
+    $folien = [];
     foreach ($m['seiten'] as $s) {
-        $weitere = count($s['weitere']);
-        $rest = max(0, $s['anzahl'] - 1 - $weitere);
-        $html .= '<div class="einblick-datei"><p class="einblick-name">' . icon('file-text') . ' ' . e($s['name'])
-            . ($s['anzahl'] > 0 ? ' <span>· ' . $s['anzahl'] . ($s['anzahl'] === 1 ? ' Seite' : ' Seiten') . '</span>' : '') . '</p>'
-            . '<div class="einblick-seiten">';
         if ($s['erste'] !== '') {
-            $html .= '<button class="einblick-erste" type="button" aria-expanded="false" title="Grösser anzeigen">'
-                . '<img src="' . e($s['erste']) . '" alt="Seite 1 von ' . e($s['name']) . ' (Vorschau)" loading="lazy" draggable="false"></button>';
+            $folien[] = ['src' => $s['erste'], 'unscharf' => false, 'name' => $s['name'], 'nr' => 1, 'anzahl' => $s['anzahl']];
         }
         foreach ($s['weitere'] as $i => $bild) {
-            $html .= '<img class="einblick-unscharf" src="' . e($bild) . '" alt="" aria-hidden="true" loading="lazy" draggable="false">';
+            $folien[] = ['src' => $bild, 'unscharf' => true, 'name' => $s['name'], 'nr' => $i + 2, 'anzahl' => $s['anzahl'],
+                'rest' => $i === count($s['weitere']) - 1 ? max(0, $s['anzahl'] - 1 - count($s['weitere'])) : 0];
         }
-        if ($weitere || $rest) {
-            $html .= '<span class="einblick-mehr">' . ($rest ? '+ ' . $rest . ' weitere ' . ($rest === 1 ? 'Seite' : 'Seiten') : 'Weitere Seiten nach dem ' . ($m['preis'] > 0 ? 'Kauf' : 'Download')) . '</span>';
-        }
-        $html .= '</div></div>';
     }
-    return $html . '</section>';
+    return $folien;
+}
+
+/**
+ * Bild der Detailansicht: Titelbild, danach als Slides Seite 1 jeder PDF (mit Schriftzug)
+ * und die weiteren Seiten verschwommen. Ohne Einblick nur das Titelbild.
+ */
+function material_bild_slider(array $m, array $fach): string
+{
+    $titel = $m['bild'] !== '' ? vorschaubild_html($m['bild']) : icon($fach['icon']);
+    $folien = material_folien($m);
+    if (!$folien) {
+        return '<div class="detail-bild">' . $titel . '</div>';
+    }
+    $wann = $m['preis'] > 0 ? 'nach dem Kauf' : 'nach dem Download';
+    $html = '';
+    if ($m['bild'] !== '') {
+        $html .= '<div class="folie folie-titel">' . $titel . '</div>';
+    }
+    foreach ($folien as $f) {
+        $seite = 'Seite ' . $f['nr'] . ($f['anzahl'] > 0 ? ' von ' . $f['anzahl'] : '');
+        if (!$f['unscharf']) {
+            $html .= '<figure class="folie folie-seite"><button class="folie-zoom" type="button" title="Grösser anzeigen" data-zoom="' . e($f['src']) . '">'
+                . '<img class="seite-bild" src="' . e($f['src']) . '" alt="' . e($seite . ' von ' . $f['name'] . ' (Vorschau)') . '" draggable="false" decoding="async">'
+                . '<span class="folie-lupe">' . icon('search') . '</span></button>'
+                . '<figcaption><span>' . e($f['name']) . '</span> · ' . e($seite) . '</figcaption></figure>';
+        } else {
+            $rest = $f['rest'] ? '<br>+ ' . $f['rest'] . ' weitere ' . ($f['rest'] === 1 ? 'Seite' : 'Seiten') : '';
+            $html .= '<figure class="folie folie-unscharf" aria-label="' . e($seite) . ' (unscharf)">'
+                . '<img class="seite-bild" src="' . e($f['src']) . '" alt="" draggable="false" decoding="async">'
+                . '<figcaption><strong>' . e($seite) . '</strong>vollständig ' . e($wann) . $rest . '</figcaption></figure>';
+        }
+    }
+    $anzahl = count($folien) + ($m['bild'] !== '' ? 1 : 0);
+    return '<div class="detail-bild slider" data-slider>'
+        . '<div class="slider-spur" data-slider-spur tabindex="0" role="region" aria-label="Titelbild und Einblick in die Seiten">' . $html . '</div>'
+        . '<button class="slider-pfeil zurueck" type="button" data-slider-schritt="-1" aria-label="Vorheriges Bild">' . icon('chevron-left') . '</button>'
+        . '<button class="slider-pfeil weiter" type="button" data-slider-schritt="1" aria-label="Nächstes Bild">' . icon('chevron-right') . '</button>'
+        . '<span class="slider-zahl" data-slider-zahl aria-hidden="true">1 / ' . $anzahl . '</span>'
+        . '</div>';
 }
 
 /** Alle Angaben zu einem Material (Detailansicht im Fenster und auf material.php). */
@@ -233,7 +262,7 @@ function material_detail_html(array $m, array $faecher, string $titelTag = 'h2')
     ob_start(); ?>
 <article class="detail" style="--f:<?= e($fach['farbe']) ?>" data-titel="<?= e($m['titel']) ?>">
   <div class="detail-seite">
-    <div class="detail-bild"><?= $m['bild'] !== '' ? vorschaubild_html($m['bild']) : icon($fach['icon']) ?></div>
+    <?= material_bild_slider($m, $fach) ?>
     <div class="detail-kauf"><?= $preis ?><?= material_knopf($m) ?></div>
     <?php if ($meta): ?><ul class="karte-meta"><?= $meta ?></ul><?php endif; ?>
     <?php if (count($m['dateien']) > 1): ?>
@@ -244,7 +273,6 @@ function material_detail_html(array $m, array $faecher, string $titelTag = 'h2')
     <span class="karte-fach"><?= e($fachText) ?></span>
     <<?= $tag ?> class="detail-titel"><?= e($m['titel']) ?></<?= $tag ?>>
     <div class="detail-beschr formatiert"><?= text_formatiert_html($m['beschreibung']) ?></div>
-    <?= material_einblick($m) ?>
   </div>
 </article>
 <?php

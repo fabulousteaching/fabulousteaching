@@ -152,7 +152,7 @@ function material_knopf(array $m): string
 }
 
 /** Kleine Kachel für die Bibliothek: Titelbild, Titel, Kurzbeschreibung, Preis. */
-function material_kachel(array $m, array $faecher): string
+function material_kachel(array $m, array $faecher, bool $admin = false): string
 {
     $m = material_normalisieren($m);
     $schluessel = array_values(array_filter($m['faecher'], fn($k) => isset($faecher[$k])));
@@ -179,7 +179,7 @@ function material_kachel(array $m, array $faecher): string
 
     ob_start(); ?>
 <a class="mat-kachel" href="material.php?id=<?= e(rawurlencode($m['id'])) ?>" data-id="<?= e($m['id']) ?>"<?= $folien ? ' data-folien="' . e(json_encode($folien, JSON_UNESCAPED_SLASHES)) . '"' : '' ?> style="--f:<?= e($fach['farbe']) ?>" data-fach="<?= e(implode(' ', $schluessel)) ?>" data-suche="<?= e($suche) ?>">
-  <span class="mat-bild"><?= $bild ?><?php if ($abzeichen): ?><span class="abzeichen links"><?= $abzeichen ?></span><?php endif; ?></span>
+  <span class="mat-bild"><?= $bild ?><?php if ($abzeichen): ?><span class="abzeichen links"><?= $abzeichen ?></span><?php endif; ?><?php if ($admin): ?><span class="mat-bearbeiten" data-bearbeiten="<?= e(material_bearbeiten_url($m['id'], 'bibliothek')) ?>" title="Bearbeiten"><?= icon('pencil') ?><span class="sr">Bearbeiten</span></span><?php endif; ?></span>
   <span class="mat-text">
     <span class="mat-fach"><?= e($fachText) ?></span>
     <strong class="mat-titel"><?= e($m['titel']) ?></strong>
@@ -247,6 +247,27 @@ function material_bild_slider(array $m, array $fach): string
 }
 
 /** Alle Angaben zu einem Material (Detailansicht im Fenster und auf material.php). */
+/** Link zum Bearbeiten; danach geht es zurück in die Bibliothek bzw. auf die Seite des Materials. */
+function material_bearbeiten_url(string $id, string $zurueck = ''): string
+{
+    return 'verwaltung-material.php?id=' . rawurlencode($id) . ($zurueck !== '' ? '&zurueck=' . rawurlencode($zurueck) : '');
+}
+
+/** Nur für Administratoren: direkt aus der Bibliothek bearbeiten oder ein-/ausblenden. */
+function material_admin_leiste(array $m, string $zurueck): string
+{
+    $entwurf = $m['status'] === 'entwurf';
+    return '<div class="detail-admin" aria-label="Verwaltung">'
+        . '<span class="detail-admin-status ' . ($entwurf ? 'entwurf' : 'aktiv') . '">' . ($entwurf ? 'Entwurf – nicht sichtbar' : 'Veröffentlicht') . '</span>'
+        . '<a class="knopf knopf-klein" href="' . e(material_bearbeiten_url($m['id'], $zurueck)) . '">' . icon('pencil') . ' Bearbeiten</a>'
+        . '<form method="post" action="verwaltung.php">' . csrf_feld()
+        . '<input type="hidden" name="aktion" value="status"><input type="hidden" name="id" value="' . e($m['id']) . '">'
+        . '<input type="hidden" name="zurueck" value="' . e($zurueck) . '">'
+        . '<button class="knopf knopf-klein knopf-hell" type="submit">' . ($entwurf ? 'Veröffentlichen' : 'Ausblenden (Entwurf)') . '</button></form>'
+        . '<span class="detail-admin-hinweis">Nur für dich sichtbar</span>'
+        . '</div>';
+}
+
 function material_detail_html(array $m, array $faecher, string $titelTag = 'h2'): string
 {
     $m = material_normalisieren($m);
@@ -270,6 +291,7 @@ function material_detail_html(array $m, array $faecher, string $titelTag = 'h2')
     <?php endif; ?>
   </div>
   <div class="detail-haupt">
+    <?php if (ist_admin()): ?><?= material_admin_leiste($m, $tag === 'h1' ? 'material' : 'bibliothek') ?><?php endif; ?>
     <span class="karte-fach"><?= e($fachText) ?></span>
     <<?= $tag ?> class="detail-titel"><?= e($m['titel']) ?></<?= $tag ?>>
     <div class="detail-beschr formatiert"><?= text_formatiert_html($m['beschreibung']) ?></div>

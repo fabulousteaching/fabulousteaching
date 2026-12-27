@@ -805,3 +805,14 @@ function einblick_fehlt(array $m): bool
 {
     return !$m['seiten'] && !$m['einblick_aus'] && $m['link'] === '' && material_pdfs($m);
 }
+
+/** Wohin nach dem Bearbeiten aus der Bibliothek («bibliothek») bzw. von der Seite des Materials («material»)? */
+function material_zurueck_url(array $m, string $zurueck): string
+{
+    $id = (string) ($m['id'] ?? '');
+    if ($zurueck === 'material' && $id !== '') {
+        return 'material.php?id=' . rawurlencode($id);
+    }
+    // in der Bibliothek das Material gleich wieder öffnen – sofern es dort zu sehen ist
+    return 'unterrichtsmaterialien.php' . ($id !== '' && ($m['status'] ?? '') === 'veroeffentlicht' ? '?zeige=' . rawurlencode($id) : '');
+}

@@ -60,6 +60,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             meldung_setzen('Speichern hat nicht geklappt. Ist der Ordner «daten» auf dem Server beschreibbar?', 'fehler');
         }
     }
+    // Aus der Bibliothek bzw. von der Seite des Materials gekommen: dorthin zurück
+    $zurueck = (string) ($_POST['zurueck'] ?? '');
+    if (in_array($zurueck, ['bibliothek', 'material'], true) && ($aktion ?? '') === 'status' && isset($i) && $i !== null) {
+        header('Location: ' . material_zurueck_url($materialien[$i] ?? [], $zurueck));
+        exit;
+    }
     header('Location: verwaltung.php' . $ziel);
     exit;
 }

@@ -9,6 +9,7 @@ $daten       = materialien_laden();
 $faecher     = $daten['faecher'];
 $zyklen      = $daten['zyklen'];
 $materialien = $daten['materialien'];
+$admin       = ist_admin();
 
 // Wie viele Materialien pro Fach?
 $anzahl = array_fill_keys(array_keys($faecher), 0);
@@ -62,13 +63,21 @@ require __DIR__ . '/inc/kopf.php';
     </nav>
 
     <div class="reiter-inhalt">
+      <?= meldung_ausgeben() ?>
+      <?php if ($admin): ?>
+        <div class="admin-leiste">
+          <span><?= icon('pencil') ?> Du bist angemeldet: Mit dem Stift auf einer Kachel oder «Bearbeiten» im Detailfenster passt du ein Material direkt an.</span>
+          <a class="knopf knopf-klein" href="verwaltung-material.php?zurueck=bibliothek"><?= icon('plus') ?> Material hochladen</a>
+          <a class="pfeil-link" href="verwaltung.php">Zur Verwaltung</a>
+        </div>
+      <?php endif; ?>
       <div class="filterleiste">
         <h2 class="inhalt-titel" id="inhalt-titel">Alle Fächer</h2>
         <p class="treffer" aria-live="polite"><span id="treffer-zahl"><?= count($materialien) ?></span> <?= count($materialien) === 1 ? 'Material' : 'Materialien' ?></p>
       </div>
 
       <div class="mat-raster" id="raster">
-        <?php foreach ($materialien as $m) { echo material_kachel($m, $faecher); } ?>
+        <?php foreach ($materialien as $m) { echo material_kachel($m, $faecher, $admin); } ?>
       </div>
 
       <div class="leer" id="leer" hidden>

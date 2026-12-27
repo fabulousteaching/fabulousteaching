@@ -47,6 +47,7 @@ require __DIR__ . '/inc/kopf.php';
 <section class="abschnitt detail-seite-abschnitt">
   <div class="huelle">
     <a class="pfeil-link v-zurueck" href="unterrichtsmaterialien.php"><?= icon('chevron-left') ?> Alle Unterrichtsmaterialien</a>
+    <?= meldung_ausgeben() ?>
     <?= material_detail_html($m, $inhalt['faecher'], 'h1') ?>
   </div>
 </section>

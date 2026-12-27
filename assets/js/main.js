@@ -311,7 +311,28 @@
     if (ausloeser) ausloeser.focus({ preventScroll: true });
   });
   window.addEventListener('popstate', schliessen); // «Zurück» auf dem Handy schliesst das Fenster
+
+  // Nach dem Bearbeiten (…?zeige=ID): das Material gleich wieder öffnen
+  var zeige = new URLSearchParams(location.search).get('zeige');
+  if (zeige) {
+    history.replaceState(history.state, '', location.pathname + location.hash);
+    var k = Array.prototype.find.call(raster.querySelectorAll('.mat-kachel'), function (x) { return x.getAttribute('data-id') === zeige; });
+    if (k) {
+      k.scrollIntoView({ block: 'center' });
+      k.click();
+    }
+  }
 })();
+
+// ---------- Für Administratoren: Stift auf der Kachel öffnet direkt das Bearbeiten ----------
+document.addEventListener('click', function (e) {
+  var stift = e.target.closest && e.target.closest('[data-bearbeiten]');
+  if (!stift) return;
+  e.preventDefault();
+  e.stopPropagation(); // nicht das Detailfenster öffnen
+  var ziel = stift.getAttribute('data-bearbeiten');
+  if (e.metaKey || e.ctrlKey) window.open(ziel, '_blank'); else location.href = ziel;
+}, true);
 
 // ---------- Detailbild als Slider: Titelbild, Seite 1 jeder PDF, verschwommene Seiten ----------
 (function () {
@@ -380,7 +401,7 @@
       var titel = document.createElement('span');
       titel.className = 'mat-folie titel';
       Array.prototype.slice.call(bild.childNodes).forEach(function (n) {
-        if (!(n.classList && n.classList.contains('abzeichen'))) titel.appendChild(n);
+        if (!(n.classList && (n.classList.contains('abzeichen') || n.classList.contains('mat-bearbeiten')))) titel.appendChild(n);
       });
       spur.appendChild(titel);
       folien.forEach(function (f) {

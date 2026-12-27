@@ -25,6 +25,9 @@ $zugriff = $m['preis'] > 0 ? 'kauf' : ($m['nur_angemeldet'] ? 'angemeldet' : 'al
 $preisEingabe = $m['preis'] > 0 ? number_format($m['preis'] / 100, 2, '.', '') : '';
 $fehler = [];
 $limit  = upload_limit();
+// Aus der Bibliothek («bibliothek») oder von der Seite des Materials («material») gekommen?
+$zurueck = (string) ($_GET['zurueck'] ?? $_POST['zurueck'] ?? '');
+$zurueck = in_array($zurueck, ['bibliothek', 'material'], true) ? $zurueck : '';
 
 // Gespeicherte Datei für die Seitenvorschau im Formular (nur für die Verwaltung, nur PDF)
 if (isset($_GET['pdf']) && $alt !== null) {
@@ -217,7 +220,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && empty($_POST) && (int) ($_SERVER['C
             if (inhalt_speichern($faecher, $materialien)) {
                 $was = $m['status'] === 'entwurf' ? 'als Entwurf gespeichert' : ($alt ? 'gespeichert' : 'veröffentlicht');
                 meldung_setzen('«' . $m['titel'] . '» wurde ' . $was . '.' . ($hinweise ? ' ' . implode(' ', $hinweise) : ''), $hinweise ? 'info' : 'ok');
-                header('Location: verwaltung.php#m-' . rawurlencode($m['id']));
+                header('Location: ' . ($zurueck !== '' ? material_zurueck_url($m, $zurueck) : 'verwaltung.php#m-' . rawurlencode($m['id'])));
                 exit;
             }
             $fehler[] = 'Speichern hat nicht geklappt. Ist der Ordner «daten» auf dem Server beschreibbar?';
@@ -226,6 +229,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && empty($_POST) && (int) ($_SERVER['C
 }
 
 $neu   = $alt === null;
+$zurueckUrl  = $zurueck === '' ? 'verwaltung.php' : ($neu ? 'unterrichtsmaterialien.php' : material_zurueck_url($alt, $zurueck));
+$zurueckText = $zurueck === '' ? 'Zurück zur Übersicht' : ($zurueck === 'material' ? 'Zurück zum Material' : 'Zurück zu den Unterrichtsmaterialien');
 $seite = 'login';
 $titel = $neu ? 'Material hochladen' : 'Material bearbeiten';
 $skripte = ['assets/js/verwaltung.js'];
@@ -234,7 +239,7 @@ require __DIR__ . '/inc/kopf.php';
 
 <section class="abschnitt verwaltung">
   <div class="huelle">
-    <a class="pfeil-link v-zurueck" href="verwaltung.php"><?= icon('chevron-left') ?> Zurück zur Übersicht</a>
+    <a class="pfeil-link v-zurueck" href="<?= e($zurueckUrl) ?>"><?= icon('chevron-left') ?> <?= e($zurueckText) ?></a>
     <h1><?= e($titel) ?></h1>
 
     <?php if ($fehler): ?>
@@ -243,6 +248,7 @@ require __DIR__ . '/inc/kopf.php';
 
     <form class="v-formular" method="post" action="verwaltung-material.php<?= $neu ? '' : '?id=' . e($m['id']) ?>" enctype="multipart/form-data" novalidate>
       <?= csrf_feld() ?>
+      <?php if ($zurueck !== ''): ?><input type="hidden" name="zurueck" value="<?= e($zurueck) ?>"><?php endif; ?>
       <input type="hidden" name="id" value="<?= $neu ? '' : e($m['id']) ?>">
 
       <div class="v-raster">
@@ -458,7 +464,7 @@ require __DIR__ . '/inc/kopf.php';
 
           <div class="v-speichern">
             <button class="knopf" type="submit"><?= icon('shield-check') ?> <?= $neu ? 'Speichern' : 'Änderungen speichern' ?></button>
-            <a class="pfeil-link" href="verwaltung.php">Abbrechen</a>
+            <a class="pfeil-link" href="<?= e($zurueckUrl) ?>">Abbrechen</a>
           </div>
         </div>
 

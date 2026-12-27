@@ -82,6 +82,12 @@ direkt darin liegt. Die versteckten `.htaccess`-Dateien unbedingt mitkopieren
 
 Nach dem Login unter **Mein Bereich → Verwaltung** (nur für Administratoren).
 
+**Direkt in der Bibliothek:** Angemeldete Administratoren sehen bei den Unterrichtsmaterialien
+oben eine Leiste («Material hochladen», «Zur Verwaltung»), auf jeder Kachel einen Stift und im
+Detailfenster bzw. auf `material.php` die Knöpfe «Bearbeiten» und «Ausblenden (Entwurf)» /
+«Veröffentlichen». Nach dem Speichern geht es zurück in die Bibliothek (das Material öffnet
+sich wieder, `?zeige=ID`) bzw. zurück auf die Seite des Materials (`zurueck=bibliothek|material`).
+
 1. **Material hochladen** – in vier Schritten:
    1. *Dateien* hineinziehen oder auswählen – auch mehrere (PDF, Word, PowerPoint, Excel,
       ZIP, Bilder, Audio) – oder einen *Link* angeben. Bei PDFs zeigt «Seiten ansehen» alle

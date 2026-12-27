@@ -90,7 +90,7 @@ function material_normalisieren(array $m, int $i = 0): array
         'zyklen'         => array_values(array_map('intval', (array) ($m['zyklen'] ?? []))),
         // Klassenstufen (0 = Kindergarten, 1–9); fehlt das Feld: Vorschlag (Herkunft) bzw. aus dem Zyklus abgeleitet
         'klassen'        => array_key_exists('klassen', $m) ? klassen_normalisieren($m['klassen'])
-            : (klassen_vorschlag()[(string) ($m['quelle'] ?? '')] ?? klassen_aus_zyklen((array) ($m['zyklen'] ?? []))),
+            : (klassen_vorschlag()[(string) ($m['quelle'] ?? '')] ?? (klassen_aus_zyklen((array) ($m['zyklen'] ?? [])) ?: klassen_aus_titel((string) ($m['titel'] ?? '')))),
         // Materialpaket: enthaltene Materialien (IDs; «q:Herkunft» wird beim Laden aufgelöst)
         'paket'          => paket_normalisieren(array_key_exists('paket', $m) ? $m['paket']
             : array_map(fn($q) => 'q:' . $q, pakete_vorschlag()[(string) ($m['quelle'] ?? '')] ?? [])),
@@ -1058,6 +1058,15 @@ function klassen_aus_zyklen(array $zyklen): array
         $k = array_merge($k, [1 => [0, 1, 2], 2 => [3, 4, 5, 6], 3 => [7, 8, 9]][$z] ?? []);
     }
     return klassen_normalisieren($k);
+}
+
+/** Letzter Ausweg: «(4. Klasse)», «5./6. Klasse» oder «3.–6. Klasse» im Titel. */
+function klassen_aus_titel(string $titel): array
+{
+    if (preg_match('~\b([1-9])\.\s*(?:[-–/]|bis)\s*([1-9])\.\s*Klasse~u', $titel, $x)) {
+        return range(min((int) $x[1], (int) $x[2]), max((int) $x[1], (int) $x[2]));
+    }
+    return preg_match_all('~\b([1-9])\.\s*Klasse~u', $titel, $x) ? klassen_normalisieren($x[1]) : [];
 }
 
 /** Zyklen passend zu den Klassenstufen (bleiben für ältere Teile erhalten). */

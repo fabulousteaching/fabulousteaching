@@ -20,7 +20,7 @@ function import_pakete_bereit(array $materialien, array $dazu = []): array
     }
     $bereit = [];
     foreach ($materialien as $i => $m) {
-        if ($m['status'] === 'entwurf' && $m['paket'] && str_starts_with($m['quelle'], 'import-')
+        if ($m['status'] === 'entwurf' && $m['paket'] && $m['quelle'] !== ''
             && !array_filter($m['paket'], fn($id) => $offen[$id] ?? true)) {
             $bereit[] = $i;
         }

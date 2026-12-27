@@ -4352,7 +4352,11 @@
             ],
             "preis": 150,
             "bild": "bilder/2160100.webp",
-            "bild_klein": false
+            "bild_klein": false,
+            "dateien": [
+                "Brüche Domino Kreis.pdf",
+                "Brüche Domino Rechteckmodell.pdf"
+            ]
         },
         {
             "quelle": "import-2039419",
@@ -4385,7 +4389,10 @@
             ],
             "preis": 299,
             "bild": "bilder/2039419.webp",
-            "bild_klein": false
+            "bild_klein": false,
+            "dateien": [
+                "Tafelbilder Körper.pdf"
+            ]
         },
         {
             "quelle": "import-2038208",
@@ -4396,7 +4403,7 @@
                 "Mathematik"
             ],
             "typ": "Tafelbilder",
-            "umfang": "26 Seiten",
+            "umfang": "30 Seiten",
             "zyklen": [
                 2
             ],
@@ -4414,7 +4421,10 @@
             ],
             "preis": 299,
             "bild": "bilder/2038208.webp",
-            "bild_klein": false
+            "bild_klein": false,
+            "dateien": [
+                "Tafelbilder Formen.pdf"
+            ]
         },
         {
             "quelle": "import-2036634",
@@ -4735,7 +4745,7 @@
                 "Mathematik"
             ],
             "typ": "Tafelbilder",
-            "umfang": "6 Seiten",
+            "umfang": "12 Seiten",
             "zyklen": [
                 2
             ],
@@ -4749,6 +4759,72 @@
             ],
             "preis": 199,
             "bild": "bilder/2035693.webp",
+            "bild_klein": false,
+            "dateien": [
+                "Diagrammarten Tafelbilder.pdf",
+                "Diagrammarten Übersicht.pdf"
+            ]
+        },
+        {
+            "quelle": "diagrammarten-zuordnen",
+            "titel": "Diagrammarten zuordnen: Tafelmaterial",
+            "kurz": "Tafelmaterial zu 9 Diagrammarten: Bezeichnung, Darstellung, wofür sie geeignet sind und Beispiele aus dem Alltag zuordnen.",
+            "beschreibung": "<p><b>Diagrammarten zuordnen</b></p><p>Mit diesem Tafelmaterial ordnen deine Schüler*innen 9 Diagrammarten zu: Wie heisst das Diagramm, wie sieht es aus, wofür eignet es sich und wo begegnet es uns im Alltag? So vertiefen sie das Wissen aus der Einführung und lernen, für Daten das passende Diagramm zu wählen.</p><p><b>Enthalten</b></p><ul><li><b>Darstellung und Bezeichnung:</b> 9 Bildkarten mit Namenskarte (Säulen-, Punkte-, Linien-, Stapel-, Balken-, Flächen- und Netzdiagramm, Kreisdiagramm als Torte und als Donut)</li><li><b>Geeignet für:</b> Karten wie «Vergleichen von Daten», «Anteile hervorheben» oder «Veränderungen über eine Zeitspanne»</li><li><b>Beispiele aus dem Alltag:</b> 9 Karten, z. B. Lieblingsfächer in der Klasse oder Temperaturverlauf während einer Woche</li><li><b>Kategorienkarten</b> für die Tafel: Bezeichnung, Darstellung, Geeignet für…, Beispiel</li><li><b>Übersicht der Anordnung</b> für die Lehrperson</li></ul><p>Passt ideal zum Material «Diagramme: Tafelbilder &amp; Übersicht».</p>",
+            "faecher": [
+                "Mathematik"
+            ],
+            "typ": "Tafelbilder",
+            "umfang": "18 Seiten",
+            "zyklen": [
+                2
+            ],
+            "schlagwoerter": [
+                "mathematik",
+                "grundschule",
+                "diagramme",
+                "5. klasse",
+                "6. klasse",
+                "datenauswertung",
+                "zuordnen",
+                "tafelmaterial",
+                "diagrammarten"
+            ],
+            "preis": 199,
+            "bild": "bilder/diagrammarten-zuordnen.webp",
+            "bild_klein": false,
+            "dateien": [
+                "Diagrammarten Zuordnung.pdf",
+                "Eignung Diagrammarten.pdf",
+                "Alltagsbeispiele zu Diagrammarten.pdf",
+                "Kategorien Tafelmaterial.pdf",
+                "Übersicht Tafelmaterial Anordnung.pdf"
+            ]
+        },
+        {
+            "quelle": "diagramme-paket",
+            "titel": "Materialpaket: Diagramme",
+            "kurz": "Bündelt Tafelbilder und Übersicht zu 9 Diagrammarten mit dem Tafelmaterial zum Zuordnen von Darstellung, Eignung und Beispielen.",
+            "beschreibung": "<p><b>Materialpaket Diagramme</b></p><p>Alles für die Einführung der Diagrammarten: Mit den Tafelbildern und der Übersicht lernen deine Schüler*innen 9 Diagrammarten kennen. Mit dem Tafelmaterial ordnen sie anschliessend Bezeichnung, Darstellung, Eignung und Alltagsbeispiele einander zu.</p><p><b>Im Paket enthalten</b></p><ul><li>Diagramme: Tafelbilder &amp; Übersicht</li><li>Diagrammarten zuordnen: Tafelmaterial</li></ul>",
+            "faecher": [
+                "Mathematik"
+            ],
+            "typ": "Materialpaket",
+            "umfang": "2 Materialien",
+            "zyklen": [
+                2
+            ],
+            "schlagwoerter": [
+                "mathematik",
+                "grundschule",
+                "diagramme",
+                "5. klasse",
+                "6. klasse",
+                "datenauswertung",
+                "materialpaket",
+                "tafelmaterial"
+            ],
+            "preis": 299,
+            "bild": "bilder/diagramme-paket.webp",
             "bild_klein": false
         },
         {
@@ -5137,7 +5213,7 @@
                 "Mathematik"
             ],
             "typ": "Fördermaterial",
-            "umfang": "8 Seiten",
+            "umfang": "7 Seiten",
             "zyklen": [
                 2
             ],
@@ -5160,7 +5236,13 @@
             ],
             "preis": 199,
             "bild": "bilder/1817817.webp",
-            "bild_klein": true
+            "bild_klein": true,
+            "dateien": [
+                "Umrechentabellen Längen.pdf",
+                "Umrechentabellen Flächen.pdf",
+                "Umrechentabellen Volumen.pdf",
+                "Umrechentabellen Längen, Flächen, Volumen.pdf"
+            ]
         },
         {
             "quelle": "import-1817803",
@@ -5194,7 +5276,11 @@
             ],
             "preis": 150,
             "bild": "bilder/1817803.webp",
-            "bild_klein": true
+            "bild_klein": true,
+            "dateien": [
+                "Längen, Flächen, Volumen umrechnen Übersicht.pdf",
+                "Längen, Flächen, Volumen umrechnen Übersicht ohne km3.pdf"
+            ]
         },
         {
             "quelle": "import-1817787",
@@ -5205,7 +5291,7 @@
                 "Mathematik"
             ],
             "typ": "Poster",
-            "umfang": "8 Seiten",
+            "umfang": "7 Seiten",
             "zyklen": [
                 2
             ],
@@ -5228,7 +5314,12 @@
             ],
             "preis": 199,
             "bild": "bilder/1817787.webp",
-            "bild_klein": true
+            "bild_klein": true,
+            "dateien": [
+                "Merkposter Längen.pdf",
+                "Merkposter Flächen.pdf",
+                "Merkposter Volumen.pdf"
+            ]
         },
         {
             "quelle": "import-1817834",
@@ -5392,7 +5483,10 @@
             ],
             "preis": 150,
             "bild": "bilder/1741642.webp",
-            "bild_klein": false
+            "bild_klein": false,
+            "dateien": [
+                "AB Umgekehrte Proportionalität.pdf"
+            ]
         },
         {
             "quelle": "import-1691804",
@@ -6845,14 +6939,14 @@
         },
         {
             "quelle": "import-1512904",
-            "titel": "Wochenend-Tagebuch Version 3",
-            "kurz": "Vorlagen zum Festhalten von Wochenenderlebnissen mit Spass-, Schreib- und Malseiten, auch als fertiges Heft für 10 Wochenenden.",
-            "beschreibung": "<p><b>Wochenend-Tagebuch</b></p><p>Dieses Material lädt Schüler*innen ein, ihre Erlebnisse vom Wochenende festzuhalten. Es fördert die Schreibkompetenz und die Kreativität. Die Schüler*innen wählen eine Aktivität aus und berichten darüber. So lernen sie, ihre Gedanken klar und strukturiert auszudrücken.</p><p><b>Materialübersicht</b></p><ul><li><b>Spass-Seite:</b> Mit dieser Seite können die Schüler*innen locker und gemütlich in die Wochenend-Reflexion starten. Sie können ankreuzen, umkreisen, markieren und Stichworte schreiben! (Fürs selbständige Zusammenstellen des Tagebuchs)</li><li><b>Schreib-Seite:</b> Genügend Raum für ausführliche Erzählungen. Kann entweder mit grüner Mindestschreiblinie oder ohne eingegliedert werden. (Fürs selbständige Zusammenstellen des Tagebuchs)</li><li><b>Mal-Seite: </b>Hier können Schüler*innen ein passendes Bild zu ihrem Erlebnis zeichnen. (Fürs selbständige Zusammenstellen des Tagebuchs)</li><li><b>Zusätzlicher Platz zum Schreiben:</b> Sollte der Platz auf der Schreibseite nicht ausreichen, können hinten im Tagebuch zusätzliche Schreibseiten eingefügt werden. (Fürs selbständige Zusammenstellen des Tagebuchs)</li><li><b>Komplettes Tagebuch für ein Wochenende:</b> Ein PDF mit einem vorgefertigten Tagebuch für ein Wochenende.</li><li><b>Komplettes Tagebuch für 10 Wochenenden:</b> Ein PDF mit einem vorgefertigten Tagebuch für 10 Wochenenden.</li></ul><p><b>Warum dieses Material?</b></p><p>Es ist nicht nur eine tolle Möglichkeit, die Schreibfähigkeiten zu fördern, sondern auch eine Gelegenheit, die Schüler*innen ihr Wochenende bewusster erleben zu lassen. Zudem erhält man als Lehrperson jede Woche einen Einblick in die Wochenend-Aktivitäten der Schüler*innen, woraus tolle Gespräche und engere Beziehungen zu den Kindern deiner Klasse entstehen können.</p><p>Das Material ist ideal für den Einsatz im Unterricht oder für Hausaufgaben.</p>",
+            "titel": "Wochenend-Tagebuch Version 3 (blau)",
+            "kurz": "Blaues Wochenend-Tagebuch mit Spass-, Schreib- und Malseite als Vorlagen und fertigen Heften für 1, 7, 9 oder 10 Wochenenden.",
+            "beschreibung": "<p><b>Wochenend-Tagebuch</b></p><p>Dieses Material lädt Schüler*innen ein, ihre Erlebnisse vom Wochenende festzuhalten. Es fördert die Schreibkompetenz und die Kreativität. Die Schüler*innen wählen eine Aktivität aus und berichten darüber. So lernen sie, ihre Gedanken klar und strukturiert auszudrücken.</p><p>Version 3 ist in Blau gestaltet. Auf der Spass-Seite halten die Kinder fest, wie der Tag war, Skalen für Spass, eigene Zeit und Energie sowie passende Bilder zum Ankreuzen.</p><p><b>Einzelseiten zum selbst Zusammenstellen</b></p><ul><li><b>Titelbild:</b> Deckblatt mit Namensfeld.</li><li><b>Spass-Seite:</b> Lockerer Einstieg in die Wochenend-Reflexion: ankreuzen, einschätzen, Stichworte schreiben.</li><li><b>Schreibseite mit Linie:</b> Viel Platz für den Bericht, mit gelber Mindestschreiblinie.</li><li><b>Schreibseite ohne Linie:</b> Dieselbe Seite ohne Mindestvorgabe.</li><li><b>Mal-Seite:</b> Ein passendes Bild zum Erlebnis zeichnen.</li><li><b>Zusatz-Schreibseite:</b> Zusätzlicher Platz, falls die Schreibseite nicht reicht.</li></ul><p><b>Fertige Hefte für 1, 7, 9 und 10 Wochenenden</b></p><ul><li><b>1 Wochenende:</b> Titelbild, Spass-, Schreib-, Mal- und Zusatz-Schreibseite.</li><li><b>7 Wochenenden:</b> Titelbild, pro Wochenende eine Spass-, Schreib- und Mal-Seite, am Schluss Zusatz-Schreibseiten.</li><li><b>9 Wochenenden:</b> Titelbild, pro Wochenende eine Spass-, Schreib- und Mal-Seite, am Schluss Zusatz-Schreibseiten.</li><li><b>10 Wochenenden:</b> Titelbild, pro Wochenende eine Spass-, Schreib- und Mal-Seite, am Schluss Zusatz-Schreibseiten.</li></ul><p><b>Warum dieses Material?</b></p><p>Es ist nicht nur eine tolle Möglichkeit, die Schreibfähigkeiten zu fördern, sondern auch eine Gelegenheit, die Schüler*innen ihr Wochenende bewusster erleben zu lassen. Zudem erhält man als Lehrperson jede Woche einen Einblick in die Wochenend-Aktivitäten der Schüler*innen, woraus tolle Gespräche und engere Beziehungen zu den Kindern deiner Klasse entstehen können.</p><p>Das Material ist ideal für den Einsatz im Unterricht oder für Hausaufgaben.</p>",
             "faecher": [
                 "Deutsch"
             ],
             "typ": "Arbeitsblatt",
-            "umfang": "43 Seiten",
+            "umfang": "6 Vorlagen, 4 fertige Hefte",
             "zyklen": [
                 2
             ],
@@ -6875,7 +6969,65 @@
             ],
             "preis": 399,
             "bild": "bilder/1512904.webp",
-            "bild_klein": false
+            "bild_klein": false,
+            "dateien": [
+                "Wochenend-Tagebuch V3 - 1 Titelbild.pdf",
+                "Wochenend-Tagebuch V3 - 2 Spass-Seite.pdf",
+                "Wochenend-Tagebuch V3 - 3 Schreibseite mit Linie.pdf",
+                "Wochenend-Tagebuch V3 - 4 Mal-Seite.pdf",
+                "Wochenend-Tagebuch V3 - 5 Zusatz-Schreibseite.pdf",
+                "Wochenend-Tagebuch V3 - 6 Schreibseite ohne Linie.pdf",
+                "Wochenend-Tagebuch V3 - 7 Heft 1 Wochenende.pdf",
+                "Wochenend-Tagebuch V3 - 8 Heft 7 Wochenenden.pdf",
+                "Wochenend-Tagebuch V3 - 9 Heft 9 Wochenenden.pdf",
+                "Wochenend-Tagebuch V3 - 10 Heft 10 Wochenenden.pdf"
+            ]
+        },
+        {
+            "quelle": "wochenend-tagebuch-v4",
+            "titel": "Wochenend-Tagebuch Version 4 (violett)",
+            "kurz": "Violettes Wochenend-Tagebuch mit Spass-, Schreib- und Malseite als Vorlagen und fertigen Heften für 1, 4, 7 oder 9 Wochenenden.",
+            "beschreibung": "<p><b>Wochenend-Tagebuch</b></p><p>Dieses Material lädt Schüler*innen ein, ihre Erlebnisse vom Wochenende festzuhalten. Es fördert die Schreibkompetenz und die Kreativität. Die Schüler*innen wählen eine Aktivität aus und berichten darüber. So lernen sie, ihre Gedanken klar und strukturiert auszudrücken.</p><p>Version 4 ist in Violett gestaltet. Auf der Spass-Seite halten die Kinder fest, was am Wochenende los war, Skalen zu Essen, Zeit draussen und Schlaf sowie passende Bilder zum Ankreuzen.</p><p><b>Einzelseiten zum selbst Zusammenstellen</b></p><ul><li><b>Titelbild:</b> Deckblatt mit Namensfeld.</li><li><b>Spass-Seite:</b> Lockerer Einstieg in die Wochenend-Reflexion: ankreuzen, einschätzen, Stichworte schreiben.</li><li><b>Schreibseite mit Linie:</b> Viel Platz für den Bericht, mit pinker Mindestschreiblinie.</li><li><b>Schreibseite ohne Linie:</b> Mit dem Auftrag «Schreibe eine ganze Seite».</li><li><b>Mal-Seite:</b> Ein passendes Bild zum Erlebnis zeichnen.</li><li><b>Zusatz-Schreibseite:</b> Zusätzlicher Platz, falls die Schreibseite nicht reicht.</li></ul><p><b>Fertige Hefte für 1, 4, 7 und 9 Wochenenden</b></p><ul><li><b>1 Wochenende:</b> Titelbild, Spass-, Schreib-, Mal- und Zusatz-Schreibseite.</li><li><b>4 Wochenenden:</b> Titelbild, pro Wochenende eine Spass-, Schreib- und Mal-Seite, am Schluss Zusatz-Schreibseiten.</li><li><b>7 Wochenenden:</b> Titelbild, pro Wochenende eine Spass-, Schreib- und Mal-Seite, am Schluss Zusatz-Schreibseiten.</li><li><b>9 Wochenenden:</b> Titelbild, pro Wochenende eine Spass-, Schreib- und Mal-Seite, am Schluss Zusatz-Schreibseiten.</li></ul><p><b>Warum dieses Material?</b></p><p>Es ist nicht nur eine tolle Möglichkeit, die Schreibfähigkeiten zu fördern, sondern auch eine Gelegenheit, die Schüler*innen ihr Wochenende bewusster erleben zu lassen. Zudem erhält man als Lehrperson jede Woche einen Einblick in die Wochenend-Aktivitäten der Schüler*innen, woraus tolle Gespräche und engere Beziehungen zu den Kindern deiner Klasse entstehen können.</p><p>Das Material ist ideal für den Einsatz im Unterricht oder für Hausaufgaben.</p>",
+            "faecher": [
+                "Deutsch"
+            ],
+            "typ": "Arbeitsblatt",
+            "zyklen": [
+                2
+            ],
+            "schlagwoerter": [
+                "diary",
+                "weekend",
+                "deutsch",
+                "schreiben",
+                "4. klasse",
+                "tagebuch",
+                "5. klasse",
+                "6. klasse",
+                "schreibanlass",
+                "wochenende",
+                "journal",
+                "wochenend-tagebuch",
+                "diaries",
+                "weekend diary",
+                "kreative schreibanlasse"
+            ],
+            "preis": 399,
+            "umfang": "6 Vorlagen, 4 fertige Hefte",
+            "bild": "bilder/wochenend-tagebuch-v4.webp",
+            "bild_klein": false,
+            "dateien": [
+                "Wochenend-Tagebuch V4 - 1 Titelbild.pdf",
+                "Wochenend-Tagebuch V4 - 2 Spass-Seite.pdf",
+                "Wochenend-Tagebuch V4 - 3 Schreibseite mit Linie.pdf",
+                "Wochenend-Tagebuch V4 - 4 Mal-Seite.pdf",
+                "Wochenend-Tagebuch V4 - 5 Zusatz-Schreibseite.pdf",
+                "Wochenend-Tagebuch V4 - 6 Schreibseite ohne Linie.pdf",
+                "Wochenend-Tagebuch V4 - 7 Heft 1 Wochenende.pdf",
+                "Wochenend-Tagebuch V4 - 8 Heft 4 Wochenenden.pdf",
+                "Wochenend-Tagebuch V4 - 9 Heft 7 Wochenenden.pdf",
+                "Wochenend-Tagebuch V4 - 10 Heft 9 Wochenenden.pdf"
+            ]
         },
         {
             "quelle": "import-1513381",
@@ -6944,7 +7096,10 @@
             ],
             "preis": 150,
             "bild": "bilder/1513514.webp",
-            "bild_klein": false
+            "bild_klein": false,
+            "dateien": [
+                "Ferien-Rückblick Frühlingsferien V1.pdf"
+            ]
         },
         {
             "quelle": "import-1513523",
@@ -6979,6 +7134,161 @@
             ],
             "preis": 150,
             "bild": "bilder/1513523.webp",
+            "bild_klein": false,
+            "dateien": [
+                "Ferien-Rückblick Frühlingsferien V2.pdf"
+            ]
+        },
+        {
+            "quelle": "ferien-rueckblick-sommer",
+            "titel": "Ferien-Rückblick Sommerferien",
+            "kurz": "Vorlage zum Rückblick auf die Sommerferien, mit der Erlebnisse schreibend und kreativ festgehalten werden.",
+            "beschreibung": "<p><b>Sommerferien-Rückblick</b></p><p>Mit diesem Material können Schüler*innen ihre Sommerferien kreativ reflektieren. Es fördert nicht nur das Schreiben, sondern auch das kreative Denken. Die Schüler*innen haben die Möglichkeit, ihre Erlebnisse festzuhalten und ihre Erinnerungen auf abwechslungsreiche Weise auszudrücken.</p><p><b>Inhalt</b></p><ul><li>Titelblatt «Mein Sommerferien-Journal» mit Namensfeld</li><li>Buchstabensalat mit 10 versteckten Wörtern: drei Ferienwörter aufschreiben und eine Ferienszene zeichnen</li><li>Das Ferienwetter in Prozent angeben, 14 Aussagen zu den Ferien ankreuzen und die bessere Ferienwoche begründen</li><li>Späteste Aufsteh- und Schlafenszeit auf der Uhr einzeichnen, einen passenden Hashtag und einen Ferien-Tweet schreiben und einschätzen, wie fest man sich wieder auf die Schule gefreut hat</li></ul>",
+            "faecher": [
+                "Deutsch",
+                "Kunst"
+            ],
+            "typ": "Arbeitsblatt",
+            "umfang": "4 Seiten",
+            "zyklen": [
+                2
+            ],
+            "schlagwoerter": [
+                "zeichnen",
+                "ferien",
+                "kreativ",
+                "deutsch",
+                "schreiben",
+                "kunst",
+                "3. klasse",
+                "malen",
+                "4. klasse",
+                "vertretungsstunde",
+                "rückblick",
+                "5. klasse",
+                "6. klasse",
+                "sommer",
+                "sommerferien"
+            ],
+            "preis": 150,
+            "bild": "bilder/ferien-rueckblick-sommer.webp",
+            "bild_klein": false,
+            "dateien": [
+                "Ferien-Rückblick Sommerferien.pdf"
+            ]
+        },
+        {
+            "quelle": "ferien-rueckblick-herbst",
+            "titel": "Ferien-Rückblick Herbstferien",
+            "kurz": "Vorlage zum Rückblick auf die Herbstferien, mit der Erlebnisse schreibend und kreativ festgehalten werden.",
+            "beschreibung": "<p><b>Herbstferien-Rückblick</b></p><p>Mit diesem Material können Schüler*innen ihre Herbstferien kreativ reflektieren. Es fördert nicht nur das Schreiben, sondern auch das kreative Denken. Die Schüler*innen haben die Möglichkeit, ihre Erlebnisse festzuhalten und ihre Erinnerungen auf abwechslungsreiche Weise auszudrücken.</p><p><b>Inhalt</b></p><ul><li>Titelblatt «Mein Herbstferien-Journal» mit Namensfeld</li><li>Buchstabensalat mit 10 versteckten Wörtern: drei Ferienwörter aufschreiben und eine Ferienszene zeichnen</li><li>Das Ferienwetter in Prozent angeben, 14 Aussagen zu den Ferien ankreuzen und die bessere Ferienwoche begründen</li><li>Späteste Aufsteh- und Schlafenszeit auf der Uhr einzeichnen, einen passenden Hashtag und einen Ferien-Tweet schreiben und einschätzen, wie fest man sich wieder auf die Schule gefreut hat</li></ul>",
+            "faecher": [
+                "Deutsch",
+                "Kunst"
+            ],
+            "typ": "Arbeitsblatt",
+            "umfang": "4 Seiten",
+            "zyklen": [
+                2
+            ],
+            "schlagwoerter": [
+                "zeichnen",
+                "ferien",
+                "kreativ",
+                "deutsch",
+                "schreiben",
+                "kunst",
+                "3. klasse",
+                "malen",
+                "4. klasse",
+                "vertretungsstunde",
+                "rückblick",
+                "5. klasse",
+                "6. klasse",
+                "herbst",
+                "herbstferien"
+            ],
+            "preis": 150,
+            "bild": "bilder/ferien-rueckblick-herbst.webp",
+            "bild_klein": false,
+            "dateien": [
+                "Ferien-Rückblick Herbstferien.pdf"
+            ]
+        },
+        {
+            "quelle": "ferien-rueckblick-sportferien",
+            "titel": "Ferien-Rückblick Sportferien",
+            "kurz": "Vorlage zum Rückblick auf die Sportferien, mit der Erlebnisse schreibend und kreativ festgehalten werden.",
+            "beschreibung": "<p><b>Sportferien-Rückblick</b></p><p>Mit diesem Material können Schüler*innen ihre Sportferien kreativ reflektieren. Es fördert nicht nur das Schreiben, sondern auch das kreative Denken. Die Schüler*innen haben die Möglichkeit, ihre Erlebnisse festzuhalten und ihre Erinnerungen auf abwechslungsreiche Weise auszudrücken.</p><p><b>Inhalt</b></p><ul><li>Titelblatt «Mein Sportferien-Journal» mit Namensfeld</li><li>Buchstabensalat mit 10 versteckten Wörtern: drei Ferienwörter aufschreiben und eine Ferienszene zeichnen</li><li>Das Ferienwetter in Prozent angeben, 14 Aussagen zu den Ferien ankreuzen und die bessere Ferienwoche begründen</li><li>Späteste Aufsteh- und Schlafenszeit auf der Uhr einzeichnen, einen passenden Hashtag und einen Ferien-Tweet schreiben und einschätzen, wie fest man sich wieder auf die Schule gefreut hat</li></ul>",
+            "faecher": [
+                "Deutsch",
+                "Kunst"
+            ],
+            "typ": "Arbeitsblatt",
+            "umfang": "4 Seiten",
+            "zyklen": [
+                2
+            ],
+            "schlagwoerter": [
+                "zeichnen",
+                "ferien",
+                "kreativ",
+                "deutsch",
+                "schreiben",
+                "kunst",
+                "3. klasse",
+                "malen",
+                "4. klasse",
+                "vertretungsstunde",
+                "rückblick",
+                "5. klasse",
+                "6. klasse",
+                "winter",
+                "sportferien"
+            ],
+            "preis": 150,
+            "bild": "bilder/ferien-rueckblick-sportferien.webp",
+            "bild_klein": false,
+            "dateien": [
+                "Ferien-Rückblick Sportferien.pdf"
+            ]
+        },
+        {
+            "quelle": "ferien-rueckblick-paket",
+            "titel": "Materialpaket Ferien-Rückblick: Frühling, Sommer, Herbst und Sportferien",
+            "kurz": "Fünf Ferien-Journale für den Rückblick nach den Frühlings-, Sommer-, Herbst- und Sportferien, für das ganze Schuljahr.",
+            "beschreibung": "<p><b>Ferien-Rückblick fürs ganze Schuljahr</b></p><p>Nach jeden Ferien ein passendes Journal: Mit diesen fünf Vorlagen halten deine Schüler*innen ihre Ferienerlebnisse schreibend und kreativ fest. Alle Journale sind gleich aufgebaut, haben aber eigene Bilder, eigene Wörter im Buchstabensalat und eigene Aussagen zum Ankreuzen.</p><p><b>Im Paket enthalten</b></p><ul><li>Ferien-Rückblick Frühlingsferien V1</li><li>Ferien-Rückblick Frühlingsferien V2</li><li>Ferien-Rückblick Sommerferien</li><li>Ferien-Rückblick Herbstferien</li><li>Ferien-Rückblick Sportferien</li></ul><p>Jedes Journal umfasst 4 Seiten: Titelblatt, Buchstabensalat mit Zeichnung, Wetter und Aussagen zum Ankreuzen sowie Uhrzeiten, Hashtag und Ferien-Tweet.</p>",
+            "faecher": [
+                "Deutsch",
+                "Kunst"
+            ],
+            "typ": "Materialpaket",
+            "umfang": "5 Materialien",
+            "zyklen": [
+                2
+            ],
+            "schlagwoerter": [
+                "zeichnen",
+                "ferien",
+                "kreativ",
+                "deutsch",
+                "schreiben",
+                "kunst",
+                "3. klasse",
+                "malen",
+                "4. klasse",
+                "vertretungsstunde",
+                "rückblick",
+                "5. klasse",
+                "6. klasse",
+                "materialpaket",
+                "sommerferien",
+                "herbstferien",
+                "sportferien",
+                "frühlingsferien"
+            ],
+            "preis": 499,
+            "bild": "bilder/ferien-rueckblick-paket.webp",
             "bild_klein": false
         },
         {
@@ -7184,14 +7494,14 @@
         },
         {
             "quelle": "import-1481281",
-            "titel": "Materialpaket Wochenend-Tagebuch",
-            "kurz": "Bündelt die drei Versionen des Wochenend-Tagebuchs mit Spass-, Schreib- und Malseiten zum Festhalten von Erlebnissen.",
-            "beschreibung": "<p><b>Wochenend-Tagebuch</b></p><p>Dieses Material lädt Schüler*innen ein, ihre Erlebnisse vom Wochenende festzuhalten. Es fördert die Schreibkompetenz und die Kreativität. Die Schüler*innen wählen eine Aktivität aus und berichten darüber. So lernen sie, ihre Gedanken klar und strukturiert auszudrücken.</p><p><b>Materialübersicht</b></p><ul><li><b>Spass-Seite:</b> Mit dieser Seite können die Schüler*innen locker und gemütlich in die Wochenend-Reflexion starten. Sie können ankreuzen, umkreisen, markieren und Stichworte schreiben! (Fürs selbständige Zusammenstellen des Tagebuchs)</li><li><b>Schreib-Seite:</b> Genügend Raum für ausführliche Erzählungen. Kann entweder mit grüner Mindestschreiblinie oder ohne eingegliedert werden. (Fürs selbständige Zusammenstellen des Tagebuchs)</li><li><b>Mal-Seite: </b>Hier können Schüler*innen ein passendes Bild zu ihrem Erlebnis zeichnen. (Fürs selbständige Zusammenstellen des Tagebuchs)</li><li><b>Zusätzlicher Platz zum Schreiben:</b> Sollte der Platz auf der Schreibseite nicht ausreichen, können hinten im Tagebuch zusätzliche Schreibseiten eingefügt werden. (Fürs selbständige Zusammenstellen des Tagebuchs)</li><li><b>Komplettes Tagebuch für ein Wochenende:</b> Ein PDF mit einem vorgefertigten Tagebuch für ein Wochenende.</li><li><b>Komplettes Tagebuch für 9 Wochenenden:</b> Ein PDF mit einem vorgefertigten Tagebuch für 9 Wochenenden.</li></ul><p><b>Warum dieses Material?</b></p><p>Es ist nicht nur eine tolle Möglichkeit, die Schreibfähigkeiten zu fördern, sondern auch eine Gelegenheit, die Schüler*innen ihr Wochenende bewusster erleben zu lassen. Zudem erhält man als Lehrperson jede Woche einen Einblick in die Wochenend-Aktivitäten der Schüler*innen, woraus tolle Gespräche und engere Beziehungen zu den Kindern deiner Klasse entstehen können.</p><p>Das Material ist ideal für den Einsatz im Unterricht oder für Hausaufgaben.</p>",
+            "titel": "Materialpaket Wochenend-Tagebuch: alle 4 Versionen",
+            "kurz": "Alle vier Wochenend-Tagebücher (grün, orange, blau, violett) mit Einzelseiten und fertigen Heften, für Abwechslung im ganzen Schuljahr.",
+            "beschreibung": "<p><b>Wochenend-Tagebuch: alle 4 Versionen</b></p><p>Dieses Material lädt Schüler*innen ein, ihre Erlebnisse vom Wochenende festzuhalten. Es fördert die Schreibkompetenz und die Kreativität. Die Schüler*innen wählen eine Aktivität aus und berichten darüber. So lernen sie, ihre Gedanken klar und strukturiert auszudrücken.</p><p>Im Paket sind alle vier Versionen enthalten. Sie sind gleich aufgebaut, unterscheiden sich aber in Farbe, Bildern und Spass-Seite. So kannst du im Laufe des Schuljahres abwechseln oder die Kinder ihre Lieblingsversion wählen lassen.</p><ul><li><b>Version 1 (grün):</b> fertige Hefte für 1, 7 und 9 Wochenenden.</li><li><b>Version 2 (orange):</b> fertige Hefte für 1, 7 und 9 Wochenenden.</li><li><b>Version 3 (blau):</b> fertige Hefte für 1, 7, 9 und 10 Wochenenden.</li><li><b>Version 4 (violett):</b> fertige Hefte für 1, 4, 7 und 9 Wochenenden.</li></ul><p>Jede Version enthält ausserdem alle Einzelseiten zum selbst Zusammenstellen: Titelbild, Spass-Seite, Schreibseite mit und ohne Mindestlinie, Mal-Seite und Zusatz-Schreibseite.</p><p><b>Warum dieses Material?</b></p><p>Es ist nicht nur eine tolle Möglichkeit, die Schreibfähigkeiten zu fördern, sondern auch eine Gelegenheit, die Schüler*innen ihr Wochenende bewusster erleben zu lassen. Zudem erhält man als Lehrperson jede Woche einen Einblick in die Wochenend-Aktivitäten der Schüler*innen, woraus tolle Gespräche und engere Beziehungen zu den Kindern deiner Klasse entstehen können.</p><p>Das Material ist ideal für den Einsatz im Unterricht oder für Hausaufgaben.</p>",
             "faecher": [
                 "Deutsch"
             ],
             "typ": "Materialpaket",
-            "umfang": "3 Materialien",
+            "umfang": "4 Materialien",
             "zyklen": [
                 2
             ],
@@ -7212,7 +7522,7 @@
                 "wochenend-tagebuch",
                 "diaries"
             ],
-            "preis": 1099,
+            "preis": 1199,
             "bild": "bilder/1481281.webp",
             "bild_klein": false
         },
@@ -7246,14 +7556,14 @@
         },
         {
             "quelle": "import-1479764",
-            "titel": "Wochenend-Tagebuch Version 2",
-            "kurz": "Vorlagen zum Festhalten von Wochenenderlebnissen mit Spass-, Schreib- und Malseiten, auch als fertiges Heft für 10 Wochenenden.",
-            "beschreibung": "<p><b>Wochenend-Tagebuch</b></p><p>Dieses Material lädt Schüler*innen ein, ihre Erlebnisse vom Wochenende festzuhalten. Es fördert die Schreibkompetenz und die Kreativität. Die Schüler*innen wählen eine Aktivität aus und berichten darüber. So lernen sie, ihre Gedanken klar und strukturiert auszudrücken.</p><p><b>Materialübersicht</b></p><ul><li><b>Spass-Seite:</b> Mit dieser Seite können die Schüler*innen locker und gemütlich in die Wochenend-Reflexion starten. Sie können ankreuzen, umkreisen, markieren und Stichworte schreiben! (Fürs selbständige Zusammenstellen des Tagebuchs)</li><li><b>Schreib-Seite:</b> Genügend Raum für ausführliche Erzählungen. Kann entweder mit grüner Mindestschreiblinie oder ohne eingegliedert werden. (Fürs selbständige Zusammenstellen des Tagebuchs)</li><li><b>Mal-Seite: </b>Hier können Schüler*innen ein passendes Bild zu ihrem Erlebnis zeichnen. (Fürs selbständige Zusammenstellen des Tagebuchs)</li><li><b>Zusätzlicher Platz zum Schreiben:</b> Sollte der Platz auf der Schreibseite nicht ausreichen, können hinten im Tagebuch zusätzliche Schreibseiten eingefügt werden. (Fürs selbständige Zusammenstellen des Tagebuchs)</li><li><b>Komplettes Tagebuch für ein Wochenende:</b> Ein PDF mit einem vorgefertigten Tagebuch für ein Wochenende.</li><li><b>Komplettes Tagebuch für 9 Wochenenden:</b> Ein PDF mit einem vorgefertigten Tagebuch für 9 Wochenenden.</li></ul><p><b>Warum dieses Material?</b></p><p>Es ist nicht nur eine tolle Möglichkeit, die Schreibfähigkeiten zu fördern, sondern auch eine Gelegenheit, die Schüler*innen ihr Wochenende bewusster erleben zu lassen. Zudem erhält man als Lehrperson jede Woche einen Einblick in die Wochenend-Aktivitäten der Schüler*innen, woraus tolle Gespräche und engere Beziehungen zu den Kindern deiner Klasse entstehen können.</p><p>Das Material ist ideal für den Einsatz im Unterricht oder für Hausaufgaben.</p>",
+            "titel": "Wochenend-Tagebuch Version 2 (orange)",
+            "kurz": "Oranges Wochenend-Tagebuch mit Spass-, Schreib- und Malseite als Vorlagen und fertigen Heften für 1, 7 oder 9 Wochenenden.",
+            "beschreibung": "<p><b>Wochenend-Tagebuch</b></p><p>Dieses Material lädt Schüler*innen ein, ihre Erlebnisse vom Wochenende festzuhalten. Es fördert die Schreibkompetenz und die Kreativität. Die Schüler*innen wählen eine Aktivität aus und berichten darüber. So lernen sie, ihre Gedanken klar und strukturiert auszudrücken.</p><p>Version 2 ist in Orange gestaltet. Auf der Spass-Seite halten die Kinder fest, wie das Wochenende war, das beste Essen, die Temperatur auf dem Thermometer und passende Emojis.</p><p><b>Einzelseiten zum selbst Zusammenstellen</b></p><ul><li><b>Titelbild:</b> Deckblatt mit Namensfeld.</li><li><b>Spass-Seite:</b> Lockerer Einstieg in die Wochenend-Reflexion: ankreuzen, einschätzen, Stichworte schreiben.</li><li><b>Schreibseite mit Linie:</b> Viel Platz für den Bericht, mit grüner Mindestschreiblinie.</li><li><b>Schreibseite ohne Linie:</b> Dieselbe Seite ohne Mindestvorgabe.</li><li><b>Mal-Seite:</b> Ein passendes Bild zum Erlebnis zeichnen.</li><li><b>Zusatz-Schreibseite:</b> Zusätzlicher Platz, falls die Schreibseite nicht reicht.</li></ul><p><b>Fertige Hefte für 1, 7 und 9 Wochenenden</b></p><ul><li><b>1 Wochenende:</b> Titelbild, Spass-, Schreib-, Mal- und Zusatz-Schreibseite.</li><li><b>7 Wochenenden:</b> Titelbild, pro Wochenende eine Spass-, Schreib- und Mal-Seite, am Schluss Zusatz-Schreibseiten.</li><li><b>9 Wochenenden:</b> Titelbild, pro Wochenende eine Spass-, Schreib- und Mal-Seite, am Schluss Zusatz-Schreibseiten.</li></ul><p><b>Warum dieses Material?</b></p><p>Es ist nicht nur eine tolle Möglichkeit, die Schreibfähigkeiten zu fördern, sondern auch eine Gelegenheit, die Schüler*innen ihr Wochenende bewusster erleben zu lassen. Zudem erhält man als Lehrperson jede Woche einen Einblick in die Wochenend-Aktivitäten der Schüler*innen, woraus tolle Gespräche und engere Beziehungen zu den Kindern deiner Klasse entstehen können.</p><p>Das Material ist ideal für den Einsatz im Unterricht oder für Hausaufgaben.</p>",
             "faecher": [
                 "Deutsch"
             ],
             "typ": "Arbeitsblatt",
-            "umfang": "41 Seiten",
+            "umfang": "6 Vorlagen, 3 fertige Hefte",
             "zyklen": [
                 2
             ],
@@ -7276,18 +7586,29 @@
             ],
             "preis": 399,
             "bild": "bilder/1479764.webp",
-            "bild_klein": false
+            "bild_klein": false,
+            "dateien": [
+                "Wochenend-Tagebuch V2 - 1 Titelbild.pdf",
+                "Wochenend-Tagebuch V2 - 2 Spass-Seite.pdf",
+                "Wochenend-Tagebuch V2 - 3 Schreibseite mit Linie.pdf",
+                "Wochenend-Tagebuch V2 - 4 Mal-Seite.pdf",
+                "Wochenend-Tagebuch V2 - 5 Zusatz-Schreibseite.pdf",
+                "Wochenend-Tagebuch V2 - 6 Schreibseite ohne Linie.pdf",
+                "Wochenend-Tagebuch V2 - 7 Heft 1 Wochenende.pdf",
+                "Wochenend-Tagebuch V2 - 8 Heft 7 Wochenenden.pdf",
+                "Wochenend-Tagebuch V2 - 9 Heft 9 Wochenenden.pdf"
+            ]
         },
         {
             "quelle": "import-1479717",
-            "titel": "Wochenend-Tagebuch Version 1",
-            "kurz": "Vorlagen zum Festhalten von Wochenenderlebnissen mit Spass-, Schreib- und Malseiten, auch als fertiges Heft für 10 Wochenenden.",
-            "beschreibung": "<p><b>Wochenend-Tagebuch</b></p><p>Dieses Material lädt Schüler*innen ein, ihre Erlebnisse vom Wochenende festzuhalten. Es fördert die Schreibkompetenz und die Kreativität. Die Schüler*innen wählen eine Aktivität aus und berichten darüber. So lernen sie, ihre Gedanken klar und strukturiert auszudrücken.</p><p><b>Materialübersicht</b></p><ul><li><b>Spass-Seite:</b> Mit dieser Seite können die Schüler*innen locker und gemütlich in die Wochenend-Reflexion starten. Sie können ankreuzen, umkreisen, markieren und Stichworte schreiben! (Fürs selbständige Zusammenstellen des Tagebuchs)</li><li><b>Schreib-Seite:</b> Genügend Raum für ausführliche Erzählungen. Kann entweder mit grüner Mindestschreiblinie oder ohne eingegliedert werden. (Fürs selbständige Zusammenstellen des Tagebuchs)</li><li><b>Mal-Seite: </b>Hier können Schüler*innen ein passendes Bild zu ihrem Erlebnis zeichnen. (Fürs selbständige Zusammenstellen des Tagebuchs)</li><li><b>Zusätzlicher Platz zum Schreiben:</b> Sollte der Platz auf der Schreibseite nicht ausreichen, können hinten im Tagebuch zusätzliche Schreibseiten eingefügt werden. (Fürs selbständige Zusammenstellen des Tagebuchs)</li><li><b>Komplettes Tagebuch für ein Wochenende:</b> Ein PDF mit einem vorgefertigten Tagebuch für ein Wochenende.</li><li><b>Komplettes Tagebuch für 9 Wochenenden:</b> Ein PDF mit einem vorgefertigten Tagebuch für 9 Wochenenden.</li></ul><p><b>Warum dieses Material?</b></p><p>Es ist nicht nur eine tolle Möglichkeit, die Schreibfähigkeiten zu fördern, sondern auch eine Gelegenheit, die Schüler*innen ihr Wochenende bewusster erleben zu lassen. Zudem erhält man als Lehrperson jede Woche einen Einblick in die Wochenend-Aktivitäten der Schüler*innen, woraus tolle Gespräche und engere Beziehungen zu den Kindern deiner Klasse entstehen können.</p><p>Das Material ist ideal für den Einsatz im Unterricht oder für Hausaufgaben.</p>",
+            "titel": "Wochenend-Tagebuch Version 1 (grün)",
+            "kurz": "Grünes Wochenend-Tagebuch mit Spass-, Schreib- und Malseite als Vorlagen und fertigen Heften für 1, 7 oder 9 Wochenenden.",
+            "beschreibung": "<p><b>Wochenend-Tagebuch</b></p><p>Dieses Material lädt Schüler*innen ein, ihre Erlebnisse vom Wochenende festzuhalten. Es fördert die Schreibkompetenz und die Kreativität. Die Schüler*innen wählen eine Aktivität aus und berichten darüber. So lernen sie, ihre Gedanken klar und strukturiert auszudrücken.</p><p>Version 1 ist in Grün gestaltet. Auf der Spass-Seite halten die Kinder fest, wie das Wochenende war (von «supertoll!» bis «richtig langweilig…»), Aufsteh- und Schlafenszeit auf der Uhr und das Wetter.</p><p><b>Einzelseiten zum selbst Zusammenstellen</b></p><ul><li><b>Titelbild:</b> Deckblatt mit Namensfeld.</li><li><b>Spass-Seite:</b> Lockerer Einstieg in die Wochenend-Reflexion: ankreuzen, einschätzen, Stichworte schreiben.</li><li><b>Schreibseite mit Linie:</b> Viel Platz für den Bericht, mit grüner Mindestschreiblinie.</li><li><b>Schreibseite ohne Linie:</b> Dieselbe Seite ohne Mindestvorgabe.</li><li><b>Mal-Seite:</b> Ein passendes Bild zum Erlebnis zeichnen.</li><li><b>Zusatz-Schreibseite:</b> Zusätzlicher Platz, falls die Schreibseite nicht reicht.</li></ul><p><b>Fertige Hefte für 1, 7 und 9 Wochenenden</b></p><ul><li><b>1 Wochenende:</b> Titelbild, Spass-, Schreib-, Mal- und Zusatz-Schreibseite.</li><li><b>7 Wochenenden:</b> Titelbild, pro Wochenende eine Spass-, Schreib- und Mal-Seite, am Schluss Zusatz-Schreibseiten.</li><li><b>9 Wochenenden:</b> Titelbild, pro Wochenende eine Spass-, Schreib- und Mal-Seite, am Schluss Zusatz-Schreibseiten.</li></ul><p><b>Warum dieses Material?</b></p><p>Es ist nicht nur eine tolle Möglichkeit, die Schreibfähigkeiten zu fördern, sondern auch eine Gelegenheit, die Schüler*innen ihr Wochenende bewusster erleben zu lassen. Zudem erhält man als Lehrperson jede Woche einen Einblick in die Wochenend-Aktivitäten der Schüler*innen, woraus tolle Gespräche und engere Beziehungen zu den Kindern deiner Klasse entstehen können.</p><p>Das Material ist ideal für den Einsatz im Unterricht oder für Hausaufgaben.</p>",
             "faecher": [
                 "Deutsch"
             ],
             "typ": "Arbeitsblatt",
-            "umfang": "41 Seiten",
+            "umfang": "6 Vorlagen, 3 fertige Hefte",
             "zyklen": [
                 2
             ],
@@ -7310,7 +7631,18 @@
             ],
             "preis": 399,
             "bild": "bilder/1479717.webp",
-            "bild_klein": false
+            "bild_klein": false,
+            "dateien": [
+                "Wochenend-Tagebuch V1 - 1 Titelbild.pdf",
+                "Wochenend-Tagebuch V1 - 2 Spass-Seite.pdf",
+                "Wochenend-Tagebuch V1 - 3 Schreibseite mit Linie.pdf",
+                "Wochenend-Tagebuch V1 - 4 Mal-Seite.pdf",
+                "Wochenend-Tagebuch V1 - 5 Zusatz-Schreibseite.pdf",
+                "Wochenend-Tagebuch V1 - 6 Schreibseite ohne Linie.pdf",
+                "Wochenend-Tagebuch V1 - 7 Heft 1 Wochenende.pdf",
+                "Wochenend-Tagebuch V1 - 8 Heft 7 Wochenenden.pdf",
+                "Wochenend-Tagebuch V1 - 9 Heft 9 Wochenenden.pdf"
+            ]
         },
         {
             "quelle": "import-1477087",
@@ -7419,7 +7751,7 @@
                 "Mathematik"
             ],
             "typ": "Fördermaterial",
-            "umfang": "3 Seiten",
+            "umfang": "4 Seiten",
             "zyklen": [
                 2
             ],
@@ -7438,7 +7770,11 @@
             ],
             "preis": 150,
             "bild": "bilder/1474225.webp",
-            "bild_klein": false
+            "bild_klein": false,
+            "dateien": [
+                "Umrechnungstabellen Masseinheiten.pdf",
+                "Umrechnungstabellen Masseinheiten Laminiervorlage.pdf"
+            ]
         },
         {
             "quelle": "import-1474024",
@@ -7449,7 +7785,7 @@
                 "Mathematik"
             ],
             "typ": "Merkblatt",
-            "umfang": "2 Seiten",
+            "umfang": "4 Seiten",
             "zyklen": [
                 2
             ],
@@ -7469,7 +7805,11 @@
             ],
             "preis": 150,
             "bild": "bilder/1474024.webp",
-            "bild_klein": false
+            "bild_klein": false,
+            "dateien": [
+                "Masseinheiten umrechnen Übersicht einteilig.pdf",
+                "Masseinheiten umrechnen Übersicht zweiteilig.pdf"
+            ]
         },
         {
             "quelle": "import-1474350",
@@ -7603,7 +7943,10 @@
             ],
             "preis": 150,
             "bild": "bilder/1476630.webp",
-            "bild_klein": false
+            "bild_klein": false,
+            "dateien": [
+                "Brüche ordnen leicht gemacht.pdf"
+            ]
         },
         {
             "quelle": "import-1476579",
@@ -7674,7 +8017,10 @@
             ],
             "preis": 199,
             "bild": "bilder/1474102.webp",
-            "bild_klein": false
+            "bild_klein": false,
+            "dateien": [
+                "Masseinheiten Umrechnungs-Poster.pdf"
+            ]
         },
         {
             "quelle": "import-1476273",
@@ -8511,7 +8857,10 @@
             ],
             "preis": 0,
             "bild": "bilder/2042025.webp",
-            "bild_klein": false
+            "bild_klein": false,
+            "dateien": [
+                "Suchsel Ozean.pdf"
+            ]
         },
         {
             "quelle": "import-2039812",
@@ -8546,7 +8895,10 @@
             ],
             "preis": 0,
             "bild": "bilder/2039812.webp",
-            "bild_klein": false
+            "bild_klein": false,
+            "dateien": [
+                "Finde die Unterschiede - Fussball-WM.pdf"
+            ]
         },
         {
             "quelle": "import-2039789",
@@ -8578,7 +8930,10 @@
             ],
             "preis": 0,
             "bild": "bilder/2039789.webp",
-            "bild_klein": false
+            "bild_klein": false,
+            "dateien": [
+                "Finde die Unterschiede - Strand.pdf"
+            ]
         },
         {
             "quelle": "import-2039803",
@@ -8610,7 +8965,10 @@
             ],
             "preis": 0,
             "bild": "bilder/2039803.webp",
-            "bild_klein": false
+            "bild_klein": false,
+            "dateien": [
+                "Finde die Unterschiede - Freibad.pdf"
+            ]
         },
         {
             "quelle": "import-2040336",
@@ -8644,7 +9002,10 @@
             ],
             "preis": 0,
             "bild": "bilder/2040336.webp",
-            "bild_klein": false
+            "bild_klein": false,
+            "dateien": [
+                "Suchsel Strand.pdf"
+            ]
         },
         {
             "quelle": "import-2041901",
@@ -8655,7 +9016,7 @@
                 "Fachübergreifendes"
             ],
             "typ": "Arbeitsblatt",
-            "umfang": "5 Seiten",
+            "umfang": "4 Seiten",
             "zyklen": [
                 1,
                 2
@@ -8679,7 +9040,10 @@
             ],
             "preis": 0,
             "bild": "bilder/2041901.webp",
-            "bild_klein": false
+            "bild_klein": false,
+            "dateien": [
+                "Suchsel Freibad.pdf"
+            ]
         },
         {
             "quelle": "import-2040366",
@@ -8713,7 +9077,10 @@
             ],
             "preis": 0,
             "bild": "bilder/2040366.webp",
-            "bild_klein": false
+            "bild_klein": false,
+            "dateien": [
+                "Suchsel Piraten.pdf"
+            ]
         },
         {
             "quelle": "import-2039796",
@@ -8743,7 +9110,10 @@
             ],
             "preis": 0,
             "bild": "bilder/2039796.webp",
-            "bild_klein": false
+            "bild_klein": false,
+            "dateien": [
+                "Finde die Unterschiede - Ozean.pdf"
+            ]
         },
         {
             "quelle": "import-2039808",
@@ -8754,7 +9124,7 @@
                 "Fachübergreifendes"
             ],
             "typ": "Arbeitsblatt",
-            "umfang": "3 Seiten",
+            "umfang": "2 Seiten",
             "zyklen": [
                 1
             ],
@@ -8774,7 +9144,10 @@
             ],
             "preis": 0,
             "bild": "bilder/2039808.webp",
-            "bild_klein": false
+            "bild_klein": false,
+            "dateien": [
+                "Finde die Unterschiede - Piraten.pdf"
+            ]
         },
         {
             "quelle": "import-1895115",
@@ -8785,7 +9158,7 @@
                 "Deutsch"
             ],
             "typ": "Arbeitsblatt",
-            "umfang": "9 Seiten",
+            "umfang": "8 Seiten",
             "zyklen": [
                 2
             ],
@@ -8804,7 +9177,10 @@
             ],
             "preis": 0,
             "bild": "bilder/1895115.webp",
-            "bild_klein": true
+            "bild_klein": true,
+            "dateien": [
+                "Suchsel Karneval.pdf"
+            ]
         },
         {
             "quelle": "import-1894959",
@@ -8815,7 +9191,7 @@
                 "Deutsch"
             ],
             "typ": "Arbeitsblatt",
-            "umfang": "4 Seiten",
+            "umfang": "3 Seiten",
             "zyklen": [
                 2
             ],
@@ -8832,7 +9208,10 @@
             ],
             "preis": 0,
             "bild": "bilder/1894959.webp",
-            "bild_klein": true
+            "bild_klein": true,
+            "dateien": [
+                "Kreuzworträtsel Karneval.pdf"
+            ]
         },
         {
             "quelle": "import-1806929",

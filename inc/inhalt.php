@@ -234,6 +234,82 @@ function import_paket(): ?array
     return is_array($d) && is_array($d['materialien'] ?? null) ? $d : null;
 }
 
+/** Eintrag des Import-Pakets zu einer Herkunft oder null. */
+function import_eintrag(string $quelle): ?array
+{
+    foreach (import_paket()['materialien'] ?? [] as $p) {
+        if ($quelle !== '' && (string) ($p['quelle'] ?? '') === $quelle) {
+            return $p;
+        }
+    }
+    return null;
+}
+
+/** Pfad eines Titelbilds im Paket (nur «bilder/name.webp»), sonst null. */
+function import_bild_pfad(string $bild): ?string
+{
+    if (!preg_match('~^bilder/[A-Za-z0-9_-]+\.webp$~', $bild)) {
+        return null;
+    }
+    $pfad = IMPORT_ORDNER . '/' . $bild;
+    return is_file($pfad) ? $pfad : null;
+}
+
+/** Kopiert ein Titelbild aus dem Paket zu den Vorschaubildern. */
+function import_bild_kopieren(string $bild, string $id): string
+{
+    $quelle = import_bild_pfad($bild);
+    if (!$quelle || !ordner_sicherstellen(UPLOAD_ORDNER . '/vorschau')) {
+        return '';
+    }
+    $ziel = 'uploads/vorschau/' . $id . '-' . time() . '.webp';
+    return @copy($quelle, __DIR__ . '/../' . $ziel) ? $ziel : '';
+}
+
+/** Ein Feld eines Paket-Eintrags so, wie es beim Übernehmen gespeichert wird. */
+function import_feld(array $p, string $feld)
+{
+    switch ($feld) {
+        case 'titel':        return mb_substr(trim((string) ($p['titel'] ?? '')), 0, 120);
+        case 'kurz':         return trim(mb_substr((string) ($p['kurz'] ?? ''), 0, KURZ_MAX));
+        case 'beschreibung': return text_formatiert_bereinigen((string) ($p['beschreibung'] ?? ''));
+        case 'typ':          return mb_substr((string) ($p['typ'] ?? ''), 0, 40);
+        case 'umfang':       return mb_substr((string) ($p['umfang'] ?? ''), 0, 40);
+        case 'preis':
+            $preis = max(0, (int) ($p['preis'] ?? 0));
+            return $preis > 0 ? min(PREIS_MAX, max(PREIS_MIN, $preis)) : 0;
+    }
+    return null;
+}
+
+/** Neues Material aus einem Paket-Eintrag (wie «Materialien übernehmen»). $keys: Schlüssel der Fächer. */
+function import_material_neu(array $p, array $faecher, array $keys, bool $neu, string $status): array
+{
+    $id = bin2hex(random_bytes(6));
+    $q = (string) ($p['quelle'] ?? '');
+    $jetzt = date('c');
+    return material_normalisieren([
+        'id'                 => $id,
+        'titel'              => import_feld($p, 'titel'),
+        'kurz'               => import_feld($p, 'kurz'),
+        'beschreibung'       => import_feld($p, 'beschreibung'),
+        'faecher'            => vorschlag_faecher_ergaenzen($faecher, array_values(array_unique($keys)), $q), // evtl. auch «Spiele»
+        'zyklen'             => (array) ($p['zyklen'] ?? []),
+        'typ'                => import_feld($p, 'typ'),
+        'umfang'             => import_feld($p, 'umfang'),
+        'schlagwoerter'      => array_slice((array) ($p['schlagwoerter'] ?? []), 0, 20),
+        'bild'               => import_bild_kopieren((string) ($p['bild'] ?? ''), $id),
+        'preis'              => import_feld($p, 'preis'),
+        'neu'                => $neu,
+        'status'             => $status,
+        'erstellt'           => $jetzt,
+        'veroeffentlicht_am' => $status === 'veroeffentlicht' ? $jetzt : '',
+        'geaendert'          => $jetzt,
+        'quelle'             => $q,
+        'themen'             => vorschlag_themen($faecher, $keys, $q),
+    ]);
+}
+
 /** Wie viele angelegte Materialien könnten noch die Kurzbeschreibung aus dem Paket bekommen? */
 function import_kurz_offen(array $materialien): int
 {
@@ -1644,6 +1720,16 @@ function umbau_anwenden(array $faecher, array $materialien): ?array
     }
 }
 
+/** Vergleichswert eines Felds: Text ohne Tags, Entities und Leerraum (unabhängig von der HTML-Bereinigung), Zahlen als Zahl. */
+function umbau_fingerabdruck($wert): string
+{
+    if (is_int($wert) || is_float($wert)) {
+        return (string) (int) $wert;
+    }
+    $text = html_entity_decode(strip_tags((string) $wert), ENT_QUOTES | ENT_HTML5, 'UTF-8');
+    return md5((string) preg_replace('~[\s\x{00A0}]+~u', '', $text));
+}
+
 /** Ein Umbau-Schritt. Rückgabe: null = noch nicht möglich (später wieder), true = geändert, false = nichts zu ändern. */
 function umbau_schritt(array $u, array &$faecher, array &$materialien): ?bool
 {
@@ -1654,6 +1740,34 @@ function umbau_schritt(array $u, array &$faecher, array &$materialien): ?bool
         }
     }
     $vorher = [$faecher, $materialien];
+
+    // Voraussetzung: diese Materialien müssen schon übernommen sein
+    foreach ((array) ($u['wenn_da'] ?? []) as $q) {
+        if (!isset($nachQuelle[(string) $q])) {
+            return null;
+        }
+    }
+
+    // Materialien aus dem Import-Paket als Entwurf anlegen (wie «Materialien übernehmen»), falls noch nicht da
+    foreach ((array) ($u['anlegen'] ?? []) as $q) {
+        $q = (string) $q;
+        $p = import_eintrag($q);
+        if (isset($nachQuelle[$q]) || $p === null) {
+            continue;
+        }
+        $keys = [];
+        foreach ((array) ($p['faecher'] ?? []) as $name) {
+            $k = fach_nach_name($faecher, (string) $name);
+            if ($k === null) {
+                [$faecher, $materialien] = $vorher;
+                return null; // Fach (noch) nicht vorhanden
+            }
+            $keys[] = $k;
+        }
+        $materialien[] = import_material_neu($p, $faecher, $keys, true, 'entwurf');
+        $nachQuelle[$q] = array_key_last($materialien);
+    }
+    $materialien = pakete_aufloesen($materialien); // neue Materialpakete: «q:Herkunft» → IDs der (eben angelegten) Teile
 
     // Fächer umbenennen (wie «Ändern» in der Verwaltung); schon umbenannt oder nicht vorhanden: nichts zu tun
     foreach ((array) ($u['umbenennen'] ?? []) as $alt => $neu) {
@@ -1684,6 +1798,30 @@ function umbau_schritt(array $u, array &$faecher, array &$materialien): ?bool
         $m['paket'] = array_values(array_unique(array_merge($m['paket'], $ids)));
         if (preg_match('~^\d+ Materialien$~', $m['umfang'])) {
             $m['umfang'] = count($m['paket']) . ' Materialien';
+        }
+        $materialien[$i] = $m;
+    }
+
+    // Felder aus dem Import-Paket übernehmen, aber nur, wo noch der alte Stand gilt (von Hand Geändertes bleibt).
+    // Angabe je Feld: Fingerabdruck des alten Werts (umbau_fingerabdruck), beim Titelbild md5 der alten Bilddatei.
+    foreach ((array) ($u['aus_import'] ?? []) as $q => $felder) {
+        $i = $nachQuelle[(string) $q] ?? null;
+        $p = import_eintrag((string) $q);
+        if ($i === null || $p === null) {
+            continue; // nicht (mehr) da: nichts zu tun
+        }
+        $m = $materialien[$i];
+        foreach ((array) $felder as $feld => $alt) {
+            if ($feld === 'bild') {
+                $pfad = $m['bild'] !== '' ? __DIR__ . '/../' . $m['bild'] : '';
+                if ($pfad !== '' && is_file($pfad) && md5_file($pfad) === (string) $alt) {
+                    $neu = import_bild_kopieren((string) ($p['bild'] ?? ''), $m['id']);
+                    $m['bild'] = $neu !== '' ? $neu : $m['bild'];
+                }
+            } elseif (in_array($feld, ['titel', 'kurz', 'beschreibung', 'typ', 'umfang', 'preis'], true)
+                && umbau_fingerabdruck($m[$feld]) === (string) $alt) {
+                $m[$feld] = import_feld($p, $feld);
+            }
         }
         $materialien[$i] = $m;
     }

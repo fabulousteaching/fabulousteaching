@@ -28,27 +28,6 @@ if (isset($_GET['bild'])) {
     exit;
 }
 
-/** Pfad eines Titelbilds im Paket (nur «bilder/name.webp»), sonst null. */
-function import_bild_pfad(string $bild): ?string
-{
-    if (!preg_match('~^bilder/[A-Za-z0-9_-]+\.webp$~', $bild)) {
-        return null;
-    }
-    $pfad = IMPORT_ORDNER . '/' . $bild;
-    return is_file($pfad) ? $pfad : null;
-}
-
-/** Kopiert ein Titelbild aus dem Paket zu den Vorschaubildern. */
-function import_bild_kopieren(string $bild, string $id): string
-{
-    $quelle = import_bild_pfad($bild);
-    if (!$quelle || !ordner_sicherstellen(UPLOAD_ORDNER . '/vorschau')) {
-        return '';
-    }
-    $ziel = 'uploads/vorschau/' . $id . '-' . time() . '.webp';
-    return @copy($quelle, __DIR__ . '/' . $ziel) ? $ziel : '';
-}
-
 /** Symbol und Farbe für ein neues Fach, passend zum Namen. */
 function import_fach_aussehen(string $name, int $nr): array
 {
@@ -144,7 +123,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     $angelegt = 0;
     $neueFaecher = [];
-    $jetzt = date('c');
     foreach ($eintraege as $p) {
         $q = (string) ($p['quelle'] ?? '');
         if ($q === '' || !isset($auswahl[$q]) || isset($da[$q])) {
@@ -169,28 +147,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $keys[] = $fachKey[$name];
         }
 
-        $id = bin2hex(random_bytes(6));
-        $preis = max(0, (int) ($p['preis'] ?? 0));
-        $materialien[] = material_normalisieren([
-            'id'                 => $id,
-            'titel'              => mb_substr(trim((string) ($p['titel'] ?? '')), 0, 120),
-            'kurz'               => $kurzPaket[$q] ?? '',
-            'beschreibung'       => text_formatiert_bereinigen((string) ($p['beschreibung'] ?? '')),
-            'faecher'            => vorschlag_faecher_ergaenzen($faecher, array_values(array_unique($keys)), $q), // evtl. auch «Spiele»
-            'zyklen'             => (array) ($p['zyklen'] ?? []),
-            'typ'                => mb_substr((string) ($p['typ'] ?? ''), 0, 40),
-            'umfang'             => mb_substr((string) ($p['umfang'] ?? ''), 0, 40),
-            'schlagwoerter'      => array_slice((array) ($p['schlagwoerter'] ?? []), 0, 20),
-            'bild'               => import_bild_kopieren((string) ($p['bild'] ?? ''), $id),
-            'preis'              => $preis > 0 ? min(PREIS_MAX, max(PREIS_MIN, $preis)) : 0,
-            'neu'                => $mitNeu,
-            'status'             => $status,
-            'erstellt'           => $jetzt,
-            'veroeffentlicht_am' => $status === 'veroeffentlicht' ? $jetzt : '',
-            'geaendert'          => $jetzt,
-            'quelle'             => $q,
-            'themen'             => vorschlag_themen($faecher, $keys, $q),
-        ]);
+        $materialien[] = import_material_neu($p, $faecher, $keys, $mitNeu, $status);
         $da[$q] = true;
         $angelegt++;
     }

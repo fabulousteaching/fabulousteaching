@@ -307,7 +307,8 @@
   "import-1481281": [
    "import-1479717",
    "import-1479764",
-   "import-1512904"
+   "import-1512904",
+   "wochenend-tagebuch-v4"
   ],
   "import-1481291": [
    "import-1465362",
@@ -324,6 +325,17 @@
    "import-1301434",
    "import-1301417",
    "import-1301408"
+  ],
+  "ferien-rueckblick-paket": [
+   "import-1513514",
+   "import-1513523",
+   "ferien-rueckblick-sommer",
+   "ferien-rueckblick-herbst",
+   "ferien-rueckblick-sportferien"
+  ],
+  "diagramme-paket": [
+   "import-2035693",
+   "diagrammarten-zuordnen"
   ]
  }
 }

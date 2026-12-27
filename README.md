@@ -106,7 +106,14 @@ vierter benennt Fächer um («umbenennen»: «Ethik & Werte und Normen» → «R
 Ethik», «Fremdsprachen» → «Englisch») und löscht «Gestalten», falls leer («loeschen»: nur Fächer
 ohne Materialien, auch ohne Entwürfe). Drei weitere legen Fächer zusammen und löschen die alten:
 «Biologie» → NMG (Unterkategorie «Sexualkunde»), «Medien & Medientechnologie» und «Informatik &
-ITG» → «Medien & Informatik», «Pädagogik (Schulfach)» → «Fachübergreifendes». Jeder Schritt läuft
+ITG» → «Medien & Informatik», «Pädagogik (Schulfach)» → «Fachübergreifendes».
+Weitere Schritte legen neue Materialien aus dem Import-Paket als Entwurf an («anlegen»: Liste von
+Herkünften, nur was noch fehlt; ein neues Materialpaket bekommt seine Teile aus `pakete.json`),
+warten mit «wenn_da» (Liste von Herkünften), bis diese Materialien übernommen sind, und tragen
+geänderte Texte nach («aus_import»: pro Herkunft Feld → Fingerabdruck des alten Werts; ersetzt wird
+nur, wenn das Feld noch genau den alten Import-Stand hat, von Hand Geändertes bleibt; beim Bild
+zählt die MD5-Prüfsumme der Datei). So kamen Wochenend-Tagebuch Version 4, die Ferien-Rückblicke
+Sommer/Herbst/Sportferien, «Diagrammarten zuordnen» und deren Pakete live dazu. Jeder Schritt läuft
 auf dem Server genau einmal, sobald seine
 Materialien da sind (vorher Sicherung, Vermerk in `daten/umbau-erledigt.json`); danach gilt nur
 noch, was in der Verwaltung eingestellt wird. Neue Schritte unten anhängen, mit neuem Namen.

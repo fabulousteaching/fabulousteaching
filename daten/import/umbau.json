@@ -162,6 +162,117 @@
     "Pädagogik (Schulfach)"
    ],
    "nach": "Fachübergreifendes"
+  },
+  {
+   "name": "wochenend-und-raetsel-texte",
+   "hinweis": "Wochenend-Tagebuch V1–V3: Titel mit Farbe, Texte zum vollständigen Inhalt, Titelbilder V1/V2 nach den Ordnern (V1 grün, V2 orange); Rätsel: echte Seitenzahlen. Nur wo noch der Import-Stand gilt.",
+   "aus_import": {
+    "import-1479717": {
+     "titel": "85b773d359345eec777da956d68719a9",
+     "kurz": "37bb0304c492b75a5b82410cb9336846",
+     "umfang": "a698209c56613e12ffb160b7478f95ff",
+     "beschreibung": "0bf554a948730acbda31b811e08ae2e8",
+     "bild": "a7d37d8634399b9792ea015f29bed5dc"
+    },
+    "import-1479764": {
+     "titel": "99a5a8012e058f75f8e92d0774ffeded",
+     "kurz": "37bb0304c492b75a5b82410cb9336846",
+     "umfang": "a698209c56613e12ffb160b7478f95ff",
+     "beschreibung": "0bf554a948730acbda31b811e08ae2e8",
+     "bild": "54798314e2b6f7c1a9e5f2f8ecbde486"
+    },
+    "import-1512904": {
+     "titel": "c9a22617a2fcf235d31cec950ff46dbb",
+     "kurz": "37bb0304c492b75a5b82410cb9336846",
+     "umfang": "20869a0a191492f8e5b56d215f467344",
+     "beschreibung": "90c5d3ec617ab2eacb1233dac9a139d5"
+    },
+    "import-2041901": {
+     "umfang": "7dfeaada52968f9b7f0270e29e9ee0b0"
+    },
+    "import-1895115": {
+     "umfang": "466f7dc9a5f5645310f38129886f0dd1"
+    },
+    "import-2039808": {
+     "umfang": "6892e040c96a807855b55241820dc304"
+    },
+    "import-1894959": {
+     "umfang": "a67250c44c414060b7a1ffcf49e72bc8"
+    }
+   }
+  },
+  {
+   "name": "wochenend-v4-und-paket",
+   "hinweis": "Version 4 als Entwurf anlegen, ins Materialpaket aufnehmen; Paket: Titel, Texte, Preis CHF 11.99 und Titelbild für alle 4 Versionen.",
+   "wenn_da": [
+    "import-1481281"
+   ],
+   "anlegen": [
+    "wochenend-tagebuch-v4"
+   ],
+   "paket_dazu": {
+    "import-1481281": [
+     "wochenend-tagebuch-v4"
+    ]
+   },
+   "aus_import": {
+    "import-1481281": {
+     "titel": "7860ab5fa66380a4847e55b19a309388",
+     "kurz": "5c858d648f0204ea01203c19c1a80be1",
+     "beschreibung": "0bf554a948730acbda31b811e08ae2e8",
+     "preis": "1099",
+     "bild": "54798314e2b6f7c1a9e5f2f8ecbde486"
+    }
+   }
+  },
+  {
+   "name": "ferien-rueckblick",
+   "hinweis": "Ferien-Rückblick Sommer, Herbst und Sportferien als Entwurf anlegen, dazu das Materialpaket mit allen 5 Journalen.",
+   "wenn_da": [
+    "import-1513514",
+    "import-1513523"
+   ],
+   "anlegen": [
+    "ferien-rueckblick-sommer",
+    "ferien-rueckblick-herbst",
+    "ferien-rueckblick-sportferien",
+    "ferien-rueckblick-paket"
+   ]
+  },
+  {
+   "name": "diagramme-zuordnen",
+   "hinweis": "Neues Tafelmaterial «Diagrammarten zuordnen» und Materialpaket Diagramme als Entwurf anlegen.",
+   "wenn_da": [
+    "import-2035693"
+   ],
+   "anlegen": [
+    "diagrammarten-zuordnen",
+    "diagramme-paket"
+   ]
+  },
+  {
+   "name": "seitenzahlen-groessen-geometrie",
+   "hinweis": "Seitenzahlen nach den gelieferten Dateien (nur wo noch der Import-Stand gilt).",
+   "aus_import": {
+    "import-1474024": {
+     "umfang": "c4a55fd7ba5b0a1517cd9673273135a7"
+    },
+    "import-1474225": {
+     "umfang": "6892e040c96a807855b55241820dc304"
+    },
+    "import-1817787": {
+     "umfang": "7cd8ba81e9048bf7af7b7f379eb7394d"
+    },
+    "import-1817817": {
+     "umfang": "7cd8ba81e9048bf7af7b7f379eb7394d"
+    },
+    "import-2038208": {
+     "umfang": "94e9ad00f66733c79647404e7e53f964"
+    },
+    "import-2035693": {
+     "umfang": "f4887c78efcae9c5febe8ef4b317c539"
+    }
+   }
   }
  ]
 }

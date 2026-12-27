@@ -396,6 +396,7 @@
   var inhalt = fenster.querySelector('[data-detail-inhalt]');
   var ausloeser = null;
   var anfrage = 0;
+  var yVorher = 0; // Stelle der Seite beim Öffnen – nach dem Schliessen wieder genau dort
 
   function schliessen() { if (fenster.open) fenster.close(); }
 
@@ -418,6 +419,7 @@
     var nr = ++anfrage;
     inhalt.innerHTML = '<p class="detail-laden">Wird geladen …</p>';
     if (!fenster.open) {
+      yVorher = window.scrollY;
       fenster.showModal();
       history.pushState({ ftDetail: id || href }, '');
     }
@@ -440,7 +442,15 @@
   });
   fenster.addEventListener('close', function () {
     anfrage++;
-    if (history.state && history.state.ftDetail) history.back();
+    var y = yVorher;
+    function hinstellen() { window.scrollTo({ top: y, behavior: 'instant' }); }
+    if (history.state && history.state.ftDetail) {
+      // Der Browser würde beim Zurück eine alte Position wiederherstellen (z. B. ganz oben) – an der Stelle bleiben
+      window.addEventListener('popstate', function () { hinstellen(); requestAnimationFrame(hinstellen); }, { once: true });
+      history.back();
+    }
+    hinstellen();
+    requestAnimationFrame(hinstellen);
     if (ausloeser) ausloeser.focus({ preventScroll: true });
   });
   window.addEventListener('popstate', schliessen); // «Zurück» auf dem Handy schliesst das Fenster
@@ -454,7 +464,7 @@
     history.replaceState(history.state, '', location.pathname + (rest.toString() ? '?' + rest.toString() : '') + location.hash);
     var k = Array.prototype.find.call(raster.querySelectorAll('.mat-kachel'), function (x) { return x.getAttribute('data-id') === zeige; });
     if (k) {
-      k.scrollIntoView({ block: 'center' });
+      k.scrollIntoView({ block: 'center', behavior: 'instant' }); // sofort, sonst bricht das Fenster das Scrollen ab
       k.click();
     }
   }

@@ -39,6 +39,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $aktion = (string) ($_POST['aktion'] ?? '');
     $k = (string) ($_POST['schluessel'] ?? '');
     $ok = null;
+    $ziel = '';
     if (!csrf_pruefen()) {
         meldung_setzen('Das Formular ist abgelaufen. Bitte noch einmal versuchen.', 'fehler');
     } elseif ($aktion === 'hinzufuegen') {
@@ -60,7 +61,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         if ($f['name'] === '') {
             meldung_setzen('Der Name darf nicht leer sein.', 'fehler');
         } else {
-            $faecher[$k] = $f;
+            $faecher[$k] = array_merge($faecher[$k], $f); // Unterkategorien bleiben
             $ok = inhalt_speichern($faecher, $materialien);
             $text = 'Fach «' . $f['name'] . '» gespeichert.';
         }
@@ -74,6 +75,65 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $ok = inhalt_speichern($faecher, $materialien);
             $text = 'Fach «' . $name . '» gelöscht.';
         }
+    } elseif ($aktion === 'themen' && isset($faecher[$k])) {
+        // Unterkategorien: umbenennen, löschen, neu, verschieben
+        $themen = fach_themen($faecher[$k]);
+        $namen = (array) ($_POST['thema_name'] ?? []);
+        $weg = array_map('strval', (array) ($_POST['thema_weg'] ?? []));
+        $liste = [];
+        foreach ($themen as $t) {
+            if (in_array($t['schluessel'], $weg, true)) {
+                continue;
+            }
+            $n = trim(mb_substr((string) ($namen[$t['schluessel']] ?? $t['name']), 0, 40));
+            $liste[] = ['schluessel' => $t['schluessel'], 'name' => $n !== '' ? $n : $t['name']];
+        }
+        [$richtung, $wen] = array_pad(explode(':', (string) ($_POST['thema_ordnen'] ?? ''), 2), 2, '');
+        $i = array_search($wen, array_column($liste, 'schluessel'), true);
+        if ($i !== false) {
+            $j = $richtung === 'hoch' ? $i - 1 : ($richtung === 'runter' ? $i + 1 : $i);
+            if (isset($liste[$j])) {
+                [$liste[$i], $liste[$j]] = [$liste[$j], $liste[$i]];
+            }
+        }
+        $faecher[$k]['themen'] = $liste;
+        foreach (preg_split('~[\r\n]+~', (string) ($_POST['thema_neu'] ?? '')) as $neuName) {
+            $neuName = trim(mb_substr($neuName, 0, 40));
+            if ($neuName !== '' && !in_array(mb_strtolower($neuName), array_map(fn($t) => mb_strtolower($t['name']), $faecher[$k]['themen']), true)) {
+                $faecher[$k]['themen'][] = ['schluessel' => thema_schluessel($faecher[$k], $neuName), 'name' => $neuName];
+            }
+        }
+        if ($weg) { // Zuordnungen der gelöschten Unterkategorien entfernen
+            $raus = array_map(fn($w) => $k . '/' . $w, $weg);
+            foreach ($materialien as &$m) {
+                $m['themen'] = array_values(array_diff($m['themen'], $raus));
+            }
+            unset($m);
+        }
+        $ok = inhalt_speichern($faecher, $materialien);
+        $text = 'Unterkategorien von «' . $faecher[$k]['name'] . '» gespeichert.';
+        $ziel = '#fach-' . $k;
+    } elseif ($aktion === 'vorschlag' && isset($faecher[$k]) && isset(unterkategorien_offen($faecher)[$k])) {
+        // Vorschlag übernehmen: Unterkategorien anlegen und übernommene Materialien zuordnen
+        $zugeordnet = [];
+        foreach (unterkategorien_offen($faecher)[$k] as $v) {
+            $name = trim(mb_substr((string) ($v['name'] ?? ''), 0, 40));
+            if ($name === '') {
+                continue;
+            }
+            $schluessel = thema_schluessel($faecher[$k], $name);
+            $faecher[$k]['themen'][] = ['schluessel' => $schluessel, 'name' => $name];
+            $quellen = array_flip(array_map('strval', (array) ($v['quellen'] ?? [])));
+            foreach ($materialien as $i => $m) {
+                if (isset($quellen[$m['quelle']]) && in_array($k, $m['faecher'], true)) {
+                    $materialien[$i]['themen'][] = $k . '/' . $schluessel;
+                    $zugeordnet[$m['id']] = true;
+                }
+            }
+        }
+        $ok = inhalt_speichern($faecher, $materialien);
+        $text = count(fach_themen($faecher[$k])) . ' Unterkategorien für «' . $faecher[$k]['name'] . '» angelegt, ' . count($zugeordnet) . ' Materialien zugeordnet. Du kannst sie hier umbenennen, sortieren oder löschen.';
+        $ziel = '#fach-' . $k;
     } elseif (($aktion === 'hoch' || $aktion === 'runter') && isset($faecher[$k])) {
         $keys = array_keys($faecher);
         $i = array_search($k, $keys, true);
@@ -90,7 +150,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     } elseif ($ok === false) {
         meldung_setzen('Speichern hat nicht geklappt. Ist der Ordner «daten» auf dem Server beschreibbar?', 'fehler');
     }
-    header('Location: verwaltung-faecher.php');
+    header('Location: verwaltung-faecher.php' . $ziel);
     exit;
 }
 
@@ -125,6 +185,14 @@ $titel = 'Fächer verwalten';
 $skripte = ['assets/js/verwaltung.js'];
 require __DIR__ . '/inc/kopf.php';
 $keys = array_keys($faecher);
+$offen = unterkategorien_offen($faecher);
+// Materialien nach Herkunft (für die Vorschau des Vorschlags)
+$nachQuelle = [];
+foreach ($materialien as $m) {
+    if ($m['quelle'] !== '') {
+        $nachQuelle[$m['quelle']] = $m;
+    }
+}
 ?>
 
 <section class="abschnitt verwaltung">
@@ -139,7 +207,7 @@ $keys = array_keys($faecher);
       <?php foreach ($faecher as $k => $f):
         $anzahl = fach_anzahl($materialien, $k);
         $pos = array_search($k, $keys, true); ?>
-        <li class="v-fach" style="--f:<?= e($f['farbe']) ?>">
+        <li class="v-fach" id="fach-<?= e($k) ?>" style="--f:<?= e($f['farbe']) ?>">
           <div class="v-fach-zeile">
             <span class="v-fach-symbol"><?= icon($f['icon']) ?></span>
             <strong><?= e($f['name']) ?></strong>
@@ -159,6 +227,55 @@ $keys = array_keys($faecher);
               <input type="hidden" name="schluessel" value="<?= e($k) ?>"><input type="hidden" name="aktion" value="aendern">
               <?= fach_felder($f, 'f-' . $k) ?>
               <button class="knopf knopf-klein" type="submit">Speichern</button>
+            </form>
+          </details>
+          <?php $themen = fach_themen($f); ?>
+          <?php if (isset($offen[$k])): ?>
+            <div class="v-vorschlag">
+              <p><strong><?= icon('sparkles') ?> Vorschlag für Unterkategorien</strong>
+                Ich habe die Materialien in «<?= e($f['name']) ?>» durchgesehen (auch die Entwürfe). So könnten sie geordnet werden – ein Material kann in mehreren Unterkategorien stehen:</p>
+              <ol class="v-vorschlag-liste">
+                <?php foreach ($offen[$k] as $v):
+                  $treffer = array_values(array_filter(array_map(fn($q) => $nachQuelle[$q] ?? null, (array) ($v['quellen'] ?? [])), fn($m) => $m && in_array($k, $m['faecher'], true))); ?>
+                  <li><strong><?= e((string) $v['name']) ?></strong> <span class="v-vorschlag-zahl"><?= count($treffer) ?></span>
+                    <?php if (!empty($v['warum'])): ?><small><?= e((string) $v['warum']) ?></small><?php endif; ?>
+                    <?php if ($treffer): ?><span class="v-vorschlag-titel"><?= e(implode(' · ', array_map(fn($m) => $m['titel'] . ($m['status'] === 'entwurf' ? ' (Entwurf)' : ''), $treffer))) ?></span><?php endif; ?>
+                  </li>
+                <?php endforeach; ?>
+              </ol>
+              <form method="post"><?= csrf_feld() ?><input type="hidden" name="schluessel" value="<?= e($k) ?>"><input type="hidden" name="aktion" value="vorschlag">
+                <button class="knopf knopf-klein" type="submit"><?= icon('shield-check') ?> Vorschlag übernehmen</button>
+                <small>Danach kannst du alles umbenennen, sortieren, löschen oder bei einzelnen Materialien ändern.</small>
+              </form>
+            </div>
+          <?php endif; ?>
+          <details class="v-themen"<?= $themen ? ' open' : '' ?>>
+            <summary><?= icon('layers') ?> Unterkategorien<?= $themen ? ' (' . count($themen) . ')' : '' ?></summary>
+            <form method="post" class="v-themen-form"><?= csrf_feld() ?>
+              <input type="hidden" name="schluessel" value="<?= e($k) ?>"><input type="hidden" name="aktion" value="themen">
+              <button class="sr" type="submit" tabindex="-1" aria-hidden="true">Speichern</button><!-- Enter = speichern -->
+              <?php if ($themen): ?>
+                <ul class="v-themen-liste">
+                  <?php foreach ($themen as $ti => $t):
+                    $nT = count(array_filter($materialien, fn($m) => in_array($k . '/' . $t['schluessel'], $m['themen'], true) && in_array($k, $m['faecher'], true))); ?>
+                    <li>
+                      <input type="text" name="thema_name[<?= e($t['schluessel']) ?>]" value="<?= e($t['name']) ?>" maxlength="40" aria-label="Name der Unterkategorie">
+                      <span class="v-themen-zahl"><?= $nT ?></span>
+                      <button class="v-mini" type="submit" name="thema_ordnen" value="hoch:<?= e($t['schluessel']) ?>" title="Nach oben"<?= $ti === 0 ? ' disabled' : '' ?>><?= icon('chevron-left') ?><span class="sr">Nach oben</span></button>
+                      <button class="v-mini" type="submit" name="thema_ordnen" value="runter:<?= e($t['schluessel']) ?>" title="Nach unten"<?= $ti === count($themen) - 1 ? ' disabled' : '' ?>><?= icon('chevron-right') ?><span class="sr">Nach unten</span></button>
+                      <label class="v-themen-weg" title="Löschen"><input type="checkbox" name="thema_weg[]" value="<?= e($t['schluessel']) ?>"> löschen</label>
+                    </li>
+                  <?php endforeach; ?>
+                </ul>
+              <?php else: ?>
+                <p class="v-hinweis">Noch keine Unterkategorien. Mit Unterkategorien erscheint das Fach bei den Unterrichtsmaterialien geordnet, mit Filter.</p>
+              <?php endif; ?>
+              <div class="feld">
+                <label for="neu-thema-<?= e($k) ?>">Neue Unterkategorie</label>
+                <input id="neu-thema-<?= e($k) ?>" name="thema_neu" type="text" maxlength="40" placeholder="z. B. Geometrie">
+              </div>
+              <button class="knopf knopf-klein" type="submit">Unterkategorien speichern</button>
+              <small>Welche Materialien wohin gehören, wählst du beim Bearbeiten eines Materials (Schritt 3, Einordnung).</small>
             </form>
           </details>
         </li>

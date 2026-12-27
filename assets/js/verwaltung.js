@@ -1509,3 +1509,18 @@
   });
   function warnen(e) { e.preventDefault(); e.returnValue = ''; }
 })();
+
+// ---------- Formular: Unterkategorien nur für die gewählten Fächer zeigen ----------
+(function () {
+  'use strict';
+  var bloecke = document.querySelectorAll('[data-themen-fach]');
+  if (!bloecke.length) return;
+  function zeigen() {
+    Array.prototype.forEach.call(bloecke, function (b) {
+      var fach = document.querySelector('input[name="faecher[]"][value="' + b.getAttribute('data-themen-fach') + '"]');
+      b.hidden = !(fach && fach.checked);
+    });
+  }
+  document.addEventListener('change', function (e) { if (e.target.name === 'faecher[]') zeigen(); });
+  zeigen();
+})();

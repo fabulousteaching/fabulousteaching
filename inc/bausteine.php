@@ -159,8 +159,9 @@ function material_kachel(array $m, array $faecher, bool $admin = false): string
     $fach = material_fach($m, $faecher);
     $fachText = fach_namen($m, $faecher) ?: $fach['name'];
     $kurz = material_kurz($m);
+    $themenNamen = material_themen_namen($m, $faecher);
     $suche = mb_strtolower(implode(' ', [
-        $m['titel'], $kurz, text_formatiert_klartext($m['beschreibung']), $fachText, $m['typ'], implode(' ', $m['schlagwoerter']),
+        $m['titel'], $kurz, text_formatiert_klartext($m['beschreibung']), $fachText, implode(' ', $themenNamen), $m['typ'], implode(' ', $m['schlagwoerter']),
     ]), 'UTF-8');
     $bild = $m['bild'] !== '' ? vorschaubild_html($m['bild']) : icon($fach['icon']);
     if ($m['preis'] > 0) {
@@ -178,7 +179,7 @@ function material_kachel(array $m, array $faecher, bool $admin = false): string
     $folien = array_map(fn($f) => [$f['src'], $f['unscharf'] ? 1 : 0], array_slice(material_folien($m), 0, 10));
 
     ob_start(); ?>
-<a class="mat-kachel" href="material.php?id=<?= e(rawurlencode($m['id'])) ?>" data-id="<?= e($m['id']) ?>"<?= $folien ? ' data-folien="' . e(json_encode($folien, JSON_UNESCAPED_SLASHES)) . '"' : '' ?> style="--f:<?= e($fach['farbe']) ?>" data-fach="<?= e(implode(' ', $schluessel)) ?>" data-suche="<?= e($suche) ?>">
+<a class="mat-kachel" href="material.php?id=<?= e(rawurlencode($m['id'])) ?>" data-id="<?= e($m['id']) ?>"<?= $folien ? ' data-folien="' . e(json_encode($folien, JSON_UNESCAPED_SLASHES)) . '"' : '' ?> style="--f:<?= e($fach['farbe']) ?>" data-fach="<?= e(implode(' ', $schluessel)) ?>"<?= $m['themen'] ? ' data-themen="' . e(implode(' ', $m['themen'])) . '"' : '' ?> data-suche="<?= e($suche) ?>">
   <span class="mat-bild"><?= $bild ?><?php if ($abzeichen): ?><span class="abzeichen links"><?= $abzeichen ?></span><?php endif; ?><?php if ($admin): ?><span class="mat-bearbeiten" data-bearbeiten="<?= e(material_bearbeiten_url($m['id'], 'bibliothek')) ?>" title="Bearbeiten"><?= icon('pencil') ?><span class="sr">Bearbeiten</span></span><?php endif; ?></span>
   <span class="mat-text">
     <span class="mat-fach"><?= e($fachText) ?></span>
@@ -278,6 +279,9 @@ function material_detail_html(array $m, array $faecher, string $titelTag = 'h2')
     $m = material_normalisieren($m);
     $fach = material_fach($m, $faecher);
     $fachText = fach_namen($m, $faecher) ?: $fach['name'];
+    if ($themenNamen = material_themen_namen($m, $faecher)) {
+        $fachText .= ' · ' . implode(' · ', $themenNamen);
+    }
     $meta = '';
     if ($m['typ'] !== '')    { $meta .= '<li>' . e($m['typ']) . '</li>'; }
     if ($m['umfang'] !== '') { $meta .= '<li>' . e($m['umfang']) . '</li>'; }

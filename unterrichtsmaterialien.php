@@ -76,6 +76,15 @@ require __DIR__ . '/inc/kopf.php';
         <p class="treffer" aria-live="polite"><span id="treffer-zahl"><?= count($materialien) ?></span> <?= count($materialien) === 1 ? 'Material' : 'Materialien' ?></p>
       </div>
 
+      <?php foreach ($faecher as $schluessel => $f): if (!($themen = fach_themen($f))) { continue; } ?>
+        <div class="themen-leiste" data-themen-leiste="<?= e($schluessel) ?>" role="group" aria-label="Unterkategorien <?= e($f['name']) ?>" style="--f:<?= e($f['farbe']) ?>" hidden>
+          <button class="thema-chip" type="button" data-thema="" aria-pressed="true">Alle <span class="thema-zahl"></span></button>
+          <?php foreach ($themen as $t): ?>
+            <button class="thema-chip" type="button" data-thema="<?= e($t['schluessel']) ?>" aria-pressed="false"><span class="thema-name"><?= e($t['name']) ?></span> <span class="thema-zahl"></span></button>
+          <?php endforeach; ?>
+        </div>
+      <?php endforeach; ?>
+
       <div class="mat-raster" id="raster">
         <?php foreach ($materialien as $m) { echo material_kachel($m, $faecher, $admin); } ?>
       </div>

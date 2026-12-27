@@ -87,6 +87,8 @@ function material_normalisieren(array $m, int $i = 0): array
         'beschreibung'   => (string) ($m['beschreibung'] ?? ''),
         'faecher'        => array_values(array_map('strval', (array) $faecher)),
         'zyklen'         => array_values(array_map('intval', (array) ($m['zyklen'] ?? []))),
+        'themen'         => array_values(array_unique(array_filter(array_map('strval', (array) ($m['themen'] ?? [])),
+            fn($t) => (bool) preg_match('~^[a-z0-9-]{1,80}/[a-z0-9-]{1,60}$~', $t)))), // Unterkategorien: «fach/thema»
         'typ'            => (string) ($m['typ'] ?? ''),
         'umfang'         => (string) ($m['umfang'] ?? ''),
         'schlagwoerter'  => array_values(array_map('strval', (array) $tags)),
@@ -846,4 +848,92 @@ function material_zurueck_url(array $m, string $zurueck): string
     }
     // in der Bibliothek das Material gleich wieder öffnen – sofern es dort zu sehen ist
     return 'unterrichtsmaterialien.php' . ($id !== '' && ($m['status'] ?? '') === 'veroeffentlicht' ? '?zeige=' . rawurlencode($id) : '');
+}
+
+// ---------- Unterkategorien (pro Fach) ----------
+
+/** Unterkategorien eines Fachs: [['schluessel' => …, 'name' => …], …] in der gewählten Reihenfolge. */
+function fach_themen(array $fach): array
+{
+    $liste = [];
+    foreach ((array) ($fach['themen'] ?? []) as $t) {
+        $s = is_array($t) ? (string) ($t['schluessel'] ?? '') : '';
+        $n = is_array($t) ? trim((string) ($t['name'] ?? '')) : '';
+        if (preg_match('~^[a-z0-9-]{1,60}$~', $s) && $n !== '') {
+            $liste[] = ['schluessel' => $s, 'name' => $n];
+        }
+    }
+    return $liste;
+}
+
+/** Neuer, im Fach eindeutiger Schlüssel für eine Unterkategorie. */
+function thema_schluessel(array $fach, string $name): string
+{
+    $basis = substr(datei_slug($name), 0, 50) ?: 'thema';
+    $da = array_column(fach_themen($fach), 'schluessel');
+    $neu = $basis;
+    for ($n = 2; in_array($neu, $da, true); $n++) {
+        $neu = $basis . '-' . $n;
+    }
+    return $neu;
+}
+
+/** Unterkategorien eines Materials in einem Fach (Schlüssel, in der Reihenfolge des Fachs). */
+function material_themen_in(array $m, string $fachKey, array $fach): array
+{
+    $gewaehlt = array_flip($m['themen']);
+    $liste = [];
+    foreach (fach_themen($fach) as $t) {
+        if (isset($gewaehlt[$fachKey . '/' . $t['schluessel']])) {
+            $liste[] = $t;
+        }
+    }
+    return $liste;
+}
+
+/** Namen aller Unterkategorien eines Materials (über alle seine Fächer). */
+function material_themen_namen(array $m, array $faecher): array
+{
+    $namen = [];
+    foreach ($m['faecher'] as $k) {
+        if (isset($faecher[$k])) {
+            foreach (material_themen_in($m, $k, $faecher[$k]) as $t) {
+                $namen[] = $t['name'];
+            }
+        }
+    }
+    return array_values(array_unique($namen));
+}
+
+/** Vorschlag für Unterkategorien (daten/import/unterkategorien.json): ['Fachname' => [['name', 'warum', 'quellen'], …]] */
+function unterkategorien_vorschlag(): array
+{
+    $datei = IMPORT_ORDNER . '/unterkategorien.json';
+    $d = is_file($datei) ? json_decode((string) file_get_contents($datei), true) : null;
+    return is_array($d['faecher'] ?? null) ? $d['faecher'] : [];
+}
+
+/** Fach mit diesem Namen (gross/klein egal) oder null. */
+function fach_nach_name(array $faecher, string $name): ?string
+{
+    $klein = mb_strtolower(trim($name), 'UTF-8');
+    foreach ($faecher as $k => $f) {
+        if (mb_strtolower(trim((string) ($f['name'] ?? '')), 'UTF-8') === $klein) {
+            return (string) $k;
+        }
+    }
+    return null;
+}
+
+/** Offene Vorschläge: Fächer, die es gibt, die noch keine Unterkategorien haben. ['fachKey' => Vorschlag] */
+function unterkategorien_offen(array $faecher): array
+{
+    $offen = [];
+    foreach (unterkategorien_vorschlag() as $name => $themen) {
+        $k = fach_nach_name($faecher, (string) $name);
+        if ($k !== null && !fach_themen($faecher[$k]) && is_array($themen)) {
+            $offen[$k] = $themen;
+        }
+    }
+    return $offen;
 }

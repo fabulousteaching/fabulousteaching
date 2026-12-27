@@ -82,6 +82,13 @@ direkt darin liegt. Die versteckten `.htaccess`-Dateien unbedingt mitkopieren
 
 Nach dem Login unter **Mein Bereich → Verwaltung** (nur für Administratoren).
 
+**Unterkategorien:** Unter *Fächer verwalten* hat jedes Fach «Unterkategorien» (anlegen,
+umbenennen, sortieren, löschen). Beim Material wählst du sie in Schritt 3 (Einordnung). Bei
+den Unterrichtsmaterialien erscheint ein Fach mit Unterkategorien geordnet mit Zwischentiteln
+und einer Filterleiste (`?fach=…&thema=…`); ein Material kann in mehreren stehen. Ein Vorschlag
+für Mathematik liegt in `daten/import/unterkategorien.json` (Zuordnung über die Herkunft der
+übernommenen Materialien) und wird erst mit «Vorschlag übernehmen» angewendet.
+
 **Direkt in der Bibliothek:** Angemeldete Administratoren sehen bei den Unterrichtsmaterialien
 oben eine Leiste («Material hochladen», «Zur Verwaltung»), auf jeder Kachel einen Stift und im
 Detailfenster bzw. auf `material.php` die Knöpfe «Bearbeiten» und «Ausblenden (Entwurf)» /

@@ -69,6 +69,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && empty($_POST) && (int) ($_SERVER['C
         $m['typ']          = $text('typ', 40);
         $m['umfang']       = $text('umfang', 40);
         $m['faecher']      = array_values(array_intersect(array_keys($faecher), array_map('strval', (array) ($_POST['faecher'] ?? []))));
+        // Unterkategorien: nur solche der gewählten Fächer
+        $erlaubt = [];
+        foreach ($m['faecher'] as $fk) {
+            foreach (fach_themen($faecher[$fk]) as $t) {
+                $erlaubt[] = $fk . '/' . $t['schluessel'];
+            }
+        }
+        $m['themen'] = array_values(array_intersect($erlaubt, array_map('strval', (array) ($_POST['themen'] ?? []))));
         $m['zyklen']       = array_values(array_intersect(array_map('intval', array_keys($zyklen)), array_map('intval', (array) ($_POST['zyklen'] ?? []))));
         $tags = array_map(fn($t) => trim(mb_substr($t, 0, 40)), explode(',', $text('schlagwoerter', 800)));
         $m['schlagwoerter'] = array_slice(array_values(array_unique(array_filter($tags, 'strlen'))), 0, 20);
@@ -392,6 +400,16 @@ require __DIR__ . '/inc/kopf.php';
               </div>
               <small>Fehlt ein Fach? <a href="verwaltung-faecher.php">Fächer verwalten</a></small>
             </div>
+            <?php foreach ($faecher as $k => $f): if (!($themen = fach_themen($f))) { continue; } ?>
+              <div class="feld v-themen-wahl" data-themen-fach="<?= e($k) ?>"<?= in_array($k, $m['faecher'], true) ? '' : ' hidden' ?>>
+                <span class="feld-titel"><?= e($f['name']) ?>: Unterkategorie <small>(eine oder mehrere)</small></span>
+                <div class="auswahl">
+                  <?php foreach ($themen as $t): $wert = $k . '/' . $t['schluessel']; ?>
+                    <label class="auswahl-chip"><input type="checkbox" name="themen[]" value="<?= e($wert) ?>"<?= in_array($wert, $m['themen'], true) ? ' checked' : '' ?>><span><?= e($t['name']) ?></span></label>
+                  <?php endforeach; ?>
+                </div>
+              </div>
+            <?php endforeach; ?>
             <div class="feld">
               <span class="feld-titel">Stufe</span>
               <div class="auswahl">

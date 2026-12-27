@@ -1,0 +1,42 @@
+{
+    "hinweis": "Vorschlag für Unterkategorien. Zuordnung über die Herkunft der übernommenen Materialien («quelle»). Wird erst angewendet, wenn er unter «Fächer verwalten» übernommen wird.",
+    "faecher": {
+        "Mathematik": [
+            {
+                "name": "Einmaleins",
+                "warum": "Spiele und Übungen zum kleinen Einmaleins und Einsdurcheins",
+                "quellen": ["import-2630599", "import-1518428", "import-1518405", "import-1505645", "import-1504519"]
+            },
+            {
+                "name": "Schriftlich rechnen",
+                "warum": "Schriftliche Addition und Subtraktion, dreifach differenziert",
+                "quellen": ["import-1753785", "import-1836283", "import-1836295"]
+            },
+            {
+                "name": "Brüche & Dezimalzahlen",
+                "warum": "Brüche darstellen, ordnen und in Dezimalzahlen umwandeln",
+                "quellen": ["import-2178126", "import-2178152", "import-2160100", "import-1476630", "import-1477087"]
+            },
+            {
+                "name": "Geometrie",
+                "warum": "Formen, Körper und das Dreiecks-Rätsel",
+                "quellen": ["import-2038208", "import-2039419", "import-1500641"]
+            },
+            {
+                "name": "Masseinheiten & Grössen",
+                "warum": "Längen, Flächen, Volumen, Gewicht, Hohlmass, Zeit und Geld umrechnen",
+                "quellen": ["import-1474024", "import-1474102", "import-1474225", "import-1490580", "import-1817787", "import-1817803", "import-1817817", "import-1817825", "import-1817834"]
+            },
+            {
+                "name": "Daten & Proportionalität",
+                "warum": "Diagramme lesen und darstellen, (umgekehrte) Proportionalität",
+                "quellen": ["import-2035693", "import-1741642"]
+            },
+            {
+                "name": "Knobeln & Logik",
+                "warum": "Rätsel und Strategiespiele für zwischendurch",
+                "quellen": ["import-1500641", "import-1583833", "import-1668106"]
+            }
+        ]
+    }
+}

@@ -201,29 +201,58 @@
   var url = new URLSearchParams(window.location.search);
   var zustand = {
     fach: url.get('fach') || '',
+    thema: url.get('thema') || '',
     suche: url.get('suche') || ''
   };
+  var leisten = Array.prototype.slice.call(document.querySelectorAll('[data-themen-leiste]'));
+  function themenVon(k) { return ' ' + (k.getAttribute('data-themen') || '') + ' '; }
+  function hatThema(k, fach, thema) { return themenVon(k).indexOf(' ' + fach + '/' + thema + ' ') !== -1; }
   if (suchfeld) suchfeld.value = zustand.suche;
 
   function anwenden(urlAktualisieren) {
     var begriffe = zustand.suche.toLowerCase().trim().split(/\s+/).filter(Boolean);
     var sichtbar = 0;
 
+    var leiste = null;
+    leisten.forEach(function (l) { var an = l.getAttribute('data-themen-leiste') === zustand.fach; l.hidden = !an; if (an) leiste = l; });
+    var themen = leiste ? Array.prototype.map.call(leiste.querySelectorAll('[data-thema]:not([data-thema=""])'), function (b) {
+      return { schluessel: b.getAttribute('data-thema'), name: b.querySelector('.thema-name').textContent, knopf: b };
+    }) : [];
+    if (!themen.some(function (t) { return t.schluessel === zustand.thema; })) zustand.thema = '';
+
+    var imFach = []; // passen zu Fach und Suche (für die Zahlen der Unterkategorien)
     karten.forEach(function (k) {
       var text = k.getAttribute('data-suche') || '';
       var passt =
         (!zustand.fach || (' ' + (k.getAttribute('data-fach') || '') + ' ').indexOf(' ' + zustand.fach + ' ') !== -1) &&
         begriffe.every(function (b) { return text.indexOf(b) !== -1; });
+      if (passt) imFach.push(k);
+      if (passt && zustand.thema) passt = hatThema(k, zustand.fach, zustand.thema);
       k.hidden = !passt;
       if (passt) sichtbar++;
     });
+
+    // Unterkategorien: Zahlen, gewählter Knopf
+    if (leiste) {
+      Array.prototype.forEach.call(leiste.querySelectorAll('[data-thema]'), function (b) {
+        var t = b.getAttribute('data-thema');
+        var n = t ? imFach.filter(function (k) { return hatThema(k, zustand.fach, t); }).length : imFach.length;
+        b.querySelector('.thema-zahl').textContent = n;
+        b.setAttribute('aria-pressed', String(t === zustand.thema));
+        b.classList.toggle('ist-leer', n === 0);
+      });
+    }
+    gruppieren(leiste && !zustand.thema ? themen : null);
 
     fachKnoepfe.forEach(function (b) {
       var aktiv = b.getAttribute('data-fach') === zustand.fach;
       b.setAttribute('aria-pressed', String(aktiv));
       var name = (b.querySelector('.reiter-name') || b).textContent.trim();
       if (aktiv && fachAktuell) fachAktuell.textContent = name;
-      if (aktiv && inhaltTitel) inhaltTitel.textContent = name;
+      if (aktiv && inhaltTitel) {
+        var thema = zustand.thema && leiste ? leiste.querySelector('[data-thema="' + zustand.thema + '"] .thema-name') : null;
+        inhaltTitel.textContent = name + (thema ? ' · ' + thema.textContent : '');
+      }
     });
     if (zahl) zahl.textContent = sichtbar;
     if (zahl && zahl.nextSibling) zahl.nextSibling.textContent = sichtbar === 1 ? ' Material' : ' Materialien';
@@ -232,15 +261,70 @@
     if (urlAktualisieren) {
       var p = new URLSearchParams();
       if (zustand.fach) p.set('fach', zustand.fach);
+      if (zustand.thema) p.set('thema', zustand.thema);
       if (zustand.suche.trim()) p.set('suche', zustand.suche.trim());
       var neu = window.location.pathname + (p.toString() ? '?' + p.toString() : '');
       window.history.replaceState(null, '', neu);
     }
   }
 
+  // Fach mit Unterkategorien, «Alle» gewählt: Kacheln nach Unterkategorie geordnet, mit Zwischentiteln
+  // (ein Material in mehreren Unterkategorien steht bei der ersten; mit dem Filter erscheint es überall)
+  function gruppieren(themen) {
+    Array.prototype.forEach.call(raster.querySelectorAll('.themen-titel'), function (h) { h.remove(); });
+    if (!themen || !themen.length) {
+      karten.forEach(function (k) { raster.appendChild(k); }); // ursprüngliche Reihenfolge
+      return;
+    }
+    var gruppen = themen.map(function (t) { return { t: t, karten: [] }; });
+    var weitere = [], versteckt = [];
+    karten.forEach(function (k) {
+      if (k.hidden) { versteckt.push(k); return; }
+      var g = gruppen.filter(function (g) { return hatThema(k, zustand.fach, g.t.schluessel); })[0];
+      (g ? g.karten : weitere).push(k);
+    });
+    if (weitere.length) gruppen.push({ t: { schluessel: '', name: 'Weitere' }, karten: weitere });
+    gruppen.forEach(function (g) {
+      if (!g.karten.length) return;
+      var h = document.createElement('h3');
+      h.className = 'themen-titel';
+      if (g.t.schluessel) {
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.setAttribute('data-thema-sprung', g.t.schluessel);
+        b.textContent = g.t.name;
+        h.appendChild(b);
+      } else {
+        h.appendChild(document.createTextNode(g.t.name));
+      }
+      var z = document.createElement('span');
+      z.textContent = g.karten.length;
+      h.appendChild(z);
+      raster.appendChild(h);
+      g.karten.forEach(function (k) { raster.appendChild(k); });
+    });
+    versteckt.forEach(function (k) { raster.appendChild(k); });
+  }
+  leisten.forEach(function (l) {
+    l.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-thema]');
+      if (!b) return;
+      zustand.thema = b.getAttribute('data-thema');
+      anwenden(true);
+    });
+  });
+  raster.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('[data-thema-sprung]');
+    if (!b) return;
+    zustand.thema = b.getAttribute('data-thema-sprung');
+    anwenden(true);
+    var l = leisten.filter(function (x) { return !x.hidden; })[0];
+    if (l) l.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  });
+
   fachKnoepfe.forEach(function (b) {
     b.addEventListener('click', function () {
-      zustand.fach = b.getAttribute('data-fach'); anwenden(true);
+      zustand.fach = b.getAttribute('data-fach'); zustand.thema = ''; anwenden(true);
       if (fachLeiste) { fachLeiste.classList.remove('offen'); if (fachKnopf) fachKnopf.setAttribute('aria-expanded', 'false'); }
     });
   });
@@ -249,7 +333,7 @@
   }
   if (zurueck) {
     zurueck.addEventListener('click', function () {
-      zustand = { fach: '', suche: '' };
+      zustand = { fach: '', thema: '', suche: '' };
       if (suchfeld) suchfeld.value = '';
       anwenden(true);
     });

@@ -1115,3 +1115,44 @@ body:has(.detail-fenster[open]){overflow:hidden}
 .v-seite.weg.scharf .v-seite-bild{outline-color:#9b1c1f}
 .v-gross-mitte{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
 .v-gross-mitte .icon{width:15px;height:15px}
+
+/* ---------- Unterkategorien in der Bibliothek ---------- */
+.themen-leiste{display:flex;flex-wrap:wrap;gap:8px;margin:-4px 0 18px}
+.themen-leiste[hidden]{display:none}
+.thema-chip{display:inline-flex;align-items:center;gap:.45em;padding:.42em .85em;border-radius:999px;border:1px solid var(--linie-stark);background:var(--papier);color:var(--tinte);font:inherit;font-size:.88rem;font-weight:700;cursor:pointer;transition:background .15s,border-color .15s,color .15s}
+.thema-chip:hover{border-color:var(--f);background:color-mix(in srgb,var(--f) 8%,#fff)}
+.thema-chip[aria-pressed="true"]{background:var(--f);border-color:var(--f);color:#fff}
+.thema-zahl{font-size:.78rem;font-weight:800;padding:.05em .5em;border-radius:999px;background:color-mix(in srgb,var(--f) 14%,#fff);color:var(--tinte)}
+.thema-chip[aria-pressed="true"] .thema-zahl{background:rgba(255,255,255,.25);color:#fff}
+.thema-chip.ist-leer{opacity:.45}
+.themen-titel{grid-column:1/-1;display:flex;align-items:center;gap:.6em;margin:14px 0 -4px;padding-bottom:6px;border-bottom:1px dashed var(--linie-stark);font-size:1.12rem}
+.themen-titel:first-child{margin-top:0}
+.themen-titel button{padding:0;border:0;background:none;font:inherit;color:var(--tinte);cursor:pointer}
+.themen-titel button:hover{color:var(--orange-text)}
+.themen-titel span{font-size:.78rem;font-weight:800;padding:.1em .55em;border-radius:999px;background:var(--creme);border:1px solid var(--linie);color:var(--tinte-weich)}
+@media (max-width:760px){
+  .themen-leiste{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px;margin-right:-16px;scrollbar-width:thin}
+  .thema-chip{flex:none}
+}
+
+/* ---------- Verwaltung: Unterkategorien und Vorschlag ---------- */
+.v-vorschlag{margin:12px 0 4px;padding:12px 14px;border:1px solid color-mix(in srgb,var(--orange) 45%,#fff);border-radius:var(--radius-klein);background:color-mix(in srgb,var(--orange) 8%,#fff)}
+.v-vorschlag>p{margin:0 0 8px;font-size:.92rem}
+.v-vorschlag>p strong{display:flex;align-items:center;gap:.4em;margin-bottom:2px}
+.v-vorschlag>p .icon{width:1.05em;height:1.05em;color:var(--orange-text)}
+.v-vorschlag-liste{margin:0 0 10px;padding-left:1.4em;display:grid;gap:6px;font-size:.9rem}
+.v-vorschlag-liste small{display:block;color:var(--tinte-weich)}
+.v-vorschlag-zahl{font-size:.75rem;font-weight:800;padding:.05em .5em;border-radius:999px;background:#fff;border:1px solid var(--linie)}
+.v-vorschlag-titel{display:block;font-size:.8rem;color:var(--tinte-weich);line-height:1.4}
+.v-vorschlag form{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:0}
+.v-vorschlag form small{color:var(--tinte-weich)}
+.v-themen{margin-top:8px}
+.v-themen-form{display:grid;gap:10px;margin-top:10px}
+.v-themen-form>small{color:var(--tinte-weich)}
+.v-themen-form .knopf{justify-self:start}
+.v-themen-liste{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.v-themen-liste li{display:flex;align-items:center;gap:8px}
+.v-themen-liste input[type=text]{flex:1;min-width:0}
+.v-themen-zahl{min-width:2em;text-align:center;font-size:.8rem;font-weight:800;color:var(--tinte-weich)}
+.v-themen-weg{display:inline-flex;align-items:center;gap:.3em;font-size:.82rem;color:var(--tinte-weich);white-space:nowrap}
+.v-themen-wahl[hidden]{display:none}

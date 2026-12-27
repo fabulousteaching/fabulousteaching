@@ -75,6 +75,7 @@ $anzahlBeispiel = count(array_filter($materialien, fn($m) => $m['beispiel']));
 $anzahlImport   = import_offen($materialien);
 $anzahlKurz     = import_kurz_offen($materialien);
 $anzahlEinblick = count(array_filter($materialien, 'einblick_fehlt'));
+$vorschlagOffen = unterkategorien_offen($faecher);
 
 // Anzahl pro Fach (für die Reiter)
 $proFach = array_fill_keys(array_keys($faecher), 0);
@@ -130,6 +131,14 @@ require __DIR__ . '/inc/kopf.php';
         <a class="knopf knopf-klein" href="verwaltung-import.php">Ansehen und anlegen</a>
       </div>
     <?php endif; ?>
+
+    <?php foreach ($vorschlagOffen as $vk => $vThemen): ?>
+      <div class="meldung meldung-info v-beispiele">
+        <?= icon('layers') ?>
+        <span>Vorschlag bereit: <?= count($vThemen) ?> Unterkategorien für «<?= e($faecher[$vk]['name']) ?>» (z. B. <?= e(implode(', ', array_slice(array_column($vThemen, 'name'), 0, 3))) ?> …).</span>
+        <a class="knopf knopf-klein" href="verwaltung-faecher.php#fach-<?= e($vk) ?>">Ansehen</a>
+      </div>
+    <?php endforeach; ?>
 
     <?php if ($anzahlEinblick): ?>
       <div class="meldung meldung-info v-beispiele">

@@ -239,7 +239,16 @@ foreach ($materialien as $m) {
                   $treffer = array_values(array_filter(array_map(fn($q) => $nachQuelle[$q] ?? null, (array) ($v['quellen'] ?? [])), fn($m) => $m && in_array($k, $m['faecher'], true))); ?>
                   <li><strong><?= e((string) $v['name']) ?></strong> <span class="v-vorschlag-zahl"><?= count($treffer) ?></span>
                     <?php if (!empty($v['warum'])): ?><small><?= e((string) $v['warum']) ?></small><?php endif; ?>
-                    <?php if ($treffer): ?><span class="v-vorschlag-titel"><?= e(implode(' · ', array_map(fn($m) => $m['titel'] . ($m['status'] === 'entwurf' ? ' (Entwurf)' : ''), $treffer))) ?></span><?php endif; ?>
+                    <?php $fehlen = count(array_filter((array) ($v['quellen'] ?? []), fn($q) => !isset($nachQuelle[$q]))); ?>
+                    <?php if ($fehlen): ?><small class="v-vorschlag-spaeter">+ <?= $fehlen ?> noch nicht übernommene Materialien (<a href="verwaltung-import.php">Materialien übernehmen</a>) – sie werden dann automatisch hier eingeordnet.</small><?php endif; ?>
+                    <?php if ($treffer):
+                      $titelListe = e(implode(' · ', array_map(fn($m) => $m['titel'] . ($m['status'] === 'entwurf' ? ' (Entwurf)' : ''), $treffer))); ?>
+                      <?php if (count($treffer) > 6): ?>
+                        <details class="v-vorschlag-mehr"><summary><?= count($treffer) ?> Materialien anzeigen</summary><span class="v-vorschlag-titel"><?= $titelListe ?></span></details>
+                      <?php else: ?>
+                        <span class="v-vorschlag-titel"><?= $titelListe ?></span>
+                      <?php endif; ?>
+                    <?php endif; ?>
                   </li>
                 <?php endforeach; ?>
               </ol>

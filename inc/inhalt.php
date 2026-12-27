@@ -242,6 +242,44 @@ function import_offen(array $materialien): int
     return count(array_filter($paket['materialien'], fn($p) => !isset($da[(string) ($p['quelle'] ?? '')])));
 }
 
+/** Dateinamen vergleichbar machen (gross/klein, Leerzeichen/Unterstrich, «Datei (1).pdf» vom Browser). */
+function import_dateiname(string $name): string
+{
+    $name = mb_strtolower(basename(str_replace('\\', '/', $name)), 'UTF-8');
+    $name = (string) preg_replace('~\s*\(\d+\)(?=\.[a-z0-9]+$)~u', '', $name);
+    return (string) preg_replace('~[\s_]+~u', '_', trim($name));
+}
+
+/**
+ * Angelegte Materialien, zu denen das Paket Dateinamen kennt (Feld «dateien»).
+ * Rückgabe: Index in $materialien → ['soll' => Dateinamen, 'fehlt' => noch fehlende Dateinamen]
+ */
+function import_dateien_stand(array $materialien): array
+{
+    $soll = [];
+    foreach (import_paket()['materialien'] ?? [] as $p) {
+        $namen = array_values(array_filter(array_map('strval', (array) ($p['dateien'] ?? [])), 'strlen'));
+        if ($namen && ($p['quelle'] ?? '') !== '') {
+            $soll[(string) $p['quelle']] = $namen;
+        }
+    }
+    $stand = [];
+    foreach ($materialien as $i => $m) {
+        if ($m['quelle'] === '' || !isset($soll[$m['quelle']]) || $m['link'] !== '') {
+            continue;
+        }
+        $da = [];
+        foreach (material_dateien_vorhanden($m) as [, $name]) {
+            $da[import_dateiname($name)] = true;
+        }
+        $stand[$i] = [
+            'soll'  => $soll[$m['quelle']],
+            'fehlt' => array_values(array_filter($soll[$m['quelle']], fn($n) => !isset($da[import_dateiname($n)]))),
+        ];
+    }
+    return $stand;
+}
+
 // ---------- Speichern ----------
 
 function ordner_sicherstellen(string $pfad): bool
@@ -249,15 +287,19 @@ function ordner_sicherstellen(string $pfad): bool
     return is_dir($pfad) || @mkdir($pfad, 0755, true);
 }
 
-/** Speichert Fächer und Materialien. Legt vorher eine Sicherung an (die letzten 30 bleiben). */
-function inhalt_speichern(array $faecher, array $materialien): bool
+/**
+ * Speichert Fächer und Materialien. Legt vorher eine Sicherung an (die letzten 30 bleiben).
+ * $sparsam: keine neue Sicherung, wenn die letzte weniger als 30 Minuten alt ist – für Seiten, die
+ * viele Materialien nacheinander speichern (sonst wären danach alle älteren Fassungen verdrängt).
+ */
+function inhalt_speichern(array $faecher, array $materialien, bool $sparsam = false): bool
 {
     $lock = @fopen(INHALT_DATEI . '.lock', 'c');
     if ($lock) {
         flock($lock, LOCK_EX);
     }
     try {
-        if (is_file(INHALT_DATEI) && ordner_sicherstellen(SICHERUNG_ORDNER)) {
+        if (is_file(INHALT_DATEI) && !($sparsam && sicherung_frisch()) && ordner_sicherstellen(SICHERUNG_ORDNER)) {
             @copy(INHALT_DATEI, SICHERUNG_ORDNER . '/inhalt-' . date('Ymd-His') . '-' . bin2hex(random_bytes(2)) . '.json');
             $alte = glob(SICHERUNG_ORDNER . '/inhalt-*.json') ?: [];
             sort($alte);
@@ -280,6 +322,19 @@ function inhalt_speichern(array $faecher, array $materialien): bool
             fclose($lock);
         }
     }
+}
+
+/** Gibt es eine Sicherung aus den letzten 30 Minuten? */
+function sicherung_frisch(): bool
+{
+    // Die Zeit steht im Namen (inhalt-JJJJMMTT-HHMMSS-xxxx.json)
+    foreach (glob(SICHERUNG_ORDNER . '/inhalt-*.json') ?: [] as $f) {
+        $zeit = DateTime::createFromFormat('Ymd-His', substr(basename($f), 7, 15));
+        if ($zeit && time() - $zeit->getTimestamp() < 1800) {
+            return true;
+        }
+    }
+    return false;
 }
 
 // ---------- Dateien ----------
@@ -936,4 +991,29 @@ function unterkategorien_offen(array $faecher): array
         }
     }
     return $offen;
+}
+
+/**
+ * Unterkategorien laut Vorschlag für ein neu übernommenes Material – nur in Fächern, deren
+ * Unterkategorien schon angelegt sind (der Schlüssel bleibt beim Umbenennen gleich; gelöschte fallen weg).
+ */
+function vorschlag_themen(array $faecher, array $fachKeys, string $quelle): array
+{
+    if ($quelle === '') {
+        return [];
+    }
+    $themen = [];
+    foreach (unterkategorien_vorschlag() as $fachName => $vorschlaege) {
+        $k = fach_nach_name($faecher, (string) $fachName);
+        if ($k === null || !in_array($k, $fachKeys, true) || !($da = array_column(fach_themen($faecher[$k]), 'schluessel'))) {
+            continue;
+        }
+        foreach ((array) $vorschlaege as $v) {
+            $schluessel = substr(datei_slug((string) ($v['name'] ?? '')), 0, 50);
+            if (in_array($quelle, array_map('strval', (array) ($v['quellen'] ?? [])), true) && in_array($schluessel, $da, true)) {
+                $themen[] = $k . '/' . $schluessel;
+            }
+        }
+    }
+    return $themen;
 }

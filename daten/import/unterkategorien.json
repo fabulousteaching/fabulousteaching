@@ -1,42 +1,198 @@
 {
-    "hinweis": "Vorschlag für Unterkategorien. Zuordnung über die Herkunft der übernommenen Materialien («quelle»). Wird erst angewendet, wenn er unter «Fächer verwalten» übernommen wird.",
-    "faecher": {
-        "Mathematik": [
-            {
-                "name": "Einmaleins",
-                "warum": "Spiele und Übungen zum kleinen Einmaleins und Einsdurcheins",
-                "quellen": ["import-2630599", "import-1518428", "import-1518405", "import-1505645", "import-1504519"]
-            },
-            {
-                "name": "Schriftlich rechnen",
-                "warum": "Schriftliche Addition und Subtraktion, dreifach differenziert",
-                "quellen": ["import-1753785", "import-1836283", "import-1836295"]
-            },
-            {
-                "name": "Brüche & Dezimalzahlen",
-                "warum": "Brüche darstellen, ordnen und in Dezimalzahlen umwandeln",
-                "quellen": ["import-2178126", "import-2178152", "import-2160100", "import-1476630", "import-1477087"]
-            },
-            {
-                "name": "Geometrie",
-                "warum": "Formen, Körper und das Dreiecks-Rätsel",
-                "quellen": ["import-2038208", "import-2039419", "import-1500641"]
-            },
-            {
-                "name": "Masseinheiten & Grössen",
-                "warum": "Längen, Flächen, Volumen, Gewicht, Hohlmass, Zeit und Geld umrechnen",
-                "quellen": ["import-1474024", "import-1474102", "import-1474225", "import-1490580", "import-1817787", "import-1817803", "import-1817817", "import-1817825", "import-1817834"]
-            },
-            {
-                "name": "Daten & Proportionalität",
-                "warum": "Diagramme lesen und darstellen, (umgekehrte) Proportionalität",
-                "quellen": ["import-2035693", "import-1741642"]
-            },
-            {
-                "name": "Knobeln & Logik",
-                "warum": "Rätsel und Strategiespiele für zwischendurch",
-                "quellen": ["import-1500641", "import-1583833", "import-1668106"]
-            }
-        ]
-    }
+ "hinweis": "Vorschlag für Unterkategorien. Zuordnung über die Herkunft der übernommenen Materialien («quelle»). Wird erst angewendet, wenn er unter «Fächer verwalten» übernommen wird.",
+ "faecher": {
+  "Mathematik": [
+   {
+    "name": "Plus & Minus bis 100",
+    "warum": "Kopfrechnen im Zahlenraum bis 10, 20 und 100 (1.–2. Klasse): «Ich habe, wer hat?», Domino, Leiterspiel und Pakete",
+    "quellen": [
+     "mathe-ihwh-plus-1-klasse-bis-10",
+     "mathe-ihwh-minus-1-klasse-bis-10",
+     "mathe-ihwh-plus-minus-gemischt-1-klasse-bis-10",
+     "mathe-ihwh-plus-1-klasse-bis-20",
+     "mathe-ihwh-minus-1-klasse-bis-20",
+     "mathe-ihwh-plus-minus-gemischt-1-klasse-bis-20",
+     "mathe-ihwh-plus-2-klasse-bis-100",
+     "mathe-ihwh-minus-2-klasse-bis-100",
+     "mathe-ihwh-plus-minus-gemischt-2-klasse-bis-100",
+     "mathe-domino-plus-1-klasse-bis-10",
+     "mathe-domino-minus-1-klasse-bis-10",
+     "mathe-domino-plus-minus-gemischt-1-klasse-bis-10",
+     "mathe-domino-plus-1-klasse-bis-20",
+     "mathe-domino-minus-1-klasse-bis-20",
+     "mathe-domino-plus-minus-gemischt-1-klasse-bis-20",
+     "mathe-domino-plus-2-klasse-bis-100",
+     "mathe-domino-minus-2-klasse-bis-100",
+     "mathe-domino-plus-minus-gemischt-2-klasse-bis-100",
+     "mathe-leiter-plus-1-klasse-bis-10",
+     "mathe-leiter-minus-1-klasse-bis-10",
+     "mathe-leiter-plus-minus-gemischt-1-klasse-bis-10",
+     "mathe-leiter-plus-1-klasse-bis-20",
+     "mathe-leiter-minus-1-klasse-bis-20",
+     "mathe-leiter-plus-minus-gemischt-1-klasse-bis-20",
+     "mathe-leiter-plus-2-klasse-bis-100",
+     "mathe-leiter-minus-2-klasse-bis-100",
+     "mathe-leiter-plus-minus-gemischt-2-klasse-bis-100",
+     "mathe-paket-1-klasse-bis-10",
+     "mathe-paket-1-klasse-bis-20",
+     "mathe-paket-2-klasse-bis-100"
+    ]
+   },
+   {
+    "name": "Plus & Minus bis 1 Million",
+    "warum": "Kopfrechnen bis 1000, 10'000, 100'000 und 1 Million (3.–4. Klasse): «Ich habe, wer hat?», Domino, Leiterspiel und Pakete",
+    "quellen": [
+     "mathe-ihwh-plus-3-klasse-bis-1000",
+     "mathe-ihwh-minus-3-klasse-bis-1000",
+     "mathe-ihwh-plus-minus-gemischt-3-klasse-bis-1000",
+     "mathe-ihwh-plus-4-klasse-bis-10000",
+     "mathe-ihwh-minus-4-klasse-bis-10000",
+     "mathe-ihwh-plus-minus-gemischt-4-klasse-bis-10000",
+     "mathe-ihwh-plus-4-klasse-bis-100000",
+     "mathe-ihwh-minus-4-klasse-bis-100000",
+     "mathe-ihwh-plus-minus-gemischt-4-klasse-bis-100000",
+     "mathe-ihwh-plus-4-klasse-bis-1-million",
+     "mathe-ihwh-minus-4-klasse-bis-1-million",
+     "mathe-ihwh-plus-minus-gemischt-4-klasse-bis-1-million",
+     "mathe-domino-plus-3-klasse-bis-1000",
+     "mathe-domino-minus-3-klasse-bis-1000",
+     "mathe-domino-plus-minus-gemischt-3-klasse-bis-1000",
+     "mathe-domino-plus-4-klasse-bis-10000",
+     "mathe-domino-minus-4-klasse-bis-10000",
+     "mathe-domino-plus-minus-gemischt-4-klasse-bis-10000",
+     "mathe-domino-plus-4-klasse-bis-100000",
+     "mathe-domino-minus-4-klasse-bis-100000",
+     "mathe-domino-plus-minus-gemischt-4-klasse-bis-100000",
+     "mathe-domino-plus-4-klasse-bis-1-million",
+     "mathe-domino-minus-4-klasse-bis-1-million",
+     "mathe-domino-plus-minus-gemischt-4-klasse-bis-1-million",
+     "mathe-leiter-plus-3-klasse-bis-1000",
+     "mathe-leiter-minus-3-klasse-bis-1000",
+     "mathe-leiter-plus-minus-gemischt-3-klasse-bis-1000",
+     "mathe-leiter-plus-4-klasse-bis-10000",
+     "mathe-leiter-minus-4-klasse-bis-10000",
+     "mathe-leiter-plus-minus-gemischt-4-klasse-bis-10000",
+     "mathe-leiter-plus-4-klasse-bis-100000",
+     "mathe-leiter-minus-4-klasse-bis-100000",
+     "mathe-leiter-plus-minus-gemischt-4-klasse-bis-100000",
+     "mathe-leiter-plus-4-klasse-bis-1-million",
+     "mathe-leiter-minus-4-klasse-bis-1-million",
+     "mathe-leiter-plus-minus-gemischt-4-klasse-bis-1-million",
+     "mathe-paket-3-klasse-bis-1000",
+     "mathe-paket-4-klasse-bis-10000",
+     "mathe-paket-4-klasse-bis-100000",
+     "mathe-paket-4-klasse-bis-1-million"
+    ]
+   },
+   {
+    "name": "Einmaleins & Einsdurcheins",
+    "warum": "Kleines und grosses 1x1 und 1:1: Spiele, Übungen und Pakete",
+    "quellen": [
+     "import-2630599",
+     "import-1518428",
+     "import-1518405",
+     "import-1505645",
+     "import-1504519",
+     "mathe-ihwh-einsdurcheins",
+     "mathe-ihwh-mal-und-geteilt-gemischt",
+     "mathe-ihwh-grosses-einmaleins",
+     "mathe-ihwh-grosses-einsdurcheins",
+     "mathe-ihwh-grosses-gemischt",
+     "mathe-domino-einsdurcheins",
+     "mathe-domino-mal-und-geteilt-gemischt",
+     "mathe-domino-grosses-einmaleins",
+     "mathe-domino-grosses-einsdurcheins",
+     "mathe-domino-grosses-gemischt",
+     "mathe-leiter-einsdurcheins",
+     "mathe-leiter-mal-und-geteilt-gemischt",
+     "mathe-leiter-grosses-einmaleins",
+     "mathe-leiter-grosses-einsdurcheins",
+     "mathe-leiter-grosses-gemischt",
+     "mathe-paket-einmaleins-einsdurcheins",
+     "mathe-paket-grosses-einmaleins-einsdurcheins"
+    ]
+   },
+   {
+    "name": "Schriftlich rechnen",
+    "warum": "Schriftliche Addition und Subtraktion, dreifach differenziert",
+    "quellen": [
+     "import-1753785",
+     "import-1836283",
+     "import-1836295"
+    ]
+   },
+   {
+    "name": "Brüche & Dezimalzahlen",
+    "warum": "Brüche darstellen, ordnen und umwandeln; Plus & Minus mit Dezimalzahlen (5.–6. Klasse)",
+    "quellen": [
+     "import-2178126",
+     "import-2178152",
+     "import-2160100",
+     "import-1476630",
+     "import-1477087",
+     "mathe-ihwh-plus-5-klasse-dezimalzahlen",
+     "mathe-ihwh-minus-5-klasse-dezimalzahlen",
+     "mathe-ihwh-plus-minus-gemischt-5-klasse-dezimalzahlen",
+     "mathe-ihwh-plus-6-klasse-dezimalzahlen",
+     "mathe-ihwh-minus-6-klasse-dezimalzahlen",
+     "mathe-ihwh-plus-minus-gemischt-6-klasse-dezimalzahlen",
+     "mathe-domino-plus-5-klasse-dezimalzahlen",
+     "mathe-domino-minus-5-klasse-dezimalzahlen",
+     "mathe-domino-plus-minus-gemischt-5-klasse-dezimalzahlen",
+     "mathe-domino-plus-6-klasse-dezimalzahlen",
+     "mathe-domino-minus-6-klasse-dezimalzahlen",
+     "mathe-domino-plus-minus-gemischt-6-klasse-dezimalzahlen",
+     "mathe-leiter-plus-5-klasse-dezimalzahlen",
+     "mathe-leiter-minus-5-klasse-dezimalzahlen",
+     "mathe-leiter-plus-minus-gemischt-5-klasse-dezimalzahlen",
+     "mathe-leiter-plus-6-klasse-dezimalzahlen",
+     "mathe-leiter-minus-6-klasse-dezimalzahlen",
+     "mathe-leiter-plus-minus-gemischt-6-klasse-dezimalzahlen",
+     "mathe-paket-5-klasse-dezimalzahlen",
+     "mathe-paket-6-klasse-dezimalzahlen"
+    ]
+   },
+   {
+    "name": "Geometrie",
+    "warum": "Formen, Körper und das Dreiecks-Rätsel",
+    "quellen": [
+     "import-2038208",
+     "import-2039419",
+     "import-1500641"
+    ]
+   },
+   {
+    "name": "Masseinheiten & Grössen",
+    "warum": "Längen, Flächen, Volumen, Gewicht, Hohlmass, Zeit und Geld umrechnen",
+    "quellen": [
+     "import-1474024",
+     "import-1474102",
+     "import-1474225",
+     "import-1490580",
+     "import-1817787",
+     "import-1817803",
+     "import-1817817",
+     "import-1817825",
+     "import-1817834"
+    ]
+   },
+   {
+    "name": "Daten & Proportionalität",
+    "warum": "Diagramme lesen und darstellen, (umgekehrte) Proportionalität",
+    "quellen": [
+     "import-2035693",
+     "import-1741642"
+    ]
+   },
+   {
+    "name": "Knobeln & Logik",
+    "warum": "Rätsel und Strategiespiele für zwischendurch",
+    "quellen": [
+     "import-1500641",
+     "import-1583833",
+     "import-1668106"
+    ]
+   }
+  ]
+ }
 }

@@ -1054,7 +1054,7 @@ body:has(.detail-fenster[open]){overflow:hidden}
 .v-reiter .icon{width:1.05em;height:1.05em;color:color-mix(in srgb,var(--f) 75%,#000)}
 .v-reiter [data-zahl]{font-size:.8rem;font-weight:800;color:var(--tinte-weich);background:var(--creme);border-radius:999px;padding:.05em .5em}
 .v-reiter:hover{background:color-mix(in srgb,var(--f) 10%,#fff)}
-.v-reiter[aria-pressed="true"]{background:color-mix(in srgb,var(--f) 22%,#fff);border-color:var(--f)}
+.v-reiter[aria-pressed="true"],.v-reiter[aria-current]{background:color-mix(in srgb,var(--f) 22%,#fff);border-color:var(--f)}
 .v-reiter[aria-pressed="true"] [data-zahl]{background:#fff;color:var(--tinte)}
 .v-reiter.ist-leer:not([aria-pressed="true"]){opacity:.5}
 .v-filter-zeile{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between}
@@ -1081,6 +1081,11 @@ body:has(.detail-fenster[open]){overflow:hidden}
 .v-einblick-titel{display:grid;min-width:0}
 .v-einblick-titel small{color:var(--tinte-weich);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .v-einblick-status{font-size:.88rem;font-weight:700;color:var(--tinte-weich);text-align:right}
+.v-einblick-liste li.fehlt{border-style:dashed}
+.v-gruppen{margin-bottom:20px}
+.v-sammel{margin-bottom:22px}
+.v-sammel .dropzone[aria-disabled="true"]{opacity:.55;pointer-events:none}
+.v-sammel-unbekannt{margin:0 0 14px;color:#9b1c1f;font-weight:700}
 .v-einblick-liste li.arbeit{border-color:var(--orange)}
 .v-einblick-liste li.fertig .v-einblick-zeichen,.v-einblick-liste li.fertig .v-einblick-status{color:#1d6b35}
 .v-einblick-liste li.fehler .v-einblick-zeichen,.v-einblick-liste li.fehler .v-einblick-status{color:#9b1c1f}
@@ -1156,3 +1161,6 @@ body:has(.detail-fenster[open]){overflow:hidden}
 .v-themen-zahl{min-width:2em;text-align:center;font-size:.8rem;font-weight:800;color:var(--tinte-weich)}
 .v-themen-weg{display:inline-flex;align-items:center;gap:.3em;font-size:.82rem;color:var(--tinte-weich);white-space:nowrap}
 .v-themen-wahl[hidden]{display:none}
+.v-fach .v-vorschlag-mehr{margin-top:2px}
+.v-fach .v-vorschlag-mehr summary{font-size:.8rem;font-weight:700}
+.v-vorschlag-spaeter{font-style:italic}

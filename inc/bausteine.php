@@ -163,7 +163,8 @@ function material_kachel(array $m, array $faecher, bool $admin = false): string
     $fach = material_fach($m, $faecher);
     $fachText = fach_namen($m, $faecher) ?: $fach['name'];
     $kurz = material_kurz($m);
-    $themenNamen = material_themen_namen($m, $faecher);
+    $themenNamen = material_themen_namen($m, $faecher, true);
+    $themenAlle = material_themen_erweitert($m, $faecher); // mit übergeordneten, für den Filter
     $klassenText = klassen_text($m['klassen']);
     $paket = material_ist_paket($m);
     $vorteil = $m['paket'] ? paket_vorteil($m) : null;
@@ -190,7 +191,7 @@ function material_kachel(array $m, array $faecher, bool $admin = false): string
     $folien = array_map(fn($f) => [$f['src'], $f['unscharf'] ? 1 : 0], array_slice(material_folien($m), 0, 10));
 
     ob_start(); ?>
-<a class="mat-kachel<?= $paket ? ' ist-paket' : '' ?>" href="material.php?id=<?= e(rawurlencode($m['id'])) ?>" data-id="<?= e($m['id']) ?>"<?= $m['klassen'] ? ' data-klassen="' . e(implode(' ', $m['klassen'])) . '"' : '' ?><?= $folien ? ' data-folien="' . e(json_encode($folien, JSON_UNESCAPED_SLASHES)) . '"' : '' ?> style="--f:<?= e($fach['farbe']) ?>" data-fach="<?= e(implode(' ', $schluessel)) ?>"<?= $m['themen'] ? ' data-themen="' . e(implode(' ', $m['themen'])) . '"' : '' ?> data-suche="<?= e($suche) ?>">
+<a class="mat-kachel<?= $paket ? ' ist-paket' : '' ?>" href="material.php?id=<?= e(rawurlencode($m['id'])) ?>" data-id="<?= e($m['id']) ?>"<?= $m['klassen'] ? ' data-klassen="' . e(implode(' ', $m['klassen'])) . '"' : '' ?><?= $folien ? ' data-folien="' . e(json_encode($folien, JSON_UNESCAPED_SLASHES)) . '"' : '' ?> style="--f:<?= e($fach['farbe']) ?>" data-fach="<?= e(implode(' ', $schluessel)) ?>"<?= $themenAlle ? ' data-themen="' . e(implode(' ', $themenAlle)) . '"' : '' ?> data-suche="<?= e($suche) ?>">
   <span class="mat-bild"><?= $bild ?><?php if ($abzeichen): ?><span class="abzeichen links"><?= $abzeichen ?></span><?php endif; ?><?php if ($admin): ?><span class="mat-bearbeiten" data-bearbeiten="<?= e(material_bearbeiten_url($m['id'], 'bibliothek')) ?>" title="Bearbeiten"><?= icon('pencil') ?><span class="sr">Bearbeiten</span></span><?php endif; ?></span>
   <span class="mat-text">
     <span class="mat-fach"><?= e($fachText) ?></span>

@@ -1666,7 +1666,19 @@
       b.hidden = !(fach && fach.checked);
     });
   }
-  document.addEventListener('change', function (e) { if (e.target.name === 'faecher[]') zeigen(); });
+  document.addEventListener('change', function (e) {
+    var t = e.target;
+    if (t.name === 'faecher[]') zeigen();
+    if (t.name !== 'themen[]') return;
+    // zweite Ebene: «Schall» gewählt → «Schall und Licht» auch; übergeordnete abgewählt → genauere auch
+    if (t.checked && t.getAttribute('data-eltern')) {
+      var oben = document.querySelector('input[name="themen[]"][value="' + t.getAttribute('data-eltern') + '"]');
+      if (oben) oben.checked = true;
+    }
+    if (!t.checked) {
+      Array.prototype.forEach.call(document.querySelectorAll('input[name="themen[]"][data-eltern="' + t.value + '"]'), function (k) { k.checked = false; });
+    }
+  });
   zeigen();
 })();
 

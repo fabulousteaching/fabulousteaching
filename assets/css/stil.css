@@ -1271,3 +1271,13 @@ body:has(.detail-fenster[open]){overflow:hidden}
 @media (max-width:700px){
   .v-eintrag{grid-template-columns:auto 64px 1fr}
 }
+
+/* ---------- Unterkategorien: zweite Ebene (z. B. Schall und Licht → Schall, Licht) ---------- */
+.themen-unter{margin:-8px 0 18px;padding:8px 10px;border-radius:12px;background:color-mix(in srgb,var(--f) 6%,#fff);border:1px dashed color-mix(in srgb,var(--f) 40%,#fff)}
+.themen-unter .thema-chip{font-size:.84rem}
+.themen-unter .thema-chip[data-eltern-alle]{font-weight:600}
+.v-themen-gruppe{display:inline-flex;flex-wrap:wrap;align-items:center;gap:6px;padding:4px 6px;border:1px dashed var(--linie-stark);border-radius:10px}
+.v-themen-pfeil{color:var(--tinte-weich);font-weight:800}
+.v-themen-liste li{flex-wrap:wrap}
+.v-themen-liste li.v-themen-kind{padding-left:22px}
+.v-themen-liste select{max-width:14em}

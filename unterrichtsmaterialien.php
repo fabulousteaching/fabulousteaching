@@ -117,10 +117,19 @@ require __DIR__ . '/inc/kopf.php';
       <?php foreach ($normaleFaecher as $schluessel => $f): if (!($themen = fach_themen($f))) { continue; } ?>
         <div class="themen-leiste" data-themen-leiste="<?= e($schluessel) ?>" role="group" aria-label="Unterkategorien <?= e($f['name']) ?>" style="--f:<?= e($f['farbe']) ?>" hidden>
           <button class="thema-chip" type="button" data-thema="" aria-pressed="true">Alle <span class="thema-zahl"></span></button>
-          <?php foreach ($themen as $t): ?>
-            <button class="thema-chip" type="button" data-thema="<?= e($t['schluessel']) ?>" aria-pressed="false"><span class="thema-name"><?= e($t['name']) ?></span> <span class="thema-zahl"></span></button>
+          <?php foreach ($themen as $t): if ($t['eltern'] !== '') { continue; } ?>
+            <button class="thema-chip" type="button" data-thema="<?= e($t['schluessel']) ?>" aria-pressed="false"<?= themen_kinder($themen, $t['schluessel']) ? ' data-hat-unter' : '' ?>><span class="thema-name"><?= e($t['name']) ?></span> <span class="thema-zahl"></span></button>
           <?php endforeach; ?>
         </div>
+        <?php foreach ($themen as $t): if (!($kinder = themen_kinder($themen, $t['schluessel']))) { continue; } ?>
+          <!-- zweite Ebene: erscheint, wenn «<?= e($t['name']) ?>» gewählt ist -->
+          <div class="themen-leiste themen-unter" data-unter-leiste="<?= e($schluessel . '/' . $t['schluessel']) ?>" role="group" aria-label="<?= e($t['name']) ?> genauer" style="--f:<?= e($f['farbe']) ?>" hidden>
+            <button class="thema-chip" type="button" data-thema="<?= e($t['schluessel']) ?>" data-eltern-alle aria-pressed="false">Alle:<span class="thema-name"><?= e($t['name']) ?></span> <span class="thema-zahl"></span></button>
+            <?php foreach ($kinder as $c): ?>
+              <button class="thema-chip" type="button" data-thema="<?= e($c['schluessel']) ?>" data-eltern="<?= e($t['schluessel']) ?>" aria-pressed="false"><span class="thema-name"><?= e($c['name']) ?></span> <span class="thema-zahl"></span></button>
+            <?php endforeach; ?>
+          </div>
+        <?php endforeach; ?>
       <?php endforeach; ?>
 
       <div class="mat-raster" id="raster">

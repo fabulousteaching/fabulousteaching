@@ -38,8 +38,12 @@ function inhalt_laden(bool $neu = false): array
     }
     $materialien = pakete_aufloesen($materialien);
     $faecher = is_array($quelle['faecher'] ?? null) ? $quelle['faecher'] : [];
-    if (is_array($json) && ($angepasst = preise_anpassen($faecher, $materialien)) !== null) {
+    // einmalige Anpassungen – nicht, während gerade gespeichert wird (sonst wartet das Speichern auf sich selbst)
+    if (is_array($json) && !speichern_laeuft() && ($angepasst = preise_anpassen($faecher, $materialien)) !== null) {
         $materialien = $angepasst;
+    }
+    if (is_array($json) && !speichern_laeuft() && ($umgebaut = umbau_anwenden($faecher, $materialien)) !== null) {
+        [$faecher, $materialien] = $umgebaut;
     }
     return $cache = [
         'faecher'     => $faecher,
@@ -319,8 +323,19 @@ function ordner_sicherstellen(string $pfad): bool
  * $sparsam: keine neue Sicherung, wenn die letzte weniger als 30 Minuten alt ist – für Seiten, die
  * viele Materialien nacheinander speichern (sonst wären danach alle älteren Fassungen verdrängt).
  */
+/** Läuft gerade inhalt_speichern()? (mit $an setzen) */
+function speichern_laeuft(?bool $an = null): bool
+{
+    static $laeuft = false;
+    if ($an !== null) {
+        $laeuft = $an;
+    }
+    return $laeuft;
+}
+
 function inhalt_speichern(array $faecher, array $materialien, bool $sparsam = false): bool
 {
+    speichern_laeuft(true);
     $lock = @fopen(INHALT_DATEI . '.lock', 'c');
     if ($lock) {
         flock($lock, LOCK_EX);
@@ -348,6 +363,7 @@ function inhalt_speichern(array $faecher, array $materialien, bool $sparsam = fa
             flock($lock, LOCK_UN);
             fclose($lock);
         }
+        speichern_laeuft(false);
     }
 }
 
@@ -942,18 +958,87 @@ function material_zurueck_url(array $m, string $zurueck, string $filter = ''): s
 
 // ---------- Unterkategorien (pro Fach) ----------
 
-/** Unterkategorien eines Fachs: [['schluessel' => …, 'name' => …], …] in der gewählten Reihenfolge. */
+/**
+ * Unterkategorien eines Fachs: [['schluessel' => …, 'name' => …, 'eltern' => …], …] in der gewählten Reihenfolge.
+ * «eltern» ist leer oder der Schlüssel einer übergeordneten Unterkategorie (nur eine Ebene tiefer,
+ * z. B. «Schall und Licht» → «Schall», «Licht»).
+ */
 function fach_themen(array $fach): array
 {
     $liste = [];
     foreach ((array) ($fach['themen'] ?? []) as $t) {
         $s = is_array($t) ? (string) ($t['schluessel'] ?? '') : '';
         $n = is_array($t) ? trim((string) ($t['name'] ?? '')) : '';
-        if (preg_match('~^[a-z0-9-]{1,60}$~', $s) && $n !== '') {
-            $liste[] = ['schluessel' => $s, 'name' => $n];
+        $e = is_array($t) ? (string) ($t['eltern'] ?? '') : '';
+        if (preg_match('~^[a-z0-9-]{1,60}$~', $s) && $n !== '' && !in_array($s, array_column($liste, 'schluessel'), true)) {
+            $liste[] = ['schluessel' => $s, 'name' => $n, 'eltern' => $e];
         }
     }
-    return $liste;
+    return themen_ordnen($liste);
+}
+
+/**
+ * Prüft die Ebenen: Wer selbst untergeordnete hat, steht oben; «eltern» muss eine Unterkategorie der obersten Ebene sein.
+ * Rückgabe in Anzeige-Reihenfolge: jede oberste Unterkategorie, direkt danach ihre untergeordneten.
+ */
+function themen_ordnen(array $liste): array
+{
+    $schluessel = array_column($liste, 'schluessel');
+    $elternVon = array_filter(array_column($liste, 'eltern'), fn($e) => $e !== '');
+    foreach ($liste as &$t) {
+        if ($t['eltern'] === $t['schluessel'] || in_array($t['schluessel'], $elternVon, true)) {
+            $t['eltern'] = ''; // hat selbst untergeordnete → bleibt oben
+        }
+    }
+    unset($t);
+    $oben = array_column(array_filter($liste, fn($t) => $t['eltern'] === ''), 'schluessel');
+    foreach ($liste as &$t) {
+        if ($t['eltern'] !== '' && (!in_array($t['eltern'], $schluessel, true) || !in_array($t['eltern'], $oben, true))) {
+            $t['eltern'] = '';
+        }
+    }
+    unset($t);
+    $sortiert = [];
+    foreach ($liste as $t) {
+        if ($t['eltern'] === '') {
+            $sortiert[] = $t;
+            foreach ($liste as $kind) {
+                if ($kind['eltern'] === $t['schluessel']) {
+                    $sortiert[] = $kind;
+                }
+            }
+        }
+    }
+    return $sortiert;
+}
+
+/** Untergeordnete Unterkategorien von $eltern (aus einer Liste von fach_themen()). */
+function themen_kinder(array $themen, string $eltern): array
+{
+    return array_values(array_filter($themen, fn($t) => $eltern !== '' && $t['eltern'] === $eltern));
+}
+
+/** Für das Speichern: «eltern» nur, wenn gesetzt. */
+function thema_speicherform(array $t): array
+{
+    return ['schluessel' => $t['schluessel'], 'name' => $t['name']] + (($t['eltern'] ?? '') !== '' ? ['eltern' => $t['eltern']] : []);
+}
+
+/**
+ * Unterkategorien eines Materials inkl. der übergeordneten: «nmg/schall» zählt auch zu «nmg/schall-und-licht».
+ */
+function material_themen_erweitert(array $m, array $faecher): array
+{
+    $liste = $m['themen'];
+    foreach ($m['themen'] as $wert) {
+        [$fk, $s] = array_pad(explode('/', $wert, 2), 2, '');
+        foreach (isset($faecher[$fk]) ? fach_themen($faecher[$fk]) : [] as $t) {
+            if ($t['schluessel'] === $s && $t['eltern'] !== '') {
+                $liste[] = $fk . '/' . $t['eltern'];
+            }
+        }
+    }
+    return array_values(array_unique($liste));
 }
 
 /** Neuer, im Fach eindeutiger Schlüssel für eine Unterkategorie. */
@@ -981,13 +1066,30 @@ function material_themen_in(array $m, string $fachKey, array $fach): array
     return $liste;
 }
 
-/** Namen aller Unterkategorien eines Materials (über alle seine Fächer). */
-function material_themen_namen(array $m, array $faecher): array
+/**
+ * Namen der Unterkategorien eines Materials (über alle seine Fächer). Bei zwei Ebenen nur die genauere
+ * («Schall», nicht «Schall und Licht · Schall»); mit $mitEltern auch die übergeordnete (für die Suche).
+ */
+function material_themen_namen(array $m, array $faecher, bool $mitEltern = false): array
 {
     $namen = [];
     foreach ($m['faecher'] as $k) {
-        if (isset($faecher[$k])) {
-            foreach (material_themen_in($m, $k, $faecher[$k]) as $t) {
+        if (!isset($faecher[$k])) {
+            continue;
+        }
+        $alle = fach_themen($faecher[$k]);
+        $gewaehlt = array_column(material_themen_in($m, $k, $faecher[$k]), 'schluessel');
+        foreach ($alle as $t) {
+            if ($t['eltern'] !== '') {
+                continue;
+            }
+            $kinder = array_filter(themen_kinder($alle, $t['schluessel']), fn($c) => in_array($c['schluessel'], $gewaehlt, true));
+            if ($kinder && $mitEltern) {
+                $namen[] = $t['name'];
+            }
+            if ($kinder) {
+                array_push($namen, ...array_column($kinder, 'name'));
+            } elseif (in_array($t['schluessel'], $gewaehlt, true)) {
                 $namen[] = $t['name'];
             }
         }
@@ -1485,6 +1587,93 @@ function preise_anpassen(array $faecher, array $materialien): ?array
             return null; // ohne Vermerk lieber nichts ändern
         }
         return $n && inhalt_speichern($faecher, $materialien) ? $materialien : null;
+    } finally {
+        flock($lock, LOCK_UN);
+        fclose($lock);
+    }
+}
+
+/**
+ * Einmaliger Umbau laut daten/import/umbau.json: Materialien der Fächer in «von» nach «nach» verschieben,
+ * die leeren Fächer löschen, Unterkategorien (auch zweite Ebene) anlegen und nach Herkunft («quelle») zuordnen.
+ * Läuft erst, wenn betroffene Materialien übernommen sind, und nur einmal (Vermerk daten/umbau-erledigt.json).
+ * Rückgabe: [Fächer, Materialien] oder null (nichts zu tun).
+ */
+function umbau_anwenden(array $faecher, array $materialien): ?array
+{
+    $u = vorschlag_datei('umbau');
+    $name = (string) ($u['name'] ?? '');
+    $datei = dirname(INHALT_DATEI) . '/umbau-erledigt.json';
+    $erledigt = fn() => is_file($datei) ? array_map('strval', (array) json_decode((string) file_get_contents($datei), true)) : [];
+    if ($name === '' || in_array($name, $erledigt(), true)) {
+        return null;
+    }
+    $themen = array_values(array_filter((array) ($u['themen'] ?? []), fn($t) => is_array($t) && preg_match('~^[a-z0-9-]{1,60}$~', (string) ($t['schluessel'] ?? ''))));
+    $quellen = array_flip(array_merge((array) ($u['nur_nach'] ?? []), ...array_map(fn($t) => array_map('strval', (array) ($t['quellen'] ?? [])), $themen ?: [[]])));
+    $nach = fach_nach_name($faecher, (string) ($u['nach'] ?? ''));
+    if ($nach === null || !array_filter($materialien, fn($m) => isset($quellen[$m['quelle']]))) {
+        return null; // Ziel-Fach fehlt oder Materialien noch nicht übernommen: später noch einmal
+    }
+    $lock = @fopen($datei . '.lock', 'c');
+    if (!$lock || !flock($lock, LOCK_EX | LOCK_NB)) { // macht gerade eine andere Anfrage
+        if ($lock) {
+            fclose($lock);
+        }
+        return null;
+    }
+    try {
+        $fertig = $erledigt();
+        if (in_array($name, $fertig, true)) {
+            return null;
+        }
+        $vonListe = array_values(array_filter(array_map(fn($n) => fach_nach_name($faecher, (string) $n), (array) ($u['von'] ?? [])),
+            fn($k) => $k !== null && $k !== $nach));
+        $nurNach = array_flip(array_map('strval', (array) ($u['nur_nach'] ?? [])));
+        foreach ($materialien as &$m) {
+            $f = $m['faecher'];
+            foreach ($vonListe as $von) {
+                if (in_array($von, $f, true)) {
+                    $f = array_map(fn($k) => $k === $von ? $nach : $k, $f);
+                    $m['themen'] = array_values(array_filter($m['themen'], fn($t) => !str_starts_with($t, $von . '/')));
+                }
+            }
+            if (isset($nurNach[$m['quelle']])) {
+                $f = [$nach];
+                $m['themen'] = array_values(array_filter($m['themen'], fn($t) => str_starts_with($t, $nach . '/')));
+            }
+            $m['faecher'] = array_values(array_unique($f));
+        }
+        unset($m);
+        // Unterkategorien anlegen (bestehende bleiben, gleiche Schlüssel werden nicht doppelt angelegt)
+        $liste = fach_themen($faecher[$nach]);
+        foreach ($themen as $t) {
+            if (!in_array($t['schluessel'], array_column($liste, 'schluessel'), true)) {
+                $liste[] = ['schluessel' => (string) $t['schluessel'], 'name' => trim(mb_substr((string) ($t['name'] ?? ''), 0, 40)), 'eltern' => (string) ($t['eltern'] ?? '')];
+            }
+        }
+        $faecher[$nach]['themen'] = array_map('thema_speicherform', themen_ordnen($liste));
+        foreach ($materialien as &$m) {
+            if (!in_array($nach, $m['faecher'], true)) {
+                continue;
+            }
+            foreach ($themen as $t) {
+                if (in_array($m['quelle'], array_map('strval', (array) ($t['quellen'] ?? [])), true)) {
+                    $m['themen'][] = $nach . '/' . $t['schluessel'];
+                }
+            }
+            $m['themen'] = array_values(array_unique($m['themen']));
+        }
+        unset($m);
+        foreach ($vonListe as $von) { // leere Fächer löschen
+            if (!array_filter($materialien, fn($m) => in_array($von, $m['faecher'], true))) {
+                unset($faecher[$von]);
+            }
+        }
+        // zuerst als erledigt vermerken (inhalt_speichern lädt neu und kommt hier wieder vorbei)
+        if (@file_put_contents($datei, json_encode(array_values(array_unique(array_merge($fertig, [$name]))))) === false) {
+            return null; // ohne Vermerk lieber nichts ändern
+        }
+        return inhalt_speichern($faecher, $materialien) ? [$faecher, $materialien] : null;
     } finally {
         flock($lock, LOCK_UN);
         fclose($lock);

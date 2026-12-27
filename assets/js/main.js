@@ -209,6 +209,11 @@
     klassen: klassenAus(url.get('klasse'))
   };
   var leisten = Array.prototype.slice.call(document.querySelectorAll('[data-themen-leiste]'));
+  // zweite Ebene (z. B. «Schall und Licht» → «Schall», «Licht»): eine Leiste pro übergeordneter Unterkategorie
+  var unterLeisten = Array.prototype.slice.call(document.querySelectorAll('[data-unter-leiste]'));
+  function chipInfo(b) {
+    return { schluessel: b.getAttribute('data-thema'), name: b.querySelector('.thema-name').textContent, eltern: b.getAttribute('data-eltern') || '', knopf: b };
+  }
   var klassenFilter = document.querySelector('[data-klassen-filter]');
   var klassenKnoepfe = klassenFilter ? Array.prototype.slice.call(klassenFilter.querySelectorAll('[data-klasse]')) : [];
   var klassenAlle = klassenFilter ? klassenFilter.querySelector('[data-klassen-alle]') : null;
@@ -230,10 +235,16 @@
 
     var leiste = null;
     leisten.forEach(function (l) { var an = l.getAttribute('data-themen-leiste') === zustand.fach; l.hidden = !an; if (an) leiste = l; });
-    var themen = leiste ? Array.prototype.map.call(leiste.querySelectorAll('[data-thema]:not([data-thema=""])'), function (b) {
-      return { schluessel: b.getAttribute('data-thema'), name: b.querySelector('.thema-name').textContent, knopf: b };
-    }) : [];
-    if (!themen.some(function (t) { return t.schluessel === zustand.thema; })) zustand.thema = '';
+    var unter = leiste ? unterLeisten.filter(function (u) { return u.getAttribute('data-unter-leiste').split('/')[0] === zustand.fach; }) : [];
+    var themen = leiste ? Array.prototype.map.call(leiste.querySelectorAll('[data-thema]:not([data-thema=""])'), chipInfo) : []; // oberste Ebene
+    var kinder = [];
+    unter.forEach(function (u) { kinder = kinder.concat(Array.prototype.map.call(u.querySelectorAll('[data-eltern]'), chipInfo)); });
+    var gewaehlt = themen.concat(kinder).filter(function (t) { return t.schluessel === zustand.thema; })[0] || null;
+    if (!gewaehlt) zustand.thema = '';
+    var eltern = gewaehlt ? (gewaehlt.eltern || gewaehlt.schluessel) : ''; // oberste Ebene der Wahl
+    var elternInfo = themen.filter(function (t) { return t.schluessel === eltern; })[0] || null;
+    var unterKinder = kinder.filter(function (t) { return t.eltern === eltern; });
+    unterLeisten.forEach(function (u) { u.hidden = unter.indexOf(u) === -1 || u.getAttribute('data-unter-leiste') !== zustand.fach + '/' + eltern; });
 
     var imFach = []; // passen zu Fach, Suche und Klassenstufe (für die Zahlen der Unterkategorien)
     var ohneFach = []; // passen zu Suche und Klassenstufe (für die Zahlen bei den Fächern)
@@ -260,17 +271,21 @@
     });
     if (klassenAlle) klassenAlle.hidden = !zustand.klassen.length;
 
-    // Unterkategorien: Zahlen, gewählter Knopf
+    // Unterkategorien: Zahlen, gewählter Knopf (oben: die übergeordnete bleibt gewählt, auch wenn eine genauere gewählt ist)
     if (leiste) {
-      Array.prototype.forEach.call(leiste.querySelectorAll('[data-thema]'), function (b) {
+      var chips = Array.prototype.slice.call(leiste.querySelectorAll('[data-thema]'));
+      unter.forEach(function (u) { chips = chips.concat(Array.prototype.slice.call(u.querySelectorAll('[data-thema]'))); });
+      chips.forEach(function (b) {
         var t = b.getAttribute('data-thema');
         var n = t ? imFach.filter(function (k) { return passtZu(k, leiste, t); }).length : imFach.length;
         b.querySelector('.thema-zahl').textContent = n;
-        b.setAttribute('aria-pressed', String(t === zustand.thema));
+        b.setAttribute('aria-pressed', String(b.closest('[data-unter-leiste]') ? t === zustand.thema : t === eltern));
         b.classList.toggle('ist-leer', n === 0);
       });
     }
-    gruppieren(leiste && !zustand.thema ? themen : null, leiste);
+    if (leiste && !zustand.thema) gruppieren(themen, leiste, null);
+    else if (leiste && gewaehlt && !gewaehlt.eltern && unterKinder.length) gruppieren(unterKinder, leiste, elternInfo);
+    else gruppieren(null, leiste, null);
 
     fachKnoepfe.forEach(function (b) {
       var aktiv = b.getAttribute('data-fach') === zustand.fach;
@@ -278,8 +293,7 @@
       var name = (b.querySelector('.reiter-name') || b).textContent.trim();
       if (aktiv && fachAktuell) fachAktuell.textContent = name;
       if (aktiv && inhaltTitel) {
-        var thema = zustand.thema && leiste ? leiste.querySelector('[data-thema="' + zustand.thema + '"] .thema-name') : null;
-        inhaltTitel.textContent = name + (thema ? ' · ' + thema.textContent : '');
+        inhaltTitel.textContent = name + (elternInfo ? ' · ' + elternInfo.name : '') + (gewaehlt && gewaehlt.eltern ? ' · ' + gewaehlt.name : '');
       }
     });
     if (zahl) zahl.textContent = sichtbar;
@@ -298,8 +312,10 @@
   }
 
   // Fach mit Unterkategorien, «Alle» gewählt: Kacheln nach Unterkategorie geordnet, mit Zwischentiteln
-  // (ein Material in mehreren Unterkategorien steht bei der ersten; mit dem Filter erscheint es überall)
-  function gruppieren(themen, leiste) {
+  // (ein Material in mehreren Unterkategorien steht bei der ersten; mit dem Filter erscheint es überall).
+  // Übergeordnete gewählt (rest = sie selbst): nach den genaueren geordnet; was zu mehreren passt
+  // (z. B. Schall und Licht), steht am Schluss unter ihrem Namen.
+  function gruppieren(themen, leiste, rest) {
     Array.prototype.forEach.call(raster.querySelectorAll('.themen-titel'), function (h) { h.remove(); });
     if (!themen || !themen.length) {
       karten.forEach(function (k) { raster.appendChild(k); }); // ursprüngliche Reihenfolge
@@ -309,10 +325,11 @@
     var weitere = [], versteckt = [];
     karten.forEach(function (k) {
       if (k.hidden) { versteckt.push(k); return; }
-      var g = gruppen.filter(function (g) { return passtZu(k, leiste, g.t.schluessel); })[0];
+      var passend = gruppen.filter(function (g) { return passtZu(k, leiste, g.t.schluessel); });
+      var g = rest ? (passend.length === 1 ? passend[0] : null) : passend[0];
       (g ? g.karten : weitere).push(k);
     });
-    if (weitere.length) gruppen.push({ t: { schluessel: '', name: 'Weitere' }, karten: weitere });
+    if (weitere.length) gruppen.push({ t: { schluessel: '', name: rest ? rest.name : 'Weitere' }, karten: weitere });
     gruppen.forEach(function (g) {
       if (!g.karten.length) return;
       var h = document.createElement('h3');
@@ -334,7 +351,7 @@
     });
     versteckt.forEach(function (k) { raster.appendChild(k); });
   }
-  leisten.forEach(function (l) {
+  leisten.concat(unterLeisten).forEach(function (l) {
     l.addEventListener('click', function (e) {
       var b = e.target.closest('[data-thema]');
       if (!b) return;

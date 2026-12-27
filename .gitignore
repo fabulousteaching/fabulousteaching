@@ -20,3 +20,5 @@ daten/geheim.php
 daten/bestellungen/
 daten/zahlung.log
 daten/kasse-zaehler.json
+daten/umbau-erledigt.json
+daten/umbau-erledigt.json.lock

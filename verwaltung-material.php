@@ -482,8 +482,17 @@ require __DIR__ . '/inc/kopf.php';
               <div class="feld v-themen-wahl" data-themen-fach="<?= e($k) ?>"<?= in_array($k, $m['faecher'], true) ? '' : ' hidden' ?>>
                 <span class="feld-titel"><?= e($f['name']) ?>: Unterkategorie <small>(eine oder mehrere)</small></span>
                 <div class="auswahl">
-                  <?php foreach ($themen as $t): $wert = $k . '/' . $t['schluessel']; ?>
-                    <label class="auswahl-chip"><input type="checkbox" name="themen[]" value="<?= e($wert) ?>"<?= in_array($wert, $m['themen'], true) ? ' checked' : '' ?>><span><?= e($t['name']) ?></span></label>
+                  <?php $mitEltern = material_themen_erweitert($m, $faecher);
+                  foreach ($themen as $t): if ($t['eltern'] !== '') { continue; }
+                    $wert = $k . '/' . $t['schluessel'];
+                    $chip = '<label class="auswahl-chip"><input type="checkbox" name="themen[]" value="' . e($wert) . '"' . (in_array($wert, $mitEltern, true) ? ' checked' : '') . '><span>' . e($t['name']) . '</span></label>';
+                    if (!($kinder = themen_kinder($themen, $t['schluessel']))) { echo $chip; continue; } ?>
+                    <span class="v-themen-gruppe" role="group" aria-label="<?= e($t['name']) ?>">
+                      <?= $chip ?><span class="v-themen-pfeil" aria-hidden="true">›</span>
+                      <?php foreach ($kinder as $c): $cw = $k . '/' . $c['schluessel']; ?>
+                        <label class="auswahl-chip v-themen-kind"><input type="checkbox" name="themen[]" value="<?= e($cw) ?>" data-eltern="<?= e($wert) ?>"<?= in_array($cw, $m['themen'], true) ? ' checked' : '' ?>><span><?= e($c['name']) ?></span></label>
+                      <?php endforeach; ?>
+                    </span>
                   <?php endforeach; ?>
                 </div>
               </div>

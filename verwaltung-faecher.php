@@ -85,6 +85,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         // Unterkategorien: umbenennen, löschen, neu, verschieben
         $themen = fach_themen($faecher[$k]);
         $namen = (array) ($_POST['thema_name'] ?? []);
+        $elternWahl = (array) ($_POST['thema_eltern'] ?? []); // «gehört zu» (zweite Ebene)
         $weg = array_map('strval', (array) ($_POST['thema_weg'] ?? []));
         $liste = [];
         foreach ($themen as $t) {
@@ -92,23 +93,29 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 continue;
             }
             $n = trim(mb_substr((string) ($namen[$t['schluessel']] ?? $t['name']), 0, 40));
-            $liste[] = ['schluessel' => $t['schluessel'], 'name' => $n !== '' ? $n : $t['name']];
+            $e = array_key_exists($t['schluessel'], $elternWahl) ? (string) $elternWahl[$t['schluessel']] : $t['eltern'];
+            $liste[] = ['schluessel' => $t['schluessel'], 'name' => $n !== '' ? $n : $t['name'], 'eltern' => $e];
         }
+        $liste = themen_ordnen($liste);
+        // verschieben: nur unter Unterkategorien derselben Ebene (mit ihren untergeordneten)
         [$richtung, $wen] = array_pad(explode(':', (string) ($_POST['thema_ordnen'] ?? ''), 2), 2, '');
         $i = array_search($wen, array_column($liste, 'schluessel'), true);
-        if ($i !== false) {
-            $j = $richtung === 'hoch' ? $i - 1 : ($richtung === 'runter' ? $i + 1 : $i);
-            if (isset($liste[$j])) {
+        if ($i !== false && ($richtung === 'hoch' || $richtung === 'runter')) {
+            $ebene = array_keys(array_filter($liste, fn($t) => $t['eltern'] === $liste[$i]['eltern']));
+            $pos = array_search($i, $ebene, true);
+            $j = $ebene[$richtung === 'hoch' ? $pos - 1 : $pos + 1] ?? null;
+            if ($j !== null) {
                 [$liste[$i], $liste[$j]] = [$liste[$j], $liste[$i]];
             }
         }
-        $faecher[$k]['themen'] = $liste;
+        $neuEltern = (string) ($_POST['thema_neu_eltern'] ?? '');
         foreach (preg_split('~[\r\n]+~', (string) ($_POST['thema_neu'] ?? '')) as $neuName) {
             $neuName = trim(mb_substr($neuName, 0, 40));
-            if ($neuName !== '' && !in_array(mb_strtolower($neuName), array_map(fn($t) => mb_strtolower($t['name']), $faecher[$k]['themen']), true)) {
-                $faecher[$k]['themen'][] = ['schluessel' => thema_schluessel($faecher[$k], $neuName), 'name' => $neuName];
+            if ($neuName !== '' && !in_array(mb_strtolower($neuName), array_map(fn($t) => mb_strtolower($t['name']), $liste), true)) {
+                $liste[] = ['schluessel' => thema_schluessel(['themen' => $liste], $neuName), 'name' => $neuName, 'eltern' => $neuEltern];
             }
         }
+        $faecher[$k]['themen'] = array_map('thema_speicherform', themen_ordnen($liste));
         if ($weg) { // Zuordnungen der gelöschten Unterkategorien entfernen
             $raus = array_map(fn($w) => $k . '/' . $w, $weg);
             foreach ($materialien as &$m) {
@@ -128,7 +135,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 continue;
             }
             $schluessel = thema_schluessel($faecher[$k], $name);
-            $faecher[$k]['themen'][] = ['schluessel' => $schluessel, 'name' => $name];
+            $faecher[$k]['themen'][] = ['schluessel' => $schluessel, 'name' => $name] + (!empty($v['eltern']) ? ['eltern' => substr(datei_slug((string) $v['eltern']), 0, 50)] : []);
             $quellen = array_flip(array_map('strval', (array) ($v['quellen'] ?? [])));
             foreach ($materialien as $i => $m) {
                 if (isset($quellen[$m['quelle']]) && in_array($k, $m['faecher'], true)) {
@@ -298,14 +305,26 @@ foreach ($materialien as $m) {
               <input type="hidden" name="schluessel" value="<?= e($k) ?>"><input type="hidden" name="aktion" value="themen">
               <button class="sr" type="submit" tabindex="-1" aria-hidden="true">Speichern</button><!-- Enter = speichern -->
               <?php if ($themen): ?>
+                <?php $oben = array_values(array_filter($themen, fn($t) => $t['eltern'] === '')); ?>
                 <ul class="v-themen-liste">
-                  <?php foreach ($themen as $ti => $t):
-                    $nT = count(array_filter($materialien, fn($m) => in_array($k . '/' . $t['schluessel'], $m['themen'], true) && in_array($k, $m['faecher'], true))); ?>
-                    <li>
+                  <?php foreach ($themen as $t):
+                    $nT = count(array_filter($materialien, fn($m) => in_array($k, $m['faecher'], true) && in_array($k . '/' . $t['schluessel'], material_themen_erweitert($m, $faecher), true)));
+                    $ebene = array_column(array_filter($themen, fn($x) => $x['eltern'] === $t['eltern']), 'schluessel');
+                    $pos = array_search($t['schluessel'], $ebene, true);
+                    $hatKinder = (bool) themen_kinder($themen, $t['schluessel']);
+                    $wahl = array_filter($oben, fn($o) => $o['schluessel'] !== $t['schluessel']); ?>
+                    <li<?= $t['eltern'] !== '' ? ' class="v-themen-kind"' : '' ?>>
+                      <?php if ($t['eltern'] !== ''): ?><span class="v-themen-pfeil" aria-hidden="true">↳</span><?php endif; ?>
                       <input type="text" name="thema_name[<?= e($t['schluessel']) ?>]" value="<?= e($t['name']) ?>" maxlength="40" aria-label="Name der Unterkategorie">
-                      <span class="v-themen-zahl"><?= $nT ?></span>
-                      <button class="v-mini" type="submit" name="thema_ordnen" value="hoch:<?= e($t['schluessel']) ?>" title="Nach oben"<?= $ti === 0 ? ' disabled' : '' ?>><?= icon('chevron-left') ?><span class="sr">Nach oben</span></button>
-                      <button class="v-mini" type="submit" name="thema_ordnen" value="runter:<?= e($t['schluessel']) ?>" title="Nach unten"<?= $ti === count($themen) - 1 ? ' disabled' : '' ?>><?= icon('chevron-right') ?><span class="sr">Nach unten</span></button>
+                      <span class="v-themen-zahl" title="Materialien"><?= $nT ?></span>
+                      <?php if (!$hatKinder && $wahl): ?>
+                        <select name="thema_eltern[<?= e($t['schluessel']) ?>]" aria-label="«<?= e($t['name']) ?>» gehört zu" title="Gehört zu (zweite Ebene)">
+                          <option value="">oberste Ebene</option>
+                          <?php foreach ($wahl as $o): ?><option value="<?= e($o['schluessel']) ?>"<?= $t['eltern'] === $o['schluessel'] ? ' selected' : '' ?>>unter «<?= e($o['name']) ?>»</option><?php endforeach; ?>
+                        </select>
+                      <?php endif; ?>
+                      <button class="v-mini" type="submit" name="thema_ordnen" value="hoch:<?= e($t['schluessel']) ?>" title="Nach oben"<?= $pos === 0 ? ' disabled' : '' ?>><?= icon('chevron-left') ?><span class="sr">Nach oben</span></button>
+                      <button class="v-mini" type="submit" name="thema_ordnen" value="runter:<?= e($t['schluessel']) ?>" title="Nach unten"<?= $pos === count($ebene) - 1 ? ' disabled' : '' ?>><?= icon('chevron-right') ?><span class="sr">Nach unten</span></button>
                       <label class="v-themen-weg" title="Löschen"><input type="checkbox" name="thema_weg[]" value="<?= e($t['schluessel']) ?>"> löschen</label>
                     </li>
                   <?php endforeach; ?>
@@ -316,6 +335,12 @@ foreach ($materialien as $m) {
               <div class="feld">
                 <label for="neu-thema-<?= e($k) ?>">Neue Unterkategorie</label>
                 <input id="neu-thema-<?= e($k) ?>" name="thema_neu" type="text" maxlength="40" placeholder="z. B. Geometrie">
+                <?php if ($oben = array_values(array_filter($themen, fn($t) => $t['eltern'] === ''))): ?>
+                  <select name="thema_neu_eltern" aria-label="Neue Unterkategorie gehört zu">
+                    <option value="">auf der obersten Ebene</option>
+                    <?php foreach ($oben as $o): ?><option value="<?= e($o['schluessel']) ?>">unter «<?= e($o['name']) ?>» (zweite Ebene)</option><?php endforeach; ?>
+                  </select>
+                <?php endif; ?>
               </div>
               <button class="knopf knopf-klein" type="submit">Unterkategorien speichern</button>
               <small>Welche Materialien wohin gehören, wählst du beim Bearbeiten eines Materials (Schritt 3, Einordnung).</small>

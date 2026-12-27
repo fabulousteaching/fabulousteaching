@@ -519,7 +519,11 @@
     // gleiche Regel wie auf dem Server (kurz_aus_beschreibung): Zwischentitel überspringen, erster Satz
     function kurzAus(html, titel) {
       var d = document.createElement('div');
-      d.innerHTML = html;
+      d.innerHTML = html.replace(/<br\s*\/?>/gi, ' <br>');
+      Array.prototype.forEach.call(d.querySelectorAll('p, li'), function (b) {
+        var erstes = b.firstElementChild;
+        if (erstes && /^(B|STRONG)$/.test(erstes.tagName) && b.firstChild === erstes && /^[^:]{1,40}:\s*$/.test(erstes.textContent)) erstes.remove(); // «Beschreibung:»
+      });
       var teile = [];
       var titelKlein = (titel || '').trim().toLowerCase();
       Array.prototype.some.call(d.querySelectorAll('p, li, h1, h2, h3, h4, h5, h6'), function (b) {

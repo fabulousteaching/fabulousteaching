@@ -64,6 +64,8 @@ function kurz_aus_beschreibung(string $html, string $titel = ''): string
     $teile = [];
     preg_match_all('~<(p|li|h[1-6])\b[^>]*>(.*?)</\1>~su', $html, $bloecke, PREG_SET_ORDER);
     foreach ($bloecke as $b) {
+        // Zeilenumbrüche als Leerzeichen; fette Bezeichnung am Anfang («Beschreibung:») weglassen
+        $b[2] = preg_replace('~^\s*<(b|strong)\b[^>]*>[^<]{1,40}:\s*</\1>(\s*<br\s*/?>)*~iu', '', preg_replace('~<br\s*/?>~i', ' <br>', $b[2]) ?? '') ?? '';
         $text = $klar($b[2]);
         if ($text === '') {
             continue;

@@ -18,6 +18,15 @@ usort($materialien, fn($a, $b) => (int) material_ist_paket($b) <=> (int) materia
 $sammlungen = array_filter($faecher, 'fach_ist_sammlung');
 $normaleFaecher = array_diff_key($faecher, $sammlungen);
 
+// Unterkategorien nur zeigen, wenn darin etwas zu sehen ist (z. B. nicht, solange dort nur Entwürfe liegen)
+$themenBenutzt = [];
+foreach ($materialien as $m) {
+    foreach (material_themen_erweitert($m, $faecher) as $t) {
+        $themenBenutzt[$t] = true;
+    }
+}
+$themenSichtbar = fn(string $fach, array $f) => array_values(array_filter(fach_themen($f), fn($t) => isset($themenBenutzt[$fach . '/' . $t['schluessel']])));
+
 // Klassenstufen, die vorkommen (Kindergarten nur, wenn es Material dafür gibt)
 $klassenDa = array_fill_keys(array_merge(...array_map(fn($m) => $m['klassen'], $materialien ?: [['klassen' => []]])), true);
 $klassenWahl = array_filter(KLASSEN, fn($n) => $n > 0 || isset($klassenDa[0]), ARRAY_FILTER_USE_KEY);
@@ -114,7 +123,7 @@ require __DIR__ . '/inc/kopf.php';
         </div>
       <?php endforeach; ?>
 
-      <?php foreach ($normaleFaecher as $schluessel => $f): if (!($themen = fach_themen($f))) { continue; } ?>
+      <?php foreach ($normaleFaecher as $schluessel => $f): if (!($themen = $themenSichtbar($schluessel, $f))) { continue; } ?>
         <div class="themen-leiste" data-themen-leiste="<?= e($schluessel) ?>" role="group" aria-label="Unterkategorien <?= e($f['name']) ?>" style="--f:<?= e($f['farbe']) ?>" hidden>
           <button class="thema-chip" type="button" data-thema="" aria-pressed="true">Alle <span class="thema-zahl"></span></button>
           <?php foreach ($themen as $t): if ($t['eltern'] !== '') { continue; } ?>

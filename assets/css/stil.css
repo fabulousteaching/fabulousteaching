@@ -1164,3 +1164,110 @@ body:has(.detail-fenster[open]){overflow:hidden}
 .v-fach .v-vorschlag-mehr{margin-top:2px}
 .v-fach .v-vorschlag-mehr summary{font-size:.8rem;font-weight:700}
 .v-vorschlag-spaeter{font-style:italic}
+
+/* ---------- Klassenstufen-Filter (unter der Suche) ---------- */
+.klassen-filter{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-top:14px}
+.klassen-titel{display:inline-flex;align-items:center;gap:.4em;font-family:var(--schrift-titel);font-weight:700;font-size:.92rem;color:var(--tinte)}
+.klassen-titel .icon{width:1.15em;height:1.15em;color:var(--orange-text)}
+.klassen-knoepfe{display:flex;flex-wrap:wrap;gap:6px}
+.klasse-chip{min-width:2.5em;height:2.3em;padding:0 .55em;border-radius:999px;border:1px solid var(--linie-stark);background:var(--papier);color:var(--tinte);
+  font:inherit;font-weight:800;font-size:.88rem;cursor:pointer;transition:background .15s,border-color .15s,color .15s}
+.klasse-chip:hover{border-color:var(--orange-text)}
+.klasse-chip[aria-pressed="true"]{background:var(--orange-text);border-color:var(--orange-text);color:#fff}
+.klasse-chip:focus-visible,.klassen-alle:focus-visible{outline:3px solid rgba(247,161,92,.6);outline-offset:2px}
+.klassen-alle{border:0;background:none;padding:.3em .2em;font:inherit;font-size:.85rem;font-weight:700;color:var(--orange-text);text-decoration:underline;cursor:pointer}
+.klassen-alle[hidden]{display:none}
+@media (max-width:760px){
+  .klassen-filter{flex-direction:column;align-items:flex-start}
+  .klassen-knoepfe{flex-wrap:nowrap;overflow-x:auto;max-width:100%;padding-bottom:4px}
+  .klasse-chip{flex:none}
+}
+
+/* ---------- Sammlungen (z. B. «Spiele») oben in der Fächerleiste ---------- */
+.reiter-sammlung{background:color-mix(in srgb,var(--f) 12%,#f6ebdf)}
+.reiter-trenner{display:block;height:1px;margin:6px 12px 6px 22px;background:var(--linie-stark)}
+.themen-leiste[data-art="faecher"] .thema-chip .icon{width:1em;height:1em;color:color-mix(in srgb,var(--c,var(--f)) 80%,#000)}
+.themen-leiste[data-art="faecher"] .thema-chip[aria-pressed="true"] .icon{color:#fff}
+
+/* ---------- Materialpakete: hervorgehoben, mit Preisvorteil ---------- */
+.mat-kachel.ist-paket{border:2px solid color-mix(in srgb,var(--orange) 80%,#b2531b);box-shadow:0 0 0 4px var(--orange-zart)}
+.mat-kachel.ist-paket .mat-text{background:linear-gradient(180deg,var(--orange-zart),#fff 70%)}
+.badge-paket{background:var(--tinte);border-color:var(--tinte);color:#fff}
+.mat-fuss{margin-top:auto;padding-top:6px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 8px}
+.mat-fuss .mat-preis{margin-top:0;padding-top:0}
+.mat-preis s{font-weight:600;font-size:.78rem;color:var(--tinte-weich)}
+.mat-spar{align-self:flex-start;margin-top:4px;font-size:.74rem;font-weight:800;padding:.2em .6em;border-radius:999px;background:#e8f6ec;color:#1d6b35;border:1px solid #b9e0c4}
+.mat-klassen{font-size:.74rem;font-weight:700;color:var(--tinte-weich);white-space:nowrap}
+.detail-spar{display:flex;gap:.5em;align-items:flex-start;margin:10px 0 0;padding:10px 12px;border-radius:var(--radius-klein);background:#e8f6ec;border:1px solid #b9e0c4;color:#174f29;font-size:.9rem;line-height:1.4}
+.detail-spar .icon{flex:none;width:1.2em;height:1.2em;margin-top:.1em}
+.detail-spar s{color:var(--tinte-weich)}
+.detail-paket{margin:4px 0 18px;padding:12px 14px;border:2px solid color-mix(in srgb,var(--orange) 70%,#fff);border-radius:var(--radius-klein);background:var(--orange-zart)}
+.detail-paket h3{display:flex;align-items:center;gap:.45em;margin:0 0 8px;font-size:1rem}
+.detail-paket h3 .icon{width:1.15em;height:1.15em;color:var(--orange-text)}
+.detail-paket h3 span{font-size:.75rem;font-weight:800;padding:.1em .55em;border-radius:999px;background:#fff;border:1px solid var(--linie)}
+.detail-paket ul{list-style:none;margin:0;padding:0;display:grid;gap:4px;max-height:16rem;overflow:auto}
+.detail-paket li{display:flex;justify-content:space-between;gap:10px;font-size:.9rem;padding:4px 0;border-bottom:1px dashed var(--linie-stark)}
+.detail-paket li:last-child{border-bottom:0}
+.detail-paket li a{color:var(--tinte);text-decoration:none;font-weight:600}
+.detail-paket li a:hover{color:var(--orange-text);text-decoration:underline}
+.detail-paket li span{flex:none;font-weight:700;color:var(--tinte-weich)}
+.detail-im-paket{display:flex;align-items:center;gap:.6em;margin:0 0 14px;padding:10px 12px;border-radius:var(--radius-klein);border:1px solid var(--linie-stark);background:var(--orange-zart);color:var(--tinte);text-decoration:none;font-size:.9rem;line-height:1.35}
+.detail-im-paket:hover{border-color:var(--orange-text)}
+.detail-im-paket>.icon{flex:none;width:1.3em;height:1.3em;color:var(--orange-text)}
+.detail-im-paket>.icon:last-child{width:1em;height:1em;margin-left:auto}
+
+/* ---------- Formular: Materialpaket zusammenstellen ---------- */
+.v-paket{margin:0 0 18px;border:1px dashed var(--linie-stark);border-radius:var(--radius-klein);background:#fffdfa}
+.v-paket.ist-an{border:2px solid color-mix(in srgb,var(--orange) 75%,#b2531b);background:var(--orange-zart)}
+.v-paket-schalter{display:flex;align-items:flex-start;gap:10px;padding:12px 14px;cursor:pointer;line-height:1.4}
+.v-paket-schalter input{margin-top:.2em;width:1.1em;height:1.1em;accent-color:var(--orange-text)}
+.v-paket-schalter strong{display:inline-flex;align-items:center;gap:.35em}
+.v-paket-schalter .icon{width:1.1em;height:1.1em;color:var(--orange-text)}
+.v-paket-inhalt{padding:0 14px 14px}
+.v-paket-inhalt[hidden]{display:none}
+.v-paket-text{margin:0 0 10px;font-size:.88rem;color:var(--tinte-weich);line-height:1.45}
+.v-paket-werkzeug{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-bottom:8px}
+.v-paket-werkzeug .v-suche{flex:1 1 14rem}
+.v-paket-werkzeug select{font:inherit;font-size:.9rem;padding:.5em .7em;border-radius:8px;border:1px solid var(--linie-stark);background:#fff}
+.v-paket-werkzeug .v-check{margin:0}
+.v-paket-liste{list-style:none;margin:0;padding:4px;max-height:22rem;overflow:auto;background:#fff;border:1px solid var(--linie-stark);border-radius:8px}
+.v-paket-liste li[hidden]{display:none}
+.v-paket-liste label{display:flex;align-items:center;gap:10px;padding:6px 8px;border-radius:6px;cursor:pointer}
+.v-paket-liste label:hover{background:var(--creme)}
+.v-paket-liste label:has(input:checked){background:color-mix(in srgb,var(--orange) 16%,#fff)}
+.v-paket-liste input{flex:none;width:1.05em;height:1.05em;accent-color:var(--orange-text)}
+.v-paket-daumen{flex:none;width:34px;height:42px;border-radius:4px;overflow:hidden;display:grid;place-items:center;background:color-mix(in srgb,var(--f) 18%,#fff);position:relative}
+.v-paket-daumen img{width:100%;height:100%;object-fit:cover}
+.v-paket-daumen img.bild-grund{display:none}
+.v-paket-daumen .icon{width:18px;height:18px;color:color-mix(in srgb,var(--f) 75%,#000)}
+.v-paket-titel{flex:1;min-width:0;font-size:.9rem;font-weight:600;line-height:1.25}
+.v-paket-titel small{display:block;font-weight:500;font-size:.76rem;color:var(--tinte-weich);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.v-paket-preis{flex:none;font-size:.82rem;font-weight:800;color:var(--tinte)}
+.v-paket-leer{margin:8px 0 0;font-size:.88rem;color:var(--tinte-weich)}
+.v-paket-summe{margin-top:10px;font-size:.9rem;line-height:1.45}
+.v-paket-summe p{margin:0 0 6px}
+.v-paket-spar{padding:8px 10px;border-radius:8px;background:#e8f6ec;border:1px solid #b9e0c4;color:#174f29}
+.v-paket-warnung{padding:8px 10px;border-radius:8px;background:#fff6dd;border:1px solid #e8cf7a;color:#5c4710}
+.auswahl-klassen .auswahl-chip{min-width:3em;justify-content:center}
+
+/* ---------- Übersicht: Materialien für ein Paket auswählen ---------- */
+.v-wahl{flex:none;display:grid;place-items:center;padding:0 2px 0 4px;cursor:pointer}
+.v-wahl input{width:1.15em;height:1.15em;accent-color:var(--orange-text)}
+.v-eintrag:has(.v-wahl input:checked){background:var(--orange-zart);border-color:color-mix(in srgb,var(--orange) 70%,#fff)}
+.v-paketleiste{position:sticky;bottom:16px;z-index:5;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-top:14px;padding:10px 14px;border-radius:var(--radius-klein);
+  background:var(--tinte);color:#fff;box-shadow:var(--schatten-hoch)}
+.v-paketleiste[hidden]{display:none}
+.v-paketleiste .knopf-reihe{display:flex;gap:8px;flex-wrap:wrap}
+.v-paketleiste .pfeil-link{color:#fff}
+.badge-paket .icon{color:inherit}
+.v-paket-hinweis-liste{margin:.4em 0 0;padding-left:1.1em;font-size:.88rem}
+
+/* Rückmeldung nach dem Speichern, wenn man an derselben Stelle bleibt */
+.meldung-schwebend{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:60;width:max-content;max-width:min(92vw,42rem);margin:0;
+  box-shadow:var(--schatten-hoch);cursor:pointer;transition:opacity .4s,transform .4s}
+.meldung-schwebend.weg{opacity:0;transform:translate(-50%,12px)}
+/* Zeile mit Auswahlkästchen vorne */
+.v-eintrag{grid-template-columns:auto 112px 1fr auto}
+@media (max-width:700px){
+  .v-eintrag{grid-template-columns:auto 64px 1fr}
+}

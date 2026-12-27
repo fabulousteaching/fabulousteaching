@@ -1,0 +1,328 @@
+{
+ "hinweis": "Vorschlag: Inhalt der Materialpakete (Herkunft des Pakets → Herkunft der enthaltenen Materialien). Gilt automatisch, bis das Paket im Formular gespeichert wird.",
+ "pakete": {
+  "mathe-paket-1-klasse-bis-10": [
+   "mathe-ihwh-plus-1-klasse-bis-10",
+   "mathe-ihwh-minus-1-klasse-bis-10",
+   "mathe-ihwh-plus-minus-gemischt-1-klasse-bis-10",
+   "mathe-domino-plus-1-klasse-bis-10",
+   "mathe-domino-minus-1-klasse-bis-10",
+   "mathe-domino-plus-minus-gemischt-1-klasse-bis-10",
+   "mathe-leiter-plus-1-klasse-bis-10",
+   "mathe-leiter-minus-1-klasse-bis-10",
+   "mathe-leiter-plus-minus-gemischt-1-klasse-bis-10"
+  ],
+  "mathe-paket-1-klasse-bis-20": [
+   "mathe-ihwh-plus-1-klasse-bis-20",
+   "mathe-ihwh-minus-1-klasse-bis-20",
+   "mathe-ihwh-plus-minus-gemischt-1-klasse-bis-20",
+   "mathe-domino-plus-1-klasse-bis-20",
+   "mathe-domino-minus-1-klasse-bis-20",
+   "mathe-domino-plus-minus-gemischt-1-klasse-bis-20",
+   "mathe-leiter-plus-1-klasse-bis-20",
+   "mathe-leiter-minus-1-klasse-bis-20",
+   "mathe-leiter-plus-minus-gemischt-1-klasse-bis-20"
+  ],
+  "mathe-paket-2-klasse-bis-100": [
+   "mathe-ihwh-plus-2-klasse-bis-100",
+   "mathe-ihwh-minus-2-klasse-bis-100",
+   "mathe-ihwh-plus-minus-gemischt-2-klasse-bis-100",
+   "mathe-domino-plus-2-klasse-bis-100",
+   "mathe-domino-minus-2-klasse-bis-100",
+   "mathe-domino-plus-minus-gemischt-2-klasse-bis-100",
+   "mathe-leiter-plus-2-klasse-bis-100",
+   "mathe-leiter-minus-2-klasse-bis-100",
+   "mathe-leiter-plus-minus-gemischt-2-klasse-bis-100"
+  ],
+  "mathe-paket-3-klasse-bis-1000": [
+   "mathe-ihwh-plus-3-klasse-bis-1000",
+   "mathe-ihwh-minus-3-klasse-bis-1000",
+   "mathe-ihwh-plus-minus-gemischt-3-klasse-bis-1000",
+   "mathe-domino-plus-3-klasse-bis-1000",
+   "mathe-domino-minus-3-klasse-bis-1000",
+   "mathe-domino-plus-minus-gemischt-3-klasse-bis-1000",
+   "mathe-leiter-plus-3-klasse-bis-1000",
+   "mathe-leiter-minus-3-klasse-bis-1000",
+   "mathe-leiter-plus-minus-gemischt-3-klasse-bis-1000"
+  ],
+  "mathe-paket-4-klasse-bis-10000": [
+   "mathe-ihwh-plus-4-klasse-bis-10000",
+   "mathe-ihwh-minus-4-klasse-bis-10000",
+   "mathe-ihwh-plus-minus-gemischt-4-klasse-bis-10000",
+   "mathe-domino-plus-4-klasse-bis-10000",
+   "mathe-domino-minus-4-klasse-bis-10000",
+   "mathe-domino-plus-minus-gemischt-4-klasse-bis-10000",
+   "mathe-leiter-plus-4-klasse-bis-10000",
+   "mathe-leiter-minus-4-klasse-bis-10000",
+   "mathe-leiter-plus-minus-gemischt-4-klasse-bis-10000"
+  ],
+  "mathe-paket-4-klasse-bis-100000": [
+   "mathe-ihwh-plus-4-klasse-bis-100000",
+   "mathe-ihwh-minus-4-klasse-bis-100000",
+   "mathe-ihwh-plus-minus-gemischt-4-klasse-bis-100000",
+   "mathe-domino-plus-4-klasse-bis-100000",
+   "mathe-domino-minus-4-klasse-bis-100000",
+   "mathe-domino-plus-minus-gemischt-4-klasse-bis-100000",
+   "mathe-leiter-plus-4-klasse-bis-100000",
+   "mathe-leiter-minus-4-klasse-bis-100000",
+   "mathe-leiter-plus-minus-gemischt-4-klasse-bis-100000"
+  ],
+  "mathe-paket-4-klasse-bis-1-million": [
+   "mathe-ihwh-plus-4-klasse-bis-1-million",
+   "mathe-ihwh-minus-4-klasse-bis-1-million",
+   "mathe-ihwh-plus-minus-gemischt-4-klasse-bis-1-million",
+   "mathe-domino-plus-4-klasse-bis-1-million",
+   "mathe-domino-minus-4-klasse-bis-1-million",
+   "mathe-domino-plus-minus-gemischt-4-klasse-bis-1-million",
+   "mathe-leiter-plus-4-klasse-bis-1-million",
+   "mathe-leiter-minus-4-klasse-bis-1-million",
+   "mathe-leiter-plus-minus-gemischt-4-klasse-bis-1-million"
+  ],
+  "mathe-paket-5-klasse-dezimalzahlen": [
+   "mathe-ihwh-plus-5-klasse-dezimalzahlen",
+   "mathe-ihwh-minus-5-klasse-dezimalzahlen",
+   "mathe-ihwh-plus-minus-gemischt-5-klasse-dezimalzahlen",
+   "mathe-domino-plus-5-klasse-dezimalzahlen",
+   "mathe-domino-minus-5-klasse-dezimalzahlen",
+   "mathe-domino-plus-minus-gemischt-5-klasse-dezimalzahlen",
+   "mathe-leiter-plus-5-klasse-dezimalzahlen",
+   "mathe-leiter-minus-5-klasse-dezimalzahlen",
+   "mathe-leiter-plus-minus-gemischt-5-klasse-dezimalzahlen"
+  ],
+  "mathe-paket-6-klasse-dezimalzahlen": [
+   "mathe-ihwh-plus-6-klasse-dezimalzahlen",
+   "mathe-ihwh-minus-6-klasse-dezimalzahlen",
+   "mathe-ihwh-plus-minus-gemischt-6-klasse-dezimalzahlen",
+   "mathe-domino-plus-6-klasse-dezimalzahlen",
+   "mathe-domino-minus-6-klasse-dezimalzahlen",
+   "mathe-domino-plus-minus-gemischt-6-klasse-dezimalzahlen",
+   "mathe-leiter-plus-6-klasse-dezimalzahlen",
+   "mathe-leiter-minus-6-klasse-dezimalzahlen",
+   "mathe-leiter-plus-minus-gemischt-6-klasse-dezimalzahlen"
+  ],
+  "mathe-paket-einmaleins-einsdurcheins": [
+   "mathe-ihwh-einsdurcheins",
+   "mathe-ihwh-mal-und-geteilt-gemischt",
+   "mathe-domino-einsdurcheins",
+   "mathe-domino-mal-und-geteilt-gemischt",
+   "mathe-leiter-einsdurcheins",
+   "mathe-leiter-mal-und-geteilt-gemischt"
+  ],
+  "mathe-paket-grosses-einmaleins-einsdurcheins": [
+   "mathe-ihwh-grosses-einmaleins",
+   "mathe-ihwh-grosses-einsdurcheins",
+   "mathe-ihwh-grosses-gemischt",
+   "mathe-domino-grosses-einmaleins",
+   "mathe-domino-grosses-einsdurcheins",
+   "mathe-domino-grosses-gemischt",
+   "mathe-leiter-grosses-einmaleins",
+   "mathe-leiter-grosses-einsdurcheins",
+   "mathe-leiter-grosses-gemischt"
+  ],
+  "import-2630599": [
+   "import-1518405",
+   "import-1518428",
+   "import-1504519",
+   "import-1505645"
+  ],
+  "import-2036183": [
+   "import-2036175",
+   "import-2036165"
+  ],
+  "import-1476133": [
+   "import-1467938",
+   "import-1467964",
+   "import-1468036",
+   "import-1468093",
+   "import-1474350",
+   "import-1474393",
+   "import-1474444",
+   "import-1474491",
+   "import-1474505"
+  ],
+  "import-1637749": [
+   "import-1637643",
+   "import-1637665",
+   "import-1637682",
+   "import-1637696",
+   "import-1637711",
+   "import-1637727",
+   "import-1637633"
+  ],
+  "import-1635952": [
+   "import-1634630",
+   "import-1634652",
+   "import-1634668",
+   "import-1634699",
+   "import-1634716",
+   "import-1634729",
+   "import-1634737",
+   "import-1634742",
+   "import-1634959",
+   "import-1634972",
+   "import-1634983"
+  ],
+  "import-1637757": [
+   "import-1637643",
+   "import-1637665",
+   "import-1637682",
+   "import-1637696",
+   "import-1637711",
+   "import-1637727",
+   "import-1637633",
+   "import-1634630",
+   "import-1634652",
+   "import-1634668",
+   "import-1634699",
+   "import-1634716",
+   "import-1634729",
+   "import-1634737",
+   "import-1634742",
+   "import-1634959",
+   "import-1634972",
+   "import-1634983",
+   "import-1635943",
+   "import-1635949",
+   "import-1637741"
+  ],
+  "import-2178152": [
+   "import-2178126",
+   "import-2160100"
+  ],
+  "import-2036136": [
+   "import-2036100",
+   "import-2036125"
+  ],
+  "import-2036638": [
+   "import-2036618",
+   "import-2036634"
+  ],
+  "import-2036201": [
+   "import-2036100",
+   "import-2036125",
+   "import-2036175",
+   "import-2036165",
+   "import-1991221",
+   "import-1991212",
+   "import-1991152",
+   "import-1991176"
+  ],
+  "import-1991236": [
+   "import-1991221",
+   "import-1991212",
+   "import-1991152",
+   "import-1991176"
+  ],
+  "import-1991229": [
+   "import-1991221",
+   "import-1991212"
+  ],
+  "import-1991194": [
+   "import-1991152",
+   "import-1991176"
+  ],
+  "import-1836295": [
+   "import-1753785",
+   "import-1836283"
+  ],
+  "import-1817834": [
+   "import-1474225",
+   "import-1817817",
+   "import-1474102",
+   "import-1817787",
+   "import-1474024",
+   "import-1817803"
+  ],
+  "import-1817825": [
+   "import-1817817",
+   "import-1817787",
+   "import-1817803"
+  ],
+  "import-1490580": [
+   "import-1474225",
+   "import-1474102",
+   "import-1474024"
+  ],
+  "import-1691804": [
+   "import-1691729",
+   "import-1691760",
+   "import-1691767",
+   "import-1691784",
+   "import-1691798"
+  ],
+  "import-1691834": [
+   "import-1674104",
+   "import-1674109",
+   "import-1674112",
+   "import-1674118",
+   "import-1674120",
+   "import-1674123",
+   "import-1674129",
+   "import-1674176",
+   "import-1674179",
+   "import-1674173",
+   "import-1674133",
+   "import-1691729",
+   "import-1691760",
+   "import-1691767",
+   "import-1691784",
+   "import-1691798"
+  ],
+  "import-1674156": [
+   "import-1674104",
+   "import-1674109",
+   "import-1674112",
+   "import-1674118",
+   "import-1674120",
+   "import-1674133"
+  ],
+  "import-1674191": [
+   "import-1674104",
+   "import-1674109",
+   "import-1674112",
+   "import-1674118",
+   "import-1674120",
+   "import-1674123",
+   "import-1674129",
+   "import-1674176",
+   "import-1674179",
+   "import-1674173",
+   "import-1674133"
+  ],
+  "import-1674181": [
+   "import-1674123",
+   "import-1674129",
+   "import-1674176",
+   "import-1674179",
+   "import-1674173",
+   "import-1674133"
+  ],
+  "import-1513381": [
+   "import-1512433",
+   "import-1512467",
+   "import-1512456",
+   "import-1512448"
+  ],
+  "import-1481281": [
+   "import-1479717",
+   "import-1479764",
+   "import-1512904"
+  ],
+  "import-1481291": [
+   "import-1465362",
+   "import-1465348",
+   "import-1465376"
+  ],
+  "import-1465334": [
+   "import-914829",
+   "import-914833",
+   "import-914836"
+  ],
+  "import-1465313": [
+   "import-1301457",
+   "import-1301434",
+   "import-1301417",
+   "import-1301408"
+  ]
+ }
+}

@@ -3,13 +3,24 @@ require __DIR__ . '/inc/start.php';
 
 $seite        = 'materialien';
 $titel        = 'Unterrichtsmaterialien';
-$beschreibung = 'Unterrichtsmaterialien zum Herunterladen – sortiert nach Fach und Zyklus.';
+$beschreibung = 'Unterrichtsmaterialien zum Herunterladen – nach Fach, Klassenstufe und Thema, dazu Spiele und Materialpakete.';
 
 $daten       = materialien_laden();
 $faecher     = $daten['faecher'];
 $zyklen      = $daten['zyklen'];
 $materialien = $daten['materialien'];
 $admin       = ist_admin();
+
+// Materialpakete zuerst (sonst bleibt die Reihenfolge aus der Verwaltung)
+usort($materialien, fn($a, $b) => (int) material_ist_paket($b) <=> (int) material_ist_paket($a));
+
+// Sammlungen (z. B. «Spiele») stehen oben, darunter die Fächer
+$sammlungen = array_filter($faecher, 'fach_ist_sammlung');
+$normaleFaecher = array_diff_key($faecher, $sammlungen);
+
+// Klassenstufen, die vorkommen (Kindergarten nur, wenn es Material dafür gibt)
+$klassenDa = array_fill_keys(array_merge(...array_map(fn($m) => $m['klassen'], $materialien ?: [['klassen' => []]])), true);
+$klassenWahl = array_filter(KLASSEN, fn($n) => $n > 0 || isset($klassenDa[0]), ARRAY_FILTER_USE_KEY);
 
 // Wie viele Materialien pro Fach?
 $anzahl = array_fill_keys(array_keys($faecher), 0);
@@ -36,6 +47,15 @@ require __DIR__ . '/inc/kopf.php';
           <label class="sr" for="suchfeld">Materialien durchsuchen</label>
           <input id="suchfeld" type="search" placeholder="Thema, Fach oder Stichwort …" autocomplete="off">
         </form>
+        <div class="klassen-filter" role="group" aria-labelledby="klassen-titel" data-klassen-filter>
+          <span class="klassen-titel" id="klassen-titel"><?= icon('graduation-cap') ?> Klassenstufe</span>
+          <div class="klassen-knoepfe">
+            <?php foreach ($klassenWahl as $n => $name): ?>
+              <button class="klasse-chip" type="button" data-klasse="<?= $n ?>" aria-pressed="false" title="<?= e($name) ?>"><?= $n === 0 ? 'KG' : $n . '.' ?></button>
+            <?php endforeach; ?>
+            <button class="klassen-alle" type="button" data-klassen-alle hidden>Alle Klassen</button>
+          </div>
+        </div>
       </div>
     </div>
   </div>
@@ -54,7 +74,13 @@ require __DIR__ . '/inc/kopf.php';
         <button class="reiter-tab" type="button" data-fach="" aria-pressed="true" style="--f:#f7a15c">
           <?= icon('sparkles') ?><span class="reiter-name">Alle Fächer</span><span class="reiter-zahl"><?= count($materialien) ?></span>
         </button>
-        <?php foreach ($faecher as $schluessel => $f): ?>
+        <?php foreach ($sammlungen as $schluessel => $f): ?>
+          <button class="reiter-tab reiter-sammlung" type="button" data-fach="<?= e($schluessel) ?>" aria-pressed="false" style="--f:<?= e($f['farbe']) ?>">
+            <?= icon($f['icon']) ?><span class="reiter-name"><?= e($f['name']) ?></span><span class="reiter-zahl"><?= $anzahl[$schluessel] ?></span>
+          </button>
+        <?php endforeach; ?>
+        <?php if ($sammlungen): ?><span class="reiter-trenner" aria-hidden="true"></span><?php endif; ?>
+        <?php foreach ($normaleFaecher as $schluessel => $f): ?>
           <button class="reiter-tab" type="button" data-fach="<?= e($schluessel) ?>" aria-pressed="false" style="--f:<?= e($f['farbe']) ?>">
             <?= icon($f['icon']) ?><span class="reiter-name"><?= e($f['name']) ?></span><span class="reiter-zahl"><?= $anzahl[$schluessel] ?></span>
           </button>
@@ -76,7 +102,19 @@ require __DIR__ . '/inc/kopf.php';
         <p class="treffer" aria-live="polite"><span id="treffer-zahl"><?= count($materialien) ?></span> <?= count($materialien) === 1 ? 'Material' : 'Materialien' ?></p>
       </div>
 
-      <?php foreach ($faecher as $schluessel => $f): if (!($themen = fach_themen($f))) { continue; } ?>
+      <?php foreach ($sammlungen as $schluessel => $f):
+        // innerhalb einer Sammlung: ein Reiter pro Fach, das darin vorkommt
+        $drin = array_filter($normaleFaecher, fn($nf, $nk) => (bool) array_filter($materialien, fn($m) => in_array($schluessel, $m['faecher'], true) && in_array($nk, $m['faecher'], true)), ARRAY_FILTER_USE_BOTH);
+        if (!$drin) { continue; } ?>
+        <div class="themen-leiste" data-themen-leiste="<?= e($schluessel) ?>" data-art="faecher" role="group" aria-label="<?= e($f['name']) ?> nach Fach" style="--f:<?= e($f['farbe']) ?>" hidden>
+          <button class="thema-chip" type="button" data-thema="" aria-pressed="true">Alle <span class="thema-zahl"></span></button>
+          <?php foreach ($drin as $nk => $nf): ?>
+            <button class="thema-chip" type="button" data-thema="<?= e($nk) ?>" aria-pressed="false" style="--c:<?= e($nf['farbe']) ?>"><?= icon($nf['icon']) ?><span class="thema-name"><?= e($nf['name']) ?></span> <span class="thema-zahl"></span></button>
+          <?php endforeach; ?>
+        </div>
+      <?php endforeach; ?>
+
+      <?php foreach ($normaleFaecher as $schluessel => $f): if (!($themen = fach_themen($f))) { continue; } ?>
         <div class="themen-leiste" data-themen-leiste="<?= e($schluessel) ?>" role="group" aria-label="Unterkategorien <?= e($f['name']) ?>" style="--f:<?= e($f['farbe']) ?>" hidden>
           <button class="thema-chip" type="button" data-thema="" aria-pressed="true">Alle <span class="thema-zahl"></span></button>
           <?php foreach ($themen as $t): ?>

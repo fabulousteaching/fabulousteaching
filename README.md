@@ -91,6 +91,35 @@ für Mathematik liegt in `daten/import/unterkategorien.json` (Zuordnung über di
 die erst danach übernommen werden (z. B. die Mathe-Spiele), landen automatisch in der
 passenden Unterkategorie, solange es sie noch gibt (Umbenennen schadet nicht).
 
+**Reiter «Spiele» (Sammlung):** Ein Fach mit dem Häkchen «Sammlung über alle Fächer» steht bei
+den Unterrichtsmaterialien gleich unter «Alle Fächer». Innen erscheinen die Fächer als Reiter
+(`?fach=spiele&thema=mathematik`). Ein Spiel bleibt in seinem Fach und ist zusätzlich in «Spiele».
+Welche Materialien Spiele sind, steht in `daten/import/spiele.json` (nach Herkunft). Der Reiter
+entsteht erst mit «Reiter «Spiele» anlegen» unter *Fächer verwalten*. Danach übernommene Spiele
+kommen automatisch dazu.
+
+**Klassenstufen:** Jedes Material hat Klassenstufen (Kindergarten, 1.–9. Klasse; Schritt 3). Die
+Bibliothek filtert danach, auch nach mehreren auf einmal (`?klasse=3,4`). Material ohne Klassenstufe
+erscheint dann nicht. Für übernommene Materialien gilt der Vorschlag aus `daten/import/klassen.json`
+(aus Titeln und Eduki-Stichworten), sonst die Klassen aus dem früheren Zyklus. Beim Speichern im
+Formular wird die Auswahl fest gespeichert. Der Zyklus wird daraus abgeleitet und nicht mehr angezeigt.
+
+**Materialpakete:** In der Übersicht Materialien ankreuzen → «Als Materialpaket zusammenstellen»
+oder oben «Materialpaket zusammenstellen». Im Formular (Schritt 1) wählst du die Teile mit Suche
+und Fachfilter. Fächer, Klassenstufen, Art und Umfang werden ergänzt, und ein Preis rund 25 %
+unter der Summe wird vorgeschlagen. Ein Paket braucht keine eigenen Dateien: Beim Download oder
+Kauf bekommt man die Dateien aller Teile als ZIP (ein Ordner pro Teil). Hat es eigene Dateien,
+gelten nur diese. Bei den Unterrichtsmaterialien stehen Pakete zuoberst und sind farbig umrandet.
+Ist das Paket günstiger als die Teile einzeln, zeigen sie den Einzelpreis durchgestrichen und
+«Du sparst … %». Im Detail stehen die Teile, und bei jedem Teil ein Hinweis aufs Paket. Pakete
+ohne Preisvorteil meldet die Übersicht. Die Inhalte der übernommenen Pakete stehen in
+`daten/import/pakete.json`.
+
+**Dort bleiben, wo man war:** Nach dem Speichern oder Abbrechen eines Materials geht es zurück zur
+Seite, von der man kam: Bibliothek mit derselben Auswahl (das Material wieder offen), Übersicht beim
+Material (mit Fachfilter), Fächer oder Dateien. Nach anderen Aktionen (z. B. Veröffentlichen,
+Löschen, Fächer speichern) bleibt die Seite an derselben Stelle, und die Rückmeldung erscheint unten.
+
 **Direkt in der Bibliothek:** Angemeldete Administratoren sehen bei den Unterrichtsmaterialien
 oben eine Leiste («Material hochladen», «Zur Verwaltung»), auf jeder Kachel einen Stift und im
 Detailfenster bzw. auf `material.php` die Knöpfe «Bearbeiten» und «Ausblenden (Entwurf)» /

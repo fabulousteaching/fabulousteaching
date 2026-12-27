@@ -13,9 +13,9 @@ const ERLAUBTE_ENDUNGEN = ['pdf', 'doc', 'docx', 'odt', 'rtf', 'txt', 'ppt', 'pp
     'xls', 'xlsx', 'ods', 'zip', 'png', 'jpg', 'jpeg', 'mp3', 'm4a', 'mp4'];
 const BILD_ENDUNGEN = ['jpg', 'jpeg', 'png', 'webp', 'gif'];
 const MATERIALARTEN = ['Arbeitsblatt', 'Werkstatt', 'Unterrichtseinheit', 'Lernkontrolle', 'Spiel',
-    'Präsentation', 'Poster', 'Karteikarten', 'Online'];
+    'Präsentation', 'Poster', 'Karteikarten', 'Materialpaket', 'Online'];
 const FACH_SYMBOLE = ['book-open', 'calculator', 'earth', 'flask-conical', 'atom', 'microscope', 'languages',
-    'palette', 'scissors', 'music', 'volleyball', 'laptop', 'puzzle', 'pencil', 'graduation-cap', 'heart', 'sparkles', 'file-text'];
+    'palette', 'scissors', 'music', 'volleyball', 'laptop', 'puzzle', 'dices', 'package', 'pencil', 'graduation-cap', 'heart', 'sparkles', 'file-text'];
 
 // ---------- Lesen ----------
 
@@ -36,6 +36,7 @@ function inhalt_laden(bool $neu = false): array
             $materialien[] = material_normalisieren($m, $i);
         }
     }
+    $materialien = pakete_aufloesen($materialien);
     return $cache = [
         'faecher'     => is_array($quelle['faecher'] ?? null) ? $quelle['faecher'] : [],
         'zyklen'      => $basis['zyklen'] ?? [],
@@ -87,6 +88,12 @@ function material_normalisieren(array $m, int $i = 0): array
         'beschreibung'   => (string) ($m['beschreibung'] ?? ''),
         'faecher'        => array_values(array_map('strval', (array) $faecher)),
         'zyklen'         => array_values(array_map('intval', (array) ($m['zyklen'] ?? []))),
+        // Klassenstufen (0 = Kindergarten, 1–9); fehlt das Feld: Vorschlag (Herkunft) bzw. aus dem Zyklus abgeleitet
+        'klassen'        => array_key_exists('klassen', $m) ? klassen_normalisieren($m['klassen'])
+            : (klassen_vorschlag()[(string) ($m['quelle'] ?? '')] ?? klassen_aus_zyklen((array) ($m['zyklen'] ?? []))),
+        // Materialpaket: enthaltene Materialien (IDs; «q:Herkunft» wird beim Laden aufgelöst)
+        'paket'          => paket_normalisieren(array_key_exists('paket', $m) ? $m['paket']
+            : array_map(fn($q) => 'q:' . $q, pakete_vorschlag()[(string) ($m['quelle'] ?? '')] ?? [])),
         'themen'         => array_values(array_unique(array_filter(array_map('strval', (array) ($m['themen'] ?? [])),
             fn($t) => (bool) preg_match('~^[a-z0-9-]{1,80}/[a-z0-9-]{1,60}$~', $t)))), // Unterkategorien: «fach/thema»
         'typ'            => (string) ($m['typ'] ?? ''),
@@ -184,13 +191,17 @@ function material_ist_neu(array $m): bool
 /** Namen der Fächer eines Materials, z. B. «Deutsch · NMG». */
 function fach_namen(array $m, array $faecher): string
 {
-    $namen = [];
+    $namen = $sammlungen = [];
     foreach ($m['faecher'] as $k) {
         if (isset($faecher[$k])) {
-            $namen[] = $faecher[$k]['name'];
+            if (fach_ist_sammlung($faecher[$k])) {
+                $sammlungen[] = $faecher[$k]['name']; // z. B. «Spiele» nur, wenn sonst kein Fach
+            } else {
+                $namen[] = $faecher[$k]['name'];
+            }
         }
     }
-    return implode(' · ', $namen);
+    return implode(' · ', $namen ?: $sammlungen);
 }
 
 function material_finden(array $materialien, string $id): ?int
@@ -731,11 +742,14 @@ function zip_senden(array $teile, string $zipName): void
     $eintraege = [];
     $gesehen = [];
     foreach ($teile as [$pfad, $name]) {
-        $name = trim(str_replace(['/', '\\', "\0"], '-', (string) $name)) ?: basename($pfad);
+        // «Ordner/Datei.pdf» bleibt als Ordner erhalten (Pakete); sonst keine Pfadzeichen
+        $stufen = array_filter(array_map(fn($x) => trim(str_replace(['\\', "\0", '..'], '-', $x)), explode('/', (string) $name)), 'strlen');
+        $name = implode('/', array_slice($stufen, -2)) ?: basename($pfad);
+        $ordner = str_contains($name, '/') ? dirname($name) . '/' : '';
         $basis = pathinfo($name, PATHINFO_FILENAME);
         $endung = pathinfo($name, PATHINFO_EXTENSION);
         for ($n = 2; isset($gesehen[mb_strtolower($name, 'UTF-8')]); $n++) {
-            $name = $basis . ' (' . $n . ')' . ($endung !== '' ? '.' . $endung : '');
+            $name = $ordner . $basis . ' (' . $n . ')' . ($endung !== '' ? '.' . $endung : '');
         }
         $gesehen[mb_strtolower($name, 'UTF-8')] = true;
         $d = getdate((int) filemtime($pfad));
@@ -784,7 +798,7 @@ function zip_senden(array $teile, string $zipName): void
 function material_dateien_senden(array $m, array $vorhanden): void
 {
     if (count($vorhanden) === 1) {
-        datei_senden($vorhanden[0][0], $vorhanden[0][1]);
+        datei_senden($vorhanden[0][0], basename(str_replace('\\', '/', $vorhanden[0][1])));
     }
     $titel = trim(preg_replace('~[\\\\/:*?"<>|]+~', ' ', $m['titel']) ?? '') ?: 'Material';
     zip_senden($vorhanden, mb_substr($titel, 0, 80));
@@ -895,14 +909,19 @@ function einblick_fehlt(array $m): bool
 }
 
 /** Wohin nach dem Bearbeiten aus der Bibliothek («bibliothek») bzw. von der Seite des Materials («material»)? */
-function material_zurueck_url(array $m, string $zurueck): string
+function material_zurueck_url(array $m, string $zurueck, string $filter = ''): string
 {
     $id = (string) ($m['id'] ?? '');
     if ($zurueck === 'material' && $id !== '') {
         return 'material.php?id=' . rawurlencode($id);
     }
-    // in der Bibliothek das Material gleich wieder öffnen – sofern es dort zu sehen ist
-    return 'unterrichtsmaterialien.php' . ($id !== '' && ($m['status'] ?? '') === 'veroeffentlicht' ? '?zeige=' . rawurlencode($id) : '');
+    // in der Bibliothek mit derselben Auswahl (Fach, Unterkategorie, Klassenstufen, Suche) und das Material
+    // gleich wieder öffnen – sofern es dort zu sehen ist
+    $abfrage = bibliothek_filter($filter);
+    if ($id !== '' && ($m['status'] ?? '') === 'veroeffentlicht') {
+        $abfrage .= ($abfrage !== '' ? '&' : '') . 'zeige=' . rawurlencode($id);
+    }
+    return 'unterrichtsmaterialien.php' . ($abfrage !== '' ? '?' . $abfrage : '');
 }
 
 // ---------- Unterkategorien (pro Fach) ----------
@@ -1016,4 +1035,385 @@ function vorschlag_themen(array $faecher, array $fachKeys, string $quelle): arra
         }
     }
     return $themen;
+}
+
+// ---------- Klassenstufen ----------
+
+const KLASSEN = [0 => 'Kindergarten', 1 => '1. Klasse', 2 => '2. Klasse', 3 => '3. Klasse', 4 => '4. Klasse',
+    5 => '5. Klasse', 6 => '6. Klasse', 7 => '7. Klasse', 8 => '8. Klasse', 9 => '9. Klasse'];
+
+function klassen_normalisieren($roh): array
+{
+    $roh = array_filter((array) $roh, fn($x) => is_int($x) || (is_string($x) && preg_match('~^[0-9]$~', $x)));
+    $k = array_values(array_unique(array_filter(array_map('intval', $roh), fn($n) => $n >= 0 && $n <= 9)));
+    sort($k);
+    return $k;
+}
+
+/** Ältere Einträge ohne Klassenstufen: aus dem Zyklus (1 = KG–2., 2 = 3.–6., 3 = 7.–9.). */
+function klassen_aus_zyklen(array $zyklen): array
+{
+    $k = [];
+    foreach (array_map('intval', $zyklen) as $z) {
+        $k = array_merge($k, [1 => [0, 1, 2], 2 => [3, 4, 5, 6], 3 => [7, 8, 9]][$z] ?? []);
+    }
+    return klassen_normalisieren($k);
+}
+
+/** Zyklen passend zu den Klassenstufen (bleiben für ältere Teile erhalten). */
+function klassen_zu_zyklen(array $klassen): array
+{
+    $z = [];
+    foreach ($klassen as $k) {
+        $z[] = $k <= 2 ? 1 : ($k <= 6 ? 2 : 3);
+    }
+    $z = array_values(array_unique($z));
+    sort($z);
+    return $z;
+}
+
+/** «3.–5. Klasse», «KG–2. Klasse», «1. und 3. Klasse», «Kindergarten». */
+function klassen_text(array $klassen): string
+{
+    if (!$klassen) {
+        return '';
+    }
+    if ($klassen === [0]) {
+        return 'Kindergarten';
+    }
+    $name = fn(int $n) => $n === 0 ? 'KG' : $n . '.';
+    $teile = [];
+    $start = $vorher = null;
+    foreach (array_merge($klassen, [null]) as $k) {
+        if ($start !== null && ($k === null || $k !== $vorher + 1)) {
+            $teile[] = $start === $vorher ? $name($start) : $name($start) . ($vorher - $start === 1 ? '/' : '–') . $name($vorher);
+            $start = null;
+        }
+        if ($k !== null && $start === null) {
+            $start = $k;
+        }
+        $vorher = $k;
+    }
+    $letzter = array_pop($teile);
+    return ($teile ? implode(', ', $teile) . ' und ' : '') . $letzter . ' Klasse';
+}
+
+// ---------- Vorschläge (daten/import/*.json, nur Lesen) ----------
+
+function vorschlag_datei(string $name): array
+{
+    static $cache = [];
+    if (!isset($cache[$name])) {
+        $pfad = IMPORT_ORDNER . '/' . $name . '.json';
+        $d = is_file($pfad) ? json_decode((string) file_get_contents($pfad), true) : null;
+        $cache[$name] = is_array($d) ? $d : [];
+    }
+    return $cache[$name];
+}
+
+/** Herkunft → Klassenstufen */
+function klassen_vorschlag(): array
+{
+    static $k = null;
+    return $k ??= array_map('klassen_normalisieren', (array) (vorschlag_datei('klassen')['klassen'] ?? []));
+}
+
+/** Herkunft des Pakets → Herkünfte der enthaltenen Materialien */
+function pakete_vorschlag(): array
+{
+    return array_map(fn($l) => array_values(array_map('strval', (array) $l)), (array) (vorschlag_datei('pakete')['pakete'] ?? []));
+}
+
+/** Herkünfte der Spiele */
+function spiele_vorschlag(): array
+{
+    return array_values(array_map('strval', (array) (vorschlag_datei('spiele')['spiele'] ?? [])));
+}
+
+// ---------- Materialpakete ----------
+
+function paket_normalisieren($roh): array
+{
+    return array_slice(array_values(array_unique(array_filter(array_map('strval', (array) $roh),
+        fn($x) => (bool) preg_match('~^(q:[a-z0-9-]{1,80}|[a-z0-9-]{1,40})$~', $x)))), 0, 200);
+}
+
+/** «q:Herkunft» durch die ID ersetzen (fehlende weglassen), sich selbst nie enthalten. */
+function pakete_aufloesen(array $materialien): array
+{
+    $nachQuelle = [];
+    foreach ($materialien as $m) {
+        if ($m['quelle'] !== '') {
+            $nachQuelle[$m['quelle']] = $m['id'];
+        }
+    }
+    foreach ($materialien as &$m) {
+        if ($m['paket']) {
+            $ids = [];
+            foreach ($m['paket'] as $x) {
+                $id = str_starts_with($x, 'q:') ? ($nachQuelle[substr($x, 2)] ?? null) : $x;
+                if ($id !== null && $id !== $m['id']) {
+                    $ids[] = $id;
+                }
+            }
+            $m['paket'] = array_values(array_unique($ids));
+        }
+    }
+    unset($m);
+    return $materialien;
+}
+
+/** Ein Materialpaket: mit Inhalt verknüpft oder als Materialart «…paket». */
+function material_ist_paket(array $m): bool
+{
+    return (bool) $m['paket'] || mb_stripos($m['typ'], 'paket') !== false;
+}
+
+/** Enthaltene Materialien (in der gespeicherten Reihenfolge). $nurOeffentlich: nur veröffentlichte. */
+function paket_teile(array $m, ?array $alle = null, bool $nurOeffentlich = false): array
+{
+    if (!$m['paket']) {
+        return [];
+    }
+    $alle ??= inhalt_laden()['materialien'];
+    $nachId = array_column($alle, null, 'id');
+    $teile = [];
+    foreach ($m['paket'] as $id) {
+        if (isset($nachId[$id]) && (!$nurOeffentlich || $nachId[$id]['status'] === 'veroeffentlicht')) {
+            $teile[] = $nachId[$id];
+        }
+    }
+    return $teile;
+}
+
+/**
+ * Preisvorteil eines Pakets gegenüber den veröffentlichten Einzelmaterialien.
+ * ['einzeln' => Rappen, 'spart' => Rappen, 'prozent' => int] oder null (kein Vorteil / nicht verknüpft).
+ */
+function paket_vorteil(array $m, ?array $alle = null): ?array
+{
+    $teile = paket_teile($m, $alle, true);
+    $einzeln = array_sum(array_column($teile, 'preis'));
+    if (count($teile) < 2 || $einzeln <= $m['preis']) {
+        return null;
+    }
+    $spart = $einzeln - $m['preis'];
+    return ['einzeln' => $einzeln, 'spart' => $spart, 'prozent' => (int) round($spart * 100 / $einzeln), 'anzahl' => count($teile)];
+}
+
+/** Veröffentlichte Pakete, die dieses Material enthalten. */
+function pakete_mit(array $m, ?array $alle = null): array
+{
+    $alle ??= inhalt_laden()['materialien'];
+    return array_values(array_filter($alle, fn($p) => $p['status'] === 'veroeffentlicht' && in_array($m['id'], $p['paket'], true)));
+}
+
+/**
+ * Dateien, die man beim Herunterladen bzw. nach dem Kauf erhält: [[Pfad, Name], …].
+ * Eigene Dateien; hat ein Paket keine, die Dateien der enthaltenen Materialien (je in einem Ordner).
+ */
+function material_lieferdateien(array $m, ?array $alle = null, int $tiefe = 0): array
+{
+    $eigene = material_dateien_vorhanden($m);
+    if ($eigene || !$m['paket'] || $tiefe > 2) {
+        return $eigene;
+    }
+    $liste = [];
+    $gesehen = [];
+    foreach (paket_teile($m, $alle) as $t) {
+        $ordner = trim(preg_replace('~[\\\\/:*?"<>|]+~', ' ', $t['titel']) ?? '') ?: 'Material';
+        foreach (material_lieferdateien($t, $alle, $tiefe + 1) as [$pfad, $name]) {
+            if (!isset($gesehen[$pfad])) {
+                $gesehen[$pfad] = true;
+                $liste[] = [$pfad, mb_substr($ordner, 0, 80) . '/' . $name];
+            }
+        }
+    }
+    return $liste;
+}
+
+/** Gibt es etwas zum Herunterladen (eigene Dateien oder Dateien im Paket)? */
+function material_hat_dateien(array $m): bool
+{
+    if ($m['dateien']) {
+        return true;
+    }
+    foreach (paket_teile($m) as $t) {
+        if ($t['dateien'] || ($t['paket'] && material_hat_dateien(array_merge($t, ['paket' => []])))) {
+            return true;
+        }
+    }
+    return false;
+}
+
+// ---------- Sammlungen (z. B. «Spiele»): Reiter über alle Fächer ----------
+
+function fach_ist_sammlung(array $f): bool
+{
+    return !empty($f['sammlung']);
+}
+
+/** Schlüssel des Reiters «Spiele» (falls angelegt). */
+function spiele_fach(array $faecher): ?string
+{
+    if (isset($faecher['spiele'])) {
+        return 'spiele';
+    }
+    foreach ($faecher as $k => $f) {
+        if (fach_ist_sammlung($f) && mb_strtolower(trim((string) ($f['name'] ?? '')), 'UTF-8') === 'spiele') {
+            return (string) $k;
+        }
+    }
+    return null;
+}
+
+/** Vorschlag «Spiele» offen? Liefert die passenden Materialien (noch kein Reiter angelegt). */
+function spiele_offen(array $faecher, array $materialien): array
+{
+    if (spiele_fach($faecher) !== null) {
+        return [];
+    }
+    $liste = array_flip(spiele_vorschlag());
+    return array_values(array_filter($materialien, fn($m) => isset($liste[$m['quelle']])));
+}
+
+/** Reiter «Spiele» anlegen und die vorgeschlagenen Spiele zuordnen. Rückgabe: Anzahl zugeordnet. */
+function spiele_anlegen(array &$faecher, array &$materialien): int
+{
+    $k = 'spiele';
+    $faecher = [$k => ['name' => 'Spiele', 'icon' => 'dices', 'farbe' => '#d9488b', 'sammlung' => true]] + $faecher;
+    $liste = array_flip(spiele_vorschlag());
+    $n = 0;
+    foreach ($materialien as &$m) {
+        if (isset($liste[$m['quelle']]) && !in_array($k, $m['faecher'], true)) {
+            $m['faecher'][] = $k;
+            $n++;
+        }
+    }
+    unset($m);
+    return $n;
+}
+
+/** Neu übernommenes Material: in den Reiter «Spiele», falls vorgeschlagen und der Reiter angelegt ist. */
+function vorschlag_faecher_ergaenzen(array $faecher, array $fachKeys, string $quelle): array
+{
+    $k = spiele_fach($faecher);
+    if ($k !== null && $quelle !== '' && in_array($quelle, spiele_vorschlag(), true) && !in_array($k, $fachKeys, true)) {
+        $fachKeys[] = $k;
+    }
+    return $fachKeys;
+}
+
+// ---------- Zurück dorthin, wo man war ----------
+
+/**
+ * Sichere Rücksprungadresse aus einer URL (z. B. dem Referer): nur eigene Seiten, nur Pfad und Abfrage.
+ * Rückgabe z. B. «unterrichtsmaterialien.php?fach=mathematik» oder ''.
+ */
+function eigene_seite_url(string $url): string
+{
+    if ($url === '') {
+        return '';
+    }
+    $teile = parse_url($url);
+    if (!is_array($teile)) {
+        return '';
+    }
+    $host = strtolower((string) ($_SERVER['HTTP_HOST'] ?? ''));
+    if (isset($teile['host']) && strtolower($teile['host'] . (isset($teile['port']) ? ':' . $teile['port'] : '')) !== $host) {
+        return '';
+    }
+    $seite = basename((string) ($teile['path'] ?? ''));
+    if (!preg_match('~^(verwaltung(-[a-z]+)?|unterrichtsmaterialien|material)\.php$~', $seite) || $seite === 'verwaltung-material.php') {
+        return '';
+    }
+    $abfrage = (string) ($teile['query'] ?? '');
+    if ($seite === 'unterrichtsmaterialien.php') {
+        $abfrage = bibliothek_filter($abfrage);
+    } elseif (strlen($abfrage) > 300 || preg_match('~[^A-Za-z0-9_.%=&+,-]~', $abfrage)) {
+        $abfrage = '';
+    }
+    return $seite . ($abfrage !== '' ? '?' . $abfrage : '');
+}
+
+/** Nur die Filter der Bibliothek (Fach, Unterkategorie, Klassenstufen, Suche) aus einer Abfrage. */
+function bibliothek_filter(string $abfrage): string
+{
+    parse_str($abfrage, $p);
+    $raus = [];
+    foreach (['fach' => '~^[a-z0-9-]{1,80}$~', 'thema' => '~^[a-z0-9-]{1,60}$~', 'klasse' => '~^[0-9](,[0-9]){0,9}$~'] as $k => $muster) {
+        if (isset($p[$k]) && is_string($p[$k]) && preg_match($muster, $p[$k])) {
+            $raus[$k] = $p[$k];
+        }
+    }
+    if (isset($p['suche']) && is_string($p['suche']) && trim($p['suche']) !== '') {
+        $raus['suche'] = mb_substr(trim($p['suche']), 0, 80);
+    }
+    return http_build_query($raus, '', '&', PHP_QUERY_RFC3986);
+}
+
+/** Rücksprung aus dem Referer dieser Anfrage. */
+function herkunft_url(): string
+{
+    return eigene_seite_url((string) ($_SERVER['HTTP_REFERER'] ?? ''));
+}
+
+/**
+ * Wohin nach dem Speichern oder Abbrechen eines Materials? Dorthin, wo man vorher war:
+ * Bibliothek mit derselben Auswahl (und das Material wieder offen), Seite des Materials
+ * oder die Verwaltungsseite (in der Übersicht gleich beim Material).
+ * $m ist null bei einem neuen, nicht gespeicherten Material.
+ */
+function nach_bearbeiten_url(?array $m, string $zurueck, string $weiter): string
+{
+    $id = (string) ($m['id'] ?? '');
+    $seite = (string) strtok($weiter, '?');
+    $abfrage = (string) parse_url($weiter, PHP_URL_QUERY);
+    if ($zurueck === 'material' && $id !== '') {
+        return 'material.php?id=' . rawurlencode($id);
+    }
+    if ($seite === 'material.php') {
+        return $weiter;
+    }
+    if ($zurueck === 'bibliothek' || $seite === 'unterrichtsmaterialien.php') {
+        $filter = $seite === 'unterrichtsmaterialien.php' ? $abfrage : '';
+        return $m !== null ? material_zurueck_url($m, 'bibliothek', $filter) : 'unterrichtsmaterialien.php' . ($filter !== '' ? '?' . $filter : '');
+    }
+    if ($seite !== '' && $seite !== 'verwaltung.php') {
+        return $weiter;
+    }
+    return 'verwaltung.php' . ($id !== '' ? '#m-' . rawurlencode($id) : '');
+}
+
+/** Preisvorschlag für ein Paket: rund ein Viertel günstiger als einzeln, auf –.99 endend (in Rappen, 0 = gratis). */
+function paket_preis_vorschlag(int $summe): int
+{
+    if ($summe <= 0) {
+        return 0;
+    }
+    return max(PREIS_MIN, (int) floor($summe * 0.75 / 50) * 50 - 1);
+}
+
+/**
+ * Vorbelegung für ein neues Materialpaket aus den gewählten Teilen:
+ * Fächer und Klassenstufen aller Teile, Materialart, Umfang, Preisvorschlag.
+ */
+function paket_vorbelegen(array $m, array $ids, array $alle): array
+{
+    $teile = array_values(array_filter($alle, fn($x) => in_array($x['id'], $ids, true)));
+    $faecher = $klassen = [];
+    $summe = 0;
+    foreach ($teile as $t) {
+        $faecher = array_merge($faecher, $t['faecher']);
+        $klassen = array_merge($klassen, $t['klassen']);
+        $summe += (int) $t['preis'];
+    }
+    return [
+        'paket'   => array_column($teile, 'id'),
+        'faecher' => $m['faecher'] ?: array_values(array_unique($faecher)),
+        'klassen' => $m['klassen'] ?: klassen_normalisieren($klassen),
+        'typ'     => $m['typ'] !== '' ? $m['typ'] : 'Materialpaket',
+        'umfang'  => $m['umfang'] !== '' ? $m['umfang'] : ($teile ? count($teile) . ' Materialien' : ''),
+        'preis'   => $m['preis'] > 0 ? $m['preis'] : paket_preis_vorschlag($summe),
+    ];
 }

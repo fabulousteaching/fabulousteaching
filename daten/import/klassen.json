@@ -1,0 +1,1250 @@
+{
+ "hinweis": "Vorschlag: Klassenstufen pro Material (0 = Kindergarten, 1–9 = Klasse). Aus den Angaben der Materialien, Lücken von Hand ergänzt. Gilt automatisch, bis das Material im Formular gespeichert wird.",
+ "klassen": {
+  "mathe-ihwh-plus-1-klasse-bis-10": [
+   1
+  ],
+  "mathe-ihwh-minus-1-klasse-bis-10": [
+   1
+  ],
+  "mathe-ihwh-plus-minus-gemischt-1-klasse-bis-10": [
+   1
+  ],
+  "mathe-ihwh-plus-1-klasse-bis-20": [
+   1
+  ],
+  "mathe-ihwh-minus-1-klasse-bis-20": [
+   1
+  ],
+  "mathe-ihwh-plus-minus-gemischt-1-klasse-bis-20": [
+   1
+  ],
+  "mathe-ihwh-plus-2-klasse-bis-100": [
+   2
+  ],
+  "mathe-ihwh-minus-2-klasse-bis-100": [
+   2
+  ],
+  "mathe-ihwh-plus-minus-gemischt-2-klasse-bis-100": [
+   2
+  ],
+  "mathe-ihwh-plus-3-klasse-bis-1000": [
+   3
+  ],
+  "mathe-ihwh-minus-3-klasse-bis-1000": [
+   3
+  ],
+  "mathe-ihwh-plus-minus-gemischt-3-klasse-bis-1000": [
+   3
+  ],
+  "mathe-ihwh-plus-4-klasse-bis-10000": [
+   4
+  ],
+  "mathe-ihwh-minus-4-klasse-bis-10000": [
+   4
+  ],
+  "mathe-ihwh-plus-minus-gemischt-4-klasse-bis-10000": [
+   4
+  ],
+  "mathe-ihwh-plus-4-klasse-bis-100000": [
+   4
+  ],
+  "mathe-ihwh-minus-4-klasse-bis-100000": [
+   4
+  ],
+  "mathe-ihwh-plus-minus-gemischt-4-klasse-bis-100000": [
+   4
+  ],
+  "mathe-ihwh-plus-4-klasse-bis-1-million": [
+   4
+  ],
+  "mathe-ihwh-minus-4-klasse-bis-1-million": [
+   4
+  ],
+  "mathe-ihwh-plus-minus-gemischt-4-klasse-bis-1-million": [
+   4
+  ],
+  "mathe-ihwh-plus-5-klasse-dezimalzahlen": [
+   5
+  ],
+  "mathe-ihwh-minus-5-klasse-dezimalzahlen": [
+   5
+  ],
+  "mathe-ihwh-plus-minus-gemischt-5-klasse-dezimalzahlen": [
+   5
+  ],
+  "mathe-ihwh-plus-6-klasse-dezimalzahlen": [
+   6
+  ],
+  "mathe-ihwh-minus-6-klasse-dezimalzahlen": [
+   6
+  ],
+  "mathe-ihwh-plus-minus-gemischt-6-klasse-dezimalzahlen": [
+   6
+  ],
+  "mathe-ihwh-einsdurcheins": [
+   3,
+   4,
+   5
+  ],
+  "mathe-ihwh-mal-und-geteilt-gemischt": [
+   3,
+   4,
+   5
+  ],
+  "mathe-ihwh-grosses-einmaleins": [
+   4,
+   5,
+   6
+  ],
+  "mathe-ihwh-grosses-einsdurcheins": [
+   4,
+   5,
+   6
+  ],
+  "mathe-ihwh-grosses-gemischt": [
+   4,
+   5,
+   6
+  ],
+  "mathe-domino-plus-1-klasse-bis-10": [
+   1
+  ],
+  "mathe-domino-minus-1-klasse-bis-10": [
+   1
+  ],
+  "mathe-domino-plus-minus-gemischt-1-klasse-bis-10": [
+   1
+  ],
+  "mathe-domino-plus-1-klasse-bis-20": [
+   1
+  ],
+  "mathe-domino-minus-1-klasse-bis-20": [
+   1
+  ],
+  "mathe-domino-plus-minus-gemischt-1-klasse-bis-20": [
+   1
+  ],
+  "mathe-domino-plus-2-klasse-bis-100": [
+   2
+  ],
+  "mathe-domino-minus-2-klasse-bis-100": [
+   2
+  ],
+  "mathe-domino-plus-minus-gemischt-2-klasse-bis-100": [
+   2
+  ],
+  "mathe-domino-plus-3-klasse-bis-1000": [
+   3
+  ],
+  "mathe-domino-minus-3-klasse-bis-1000": [
+   3
+  ],
+  "mathe-domino-plus-minus-gemischt-3-klasse-bis-1000": [
+   3
+  ],
+  "mathe-domino-plus-4-klasse-bis-10000": [
+   4
+  ],
+  "mathe-domino-minus-4-klasse-bis-10000": [
+   4
+  ],
+  "mathe-domino-plus-minus-gemischt-4-klasse-bis-10000": [
+   4
+  ],
+  "mathe-domino-plus-4-klasse-bis-100000": [
+   4
+  ],
+  "mathe-domino-minus-4-klasse-bis-100000": [
+   4
+  ],
+  "mathe-domino-plus-minus-gemischt-4-klasse-bis-100000": [
+   4
+  ],
+  "mathe-domino-plus-4-klasse-bis-1-million": [
+   4
+  ],
+  "mathe-domino-minus-4-klasse-bis-1-million": [
+   4
+  ],
+  "mathe-domino-plus-minus-gemischt-4-klasse-bis-1-million": [
+   4
+  ],
+  "mathe-domino-plus-5-klasse-dezimalzahlen": [
+   5
+  ],
+  "mathe-domino-minus-5-klasse-dezimalzahlen": [
+   5
+  ],
+  "mathe-domino-plus-minus-gemischt-5-klasse-dezimalzahlen": [
+   5
+  ],
+  "mathe-domino-plus-6-klasse-dezimalzahlen": [
+   6
+  ],
+  "mathe-domino-minus-6-klasse-dezimalzahlen": [
+   6
+  ],
+  "mathe-domino-plus-minus-gemischt-6-klasse-dezimalzahlen": [
+   6
+  ],
+  "mathe-domino-einsdurcheins": [
+   3,
+   4,
+   5
+  ],
+  "mathe-domino-mal-und-geteilt-gemischt": [
+   3,
+   4,
+   5
+  ],
+  "mathe-domino-grosses-einmaleins": [
+   4,
+   5,
+   6
+  ],
+  "mathe-domino-grosses-einsdurcheins": [
+   4,
+   5,
+   6
+  ],
+  "mathe-domino-grosses-gemischt": [
+   4,
+   5,
+   6
+  ],
+  "mathe-leiter-plus-1-klasse-bis-10": [
+   1
+  ],
+  "mathe-leiter-minus-1-klasse-bis-10": [
+   1
+  ],
+  "mathe-leiter-plus-minus-gemischt-1-klasse-bis-10": [
+   1
+  ],
+  "mathe-leiter-plus-1-klasse-bis-20": [
+   1
+  ],
+  "mathe-leiter-minus-1-klasse-bis-20": [
+   1
+  ],
+  "mathe-leiter-plus-minus-gemischt-1-klasse-bis-20": [
+   1
+  ],
+  "mathe-leiter-plus-2-klasse-bis-100": [
+   2
+  ],
+  "mathe-leiter-minus-2-klasse-bis-100": [
+   2
+  ],
+  "mathe-leiter-plus-minus-gemischt-2-klasse-bis-100": [
+   2
+  ],
+  "mathe-leiter-plus-3-klasse-bis-1000": [
+   3
+  ],
+  "mathe-leiter-minus-3-klasse-bis-1000": [
+   3
+  ],
+  "mathe-leiter-plus-minus-gemischt-3-klasse-bis-1000": [
+   3
+  ],
+  "mathe-leiter-plus-4-klasse-bis-10000": [
+   4
+  ],
+  "mathe-leiter-minus-4-klasse-bis-10000": [
+   4
+  ],
+  "mathe-leiter-plus-minus-gemischt-4-klasse-bis-10000": [
+   4
+  ],
+  "mathe-leiter-plus-4-klasse-bis-100000": [
+   4
+  ],
+  "mathe-leiter-minus-4-klasse-bis-100000": [
+   4
+  ],
+  "mathe-leiter-plus-minus-gemischt-4-klasse-bis-100000": [
+   4
+  ],
+  "mathe-leiter-plus-4-klasse-bis-1-million": [
+   4
+  ],
+  "mathe-leiter-minus-4-klasse-bis-1-million": [
+   4
+  ],
+  "mathe-leiter-plus-minus-gemischt-4-klasse-bis-1-million": [
+   4
+  ],
+  "mathe-leiter-plus-5-klasse-dezimalzahlen": [
+   5
+  ],
+  "mathe-leiter-minus-5-klasse-dezimalzahlen": [
+   5
+  ],
+  "mathe-leiter-plus-minus-gemischt-5-klasse-dezimalzahlen": [
+   5
+  ],
+  "mathe-leiter-plus-6-klasse-dezimalzahlen": [
+   6
+  ],
+  "mathe-leiter-minus-6-klasse-dezimalzahlen": [
+   6
+  ],
+  "mathe-leiter-plus-minus-gemischt-6-klasse-dezimalzahlen": [
+   6
+  ],
+  "mathe-leiter-einsdurcheins": [
+   3,
+   4,
+   5
+  ],
+  "mathe-leiter-mal-und-geteilt-gemischt": [
+   3,
+   4,
+   5
+  ],
+  "mathe-leiter-grosses-einmaleins": [
+   4,
+   5,
+   6
+  ],
+  "mathe-leiter-grosses-einsdurcheins": [
+   4,
+   5,
+   6
+  ],
+  "mathe-leiter-grosses-gemischt": [
+   4,
+   5,
+   6
+  ],
+  "mathe-paket-1-klasse-bis-10": [
+   1
+  ],
+  "mathe-paket-1-klasse-bis-20": [
+   1
+  ],
+  "mathe-paket-2-klasse-bis-100": [
+   2
+  ],
+  "mathe-paket-3-klasse-bis-1000": [
+   3
+  ],
+  "mathe-paket-4-klasse-bis-10000": [
+   4
+  ],
+  "mathe-paket-4-klasse-bis-100000": [
+   4
+  ],
+  "mathe-paket-4-klasse-bis-1-million": [
+   4
+  ],
+  "mathe-paket-5-klasse-dezimalzahlen": [
+   5
+  ],
+  "mathe-paket-6-klasse-dezimalzahlen": [
+   6
+  ],
+  "mathe-paket-einmaleins-einsdurcheins": [
+   3,
+   4,
+   5
+  ],
+  "mathe-paket-grosses-einmaleins-einsdurcheins": [
+   4,
+   5,
+   6
+  ],
+  "import-2630599": [
+   3,
+   4,
+   5,
+   6
+  ],
+  "import-1785117": [
+   5,
+   6
+  ],
+  "import-1763442": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "import-1637757": [
+   5,
+   6,
+   7,
+   8,
+   9
+  ],
+  "import-1468093": [
+   5,
+   6
+  ],
+  "import-1518428": [
+   3,
+   4,
+   5,
+   6
+  ],
+  "import-1518405": [
+   3,
+   4,
+   5
+  ],
+  "import-1505645": [
+   3,
+   4,
+   5,
+   6
+  ],
+  "import-1504519": [
+   3,
+   4,
+   5,
+   6
+  ],
+  "import-2036183": [
+   5,
+   6,
+   7,
+   8,
+   9
+  ],
+  "import-1802751": [
+   3,
+   4,
+   5,
+   6
+  ],
+  "import-1741692": [
+   4,
+   5,
+   6
+  ],
+  "import-1476133": [
+   5,
+   6,
+   7
+  ],
+  "import-1301457": [
+   5,
+   6
+  ],
+  "import-1637749": [
+   5,
+   6,
+   7,
+   8,
+   9
+  ],
+  "import-1637696": [
+   5,
+   6,
+   7,
+   8,
+   9
+  ],
+  "import-1634652": [
+   5,
+   6
+  ],
+  "import-1637643": [
+   5,
+   6,
+   7,
+   8,
+   9
+  ],
+  "import-1474505": [
+   5,
+   6
+  ],
+  "import-2178126": [
+   5,
+   6
+  ],
+  "import-2178152": [
+   5,
+   6
+  ],
+  "import-2160100": [
+   5,
+   6
+  ],
+  "import-2039419": [
+   4,
+   5,
+   6,
+   7,
+   8,
+   9
+  ],
+  "import-2038208": [
+   4,
+   5,
+   6
+  ],
+  "import-2036634": [
+   4,
+   5,
+   6,
+   7,
+   8,
+   9
+  ],
+  "import-2036618": [
+   4,
+   5,
+   6
+  ],
+  "import-2036100": [
+   5,
+   6,
+   7,
+   8,
+   9
+  ],
+  "import-2036125": [
+   5,
+   6,
+   7,
+   8,
+   9
+  ],
+  "import-2036136": [
+   5,
+   6,
+   7,
+   8,
+   9
+  ],
+  "import-2036638": [
+   4,
+   5,
+   6,
+   7,
+   8,
+   9
+  ],
+  "import-2036175": [
+   5,
+   6,
+   7,
+   8,
+   9
+  ],
+  "import-2036241": [
+   5,
+   6,
+   7,
+   8,
+   9
+  ],
+  "import-2036201": [
+   5,
+   6,
+   7,
+   8,
+   9
+  ],
+  "import-2035693": [
+   5,
+   6
+  ],
+  "import-2036165": [
+   5,
+   6,
+   7,
+   8,
+   9
+  ],
+  "import-1991221": [
+   5,
+   6,
+   7,
+   8,
+   9
+  ],
+  "import-1991236": [
+   5,
+   6,
+   7,
+   8,
+   9
+  ],
+  "import-1991212": [
+   5,
+   6,
+   7,
+   8,
+   9
+  ],
+  "import-1991152": [
+   5,
+   6,
+   7,
+   8,
+   9
+  ],
+  "import-1991176": [
+   5,
+   6,
+   7,
+   8,
+   9
+  ],
+  "import-1991229": [
+   5,
+   6,
+   7,
+   8,
+   9
+  ],
+  "import-1991194": [
+   5,
+   6,
+   7,
+   8,
+   9
+  ],
+  "import-1836283": [
+   4,
+   5,
+   6
+  ],
+  "import-1836200": [
+   4,
+   5,
+   6
+  ],
+  "import-1836295": [
+   4,
+   5,
+   6
+  ],
+  "import-1817817": [
+   4,
+   5,
+   6
+  ],
+  "import-1817803": [
+   4,
+   5,
+   6
+  ],
+  "import-1817787": [
+   4,
+   5,
+   6
+  ],
+  "import-1817834": [
+   4,
+   5,
+   6
+  ],
+  "import-1817825": [
+   4,
+   5,
+   6
+  ],
+  "import-1767728": [
+   3,
+   4,
+   5,
+   6
+  ],
+  "import-1753785": [
+   4,
+   5,
+   6
+  ],
+  "import-1741642": [
+   5,
+   6
+  ],
+  "import-1691804": [
+   4,
+   5,
+   6
+  ],
+  "import-1691834": [
+   4,
+   5,
+   6
+  ],
+  "import-1691767": [
+   4,
+   5,
+   6
+  ],
+  "import-1691798": [
+   4,
+   5,
+   6
+  ],
+  "import-1691784": [
+   4,
+   5,
+   6
+  ],
+  "import-1691729": [
+   4,
+   5,
+   6
+  ],
+  "import-1691760": [
+   4,
+   5,
+   6
+  ],
+  "import-1689131": [
+   5,
+   6
+  ],
+  "import-1674179": [
+   4,
+   5,
+   6
+  ],
+  "import-1674118": [
+   4,
+   5,
+   6
+  ],
+  "import-1674112": [
+   4,
+   5,
+   6
+  ],
+  "import-1674129": [
+   4,
+   5,
+   6
+  ],
+  "import-1674156": [
+   4,
+   5,
+   6
+  ],
+  "import-1674173": [
+   4,
+   5,
+   6
+  ],
+  "import-1674176": [
+   4,
+   5,
+   6
+  ],
+  "import-1674191": [
+   4,
+   5,
+   6
+  ],
+  "import-1674104": [
+   4,
+   5,
+   6
+  ],
+  "import-1674120": [
+   4,
+   5,
+   6
+  ],
+  "import-1674109": [
+   4,
+   5,
+   6
+  ],
+  "import-1674123": [
+   4,
+   5,
+   6
+  ],
+  "import-1674133": [
+   4,
+   5,
+   6
+  ],
+  "import-1674181": [
+   4,
+   5,
+   6
+  ],
+  "import-1635943": [
+   5,
+   6,
+   7,
+   8,
+   9
+  ],
+  "import-1635949": [
+   5,
+   6,
+   7,
+   8,
+   9
+  ],
+  "import-1637682": [
+   5,
+   6,
+   7,
+   8,
+   9
+  ],
+  "import-1637711": [
+   5,
+   6,
+   7,
+   8,
+   9
+  ],
+  "import-1637665": [
+   5,
+   6,
+   7,
+   8,
+   9
+  ],
+  "import-1637633": [
+   5,
+   6,
+   7,
+   8,
+   9
+  ],
+  "import-1637741": [
+   5,
+   6,
+   7,
+   8,
+   9
+  ],
+  "import-1637727": [
+   5,
+   6,
+   7,
+   8,
+   9
+  ],
+  "import-1635952": [
+   5,
+   6,
+   7,
+   8,
+   9
+  ],
+  "import-1634959": [
+   5,
+   6,
+   7,
+   8,
+   9
+  ],
+  "import-1634972": [
+   5,
+   6,
+   7,
+   8,
+   9
+  ],
+  "import-1634983": [
+   5,
+   6,
+   7,
+   8,
+   9
+  ],
+  "import-1634630": [
+   5,
+   6
+  ],
+  "import-1634742": [
+   5,
+   6
+  ],
+  "import-1634668": [
+   5,
+   6
+  ],
+  "import-1634716": [
+   5,
+   6,
+   7,
+   8,
+   9
+  ],
+  "import-1634699": [
+   5,
+   6
+  ],
+  "import-1634729": [
+   5,
+   6
+  ],
+  "import-1634737": [
+   5,
+   6
+  ],
+  "import-1512904": [
+   4,
+   5,
+   6
+  ],
+  "import-1513381": [
+   3,
+   4,
+   5,
+   6
+  ],
+  "import-1513514": [
+   3,
+   4,
+   5,
+   6
+  ],
+  "import-1513523": [
+   3,
+   4,
+   5,
+   6
+  ],
+  "import-1512433": [
+   3,
+   4,
+   5,
+   6
+  ],
+  "import-1512467": [
+   3,
+   4,
+   5,
+   6
+  ],
+  "import-1512456": [
+   3,
+   4,
+   5,
+   6
+  ],
+  "import-1512448": [
+   3,
+   4,
+   5,
+   6
+  ],
+  "import-1500641": [
+   5,
+   6,
+   7,
+   8,
+   9
+  ],
+  "import-1490580": [
+   4,
+   5,
+   6
+  ],
+  "import-1481281": [
+   4,
+   5,
+   6
+  ],
+  "import-1481291": [
+   5,
+   6
+  ],
+  "import-1479764": [
+   4,
+   5,
+   6
+  ],
+  "import-1479717": [
+   4,
+   5,
+   6
+  ],
+  "import-1477087": [
+   5,
+   6
+  ],
+  "import-1477099": [
+   5,
+   6
+  ],
+  "import-1474444": [
+   5,
+   6
+  ],
+  "import-1474225": [
+   4,
+   5,
+   6
+  ],
+  "import-1474024": [
+   4,
+   5,
+   6
+  ],
+  "import-1474350": [
+   5,
+   6
+  ],
+  "import-1474393": [
+   5,
+   6
+  ],
+  "import-1474491": [
+   5,
+   6
+  ],
+  "import-1476630": [
+   5,
+   6
+  ],
+  "import-1476579": [
+   5,
+   6,
+   7,
+   8,
+   9
+  ],
+  "import-1474102": [
+   4,
+   5,
+   6
+  ],
+  "import-1476273": [
+   5,
+   6,
+   7,
+   8,
+   9
+  ],
+  "import-1467964": [
+   5,
+   6
+  ],
+  "import-1467633": [
+   5,
+   6
+  ],
+  "import-1468036": [
+   5,
+   6
+  ],
+  "import-1467938": [
+   5,
+   6
+  ],
+  "import-1465334": [
+   5,
+   6
+  ],
+  "import-1465394": [
+   5,
+   6
+  ],
+  "import-1465400": [
+   5,
+   6
+  ],
+  "import-1465318": [
+   5,
+   6
+  ],
+  "import-1465348": [
+   5,
+   6
+  ],
+  "import-1465423": [
+   5,
+   6
+  ],
+  "import-1465327": [
+   5,
+   6
+  ],
+  "import-1465362": [
+   5,
+   6
+  ],
+  "import-1465386": [
+   5,
+   6
+  ],
+  "import-1465462": [
+   5,
+   6
+  ],
+  "import-1465313": [
+   4,
+   5,
+   6
+  ],
+  "import-1465376": [
+   5,
+   6
+  ],
+  "import-1357671": [
+   5,
+   6
+  ],
+  "import-1301483": [
+   5,
+   6
+  ],
+  "import-1301384": [
+   5,
+   6
+  ],
+  "import-1301399": [
+   2,
+   3,
+   4,
+   5,
+   6
+  ],
+  "import-1301434": [
+   5,
+   6
+  ],
+  "import-1301417": [
+   4,
+   5,
+   6
+  ],
+  "import-1301408": [
+   4,
+   5,
+   6
+  ],
+  "import-914829": [
+   4,
+   5,
+   6
+  ],
+  "import-914833": [
+   4,
+   5,
+   6
+  ],
+  "import-914836": [
+   5,
+   6
+  ],
+  "import-2042025": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "import-2039812": [
+   1,
+   2
+  ],
+  "import-2039789": [
+   1,
+   2
+  ],
+  "import-2039803": [
+   1,
+   2
+  ],
+  "import-2040336": [
+   2,
+   3,
+   4,
+   5,
+   6
+  ],
+  "import-2041901": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "import-2040366": [
+   2,
+   3,
+   4,
+   5,
+   6
+  ],
+  "import-2039796": [
+   1,
+   2
+  ],
+  "import-2039808": [
+   1,
+   2
+  ],
+  "import-1895115": [
+   4,
+   5,
+   6
+  ],
+  "import-1894959": [
+   3,
+   4,
+   5,
+   6
+  ],
+  "import-1806929": [
+   4,
+   5,
+   6
+  ],
+  "import-1634920": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6
+  ],
+  "import-1634906": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6
+  ],
+  "import-1583833": [
+   3,
+   4,
+   5,
+   6
+  ],
+  "import-1784875": [
+   3,
+   4
+  ],
+  "import-1766722": [
+   4,
+   5,
+   6
+  ],
+  "import-1668106": [
+   4,
+   5,
+   6
+  ],
+  "import-1467670": [
+   3,
+   4,
+   5,
+   6
+  ],
+  "import-1467652": [
+   3,
+   4,
+   5,
+   6
+  ]
+ }
+}

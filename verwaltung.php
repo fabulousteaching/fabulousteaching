@@ -28,6 +28,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             array_splice($materialien, $i, 1);
             $ok = inhalt_speichern($faecher, $materialien);
             $text = '«' . $m['titel'] . '» wurde gelöscht.';
+            $nachbar = $materialien[$i] ?? $materialien[$i - 1] ?? null; // danach beim nächsten Material weitermachen
         } elseif ($aktion === 'status' && $i !== null) {
             $m = &$materialien[$i];
             $m['status'] = $m['status'] === 'entwurf' ? 'veroeffentlicht' : 'entwurf';
@@ -54,6 +55,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
         // nach Status und Reihenfolge wieder zum selben Material springen
         $ziel = in_array($aktion, ['status', 'hoch', 'runter'], true) && $i !== null ? '#m-' . rawurlencode((string) ($_POST['id'] ?? '')) : '';
+        if ($aktion === 'loeschen' && !empty($nachbar)) {
+            $ziel = '#m-' . rawurlencode($nachbar['id']);
+        }
         if ($ok === true) {
             meldung_setzen($text);
         } elseif ($ok === false) {
@@ -63,7 +67,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     // Aus der Bibliothek bzw. von der Seite des Materials gekommen: dorthin zurück
     $zurueck = (string) ($_POST['zurueck'] ?? '');
     if (in_array($zurueck, ['bibliothek', 'material'], true) && ($aktion ?? '') === 'status' && isset($i) && $i !== null) {
-        header('Location: ' . material_zurueck_url($materialien[$i] ?? [], $zurueck));
+        header('Location: ' . material_zurueck_url($materialien[$i] ?? [], $zurueck, (string) parse_url(herkunft_url(), PHP_URL_QUERY)));
         exit;
     }
     header('Location: verwaltung.php' . $ziel);
@@ -79,6 +83,15 @@ $anzahlOhneDatei = count(array_filter($dateienStand, fn($s) => (bool) $s['fehlt'
 $anzahlBereit   = count(array_filter($dateienStand, fn($s, $i) => !$s['fehlt'] && $materialien[$i]['status'] === 'entwurf', ARRAY_FILTER_USE_BOTH));
 $anzahlEinblick = count(array_filter($materialien, 'einblick_fehlt'));
 $vorschlagOffen = unterkategorien_offen($faecher);
+$spieleOffen    = spiele_offen($faecher, $materialien);
+// Materialpakete, die nicht günstiger sind als ihre Teile einzeln (dann zeigt die Website keine Ersparnis)
+$paketeOhneVorteil = array_values(array_filter($materialien, function ($m) use ($materialien) {
+    if (!$m['paket'] || $m['preis'] <= 0) {
+        return false;
+    }
+    $summe = array_sum(array_column(paket_teile($m, $materialien), 'preis'));
+    return $summe > 0 && $m['preis'] >= $summe;
+}));
 
 // Anzahl pro Fach (für die Reiter)
 $proFach = array_fill_keys(array_keys($faecher), 0);
@@ -115,6 +128,7 @@ require __DIR__ . '/inc/kopf.php';
       </div>
       <div class="knopf-reihe">
         <a class="knopf" href="verwaltung-material.php"><?= icon('download', 'icon-hoch') ?> Material hochladen</a>
+        <a class="knopf knopf-hell" href="verwaltung-material.php?paket=1"><?= icon('package') ?> Materialpaket zusammenstellen</a>
         <a class="knopf knopf-hell" href="verwaltung-faecher.php"><?= icon('book-open') ?> Fächer verwalten</a>
         <a class="knopf knopf-hell" href="verwaltung-verkaeufe.php"><?= icon('receipt') ?> Verkäufe</a>
         <a class="knopf knopf-hell" href="verwaltung-zahlung.php"><?= icon('credit-card') ?> Zahlungen</a>
@@ -142,6 +156,26 @@ require __DIR__ . '/inc/kopf.php';
         <a class="knopf knopf-klein" href="verwaltung-faecher.php#fach-<?= e($vk) ?>">Ansehen</a>
       </div>
     <?php endforeach; ?>
+
+    <?php if ($spieleOffen): ?>
+      <div class="meldung meldung-info v-beispiele">
+        <?= icon('dices') ?>
+        <span>Vorschlag bereit: Reiter «Spiele» mit <?= count($spieleOffen) ?> Spielen, innen nach Fach sortiert.</span>
+        <a class="knopf knopf-klein" href="verwaltung-faecher.php#vorschlag-spiele">Ansehen</a>
+      </div>
+    <?php endif; ?>
+
+    <?php if ($paketeOhneVorteil): ?>
+      <div class="meldung meldung-info v-beispiele">
+        <?= icon('package') ?>
+        <div><?= count($paketeOhneVorteil) === 1 ? '1 Materialpaket ist' : count($paketeOhneVorteil) . ' Materialpakete sind' ?> nicht günstiger als die Materialien einzeln. Dort zeigt die Website keine Ersparnis an. Passe am besten den Preis an:
+          <ul class="v-paket-hinweis-liste">
+            <?php foreach ($paketeOhneVorteil as $p): $sum = array_sum(array_column(paket_teile($p, $materialien), 'preis')); ?>
+              <li><a href="verwaltung-material.php?id=<?= e(rawurlencode($p['id'])) ?>"><?= e($p['titel']) ?></a>: <?= e(chf($p['preis'])) ?>, einzeln <?= e(chf($sum)) ?> (Vorschlag <?= e(chf(paket_preis_vorschlag($sum))) ?>)</li>
+            <?php endforeach; ?>
+          </ul></div>
+      </div>
+    <?php endif; ?>
 
     <?php if ($anzahlOhneDatei || $anzahlBereit): ?>
       <div class="meldung meldung-info v-beispiele">
@@ -206,10 +240,11 @@ require __DIR__ . '/inc/kopf.php';
       <ul class="v-liste">
         <?php foreach ($materialien as $i => $m):
           $erstes = $faecher[$m['faecher'][0] ?? ''] ?? ['icon' => 'file-text', 'farbe' => '#f7a15c'];
-          $stufen = array_map(fn($z) => $zyklen[$z] ?? '', $m['zyklen']); ?>
+          $teile = $m['paket'] ? paket_teile($m, $materialien) : []; ?>
           <li class="v-eintrag<?= $m['status'] === 'entwurf' ? ' ist-entwurf' : '' ?>" id="m-<?= e($m['id']) ?>" style="--f:<?= e($erstes['farbe']) ?>"
               data-status="<?= e($m['status']) ?>" data-faecher="<?= e(implode(' ', array_filter($m['faecher'], fn($k) => isset($faecher[$k]))) ?: '-') ?>"
               data-suche="<?= e(mb_strtolower($m['titel'] . ' ' . fach_namen($m, $faecher) . ' ' . $m['typ'] . ' ' . implode(' ', $m['schlagwoerter']), 'UTF-8')) ?>">
+            <label class="v-wahl" title="Für ein Materialpaket auswählen"><input type="checkbox" value="<?= e($m['id']) ?>" data-paket-wahl><span class="sr">«<?= e($m['titel']) ?>» für ein Materialpaket auswählen</span></label>
             <div class="v-daumen">
               <?php if ($m['bild']): ?><?= vorschaubild_html($m['bild']) ?><?php else: ?><?= icon($erstes['icon']) ?><?php endif; ?>
             </div>
@@ -217,6 +252,7 @@ require __DIR__ . '/inc/kopf.php';
               <div class="v-titelzeile">
                 <strong><?= e($m['titel'] ?: '(ohne Titel)') ?></strong>
                 <?php if ($m['status'] === 'entwurf'): ?><span class="badge badge-entwurf">Entwurf</span><?php endif; ?>
+                <?php if (material_ist_paket($m)): ?><span class="badge badge-paket"><?= icon('package') ?> Paket<?= $teile ? ' · ' . count($teile) : '' ?></span><?php endif; ?>
                 <?php if ($m['beispiel']): ?><span class="badge badge-beispiel">Beispiel</span><?php endif; ?>
                 <?php if (material_ist_neu($m)): $bis = material_neu_bis($m); ?><span class="badge badge-neu"<?= $bis && $m['status'] === 'veroeffentlicht' ? ' title="Neu bis am ' . e(date('d.m.Y', $bis)) . '"' : '' ?>>Neu</span><?php endif; ?>
                 <?php if ($m['nur_angemeldet']): ?><span class="badge"><?= icon('lock') ?> Login</span><?php endif; ?>
@@ -225,10 +261,11 @@ require __DIR__ . '/inc/kopf.php';
               <span class="v-meta">
                 <?= e(fach_namen($m, $faecher) ?: 'Kein Fach') ?>
                 <?= $m['typ'] ? ' · ' . e($m['typ']) : '' ?>
-                <?= $stufen ? ' · ' . e(implode(', ', array_filter($stufen))) : '' ?>
+                <?= $m['klassen'] ? ' · ' . e(klassen_text($m['klassen'])) : '' ?>
               </span>
               <span class="v-datei">
-                <?php if ($m['link']): ?><?= icon('external-link') ?> <?= e($m['link']) ?>
+                <?php if ($teile && !$m['dateien']): ?><?= icon('package') ?> enthält: <?= e(implode(', ', array_column($teile, 'titel'))) ?>
+                <?php elseif ($m['link']): ?><?= icon('external-link') ?> <?= e($m['link']) ?>
                 <?php elseif ($m['dateien']): ?><?= icon('file-text') ?> <?= e(implode(', ', array_column($m['dateien'], 'datei_name'))) ?>
                 <?php else: ?><?= icon('file-text') ?> noch keine Datei<?php endif; ?>
               </span>
@@ -250,6 +287,13 @@ require __DIR__ . '/inc/kopf.php';
           </li>
         <?php endforeach; ?>
       </ul>
+      <div class="v-paketleiste" data-paketleiste hidden>
+        <span><strong data-paket-anzahl>0</strong> ausgewählt</span>
+        <span class="knopf-reihe">
+          <a class="knopf knopf-klein" href="verwaltung-material.php?paket=1" data-paket-los><?= icon('package') ?> Als Materialpaket zusammenstellen</a>
+          <button type="button" class="pfeil-link" data-paket-leeren>Auswahl aufheben</button>
+        </span>
+      </div>
       <div class="leer" data-v-leer hidden><?= icon('search') ?><h3>Nichts gefunden</h3><p>Zu dieser Auswahl gibt es kein Material.</p></div>
       <p class="v-hinweis">Die Reihenfolge hier ist auch die Reihenfolge auf der Website. Entwürfe sind nur für dich sichtbar.</p>
     <?php endif; ?>

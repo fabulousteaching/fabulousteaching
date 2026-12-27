@@ -50,7 +50,7 @@ if ($position === null) {
 $alle = inhalt_laden()['materialien'];
 $i = material_finden($alle, $id);
 $material = $i !== null ? $alle[$i] : null;
-$vorhanden = $material !== null ? material_dateien_vorhanden($material) : [];
+$vorhanden = $material !== null ? material_lieferdateien($material, $alle) : []; // Paket: auch die enthaltenen Materialien
 if (!$vorhanden && (string) ($position['datei'] ?? '') !== '') {
     $alt = GESCHUETZT_ORDNER . '/' . basename((string) $position['datei']);
     $echt = realpath($alt);

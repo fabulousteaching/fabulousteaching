@@ -28,6 +28,22 @@ $limit  = upload_limit();
 // Aus der Bibliothek («bibliothek») oder von der Seite des Materials («material») gekommen?
 $zurueck = (string) ($_GET['zurueck'] ?? $_POST['zurueck'] ?? '');
 $zurueck = in_array($zurueck, ['bibliothek', 'material'], true) ? $zurueck : '';
+// Woher gekommen (Übersicht, Bibliothek mit Auswahl, Fächer …)? Nach dem Speichern wieder dorthin.
+$weiter = eigene_seite_url((string) ($_POST['weiter'] ?? $_GET['weiter'] ?? '')) ?: ($_SERVER['REQUEST_METHOD'] === 'GET' ? herkunft_url() : '');
+
+// Materialpaket: aus vorhandenen Materialien zusammenstellen
+$andere  = array_values(array_filter($materialien, fn($x) => $x['id'] !== $m['id']));
+$paketAn = (bool) $m['paket'];
+if ($alt === null && isset($_GET['paket']) && $_SERVER['REQUEST_METHOD'] === 'GET') {
+    // aus der Übersicht: …?paket=1 (leer) oder …?paket=id1,id2,… (vorgewählt)
+    $paketAn = true;
+    $wahl = array_values(array_intersect(explode(',', (string) $_GET['paket']), array_column($andere, 'id')));
+    $m = array_merge($m, paket_vorbelegen($m, $wahl, $andere));
+    if ($m['preis'] > 0) {
+        $zugriff = 'kauf';
+        $preisEingabe = number_format($m['preis'] / 100, 2, '.', '');
+    }
+}
 
 // Gespeicherte Datei für die Seitenvorschau im Formular (nur für die Verwaltung, nur PDF)
 if (isset($_GET['pdf']) && $alt !== null) {
@@ -77,7 +93,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && empty($_POST) && (int) ($_SERVER['C
             }
         }
         $m['themen'] = array_values(array_intersect($erlaubt, array_map('strval', (array) ($_POST['themen'] ?? []))));
-        $m['zyklen']       = array_values(array_intersect(array_map('intval', array_keys($zyklen)), array_map('intval', (array) ($_POST['zyklen'] ?? []))));
+        $m['klassen']      = klassen_normalisieren($_POST['klassen'] ?? []);
+        $m['zyklen']       = klassen_zu_zyklen($m['klassen']);
         $tags = array_map(fn($t) => trim(mb_substr($t, 0, 40)), explode(',', $text('schlagwoerter', 800)));
         $m['schlagwoerter'] = array_slice(array_values(array_unique(array_filter($tags, 'strlen'))), 0, 20);
         $quelle            = ($_POST['quelle'] ?? '') === 'link' ? 'link' : 'datei';
@@ -96,6 +113,20 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && empty($_POST) && (int) ($_SERVER['C
         }
         $m['neu']          = !empty($_POST['neu']);
         $m['status']       = ($_POST['status'] ?? '') === 'entwurf' ? 'entwurf' : 'veroeffentlicht';
+        // Materialpaket: Inhalt in der gewählten Reihenfolge; leere Felder aus den Teilen ergänzen
+        $paketAn    = !empty($_POST['paket_an']);
+        $m['paket'] = $paketAn ? paket_normalisieren(array_values(array_unique(array_intersect(array_map('strval', (array) ($_POST['paket'] ?? [])), array_column($andere, 'id'))))) : [];
+        if ($paketAn && count($m['paket']) < 2) {
+            $fehler[] = 'Ein Materialpaket braucht mindestens zwei Materialien. Wähle sie in Schritt 1 aus.';
+        }
+        if ($m['paket']) {
+            $vor = paket_vorbelegen($m, $m['paket'], $andere);
+            $m['faecher'] = $m['faecher'] ?: $vor['faecher'];
+            $m['klassen'] = $m['klassen'] ?: $vor['klassen'];
+            $m['zyklen']  = klassen_zu_zyklen($m['klassen']);
+            $m['typ']     = $m['typ'] !== '' ? $m['typ'] : $vor['typ'];
+            $m['umfang']  = $m['umfang'] !== '' ? $m['umfang'] : $vor['umfang'];
+        }
 
         // ---------- Prüfen ----------
         if ($m['titel'] === '') {
@@ -239,7 +270,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && empty($_POST) && (int) ($_SERVER['C
             if (inhalt_speichern($faecher, $materialien)) {
                 $was = $m['status'] === 'entwurf' ? 'als Entwurf gespeichert' : ($alt ? 'gespeichert' : 'veröffentlicht');
                 meldung_setzen('«' . $m['titel'] . '» wurde ' . $was . '.' . ($hinweise ? ' ' . implode(' ', $hinweise) : ''), $hinweise ? 'info' : 'ok');
-                header('Location: ' . ($zurueck !== '' ? material_zurueck_url($m, $zurueck) : 'verwaltung.php#m-' . rawurlencode($m['id'])));
+                header('Location: ' . nach_bearbeiten_url($m, $zurueck, $weiter));
                 exit;
             }
             $fehler[] = 'Speichern hat nicht geklappt. Ist der Ordner «daten» auf dem Server beschreibbar?';
@@ -248,8 +279,20 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && empty($_POST) && (int) ($_SERVER['C
 }
 
 $neu   = $alt === null;
-$zurueckUrl  = $zurueck === '' ? 'verwaltung.php' : ($neu ? 'unterrichtsmaterialien.php' : material_zurueck_url($alt, $zurueck));
-$zurueckText = $zurueck === '' ? 'Zurück zur Übersicht' : ($zurueck === 'material' ? 'Zurück zum Material' : 'Zurück zu den Unterrichtsmaterialien');
+$zurueckUrl  = nach_bearbeiten_url($alt, $zurueck, $weiter);
+$zurueckText = match ((string) strtok($zurueckUrl, '?#')) {
+    'unterrichtsmaterialien.php' => 'Zurück zu den Unterrichtsmaterialien',
+    'material.php'               => 'Zurück zum Material',
+    'verwaltung.php'             => 'Zurück zur Übersicht',
+    'verwaltung-faecher.php'     => 'Zurück zu den Fächern',
+    'verwaltung-dateien.php'     => 'Zurück zu den Dateien',
+    default                      => 'Zurück',
+};
+// Paketauswahl: gewählte zuerst (in ihrer Reihenfolge), dann alle anderen wie in der Übersicht
+$paketListe = array_merge(
+    array_values(array_filter(array_map(fn($pid) => $andere[array_search($pid, array_column($andere, 'id'), true)] ?? null, $m['paket']))),
+    array_values(array_filter($andere, fn($x) => !in_array($x['id'], $m['paket'], true)))
+);
 $seite = 'login';
 $titel = $neu ? 'Material hochladen' : 'Material bearbeiten';
 $skripte = ['assets/js/verwaltung.js'];
@@ -268,6 +311,7 @@ require __DIR__ . '/inc/kopf.php';
     <form class="v-formular" method="post" action="verwaltung-material.php<?= $neu ? '' : '?id=' . e($m['id']) ?>" enctype="multipart/form-data" novalidate>
       <?= csrf_feld() ?>
       <?php if ($zurueck !== ''): ?><input type="hidden" name="zurueck" value="<?= e($zurueck) ?>"><?php endif; ?>
+      <?php if ($weiter !== ''): ?><input type="hidden" name="weiter" value="<?= e($weiter) ?>"><?php endif; ?>
       <input type="hidden" name="id" value="<?= $neu ? '' : e($m['id']) ?>">
 
       <div class="v-raster">
@@ -276,6 +320,40 @@ require __DIR__ . '/inc/kopf.php';
           <!-- 1 Datei -->
           <fieldset class="v-schritt">
             <legend><span class="v-nr">1</span> Dateien</legend>
+
+            <!-- Materialpaket aus vorhandenen Materialien -->
+            <div class="v-paket<?= $paketAn ? ' ist-an' : '' ?>" data-paket data-preis-min="<?= PREIS_MIN ?>">
+              <label class="v-paket-schalter"><input type="checkbox" name="paket_an" value="1" data-paket-an<?= $paketAn ? ' checked' : '' ?>>
+                <span><strong><?= icon('package') ?> Materialpaket</strong> aus Materialien zusammenstellen, die schon da sind</span></label>
+              <div class="v-paket-inhalt" data-paket-inhalt<?= $paketAn ? '' : ' hidden' ?>>
+                <p class="v-paket-text">Wähle mindestens zwei Materialien. Wer das Paket kauft, bekommt die Dateien aller gewählten Materialien zusammen als ZIP. Eigene Dateien brauchst du nicht. Lädst du trotzdem welche hoch, bekommt man nur diese.
+                  Fächer und Klassenstufen der gewählten Materialien werden in Schritt 3 angekreuzt.</p>
+                <div class="v-paket-werkzeug">
+                  <label class="v-suche"><?= icon('search') ?><span class="sr">Materialien suchen</span><input type="search" data-paket-suche placeholder="Titel suchen …" autocomplete="off"></label>
+                  <select data-paket-fach aria-label="Nach Fach filtern">
+                    <option value="">Alle Fächer</option>
+                    <?php foreach ($faecher as $k => $f): ?><option value="<?= e($k) ?>"><?= e($f['name']) ?></option><?php endforeach; ?>
+                  </select>
+                  <label class="v-check"><input type="checkbox" data-paket-nur> nur gewählte</label>
+                </div>
+                <ul class="v-paket-liste" data-paket-liste>
+                  <?php foreach ($paketListe as $x): $xf = $faecher[$x['faecher'][0] ?? ''] ?? ['icon' => 'file-text', 'farbe' => '#f7a15c']; ?>
+                    <li data-suche="<?= e(mb_strtolower($x['titel'] . ' ' . $x['typ'], 'UTF-8')) ?>" data-faecher="<?= e(implode(' ', $x['faecher'])) ?>">
+                      <label style="--f:<?= e($xf['farbe']) ?>">
+                        <input type="checkbox" name="paket[]" value="<?= e($x['id']) ?>" data-preis="<?= (int) $x['preis'] ?>" data-faecher="<?= e(implode(' ', $x['faecher'])) ?>" data-klassen="<?= e(implode(' ', $x['klassen'])) ?>"<?= in_array($x['id'], $m['paket'], true) ? ' checked' : '' ?>>
+                        <span class="v-paket-daumen"><?= $x['bild'] ? vorschaubild_html($x['bild']) : icon($xf['icon']) ?></span>
+                        <span class="v-paket-titel"><?= e($x['titel'] ?: '(ohne Titel)') ?>
+                          <small><?= e(implode(' · ', array_filter([fach_namen($x, $faecher), klassen_text($x['klassen'])]))) ?><?= material_ist_paket($x) ? ' · Materialpaket' : '' ?></small></span>
+                        <?php if ($x['status'] === 'entwurf'): ?><span class="badge badge-entwurf">Entwurf</span><?php endif; ?>
+                        <span class="v-paket-preis"><?= $x['preis'] > 0 ? e(chf($x['preis'])) : 'Gratis' ?></span>
+                      </label>
+                    </li>
+                  <?php endforeach; ?>
+                </ul>
+                <p class="v-paket-leer" data-paket-leer hidden>Kein Material passt zur Suche.</p>
+                <div class="v-paket-summe" data-paket-summe aria-live="polite"></div>
+              </div>
+            </div>
             <div class="v-umschalter" role="radiogroup" aria-label="Art des Materials">
               <label><input type="radio" name="quelle" value="datei"<?= $quelle === 'datei' ? ' checked' : '' ?>> Datei hochladen</label>
               <label><input type="radio" name="quelle" value="link"<?= $quelle === 'link' ? ' checked' : '' ?>> Link (z. B. Online-Übung)</label>
@@ -411,15 +489,16 @@ require __DIR__ . '/inc/kopf.php';
               </div>
             <?php endforeach; ?>
             <div class="feld">
-              <span class="feld-titel">Stufe</span>
-              <div class="auswahl">
-                <?php foreach ($zyklen as $nr => $name): ?>
-                  <label class="auswahl-chip">
-                    <input type="checkbox" name="zyklen[]" value="<?= (int) $nr ?>" data-name="<?= e($name) ?>"<?= in_array((int) $nr, $m['zyklen'], true) ? ' checked' : '' ?>>
-                    <span><?= e($name) ?></span>
+              <span class="feld-titel">Klassenstufe <small>(eine oder mehrere – danach filtern die Besucherinnen und Besucher)</small></span>
+              <div class="auswahl auswahl-klassen">
+                <?php foreach (KLASSEN as $nr => $name): ?>
+                  <label class="auswahl-chip" title="<?= e($name) ?>">
+                    <input type="checkbox" name="klassen[]" value="<?= (int) $nr ?>"<?= in_array((int) $nr, $m['klassen'], true) ? ' checked' : '' ?>>
+                    <span><?= $nr === 0 ? 'Kindergarten' : e($nr . '.') ?></span>
                   </label>
                 <?php endforeach; ?>
               </div>
+              <small data-klassen-text><?= $m['klassen'] ? 'Angezeigt als «' . e(klassen_text($m['klassen'])) . '»' : 'Ohne Klassenstufe erscheint das Material nicht, wenn jemand nach Klassen filtert.' ?></small>
             </div>
             <div class="feld-reihe">
               <div class="feld">

@@ -35,7 +35,7 @@ if (isset($_GET['material'])) {
     if ($m['nur_angemeldet'] && !$admin) {
         login_erforderlich();
     }
-    $vorhanden = material_dateien_vorhanden($m);
+    $vorhanden = material_lieferdateien($m, $alle); // Paket ohne eigene Dateien: die der enthaltenen Materialien
     if (!$vorhanden) {
         download_nicht_gefunden();
     }

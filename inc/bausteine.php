@@ -111,12 +111,16 @@ function kurz_aus_beschreibung(string $html, string $titel = ''): string
 /** Fach (Name, Symbol, Farbe) für die Darstellung: das erste vorhandene. */
 function material_fach(array $m, array $faecher): array
 {
+    $sammlung = null;
     foreach ($m['faecher'] as $k) {
         if (isset($faecher[$k])) {
-            return $faecher[$k];
+            if (!fach_ist_sammlung($faecher[$k])) {
+                return $faecher[$k];
+            }
+            $sammlung ??= $faecher[$k]; // «Spiele» nur, wenn sonst kein Fach
         }
     }
-    return ['name' => 'Allgemein', 'icon' => 'file-text', 'farbe' => '#f7a15c'];
+    return $sammlung ?? ['name' => 'Allgemein', 'icon' => 'file-text', 'farbe' => '#f7a15c'];
 }
 
 /** Knopf zum Material: Öffnen, Herunterladen, In den Warenkorb, Login oder «Folgt bald». */
@@ -129,7 +133,7 @@ function material_knopf(array $m): string
     if ($m['link'] !== '') {
         return '<a class="knopf" href="' . e($m['link']) . '" target="_blank" rel="noopener">Öffnen ' . icon('external-link') . '</a>';
     }
-    if (!$m['dateien']) {
+    if (!material_hat_dateien($m)) {
         return '<span class="knopf aus" aria-disabled="true">Folgt bald</span>';
     }
     if ($m['preis'] > 0) {
@@ -146,7 +150,7 @@ function material_knopf(array $m): string
         $weiter = rawurlencode($_SERVER['REQUEST_URI'] ?? '/unterrichtsmaterialien.php');
         return '<a class="knopf knopf-hell" href="login.php?weiter=' . $weiter . '">' . icon('lock') . ' Anmelden zum Download</a>';
     }
-    $mehrere = count($m['dateien']) > 1;
+    $mehrere = count($m['dateien']) > 1 || (!$m['dateien'] && $m['paket']);
     return '<a class="knopf" href="download.php?material=' . rawurlencode($m['id']) . '">' . icon('download')
         . ($mehrere ? ' Alle Dateien herunterladen (ZIP)' : ' Herunterladen') . '</a>';
 }
@@ -160,18 +164,25 @@ function material_kachel(array $m, array $faecher, bool $admin = false): string
     $fachText = fach_namen($m, $faecher) ?: $fach['name'];
     $kurz = material_kurz($m);
     $themenNamen = material_themen_namen($m, $faecher);
+    $klassenText = klassen_text($m['klassen']);
+    $paket = material_ist_paket($m);
+    $vorteil = $m['paket'] ? paket_vorteil($m) : null;
     $suche = mb_strtolower(implode(' ', [
         $m['titel'], $kurz, text_formatiert_klartext($m['beschreibung']), $fachText, implode(' ', $themenNamen), $m['typ'], implode(' ', $m['schlagwoerter']),
+        $klassenText, $paket ? 'materialpaket paket' : '',
     ]), 'UTF-8');
     $bild = $m['bild'] !== '' ? vorschaubild_html($m['bild']) : icon($fach['icon']);
-    if ($m['preis'] > 0) {
+    if ($m['preis'] > 0 && $vorteil) {
+        $preis = '<span class="mat-preis">' . e(chf($m['preis'])) . ' <s title="Einzeln gekauft">' . e(chf($vorteil['einzeln'])) . '</s></span>';
+    } elseif ($m['preis'] > 0) {
         $preis = '<span class="mat-preis">' . e(chf($m['preis'])) . '</span>';
-    } elseif ($m['dateien'] || $m['link'] !== '') {
+    } elseif (material_hat_dateien($m) || $m['link'] !== '') {
         $preis = '<span class="mat-preis gratis">' . ($m['nur_angemeldet'] ? icon('lock') . ' Mit Login' : 'Gratis') . '</span>';
     } else {
         $preis = '<span class="mat-preis folgt">Folgt bald</span>';
     }
     $abzeichen = '';
+    if ($paket)                 { $abzeichen .= '<span class="badge badge-paket">' . icon('package') . ' Materialpaket</span>'; }
     if (material_ist_neu($m))   { $abzeichen .= '<span class="badge badge-neu">Neu</span>'; }
     if ($m['beispiel'])         { $abzeichen .= '<span class="badge badge-beispiel">Beispiel</span>'; }
     if ($m['status'] === 'entwurf') { $abzeichen .= '<span class="badge badge-entwurf">Entwurf</span>'; }
@@ -179,13 +190,14 @@ function material_kachel(array $m, array $faecher, bool $admin = false): string
     $folien = array_map(fn($f) => [$f['src'], $f['unscharf'] ? 1 : 0], array_slice(material_folien($m), 0, 10));
 
     ob_start(); ?>
-<a class="mat-kachel" href="material.php?id=<?= e(rawurlencode($m['id'])) ?>" data-id="<?= e($m['id']) ?>"<?= $folien ? ' data-folien="' . e(json_encode($folien, JSON_UNESCAPED_SLASHES)) . '"' : '' ?> style="--f:<?= e($fach['farbe']) ?>" data-fach="<?= e(implode(' ', $schluessel)) ?>"<?= $m['themen'] ? ' data-themen="' . e(implode(' ', $m['themen'])) . '"' : '' ?> data-suche="<?= e($suche) ?>">
+<a class="mat-kachel<?= $paket ? ' ist-paket' : '' ?>" href="material.php?id=<?= e(rawurlencode($m['id'])) ?>" data-id="<?= e($m['id']) ?>"<?= $m['klassen'] ? ' data-klassen="' . e(implode(' ', $m['klassen'])) . '"' : '' ?><?= $folien ? ' data-folien="' . e(json_encode($folien, JSON_UNESCAPED_SLASHES)) . '"' : '' ?> style="--f:<?= e($fach['farbe']) ?>" data-fach="<?= e(implode(' ', $schluessel)) ?>"<?= $m['themen'] ? ' data-themen="' . e(implode(' ', $m['themen'])) . '"' : '' ?> data-suche="<?= e($suche) ?>">
   <span class="mat-bild"><?= $bild ?><?php if ($abzeichen): ?><span class="abzeichen links"><?= $abzeichen ?></span><?php endif; ?><?php if ($admin): ?><span class="mat-bearbeiten" data-bearbeiten="<?= e(material_bearbeiten_url($m['id'], 'bibliothek')) ?>" title="Bearbeiten"><?= icon('pencil') ?><span class="sr">Bearbeiten</span></span><?php endif; ?></span>
   <span class="mat-text">
     <span class="mat-fach"><?= e($fachText) ?></span>
     <strong class="mat-titel"><?= e($m['titel']) ?></strong>
     <span class="mat-kurz"><?= e($kurz) ?></span>
-    <?= $preis ?>
+    <span class="mat-fuss"><?= $preis ?><?php if ($klassenText !== ''): ?><span class="mat-klassen"><?= e($klassenText) ?></span><?php endif; ?></span>
+    <?php if ($m['preis'] > 0 && $vorteil): ?><span class="mat-spar" title="gegenüber dem Einzelkauf">Du sparst <?= $vorteil['prozent'] ?> %</span><?php endif; ?>
   </span>
 </a>
 <?php
@@ -284,10 +296,15 @@ function material_detail_html(array $m, array $faecher, string $titelTag = 'h2')
     }
     $meta = '';
     if ($m['typ'] !== '')    { $meta .= '<li>' . e($m['typ']) . '</li>'; }
+    if ($m['klassen'])       { $meta .= '<li>' . e(klassen_text($m['klassen'])) . '</li>'; }
     if ($m['umfang'] !== '') { $meta .= '<li>' . e($m['umfang']) . '</li>'; }
     if (count($m['dateien']) > 1) { $meta .= '<li>' . count($m['dateien']) . ' Dateien</li>'; }
     $tag = in_array($titelTag, ['h1', 'h2'], true) ? $titelTag : 'h2';
     $preis = $m['preis'] > 0 ? '<span class="detail-preis">' . e(chf($m['preis'])) . '</span>' : '';
+    // Materialpaket: Inhalt und Preisvorteil; Einzelmaterial: in welchen Paketen es günstiger zu haben ist
+    $teile = paket_teile($m, null, true);
+    $vorteil = paket_vorteil($m);
+    $inPaketen = array_values(array_filter(pakete_mit($m), fn($p) => paket_vorteil($p) !== null));
 
     ob_start(); ?>
 <article class="detail" style="--f:<?= e($fach['farbe']) ?>" data-titel="<?= e($m['titel']) ?>">
@@ -295,6 +312,9 @@ function material_detail_html(array $m, array $faecher, string $titelTag = 'h2')
     <?= material_bild_slider($m, $fach) ?>
     <div class="detail-kauf"><?= $preis ?><?= material_knopf($m) ?></div>
     <?php if ($meta): ?><ul class="karte-meta"><?= $meta ?></ul><?php endif; ?>
+    <?php if ($vorteil): ?>
+      <p class="detail-spar"><?= icon('package') ?> <span>Einzeln gekauft <s><?= e(chf($vorteil['einzeln'])) ?></s> – im Paket sparst du <strong><?= e(chf($vorteil['spart'])) ?> (<?= $vorteil['prozent'] ?> %)</strong>.</span></p>
+    <?php endif; ?>
     <?php if (count($m['dateien']) > 1): ?>
       <ul class="detail-dateien"><?php foreach ($m['dateien'] as $t): ?><li><?= icon('file-text') ?> <?= e($t['datei_name']) ?></li><?php endforeach; ?></ul>
     <?php endif; ?>
@@ -303,6 +323,20 @@ function material_detail_html(array $m, array $faecher, string $titelTag = 'h2')
     <?php if (ist_admin()): ?><?= material_admin_leiste($m, $tag === 'h1' ? 'material' : 'bibliothek') ?><?php endif; ?>
     <span class="karte-fach"><?= e($fachText) ?></span>
     <<?= $tag ?> class="detail-titel"><?= e($m['titel']) ?></<?= $tag ?>>
+    <?php if ($teile): ?>
+      <section class="detail-paket">
+        <h3><?= icon('package') ?> Im Paket enthalten <span><?= count($teile) ?></span></h3>
+        <ul>
+          <?php foreach ($teile as $t): ?>
+            <li><a href="material.php?id=<?= e(rawurlencode($t['id'])) ?>"><?= e($t['titel']) ?></a><span><?= $t['preis'] > 0 ? e(chf($t['preis'])) : (material_hat_dateien($t) ? 'Gratis' : 'Folgt bald') ?></span></li>
+          <?php endforeach; ?>
+        </ul>
+      </section>
+    <?php endif; ?>
+    <?php foreach (array_slice($inPaketen, 0, 2) as $p): $pv = paket_vorteil($p); ?>
+      <a class="detail-im-paket" href="material.php?id=<?= e(rawurlencode($p['id'])) ?>"><?= icon('package') ?>
+        <span>Auch im <strong><?= e($p['titel']) ?></strong> – <?= $pv['anzahl'] ?> Materialien für <?= e(chf($p['preis'])) ?>, du sparst <?= $pv['prozent'] ?> %</span><?= icon('chevron-right') ?></a>
+    <?php endforeach; ?>
     <div class="detail-beschr formatiert"><?= text_formatiert_html($m['beschreibung']) ?></div>
   </div>
 </article>

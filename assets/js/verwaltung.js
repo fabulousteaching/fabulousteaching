@@ -507,6 +507,134 @@
     });
   })();
 
+  // «3.–5. Klasse», «KG–2. Klasse», «5./6. Klasse», «1. und 3. Klasse» (wie klassen_text auf dem Server)
+  function klassenText(k) {
+    k = k.slice().sort(function (a, b) { return a - b; });
+    if (!k.length) return '';
+    if (k.length === 1 && k[0] === 0) return 'Kindergarten';
+    function name(n) { return n === 0 ? 'KG' : n + '.'; }
+    var teile = [], start = null, vorher = null;
+    k.concat([null]).forEach(function (x) {
+      if (start !== null && (x === null || x !== vorher + 1)) {
+        teile.push(start === vorher ? name(start) : name(start) + (vorher - start === 1 ? '/' : '–') + name(vorher));
+        start = null;
+      }
+      if (x !== null && start === null) start = x;
+      vorher = x;
+    });
+    var letzter = teile.pop();
+    return (teile.length ? teile.join(', ') + ' und ' : '') + letzter + ' Klasse';
+  }
+
+  // ---------- Materialpaket: Materialien auswählen, Summe, Preisvorschlag, Ersparnis ----------
+  (function () {
+    var box = document.querySelector('[data-paket]');
+    if (!box) return;
+    var form = box.closest('form');
+    var an = box.querySelector('[data-paket-an]');
+    var inhalt = box.querySelector('[data-paket-inhalt]');
+    var liste = box.querySelector('[data-paket-liste]');
+    var suche = box.querySelector('[data-paket-suche]');
+    var fach = box.querySelector('[data-paket-fach]');
+    var nur = box.querySelector('[data-paket-nur]');
+    var leer = box.querySelector('[data-paket-leer]');
+    var summeBox = box.querySelector('[data-paket-summe]');
+    var min = parseInt(box.getAttribute('data-preis-min'), 10) || 100;
+    var zeilen = alle('li', liste);
+
+    function chf(rp) { return 'CHF ' + (rp / 100).toFixed(2); }
+    function gewaehlt() { return alle('input[name="paket[]"]:checked', liste); }
+    function vorschlag(summe) { return summe > 0 ? Math.max(min, Math.floor(summe * 0.75 / 50) * 50 - 1) : 0; } // wie paket_preis_vorschlag
+    function paketPreis() {
+      var z = form.querySelector('input[name="zugriff"]:checked');
+      if (!z || z.value !== 'kauf' || !form.elements.preis) return 0;
+      var b = parseFloat(String(form.elements.preis.value).replace(',', '.').replace(/[^0-9.]/g, ''));
+      return isFinite(b) ? Math.round(b * 100) : 0;
+    }
+    function ausloesen(el, art) { el.dispatchEvent(new Event(art, { bubbles: true })); }
+
+    function filtern() {
+      var woerter = suche.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+      var f = fach.value;
+      var n = 0;
+      zeilen.forEach(function (li) {
+        var cb = li.querySelector('input');
+        var ok = (!nur.checked || cb.checked)
+          && (!f || (' ' + li.getAttribute('data-faecher') + ' ').indexOf(' ' + f + ' ') !== -1)
+          && woerter.every(function (w) { return li.getAttribute('data-suche').indexOf(w) !== -1; });
+        li.hidden = !ok;
+        if (ok) n++;
+      });
+      leer.hidden = n > 0;
+    }
+
+    function summe() {
+      var w = gewaehlt();
+      var s = w.reduce(function (a, cb) { return a + (parseInt(cb.getAttribute('data-preis'), 10) || 0); }, 0);
+      var p = paketPreis();
+      var html;
+      if (!w.length) {
+        html = '<p>Noch keine Materialien gewählt.</p>';
+      } else {
+        html = '<p><strong>' + w.length + (w.length === 1 ? ' Material' : ' Materialien') + '</strong> gewählt · einzeln zusammen <strong>' + chf(s) + '</strong></p>';
+        if (w.length < 2) html += '<p class="v-paket-warnung">Ein Paket braucht mindestens zwei Materialien.</p>';
+        if (s > 0 && p > 0 && p < s) {
+          html += '<p class="v-paket-spar">Paketpreis ' + chf(p) + ': Man spart <strong>' + chf(s - p) + ' (' + Math.round((s - p) / s * 100) + ' %)</strong>. So steht es auf der Website.</p>';
+        } else if (s > 0 && p > 0) {
+          html += '<p class="v-paket-warnung">Der Paketpreis ist nicht günstiger als die Materialien einzeln. So zeigt die Website keine Ersparnis an.</p>';
+        }
+        var v = vorschlag(s);
+        if (v && v < s && v !== p) html += '<button type="button" class="knopf knopf-klein knopf-hell" data-paket-vorschlag="' + v + '">Preis ' + chf(v) + ' übernehmen (−' + Math.round((s - v) / s * 100) + ' %)</button>';
+      }
+      summeBox.innerHTML = html;
+    }
+
+    // Gewähltes Material: seine Fächer und Klassenstufen in Schritt 3 ankreuzen, Art und Umfang ergänzen
+    function uebernehmen(cb) {
+      [['faecher[]', 'data-faecher'], ['klassen[]', 'data-klassen']].forEach(function (paar) {
+        (cb.getAttribute(paar[1]) || '').split(' ').filter(Boolean).forEach(function (wert) {
+          var feld = form.querySelector('input[name="' + paar[0] + '"][value="' + wert + '"]');
+          if (feld && !feld.checked) { feld.checked = true; ausloesen(feld, 'change'); }
+        });
+      });
+      if (form.elements.typ && !form.elements.typ.value.trim()) form.elements.typ.value = 'Materialpaket';
+    }
+    function umfang() {
+      var u = form.elements.umfang;
+      var n = gewaehlt().length;
+      if (u && n && (!u.value.trim() || /^\d+ Materialien$/.test(u.value.trim()))) u.value = n + ' Materialien';
+    }
+
+    an.addEventListener('change', function () {
+      inhalt.hidden = !an.checked;
+      box.classList.toggle('ist-an', an.checked);
+      if (an.checked) { gewaehlt().forEach(uebernehmen); suche.focus(); }
+      summe();
+    });
+    liste.addEventListener('change', function (e) {
+      if (e.target.checked) uebernehmen(e.target);
+      umfang();
+      summe();
+      if (nur.checked) filtern();
+    });
+    suche.addEventListener('input', function (e) { e.stopPropagation(); filtern(); });
+    fach.addEventListener('change', function (e) { e.stopPropagation(); filtern(); });
+    nur.addEventListener('change', function (e) { e.stopPropagation(); filtern(); });
+    suche.addEventListener('keydown', function (e) { if (e.key === 'Enter') e.preventDefault(); }); // nicht speichern
+    form.addEventListener('input', function (e) { if (e.target.name === 'preis') summe(); });
+    form.addEventListener('change', function (e) { if (e.target.name === 'zugriff') summe(); });
+    summeBox.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-paket-vorschlag]');
+      if (!b) return;
+      var kauf = form.querySelector('input[name="zugriff"][value="kauf"]');
+      if (kauf && !kauf.checked) { kauf.checked = true; ausloesen(kauf, 'change'); }
+      form.elements.preis.value = (parseInt(b.getAttribute('data-paket-vorschlag'), 10) / 100).toFixed(2);
+      ausloesen(form.elements.preis, 'input');
+    });
+    filtern();
+    summe();
+  })();
+
   // ---------- Live-Vorschau der Kachel ----------
   var vorschau = document.querySelector('.v-vorschau-karte');
   var form = document.querySelector('.v-formular');
@@ -552,15 +680,19 @@
       return k.slice(0, k.lastIndexOf(' ') > 0 ? k.lastIndexOf(' ') : 120).replace(/[ ,;:\-–]+$/, '') + ' …';
     }
     function hatDateien() {
+      if (istPaket() && gewaehlt('paket[]').length) return true; // Paket liefert die Dateien seiner Teile
       var quelle = gewaehlt('quelle')[0];
       if (quelle && quelle.value === 'link') return !!wert('link');
       return alle('.v-dok', form).some(function (d) { var weg = d.querySelector('input[name="datei_entfernen[]"]'); return !(weg && weg.checked); });
     }
 
+    function istPaket() { return !!(form.elements.paket_an && form.elements.paket_an.checked); }
     function badges() {
       var links = bildBox.querySelector('.abzeichen.links');
       if (!links) { links = document.createElement('span'); links.className = 'abzeichen links'; bildBox.appendChild(links); }
       links.innerHTML = '';
+      kachel.classList.toggle('ist-paket', istPaket());
+      if (istPaket()) links.insertAdjacentHTML('beforeend', '<span class="badge badge-paket">Materialpaket</span>');
       if (form.elements.neu && form.elements.neu.checked && !form.elements.neu.hasAttribute('data-abgelaufen')) links.insertAdjacentHTML('beforeend', '<span class="badge badge-neu">Neu</span>');
       var status = gewaehlt('status')[0];
       if (status && status.value === 'entwurf') links.insertAdjacentHTML('beforeend', '<span class="badge badge-entwurf">Entwurf</span>');
@@ -620,6 +752,13 @@
         ? faecher.map(function (f) { return f.getAttribute('data-name'); }).join(' · ') : 'Fach wählen';
       kachel.querySelector('.mat-titel').textContent = wert('titel') || 'Titel des Materials';
       kachel.querySelector('.mat-kurz').textContent = wert('kurz') || kurzAus(wert('beschreibung'), wert('titel')) || 'Kurzbeschreibung …';
+      // Klassenstufe unten in der Kachel und als Hinweis beim Feld
+      var kt = klassenText(gewaehlt('klassen[]').map(function (k) { return parseInt(k.value, 10); }));
+      var kSpan = kachel.querySelector('.mat-klassen');
+      if (kt && !kSpan) { kSpan = document.createElement('span'); kSpan.className = 'mat-klassen'; (kachel.querySelector('.mat-fuss') || kachel.querySelector('.mat-text')).appendChild(kSpan); }
+      if (kSpan) { kSpan.textContent = kt; kSpan.hidden = !kt; }
+      var kHinweis = form.querySelector('[data-klassen-text]');
+      if (kHinweis) kHinweis.textContent = kt ? 'Angezeigt als «' + kt + '»' : 'Ohne Klassenstufe erscheint das Material nicht, wenn jemand nach Klassen filtert.';
       badges();
       bild(erstes);
     }
@@ -1671,4 +1810,25 @@
     e.preventDefault();
     starten(Array.prototype.slice.call(e.dataTransfer.files));
   });
+})();
+
+// ---------- Übersicht: Materialien ankreuzen und als Materialpaket zusammenstellen ----------
+(function () {
+  var leiste = document.querySelector('[data-paketleiste]');
+  if (!leiste) return;
+  var los = leiste.querySelector('[data-paket-los]');
+  var anzahl = leiste.querySelector('[data-paket-anzahl]');
+  function boxen() { return Array.prototype.slice.call(document.querySelectorAll('[data-paket-wahl]')); }
+  function aktualisieren() {
+    var ids = boxen().filter(function (b) { return b.checked; }).map(function (b) { return b.value; });
+    leiste.hidden = !ids.length;
+    anzahl.textContent = ids.length;
+    los.href = 'verwaltung-material.php?paket=' + (ids.length ? ids.map(encodeURIComponent).join(',') : '1');
+  }
+  document.addEventListener('change', function (e) { if (e.target.matches('[data-paket-wahl]')) aktualisieren(); });
+  leiste.querySelector('[data-paket-leeren]').addEventListener('click', function () {
+    boxen().forEach(function (b) { b.checked = false; });
+    aktualisieren();
+  });
+  aktualisieren(); // z. B. nach «Zurück» im Browser
 })();

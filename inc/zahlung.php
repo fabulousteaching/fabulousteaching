@@ -140,7 +140,7 @@ function preis_lesen(string $text): ?int
 /** Kann dieses Material gekauft werden (veröffentlicht, Preis, Datei vorhanden)? */
 function material_kaeuflich(array $m): bool
 {
-    return $m['status'] === 'veroeffentlicht' && $m['preis'] > 0 && $m['datei'] !== '' && $m['link'] === '';
+    return $m['status'] === 'veroeffentlicht' && $m['preis'] > 0 && material_hat_dateien($m) && $m['link'] === '';
 }
 
 // ---------- Payrexx ----------

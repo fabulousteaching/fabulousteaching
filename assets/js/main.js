@@ -199,14 +199,29 @@
   var inhaltTitel = document.getElementById('inhalt-titel');
 
   var url = new URLSearchParams(window.location.search);
+  function klassenAus(text) {
+    return (text || '').split(/[\s,]+/).filter(function (x) { return /^[0-9]$/.test(x); }).map(Number);
+  }
   var zustand = {
     fach: url.get('fach') || '',
     thema: url.get('thema') || '',
-    suche: url.get('suche') || ''
+    suche: url.get('suche') || '',
+    klassen: klassenAus(url.get('klasse'))
   };
   var leisten = Array.prototype.slice.call(document.querySelectorAll('[data-themen-leiste]'));
+  var klassenFilter = document.querySelector('[data-klassen-filter]');
+  var klassenKnoepfe = klassenFilter ? Array.prototype.slice.call(klassenFilter.querySelectorAll('[data-klasse]')) : [];
+  var klassenAlle = klassenFilter ? klassenFilter.querySelector('[data-klassen-alle]') : null;
   function themenVon(k) { return ' ' + (k.getAttribute('data-themen') || '') + ' '; }
   function hatThema(k, fach, thema) { return themenVon(k).indexOf(' ' + fach + '/' + thema + ' ') !== -1; }
+  function hatFach(k, fach) { return (' ' + (k.getAttribute('data-fach') || '') + ' ').indexOf(' ' + fach + ' ') !== -1; }
+  // Unterkategorie eines Fachs oder – in einer Sammlung wie «Spiele» – ein Fach
+  function passtZu(k, leiste, t) { return leiste.getAttribute('data-art') === 'faecher' ? hatFach(k, t) : hatThema(k, zustand.fach, t); }
+  function passtKlasse(k) {
+    if (!zustand.klassen.length) return true;
+    var eigene = klassenAus(k.getAttribute('data-klassen'));
+    return zustand.klassen.some(function (n) { return eigene.indexOf(n) !== -1; });
+  }
   if (suchfeld) suchfeld.value = zustand.suche;
 
   function anwenden(urlAktualisieren) {
@@ -220,29 +235,42 @@
     }) : [];
     if (!themen.some(function (t) { return t.schluessel === zustand.thema; })) zustand.thema = '';
 
-    var imFach = []; // passen zu Fach und Suche (für die Zahlen der Unterkategorien)
+    var imFach = []; // passen zu Fach, Suche und Klassenstufe (für die Zahlen der Unterkategorien)
+    var ohneFach = []; // passen zu Suche und Klassenstufe (für die Zahlen bei den Fächern)
     karten.forEach(function (k) {
       var text = k.getAttribute('data-suche') || '';
-      var passt =
-        (!zustand.fach || (' ' + (k.getAttribute('data-fach') || '') + ' ').indexOf(' ' + zustand.fach + ' ') !== -1) &&
-        begriffe.every(function (b) { return text.indexOf(b) !== -1; });
+      var passt = begriffe.every(function (b) { return text.indexOf(b) !== -1; }) && passtKlasse(k);
+      if (passt) ohneFach.push(k);
+      passt = passt && (!zustand.fach || hatFach(k, zustand.fach));
       if (passt) imFach.push(k);
-      if (passt && zustand.thema) passt = hatThema(k, zustand.fach, zustand.thema);
+      if (passt && zustand.thema && leiste) passt = passtZu(k, leiste, zustand.thema);
       k.hidden = !passt;
       if (passt) sichtbar++;
     });
+
+    // Zahlen bei den Fächern (mit Suche und Klassenstufe)
+    fachKnoepfe.forEach(function (b) {
+      var f = b.getAttribute('data-fach');
+      var z = b.querySelector('.reiter-zahl');
+      if (z) z.textContent = f ? ohneFach.filter(function (k) { return hatFach(k, f); }).length : ohneFach.length;
+    });
+    // Klassenstufen: gewählte Knöpfe
+    klassenKnoepfe.forEach(function (b) {
+      b.setAttribute('aria-pressed', String(zustand.klassen.indexOf(Number(b.getAttribute('data-klasse'))) !== -1));
+    });
+    if (klassenAlle) klassenAlle.hidden = !zustand.klassen.length;
 
     // Unterkategorien: Zahlen, gewählter Knopf
     if (leiste) {
       Array.prototype.forEach.call(leiste.querySelectorAll('[data-thema]'), function (b) {
         var t = b.getAttribute('data-thema');
-        var n = t ? imFach.filter(function (k) { return hatThema(k, zustand.fach, t); }).length : imFach.length;
+        var n = t ? imFach.filter(function (k) { return passtZu(k, leiste, t); }).length : imFach.length;
         b.querySelector('.thema-zahl').textContent = n;
         b.setAttribute('aria-pressed', String(t === zustand.thema));
         b.classList.toggle('ist-leer', n === 0);
       });
     }
-    gruppieren(leiste && !zustand.thema ? themen : null);
+    gruppieren(leiste && !zustand.thema ? themen : null, leiste);
 
     fachKnoepfe.forEach(function (b) {
       var aktiv = b.getAttribute('data-fach') === zustand.fach;
@@ -262,6 +290,7 @@
       var p = new URLSearchParams();
       if (zustand.fach) p.set('fach', zustand.fach);
       if (zustand.thema) p.set('thema', zustand.thema);
+      if (zustand.klassen.length) p.set('klasse', zustand.klassen.slice().sort().join(','));
       if (zustand.suche.trim()) p.set('suche', zustand.suche.trim());
       var neu = window.location.pathname + (p.toString() ? '?' + p.toString() : '');
       window.history.replaceState(null, '', neu);
@@ -270,7 +299,7 @@
 
   // Fach mit Unterkategorien, «Alle» gewählt: Kacheln nach Unterkategorie geordnet, mit Zwischentiteln
   // (ein Material in mehreren Unterkategorien steht bei der ersten; mit dem Filter erscheint es überall)
-  function gruppieren(themen) {
+  function gruppieren(themen, leiste) {
     Array.prototype.forEach.call(raster.querySelectorAll('.themen-titel'), function (h) { h.remove(); });
     if (!themen || !themen.length) {
       karten.forEach(function (k) { raster.appendChild(k); }); // ursprüngliche Reihenfolge
@@ -280,7 +309,7 @@
     var weitere = [], versteckt = [];
     karten.forEach(function (k) {
       if (k.hidden) { versteckt.push(k); return; }
-      var g = gruppen.filter(function (g) { return hatThema(k, zustand.fach, g.t.schluessel); })[0];
+      var g = gruppen.filter(function (g) { return passtZu(k, leiste, g.t.schluessel); })[0];
       (g ? g.karten : weitere).push(k);
     });
     if (weitere.length) gruppen.push({ t: { schluessel: '', name: 'Weitere' }, karten: weitere });
@@ -331,9 +360,18 @@
   if (suchfeld) {
     suchfeld.addEventListener('input', function () { zustand.suche = suchfeld.value; anwenden(true); });
   }
+  klassenKnoepfe.forEach(function (b) {
+    b.addEventListener('click', function () {
+      var n = Number(b.getAttribute('data-klasse'));
+      var i = zustand.klassen.indexOf(n);
+      if (i === -1) zustand.klassen.push(n); else zustand.klassen.splice(i, 1);
+      anwenden(true);
+    });
+  });
+  if (klassenAlle) klassenAlle.addEventListener('click', function () { zustand.klassen = []; anwenden(true); });
   if (zurueck) {
     zurueck.addEventListener('click', function () {
-      zustand = { fach: '', thema: '', suche: '' };
+      zustand = { fach: '', thema: '', suche: '', klassen: [] };
       if (suchfeld) suchfeld.value = '';
       anwenden(true);
     });
@@ -366,13 +404,24 @@
     if (!kachel || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     e.preventDefault();
     ausloeser = kachel;
+    oeffnen(kachel.getAttribute('href'), kachel.getAttribute('data-id'));
+  });
+  // Im Fenster: Links zu anderen Materialien (Paketinhalt, «Auch im Paket») im selben Fenster öffnen
+  inhalt.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href^="material.php?id="]');
+    if (!a || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    oeffnen(a.getAttribute('href'), '');
+  });
+
+  function oeffnen(href, id) {
     var nr = ++anfrage;
     inhalt.innerHTML = '<p class="detail-laden">Wird geladen …</p>';
     if (!fenster.open) {
       fenster.showModal();
-      history.pushState({ ftDetail: kachel.getAttribute('data-id') }, '');
+      history.pushState({ ftDetail: id || href }, '');
     }
-    fetch(kachel.getAttribute('href') + '&fenster=1', { credentials: 'same-origin' })
+    fetch(href + '&fenster=1', { credentials: 'same-origin' })
       .then(function (r) { if (!r.ok && r.status !== 404) throw new Error(r.status); return r.text(); })
       .then(function (html) {
         if (nr !== anfrage) return;
@@ -383,8 +432,8 @@
         inhalt.scrollTop = 0;
         fenster.scrollTop = 0;
       })
-      .catch(function () { location.href = kachel.getAttribute('href'); });
-  });
+      .catch(function () { location.href = href; });
+  }
 
   fenster.addEventListener('click', function (e) {
     if (e.target === fenster || e.target.closest('[data-detail-zu]')) schliessen(); // Klick neben das Fenster oder auf ×
@@ -399,7 +448,10 @@
   // Nach dem Bearbeiten (…?zeige=ID): das Material gleich wieder öffnen
   var zeige = new URLSearchParams(location.search).get('zeige');
   if (zeige) {
-    history.replaceState(history.state, '', location.pathname + location.hash);
+    window.ftZeige = zeige;
+    var rest = new URLSearchParams(location.search);
+    rest.delete('zeige');
+    history.replaceState(history.state, '', location.pathname + (rest.toString() ? '?' + rest.toString() : '') + location.hash);
     var k = Array.prototype.find.call(raster.querySelectorAll('.mat-kachel'), function (x) { return x.getAttribute('data-id') === zeige; });
     if (k) {
       k.scrollIntoView({ block: 'center' });
@@ -534,4 +586,33 @@ document.addEventListener('click', function (e) {
       zeigen(0);
     });
   });
+})();
+
+// ---------- Nach dem Speichern dort bleiben, wo man war ----------
+// Vor dem Absenden eines Formulars die Position merken; kommt man auf dieselbe Seite zurück, wieder dorthin scrollen.
+// Die Rückmeldung («… gespeichert») schwebt dann unten, damit man sie trotzdem sieht.
+(function () {
+  var SCHLUESSEL = 'ft-position';
+  document.addEventListener('submit', function (e) {
+    var f = e.target;
+    if (e.defaultPrevented || !f || String(f.getAttribute('method') || '').toLowerCase() !== 'post' || f.target) return;
+    try { sessionStorage.setItem(SCHLUESSEL, JSON.stringify({ pfad: location.pathname, y: Math.round(window.scrollY), t: Date.now() })); } catch (x) { /* privat */ }
+  });
+
+  var gemerkt = null;
+  try { gemerkt = JSON.parse(sessionStorage.getItem(SCHLUESSEL) || 'null'); sessionStorage.removeItem(SCHLUESSEL); } catch (x) { gemerkt = null; }
+  var zurueck = gemerkt && gemerkt.pfad === location.pathname && Date.now() - gemerkt.t < 120000;
+  var fehler = document.querySelector('.meldung-fehler, [role="alert"]'); // Fehler oben zeigen
+  var anker = location.hash.length > 1 ? document.getElementById(decodeURIComponent(location.hash.slice(1))) : null;
+  if (fehler || (!zurueck && !anker) || window.ftZeige) return; // «?zeige=» öffnet das Material selbst
+
+  var meldung = document.querySelector('.meldung[role="status"]');
+  if (meldung) {
+    meldung.classList.add('meldung-schwebend');
+    meldung.addEventListener('click', function () { meldung.remove(); });
+    setTimeout(function () { meldung.classList.add('weg'); setTimeout(function () { meldung.remove(); }, 500); }, 5000);
+  }
+  // sofort springen, nicht sanft über die ganze Seite scrollen
+  if (anker) anker.scrollIntoView({ block: 'start', behavior: 'instant' });
+  else window.scrollTo({ top: gemerkt.y, behavior: 'instant' });
 })();

@@ -176,7 +176,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             'titel'              => mb_substr(trim((string) ($p['titel'] ?? '')), 0, 120),
             'kurz'               => $kurzPaket[$q] ?? '',
             'beschreibung'       => text_formatiert_bereinigen((string) ($p['beschreibung'] ?? '')),
-            'faecher'            => array_values(array_unique($keys)),
+            'faecher'            => vorschlag_faecher_ergaenzen($faecher, array_values(array_unique($keys)), $q), // evtl. auch «Spiele»
             'zyklen'             => (array) ($p['zyklen'] ?? []),
             'typ'                => mb_substr((string) ($p['typ'] ?? ''), 0, 40),
             'umfang'             => mb_substr((string) ($p['umfang'] ?? ''), 0, 40),

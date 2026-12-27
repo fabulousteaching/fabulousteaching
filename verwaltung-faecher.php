@@ -14,7 +14,7 @@ const SYMBOL_NAMEN = [
     'book-open' => 'Buch', 'calculator' => 'Rechner', 'earth' => 'Erde', 'flask-conical' => 'Kolben', 'atom' => 'Atom',
     'microscope' => 'Mikroskop', 'languages' => 'Sprachen', 'palette' => 'Farben', 'scissors' => 'Schere', 'music' => 'Musik',
     'volleyball' => 'Ball', 'laptop' => 'Laptop', 'puzzle' => 'Puzzle', 'pencil' => 'Stift', 'graduation-cap' => 'Hut',
-    'heart' => 'Herz', 'sparkles' => 'Funken', 'file-text' => 'Blatt',
+    'heart' => 'Herz', 'sparkles' => 'Funken', 'file-text' => 'Blatt', 'dices' => 'Würfel', 'package' => 'Paket',
 ];
 
 /** Wie viele Materialien gehören zu einem Fach? */
@@ -31,6 +31,7 @@ function fach_eingaben(): array
         'name'  => trim(mb_substr((string) ($_POST['name'] ?? ''), 0, 40)),
         'icon'  => in_array($icon, FACH_SYMBOLE, true) ? $icon : 'book-open',
         'farbe' => preg_match('/^#[0-9a-fA-F]{6}$/', $farbe) ? strtolower($farbe) : '#f7a15c',
+        'sammlung' => !empty($_POST['sammlung']), // z. B. «Spiele»: innen erscheinen die Fächer als Reiter
     ];
 }
 
@@ -75,6 +76,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $ok = inhalt_speichern($faecher, $materialien);
             $text = 'Fach «' . $name . '» gelöscht.';
         }
+    } elseif ($aktion === 'spiele' && spiele_offen($faecher, $materialien)) {
+        $n = spiele_anlegen($faecher, $materialien);
+        $ok = inhalt_speichern($faecher, $materialien);
+        $text = 'Reiter «Spiele» angelegt, ' . $n . ' Spiele zugeordnet. Bei den Unterrichtsmaterialien steht er gleich unter «Alle Fächer».';
+        $ziel = '#fach-' . spiele_fach($faecher);
     } elseif ($aktion === 'themen' && isset($faecher[$k])) {
         // Unterkategorien: umbenennen, löschen, neu, verschieben
         $themen = fach_themen($faecher[$k]);
@@ -176,6 +182,8 @@ function fach_felder(array $f, string $praefix): string
         <?php endforeach; ?>
       </div>
     </div>
+    <label class="v-check"><input type="checkbox" name="sammlung" value="1"<?= !empty($f['sammlung']) ? ' checked' : '' ?>>
+      <span><strong>Sammlung über alle Fächer</strong> (wie «Spiele»): Steht bei den Unterrichtsmaterialien oben, innen erscheinen die Fächer als Reiter.</span></label>
     <?php
     return (string) ob_get_clean();
 }
@@ -202,6 +210,29 @@ foreach ($materialien as $m) {
     <p>Jedes Fach erscheint als Reiter bei den Unterrichtsmaterialien – in dieser Reihenfolge.</p>
 
     <?= meldung_ausgeben() ?>
+
+    <?php if ($spieleOffen = spiele_offen($faecher, $materialien)):
+      $proFach = [];
+      foreach ($spieleOffen as $m) {
+          $fk = array_values(array_filter($m['faecher'], fn($x) => isset($faecher[$x])))[0] ?? '';
+          $proFach[$fk][] = $m;
+      } ?>
+      <div class="v-vorschlag v-vorschlag-spiele" id="vorschlag-spiele">
+        <p><strong><?= icon('dices') ?> Vorschlag: Reiter «Spiele»</strong>
+          Ich habe alle Materialien durchgesehen (auch die Entwürfe): <?= count($spieleOffen) ?> davon sind Spiele (Domino, «Ich habe, wer hat?», Bingo, Leiterspiel, Strategiespiele und Spiele-Pakete). Rätsel gehören nicht dazu.
+          Die Spiele bleiben in ihrem Fach und erscheinen zusätzlich unter «Spiele», dort mit einem Reiter pro Fach:</p>
+        <ul class="v-vorschlag-liste">
+          <?php foreach ($proFach as $fk => $liste): ?>
+            <li><strong><?= e($faecher[$fk]['name'] ?? 'Ohne Fach') ?></strong> <span class="v-vorschlag-zahl"><?= count($liste) ?></span>
+              <details class="v-vorschlag-mehr"><summary>Spiele anzeigen</summary><span class="v-vorschlag-titel"><?= e(implode(' · ', array_map(fn($m) => $m['titel'] . ($m['status'] === 'entwurf' ? ' (Entwurf)' : ''), $liste))) ?></span></details></li>
+          <?php endforeach; ?>
+        </ul>
+        <form method="post"><?= csrf_feld() ?><input type="hidden" name="aktion" value="spiele">
+          <button class="knopf knopf-klein" type="submit"><?= icon('dices') ?> Reiter «Spiele» anlegen</button>
+          <small>Später übernommene Spiele kommen automatisch dazu. Ob ein Material ein Spiel ist, änderst du beim Material in Schritt 3.</small>
+        </form>
+      </div>
+    <?php endif; ?>
 
     <ul class="v-faecher">
       <?php foreach ($faecher as $k => $f):
@@ -230,6 +261,9 @@ foreach ($materialien as $m) {
             </form>
           </details>
           <?php $themen = fach_themen($f); ?>
+          <?php if (fach_ist_sammlung($f)): ?>
+            <p class="v-hinweis"><?= icon('layers') ?> Sammlung über alle Fächer: Bei den Unterrichtsmaterialien erscheinen die Fächer als Reiter.</p>
+          <?php else: ?>
           <?php if (isset($offen[$k])): ?>
             <div class="v-vorschlag">
               <p><strong><?= icon('sparkles') ?> Vorschlag für Unterkategorien</strong>
@@ -287,6 +321,7 @@ foreach ($materialien as $m) {
               <small>Welche Materialien wohin gehören, wählst du beim Bearbeiten eines Materials (Schritt 3, Einordnung).</small>
             </form>
           </details>
+          <?php endif; ?>
         </li>
       <?php endforeach; ?>
     </ul>

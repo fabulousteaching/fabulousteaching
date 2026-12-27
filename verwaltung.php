@@ -12,6 +12,7 @@ $materialien = $inhalt['materialien'];
 
 // ---------- Aktionen ----------
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    $ziel = '';
     if (!csrf_pruefen()) {
         meldung_setzen('Das Formular ist abgelaufen. Bitte noch einmal versuchen.', 'fehler');
     } else {
@@ -21,8 +22,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
         if ($aktion === 'loeschen' && $i !== null) {
             $m = $materialien[$i];
-            eigene_datei_loeschen(material_datei_pfad($m));
+            material_dateien_loeschen($m);
             vorschaubild_loeschen($m['bild']);
+            material_einblick_loeschen($m);
             array_splice($materialien, $i, 1);
             $ok = inhalt_speichern($faecher, $materialien);
             $text = '«' . $m['titel'] . '» wurde gelöscht.';
@@ -50,22 +52,40 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $text = ($vorher - count($materialien)) . ' Beispiel-Einträge gelöscht.';
         }
 
+        // nach Status und Reihenfolge wieder zum selben Material springen
+        $ziel = in_array($aktion, ['status', 'hoch', 'runter'], true) && $i !== null ? '#m-' . rawurlencode((string) ($_POST['id'] ?? '')) : '';
         if ($ok === true) {
             meldung_setzen($text);
         } elseif ($ok === false) {
             meldung_setzen('Speichern hat nicht geklappt. Ist der Ordner «daten» auf dem Server beschreibbar?', 'fehler');
         }
     }
-    header('Location: verwaltung.php');
+    header('Location: verwaltung.php' . $ziel);
     exit;
 }
 
 $anzahlEntwurf  = count(array_filter($materialien, fn($m) => $m['status'] === 'entwurf'));
 $anzahlBeispiel = count(array_filter($materialien, fn($m) => $m['beispiel']));
 $anzahlImport   = import_offen($materialien);
+$anzahlKurz     = import_kurz_offen($materialien);
+
+// Anzahl pro Fach (für die Reiter)
+$proFach = array_fill_keys(array_keys($faecher), 0);
+$ohneFach = 0;
+foreach ($materialien as $m) {
+    $hat = false;
+    foreach ($m['faecher'] as $k) {
+        if (isset($proFach[$k])) {
+            $proFach[$k]++;
+            $hat = true;
+        }
+    }
+    $ohneFach += $hat ? 0 : 1;
+}
 
 $seite = 'login';
 $titel = 'Verwaltung';
+$skripte = ['assets/js/verwaltung.js'];
 require __DIR__ . '/inc/kopf.php';
 ?>
 
@@ -75,10 +95,11 @@ require __DIR__ . '/inc/kopf.php';
       <div>
         <span class="vorzeile-klein">Verwaltung</span>
         <h1>Meine Materialien</h1>
-        <p class="v-zahlen">
-          <span><?= count($materialien) - $anzahlEntwurf ?> veröffentlicht</span>
-          <span><?= $anzahlEntwurf ?> Entwürfe</span>
-          <span><?= count($faecher) ?> Fächer</span>
+        <p class="v-zahlen" role="group" aria-label="Nach Status filtern">
+          <button type="button" class="v-zahl" data-status-filter="" aria-pressed="true"><?= count($materialien) ?> alle</button>
+          <button type="button" class="v-zahl" data-status-filter="veroeffentlicht" aria-pressed="false"><?= count($materialien) - $anzahlEntwurf ?> veröffentlicht</button>
+          <button type="button" class="v-zahl" data-status-filter="entwurf" aria-pressed="false"><?= $anzahlEntwurf ?> Entwürfe</button>
+          <a class="v-zahl" href="verwaltung-faecher.php"><?= count($faecher) ?> Fächer</a>
         </p>
       </div>
       <div class="knopf-reihe">
@@ -103,6 +124,15 @@ require __DIR__ . '/inc/kopf.php';
       </div>
     <?php endif; ?>
 
+    <?php if ($anzahlKurz): ?>
+      <form class="meldung meldung-info v-beispiele" method="post" action="verwaltung-import.php">
+        <?= icon('sparkles') ?>
+        <span>Für <?= $anzahlKurz ?> übernommene Materialien liegen kurze Zusammenfassungen für die Übersicht bereit.</span>
+        <?= csrf_feld() ?><input type="hidden" name="aktion" value="kurz">
+        <button class="knopf knopf-klein" type="submit">Kurzbeschreibungen ergänzen</button>
+      </form>
+    <?php endif; ?>
+
     <?php if ($anzahlBeispiel): ?>
       <form class="meldung meldung-info v-beispiele" method="post" onsubmit="return confirm('Alle Beispiel-Einträge löschen?')">
         <?= icon('file-text') ?>
@@ -120,11 +150,29 @@ require __DIR__ . '/inc/kopf.php';
         <a class="knopf knopf-klein" href="verwaltung-material.php">Material hochladen</a>
       </div>
     <?php else: ?>
+      <!-- Auswahl: Fach-Reiter und Suche (wirkt zusammen mit dem Status oben) -->
+      <div class="v-filter" data-v-filter>
+        <div class="v-fach-reiter" role="group" aria-label="Nach Fach filtern">
+          <button type="button" class="v-reiter" data-fach-filter="" aria-pressed="true" style="--f:#f7a15c">Alle Fächer <span data-zahl><?= count($materialien) ?></span></button>
+          <?php foreach ($faecher as $k => $f): ?>
+            <button type="button" class="v-reiter" data-fach-filter="<?= e($k) ?>" aria-pressed="false" style="--f:<?= e($f['farbe']) ?>"><?= icon($f['icon']) ?> <?= e($f['name']) ?> <span data-zahl><?= $proFach[$k] ?></span></button>
+          <?php endforeach; ?>
+          <?php if ($ohneFach): ?>
+            <button type="button" class="v-reiter" data-fach-filter="-" aria-pressed="false" style="--f:#9a948c">Ohne Fach <span data-zahl><?= $ohneFach ?></span></button>
+          <?php endif; ?>
+        </div>
+        <div class="v-filter-zeile">
+          <label class="v-suche"><?= icon('search') ?><span class="sr">Titel suchen</span><input type="search" data-v-suche placeholder="Titel suchen …" autocomplete="off"></label>
+          <p class="v-treffer" aria-live="polite"><strong data-v-treffer><?= count($materialien) ?></strong> <span data-v-treffer-wort>Materialien</span> <button type="button" class="pfeil-link" data-v-zuruecksetzen hidden>Auswahl aufheben</button></p>
+        </div>
+      </div>
       <ul class="v-liste">
         <?php foreach ($materialien as $i => $m):
           $erstes = $faecher[$m['faecher'][0] ?? ''] ?? ['icon' => 'file-text', 'farbe' => '#f7a15c'];
           $stufen = array_map(fn($z) => $zyklen[$z] ?? '', $m['zyklen']); ?>
-          <li class="v-eintrag<?= $m['status'] === 'entwurf' ? ' ist-entwurf' : '' ?>" style="--f:<?= e($erstes['farbe']) ?>">
+          <li class="v-eintrag<?= $m['status'] === 'entwurf' ? ' ist-entwurf' : '' ?>" id="m-<?= e($m['id']) ?>" style="--f:<?= e($erstes['farbe']) ?>"
+              data-status="<?= e($m['status']) ?>" data-faecher="<?= e(implode(' ', array_filter($m['faecher'], fn($k) => isset($faecher[$k]))) ?: '-') ?>"
+              data-suche="<?= e(mb_strtolower($m['titel'] . ' ' . fach_namen($m, $faecher) . ' ' . $m['typ'] . ' ' . implode(' ', $m['schlagwoerter']), 'UTF-8')) ?>">
             <div class="v-daumen">
               <?php if ($m['bild']): ?><?= vorschaubild_html($m['bild']) ?><?php else: ?><?= icon($erstes['icon']) ?><?php endif; ?>
             </div>
@@ -144,7 +192,7 @@ require __DIR__ . '/inc/kopf.php';
               </span>
               <span class="v-datei">
                 <?php if ($m['link']): ?><?= icon('external-link') ?> <?= e($m['link']) ?>
-                <?php elseif ($m['datei']): ?><?= icon('file-text') ?> <?= e($m['datei_name'] ?: $m['datei']) ?>
+                <?php elseif ($m['dateien']): ?><?= icon('file-text') ?> <?= e(implode(', ', array_column($m['dateien'], 'datei_name'))) ?>
                 <?php else: ?><?= icon('file-text') ?> noch keine Datei<?php endif; ?>
               </span>
             </div>
@@ -157,7 +205,7 @@ require __DIR__ . '/inc/kopf.php';
                 <button class="v-mini" type="submit" name="aktion" value="hoch" title="Nach oben"<?= $i === 0 ? ' disabled' : '' ?>><?= icon('chevron-left') ?><span class="sr">Nach oben</span></button>
                 <button class="v-mini" type="submit" name="aktion" value="runter" title="Nach unten"<?= $i === count($materialien) - 1 ? ' disabled' : '' ?>><?= icon('chevron-right') ?><span class="sr">Nach unten</span></button>
               </form>
-              <form method="post" onsubmit="return confirm('«<?= e(addslashes($m['titel'])) ?>» wirklich löschen? Die Datei wird ebenfalls gelöscht.')">
+              <form method="post" onsubmit="return confirm('«<?= e(addslashes($m['titel'])) ?>» wirklich löschen? Die Dateien werden ebenfalls gelöscht.')">
                 <?= csrf_feld() ?><input type="hidden" name="id" value="<?= e($m['id']) ?>"><input type="hidden" name="aktion" value="loeschen">
                 <button class="v-mini v-loeschen" type="submit" title="Löschen"><?= icon('x') ?><span class="sr">Löschen</span></button>
               </form>
@@ -165,6 +213,7 @@ require __DIR__ . '/inc/kopf.php';
           </li>
         <?php endforeach; ?>
       </ul>
+      <div class="leer" data-v-leer hidden><?= icon('search') ?><h3>Nichts gefunden</h3><p>Zu dieser Auswahl gibt es kein Material.</p></div>
       <p class="v-hinweis">Die Reihenfolge hier ist auch die Reihenfolge auf der Website. Entwürfe sind nur für dich sichtbar.</p>
     <?php endif; ?>
   </div>

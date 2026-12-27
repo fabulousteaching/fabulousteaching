@@ -97,11 +97,39 @@ $vorschlag = function (string $name) use (&$faecher): string {
     return '+neu';
 };
 
+// Kurzbeschreibungen aus dem Paket (Quelle → Text)
+$kurzPaket = [];
+foreach ($eintraege as $p) {
+    $k = trim(mb_substr((string) ($p['kurz'] ?? ''), 0, KURZ_MAX));
+    if ($k !== '') {
+        $kurzPaket[(string) ($p['quelle'] ?? '')] = $k;
+    }
+}
+
 // ---------- Anlegen ----------
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if (!csrf_pruefen()) {
         meldung_setzen('Das Formular ist abgelaufen. Bitte noch einmal versuchen.', 'fehler');
         header('Location: verwaltung-import.php');
+        exit;
+    }
+    // Kurzbeschreibungen bei schon angelegten Materialien ergänzen (nur wo noch keine steht)
+    if (($_POST['aktion'] ?? '') === 'kurz') {
+        $n = 0;
+        foreach ($materialien as &$mat) {
+            $k = $kurzPaket[$mat['quelle']] ?? '';
+            if ($mat['quelle'] !== '' && $k !== '' && trim($mat['kurz']) === '') {
+                $mat['kurz'] = $k;
+                $n++;
+            }
+        }
+        unset($mat);
+        if ($n && !inhalt_speichern($faecher, $materialien)) {
+            meldung_setzen('Speichern hat nicht geklappt. Ist der Ordner «daten» auf dem Server beschreibbar?', 'fehler');
+        } else {
+            meldung_setzen($n === 1 ? '1 Kurzbeschreibung ergänzt.' : $n . ' Kurzbeschreibungen ergänzt.');
+        }
+        header('Location: verwaltung.php');
         exit;
     }
     $auswahl   = array_flip(array_map('strval', (array) ($_POST['auswahl'] ?? [])));
@@ -146,6 +174,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $materialien[] = material_normalisieren([
             'id'                 => $id,
             'titel'              => mb_substr(trim((string) ($p['titel'] ?? '')), 0, 120),
+            'kurz'               => $kurzPaket[$q] ?? '',
             'beschreibung'       => text_formatiert_bereinigen((string) ($p['beschreibung'] ?? '')),
             'faecher'            => array_values(array_unique($keys)),
             'zyklen'             => (array) ($p['zyklen'] ?? []),

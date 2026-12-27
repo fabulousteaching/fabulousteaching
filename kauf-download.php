@@ -46,20 +46,20 @@ if ($position === null) {
     kauf_download_fehler('Dieses Material gehört nicht zu deiner Bestellung.', $zurueck);
 }
 
-// Aktuelle Datei des Materials (so gibt es auch verbesserte Fassungen); sonst die Datei vom Kaufzeitpunkt
+// Aktuelle Dateien des Materials (so gibt es auch verbesserte Fassungen); sonst die Datei vom Kaufzeitpunkt
 $alle = inhalt_laden()['materialien'];
 $i = material_finden($alle, $id);
 $material = $i !== null ? $alle[$i] : null;
-$pfad = $material !== null && $material['datei'] !== '' ? material_datei_pfad($material) : GESCHUETZT_ORDNER . '/' . basename((string) $position['datei']);
-$echt = $pfad ? realpath($pfad) : false;
-$erlaubt = false;
-foreach ([GESCHUETZT_ORDNER, UPLOAD_ORDNER, __DIR__ . '/downloads'] as $ordner) {
-    $o = realpath($ordner);
-    if ($echt && $o && str_starts_with($echt, $o . DIRECTORY_SEPARATOR)) {
-        $erlaubt = true;
+$vorhanden = $material !== null ? material_dateien_vorhanden($material) : [];
+if (!$vorhanden && (string) ($position['datei'] ?? '') !== '') {
+    $alt = GESCHUETZT_ORDNER . '/' . basename((string) $position['datei']);
+    $echt = realpath($alt);
+    $o = realpath(GESCHUETZT_ORDNER);
+    if ($echt && $o && str_starts_with($echt, $o . DIRECTORY_SEPARATOR) && is_file($echt)) {
+        $vorhanden = [[$echt, datei_slug((string) $position['titel']) . '.' . pathinfo($echt, PATHINFO_EXTENSION)]];
     }
 }
-if (!$erlaubt || !is_file((string) $echt)) {
+if (!$vorhanden) {
     zahlung_log($nr . ' Datei für ' . $id . ' fehlt auf dem Server');
     kauf_download_fehler('Die Datei ist gerade nicht verfügbar. Bitte melde dich, dann schicke ich sie dir.', $zurueck);
 }
@@ -87,5 +87,4 @@ if ($lock) {
     fclose($lock);
 }
 
-$name = $material !== null && $material['datei_name'] !== '' ? $material['datei_name'] : datei_slug((string) $position['titel']);
-datei_senden((string) $echt, $name);
+material_dateien_senden($material ?? ['titel' => (string) $position['titel']], $vorhanden);

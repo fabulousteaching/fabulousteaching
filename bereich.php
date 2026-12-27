@@ -57,7 +57,7 @@ require __DIR__ . '/inc/kopf.php';
                   <span><?= e($fach) ?><?= !empty($m['typ']) ? ' · ' . e($m['typ']) : '' ?></span>
                 </div>
                 <?php if (!empty($m['datei'])): ?>
-                  <a class="knopf knopf-klein" href="download.php?datei=<?= rawurlencode((string) $m['datei']) ?>"><?= icon('download') ?> Herunterladen</a>
+                  <a class="knopf knopf-klein" href="download.php?material=<?= rawurlencode((string) $m['id']) ?>"><?= icon('download') ?> Herunterladen</a>
                 <?php else: ?>
                   <span class="knopf knopf-klein aus" aria-disabled="true">Folgt bald</span>
                 <?php endif; ?>

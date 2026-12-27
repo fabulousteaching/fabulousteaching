@@ -1,6 +1,6 @@
 <?php
 /**
- * Wiederverwendbare Bausteine: Aquarell-Klecks und Materialkarte.
+ * Wiederverwendbare Bausteine: Aquarell-Klecks, Materialkachel und Detailansicht.
  */
 
 /** Oranger Aquarell-Klecks wie im Logo (als Hintergrund hinter Bildern). */
@@ -47,86 +47,202 @@ function vorschaubild_html(string $src): string
         . '<img class="bild-ganz" src="' . $s . '" alt="" loading="lazy">';
 }
 
-/**
- * Eine Materialkarte.
- * $m = ein Eintrag aus daten/materialien.php
- */
-function material_karte(array $m, array $faecher, array $zyklen): string
+/** Kurzbeschreibung für die Kachel: eigenes Feld, sonst der Anfang der Beschreibung (ohne Zwischentitel). */
+function material_kurz(array $m): string
+{
+    if (trim($m['kurz']) !== '') {
+        return trim($m['kurz']);
+    }
+    return kurz_aus_beschreibung($m['beschreibung'], $m['titel']);
+}
+
+/** Bildet aus einer formatierten Beschreibung eine Kurzbeschreibung (höchstens etwa 140 Zeichen). */
+function kurz_aus_beschreibung(string $html, string $titel = ''): string
+{
+    $klar = fn(string $h) => trim(preg_replace('~\s+~u', ' ', html_entity_decode(strip_tags($h), ENT_QUOTES | ENT_HTML5, 'UTF-8')) ?? '');
+    $titelKlein = mb_strtolower(trim($titel), 'UTF-8');
+    $teile = [];
+    preg_match_all('~<(p|li|h[1-6])\b[^>]*>(.*?)</\1>~su', $html, $bloecke, PREG_SET_ORDER);
+    foreach ($bloecke as $b) {
+        $text = $klar($b[2]);
+        if ($text === '') {
+            continue;
+        }
+        // Zwischentitel überspringen: Überschriften, nur fett, gleich wie der Titel, kurze Zeile ohne Satzende am Anfang
+        $zwischentitel = $b[1][0] === 'h'
+            || preg_match('~^\s*<(b|strong)\b[^>]*>.*</\1>\s*:?\s*$~su', $b[2])
+            || mb_strtolower(rtrim($text, ' :!'), 'UTF-8') === $titelKlein
+            || (!$teile && $b[1] === 'p' && mb_strlen($text) < 45 && !preg_match('~[.!?]$~u', $text));
+        if (!$zwischentitel) {
+            $teile[] = $text;
+        }
+        if (mb_strlen(implode(' ', $teile)) > 200) {
+            break;
+        }
+    }
+    $text = $teile ? implode(' ', $teile) : $klar($html);
+    if (mb_strlen($text) <= 140) {
+        return $text;
+    }
+    // erstes Satzende zwischen 40 und 140 Zeichen (nicht nach Abkürzungen wie «inkl.» oder «z. B.»)
+    $abk = ['inkl', 'bzw', 'usw', 'ca', 'evtl', 'ggf', 'z', 'b', 'd', 'h', 'u', 'a', 'nr', 'vgl', 'etc', 'bspw', 'min', 'max', 'kl', 'zb'];
+    if (preg_match_all('~[.!?](?=\s|$)~u', $text, $treffer, PREG_OFFSET_CAPTURE)) {
+        foreach ($treffer[0] as [$zeichen, $pos]) {
+            $satz = substr($text, 0, $pos + strlen($zeichen));
+            $laenge = mb_strlen($satz);
+            if ($laenge > 140) {
+                break;
+            }
+            if ($laenge < 40) {
+                continue;
+            }
+            if ($zeichen === '.' && preg_match('~(?:^|[\s(])([\p{L}.]{1,5})\.$~u', $satz, $w) && in_array(mb_strtolower(str_replace('.', '', $w[1]), 'UTF-8'), $abk, true)) {
+                continue;
+            }
+            return $satz;
+        }
+    }
+    $kurz = mb_substr($text, 0, 120);
+    return rtrim(mb_substr($kurz, 0, (int) (mb_strrpos($kurz, ' ') ?: 120)), " ,;:-–") . ' …';
+}
+
+/** Fach (Name, Symbol, Farbe) für die Darstellung: das erste vorhandene. */
+function material_fach(array $m, array $faecher): array
+{
+    foreach ($m['faecher'] as $k) {
+        if (isset($faecher[$k])) {
+            return $faecher[$k];
+        }
+    }
+    return ['name' => 'Allgemein', 'icon' => 'file-text', 'farbe' => '#f7a15c'];
+}
+
+/** Knopf zum Material: Öffnen, Herunterladen, In den Warenkorb, Login oder «Folgt bald». */
+function material_knopf(array $m): string
+{
+    $wer = angemeldet();
+    if (!RAETSELLABOR_OFFEN && $m['link'] !== '' && str_starts_with($m['link'], RAETSELLABOR_URL)) {
+        return '<span class="knopf aus" aria-disabled="true">' . icon('lock') . ' Bald verfügbar</span>';
+    }
+    if ($m['link'] !== '') {
+        return '<a class="knopf" href="' . e($m['link']) . '" target="_blank" rel="noopener">Öffnen ' . icon('external-link') . '</a>';
+    }
+    if (!$m['dateien']) {
+        return '<span class="knopf aus" aria-disabled="true">Folgt bald</span>';
+    }
+    if ($m['preis'] > 0) {
+        if (!verkauf_offen()) {
+            return '<span class="knopf aus" aria-disabled="true">' . icon('shopping-cart') . ' Bald erhältlich</span>';
+        }
+        $imKorb = in_array($m['id'], korb_ids(), true);
+        return '<form class="korb-form" method="post" action="warenkorb.php" data-titel="' . e($m['titel']) . '">'
+            . '<input type="hidden" name="aktion" value="dazu"><input type="hidden" name="id" value="' . e($m['id']) . '">'
+            . '<button class="knopf korb-knopf' . ($imKorb ? ' im-korb' : '') . '" type="submit" data-id="' . e($m['id']) . '">'
+            . ($imKorb ? icon('circle-check') . ' Im Warenkorb' : icon('shopping-cart') . ' In den Warenkorb') . '</button></form>';
+    }
+    if ($m['nur_angemeldet'] && !$wer) {
+        $weiter = rawurlencode($_SERVER['REQUEST_URI'] ?? '/unterrichtsmaterialien.php');
+        return '<a class="knopf knopf-hell" href="login.php?weiter=' . $weiter . '">' . icon('lock') . ' Anmelden zum Download</a>';
+    }
+    $mehrere = count($m['dateien']) > 1;
+    return '<a class="knopf" href="download.php?material=' . rawurlencode($m['id']) . '">' . icon('download')
+        . ($mehrere ? ' Alle Dateien herunterladen (ZIP)' : ' Herunterladen') . '</a>';
+}
+
+/** Kleine Kachel für die Bibliothek: Titelbild, Titel, Kurzbeschreibung, Preis. */
+function material_kachel(array $m, array $faecher): string
 {
     $m = material_normalisieren($m);
     $schluessel = array_values(array_filter($m['faecher'], fn($k) => isset($faecher[$k])));
-    $fach   = $schluessel ? $faecher[$schluessel[0]] : ['name' => 'Allgemein', 'icon' => 'file-text', 'farbe' => '#f7a15c'];
+    $fach = material_fach($m, $faecher);
     $fachText = fach_namen($m, $faecher) ?: $fach['name'];
-    $stufen = $m['zyklen'];
-    $schutz = $m['nur_angemeldet'];
-    $wer    = angemeldet();
-
-    // Suchtext für die Filterfunktion (inkl. Schlagwörter)
-    $klartext = text_formatiert_klartext($m['beschreibung']);
+    $kurz = material_kurz($m);
     $suche = mb_strtolower(implode(' ', [
-        $m['titel'], $klartext, $fachText, $m['typ'], implode(' ', $m['schlagwoerter']),
+        $m['titel'], $kurz, text_formatiert_klartext($m['beschreibung']), $fachText, $m['typ'], implode(' ', $m['schlagwoerter']),
     ]), 'UTF-8');
-    // Lange Beschreibungen werden auf der Karte gekürzt und lassen sich aufklappen
-    $lang = mb_strlen($klartext) > 240 || substr_count($m['beschreibung'], '<li>') + substr_count($m['beschreibung'], '<p>') > 4;
-
-    // Knopf: Link, Download, Login oder "folgt"
-    if (!RAETSELLABOR_OFFEN && $m['link'] !== '' && str_starts_with($m['link'], RAETSELLABOR_URL)) {
-        $knopf = '<span class="knopf knopf-klein aus" aria-disabled="true">' . icon('lock') . ' Bald verfügbar</span>';
-    } elseif (!empty($m['link'])) {
-        $knopf = '<a class="knopf knopf-klein" href="' . e($m['link']) . '" target="_blank" rel="noopener">Öffnen ' . icon('external-link') . '</a>';
-    } elseif (empty($m['datei'])) {
-        $knopf = '<span class="knopf knopf-klein aus" aria-disabled="true">Folgt bald</span>';
-    } elseif ($m['preis'] > 0) {
-        if (verkauf_offen()) {
-            $imKorb = in_array($m['id'], korb_ids(), true);
-            $knopf = '<form class="korb-form" method="post" action="warenkorb.php">'
-                . '<input type="hidden" name="aktion" value="dazu"><input type="hidden" name="id" value="' . e($m['id']) . '">'
-                . '<button class="knopf knopf-klein korb-knopf' . ($imKorb ? ' im-korb' : '') . '" type="submit" data-id="' . e($m['id']) . '">'
-                . ($imKorb ? icon('circle-check') . ' Im Warenkorb' : icon('shopping-cart') . ' In den Warenkorb') . '</button></form>';
-        } else {
-            $knopf = '<span class="knopf knopf-klein aus" aria-disabled="true">' . icon('shopping-cart') . ' Bald erhältlich</span>';
-        }
-    } elseif ($schutz && !$wer) {
-        $weiter = rawurlencode($_SERVER['REQUEST_URI'] ?? '/unterrichtsmaterialien.php');
-        $knopf = '<a class="knopf knopf-klein knopf-hell" href="login.php?weiter=' . $weiter . '">' . icon('lock') . ' Anmelden zum Download</a>';
-    } elseif ($schutz) {
-        $knopf = '<a class="knopf knopf-klein" href="download.php?datei=' . rawurlencode((string) $m['datei']) . '">' . icon('download') . ' Herunterladen</a>';
-    } else {
-        $url = $m['datei_pfad'] !== '' ? implode('/', array_map('rawurlencode', explode('/', $m['datei_pfad']))) : 'downloads/' . rawurlencode($m['datei']);
-        $knopf = '<a class="knopf knopf-klein" href="' . e($url) . '" download>' . icon('download') . ' Herunterladen</a>';
-    }
-
-    $bild = !empty($m['bild'])
-        ? vorschaubild_html($m['bild'])
-        : icon($fach['icon']);
-
-    $links = '';
-    if (material_ist_neu($m))   { $links .= '<span class="badge badge-neu">Neu</span>'; }
-    if (!empty($m['beispiel'])) { $links .= '<span class="badge badge-beispiel">Beispiel</span>'; }
-    $rechts = $schutz ? '<span class="badge" title="Nur nach dem Login">' . icon($wer ? 'lock-open' : 'lock') . ' Login</span>' : '';
+    $bild = $m['bild'] !== '' ? vorschaubild_html($m['bild']) : icon($fach['icon']);
     if ($m['preis'] > 0) {
-        $rechts = '<span class="badge badge-preis">' . e(chf($m['preis'])) . '</span>';
+        $preis = '<span class="mat-preis">' . e(chf($m['preis'])) . '</span>';
+    } elseif ($m['dateien'] || $m['link'] !== '') {
+        $preis = '<span class="mat-preis gratis">' . ($m['nur_angemeldet'] ? icon('lock') . ' Mit Login' : 'Gratis') . '</span>';
+    } else {
+        $preis = '<span class="mat-preis folgt">Folgt bald</span>';
     }
-
-    $meta = '';
-    if (!empty($m['typ']))    { $meta .= '<li>' . e($m['typ']) . '</li>'; }
-    if (!empty($m['umfang'])) { $meta .= '<li>' . e($m['umfang']) . '</li>'; }
-    // Der Zyklus wird beim Hochladen erfasst, aber auf der Karte nicht angezeigt.
+    $abzeichen = '';
+    if (material_ist_neu($m))   { $abzeichen .= '<span class="badge badge-neu">Neu</span>'; }
+    if ($m['beispiel'])         { $abzeichen .= '<span class="badge badge-beispiel">Beispiel</span>'; }
+    if ($m['status'] === 'entwurf') { $abzeichen .= '<span class="badge badge-entwurf">Entwurf</span>'; }
 
     ob_start(); ?>
-<article class="karte" style="--f:<?= e($fach['farbe']) ?>" data-fach="<?= e(implode(' ', $schluessel)) ?>" data-zyklen="<?= e(implode(' ', $stufen)) ?>" data-suche="<?= e($suche) ?>">
-  <div class="karte-bild">
-    <?= $bild ?>
-    <?php if ($links): ?><div class="abzeichen links"><?= $links ?></div><?php endif; ?>
-    <?php if ($rechts): ?><div class="abzeichen rechts"><?= $rechts ?></div><?php endif; ?>
-  </div>
-  <div class="karte-text">
-    <span class="karte-fach"><?= e($fachText) ?></span>
-    <h3><?= e($m['titel'] ?? '') ?></h3>
-    <div class="karte-beschr formatiert<?= $lang ? ' lang' : '' ?>" id="beschr-<?= e($m['id']) ?>"><?= text_formatiert_html($m['beschreibung'] ?? '') ?></div>
-    <?php if ($lang): ?><button class="karte-mehr" type="button" aria-expanded="false" aria-controls="beschr-<?= e($m['id']) ?>" hidden>Mehr lesen</button><?php endif; ?>
+<a class="mat-kachel" href="material.php?id=<?= e(rawurlencode($m['id'])) ?>" data-id="<?= e($m['id']) ?>" style="--f:<?= e($fach['farbe']) ?>" data-fach="<?= e(implode(' ', $schluessel)) ?>" data-suche="<?= e($suche) ?>">
+  <span class="mat-bild"><?= $bild ?><?php if ($abzeichen): ?><span class="abzeichen links"><?= $abzeichen ?></span><?php endif; ?></span>
+  <span class="mat-text">
+    <span class="mat-fach"><?= e($fachText) ?></span>
+    <strong class="mat-titel"><?= e($m['titel']) ?></strong>
+    <span class="mat-kurz"><?= e($kurz) ?></span>
+    <?= $preis ?>
+  </span>
+</a>
+<?php
+    return (string) ob_get_clean();
+}
+
+/** Einblick in die Seiten: Seite 1 jeder PDF mit Schutz-Schriftzug, die weiteren verschwommen. */
+function material_einblick(array $m): string
+{
+    if (!$m['seiten']) {
+        return '';
+    }
+    $html = '<section class="einblick" aria-label="Einblick in das Material"><h3>Einblick</h3>';
+    foreach ($m['seiten'] as $s) {
+        $weitere = count($s['weitere']);
+        $rest = max(0, $s['anzahl'] - 1 - $weitere);
+        $html .= '<div class="einblick-datei"><p class="einblick-name">' . icon('file-text') . ' ' . e($s['name'])
+            . ($s['anzahl'] > 0 ? ' <span>· ' . $s['anzahl'] . ($s['anzahl'] === 1 ? ' Seite' : ' Seiten') . '</span>' : '') . '</p>'
+            . '<div class="einblick-seiten">';
+        if ($s['erste'] !== '') {
+            $html .= '<button class="einblick-erste" type="button" aria-expanded="false" title="Grösser anzeigen">'
+                . '<img src="' . e($s['erste']) . '" alt="Seite 1 von ' . e($s['name']) . ' (Vorschau)" loading="lazy" draggable="false"></button>';
+        }
+        foreach ($s['weitere'] as $i => $bild) {
+            $html .= '<img class="einblick-unscharf" src="' . e($bild) . '" alt="" aria-hidden="true" loading="lazy" draggable="false">';
+        }
+        if ($weitere || $rest) {
+            $html .= '<span class="einblick-mehr">' . ($rest ? '+ ' . $rest . ' weitere ' . ($rest === 1 ? 'Seite' : 'Seiten') : 'Weitere Seiten nach dem ' . ($m['preis'] > 0 ? 'Kauf' : 'Download')) . '</span>';
+        }
+        $html .= '</div></div>';
+    }
+    return $html . '</section>';
+}
+
+/** Alle Angaben zu einem Material (Detailansicht im Fenster und auf material.php). */
+function material_detail_html(array $m, array $faecher, string $titelTag = 'h2'): string
+{
+    $m = material_normalisieren($m);
+    $fach = material_fach($m, $faecher);
+    $fachText = fach_namen($m, $faecher) ?: $fach['name'];
+    $meta = '';
+    if ($m['typ'] !== '')    { $meta .= '<li>' . e($m['typ']) . '</li>'; }
+    if ($m['umfang'] !== '') { $meta .= '<li>' . e($m['umfang']) . '</li>'; }
+    if (count($m['dateien']) > 1) { $meta .= '<li>' . count($m['dateien']) . ' Dateien</li>'; }
+    $tag = in_array($titelTag, ['h1', 'h2'], true) ? $titelTag : 'h2';
+    $preis = $m['preis'] > 0 ? '<span class="detail-preis">' . e(chf($m['preis'])) . '</span>' : '';
+
+    ob_start(); ?>
+<article class="detail" style="--f:<?= e($fach['farbe']) ?>" data-titel="<?= e($m['titel']) ?>">
+  <div class="detail-seite">
+    <div class="detail-bild"><?= $m['bild'] !== '' ? vorschaubild_html($m['bild']) : icon($fach['icon']) ?></div>
+    <div class="detail-kauf"><?= $preis ?><?= material_knopf($m) ?></div>
     <?php if ($meta): ?><ul class="karte-meta"><?= $meta ?></ul><?php endif; ?>
-    <?= $knopf ?>
+    <?php if (count($m['dateien']) > 1): ?>
+      <ul class="detail-dateien"><?php foreach ($m['dateien'] as $t): ?><li><?= icon('file-text') ?> <?= e($t['datei_name']) ?></li><?php endforeach; ?></ul>
+    <?php endif; ?>
+  </div>
+  <div class="detail-haupt">
+    <span class="karte-fach"><?= e($fachText) ?></span>
+    <<?= $tag ?> class="detail-titel"><?= e($m['titel']) ?></<?= $tag ?>>
+    <div class="detail-beschr formatiert"><?= text_formatiert_html($m['beschreibung']) ?></div>
+    <?= material_einblick($m) ?>
   </div>
 </article>
 <?php

@@ -1,0 +1,3 @@
+PDF.js 6.5.438 (Legacy-Build, Mozilla, Apache-2.0) – Dateien .mjs als .js umbenannt.
+pdf-lib 1.17.1 (MIT).
+Quelle: npm-Pakete pdfjs-dist und pdf-lib.

@@ -1,7 +1,7 @@
 <?php
 /**
  * Verwaltung: Material hochladen oder bearbeiten (nur für Administratoren).
- * Ablauf wie bei einer Lernplattform: 1 Datei · 2 Beschreibung · 3 Einordnung · 4 Vorschau & Sichtbarkeit
+ * Ablauf wie bei einer Lernplattform: 1 Dateien · 2 Beschreibung · 3 Einordnung · 4 Vorschau & Sichtbarkeit
  */
 require __DIR__ . '/inc/start.php';
 verwaltung_erforderlich();
@@ -26,9 +26,26 @@ $preisEingabe = $m['preis'] > 0 ? number_format($m['preis'] / 100, 2, '.', '') :
 $fehler = [];
 $limit  = upload_limit();
 
+// Gespeicherte Datei für die Seitenvorschau im Formular (nur für die Verwaltung, nur PDF)
+if (isset($_GET['pdf']) && $alt !== null) {
+    $t = $alt['dateien'][(int) $_GET['pdf']] ?? null;
+    $pfad = $t ? material_teil_pfad($alt, $t) : null;
+    if (!$pfad || !is_file($pfad) || strtolower(pathinfo($pfad, PATHINFO_EXTENSION)) !== 'pdf') {
+        http_response_code(404);
+        exit('Nicht gefunden');
+    }
+    session_write_close();
+    header('Content-Type: application/pdf');
+    header('Content-Length: ' . filesize($pfad));
+    header('Cache-Control: private, no-store');
+    header('X-Content-Type-Options: nosniff');
+    readfile($pfad);
+    exit;
+}
+
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && empty($_POST) && (int) ($_SERVER['CONTENT_LENGTH'] ?? 0) > 0) {
     // Der Server hat die ganze Anfrage verworfen, weil sie zu gross war
-    $fehler[] = 'Die Datei ist zu gross. Der Server nimmt höchstens ' . groesse_text($limit) . ' an.';
+    $fehler[] = 'Die Dateien sind zusammen zu gross. Der Server nimmt pro Speichern höchstens ' . groesse_text($limit) . ' an. Lade sie in mehreren Schritten hoch.';
 } elseif ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if (!csrf_pruefen()) {
         $fehler[] = 'Das Formular ist abgelaufen. Bitte noch einmal speichern.';
@@ -36,6 +53,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && empty($_POST) && (int) ($_SERVER['C
         // ---------- Eingaben übernehmen ----------
         $text = fn(string $feld, int $max) => trim(mb_substr((string) ($_POST[$feld] ?? ''), 0, $max));
         $m['titel']        = $text('titel', 140);
+        $m['kurz']         = preg_replace('~\s+~u', ' ', $text('kurz', KURZ_MAX));
         $roh = (string) ($_POST['beschreibung'] ?? '');
         if (mb_strlen($roh) > 30000) {
             $fehler[] = 'Die Beschreibung ist zu lang.';
@@ -81,38 +99,87 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && empty($_POST) && (int) ($_SERVER['C
         if ($quelle === 'link' && $zugriff === 'kauf') {
             $fehler[] = 'Verkaufen kannst du nur Materialien mit einer Datei, nicht mit einem Link.';
         }
-        $upload = $_FILES['datei'] ?? null;
-        $hatUpload = $quelle === 'datei' && $upload && ($upload['error'] ?? UPLOAD_ERR_NO_FILE) !== UPLOAD_ERR_NO_FILE;
+        // Dateien: neue (dateien[]), ersetzte (ersetzen[Nr] – z. B. nach dem Entfernen von Seiten), entfernte (datei_entfernen[])
+        $neueDateien = $quelle === 'datei' ? hochgeladene_dateien('dateien') : [];
+        $ersetzen    = $quelle === 'datei' ? hochgeladene_dateien('ersetzen') : [];
+        foreach (array_merge(array_values($neueDateien), array_values($ersetzen)) as $u) {
+            if (($f = material_datei_pruefen($u)) !== null) {
+                $fehler[] = $f;
+            }
+        }
+        if (count($neueDateien) > 30) {
+            $fehler[] = 'Bitte höchstens 30 Dateien pro Material.';
+        }
 
         // ---------- Dateien ----------
+        $hinweise = [];
+        $dateienGeaendert = false;
         if (!$fehler) {
-            if ($hatUpload) {
-                $r = material_datei_annehmen($upload, $m['id'], material_geschuetzt($m));
-                if ($r['ok']) {
-                    if ($alt) {
-                        eigene_datei_loeschen(material_datei_pfad($alt));
-                    }
-                    $m['datei'] = $r['datei'];
-                    $m['datei_pfad'] = $r['datei_pfad'];
-                    $m['datei_name'] = $r['datei_name'];
-                    $m['link'] = '';
-                } else {
-                    $fehler[] = $r['fehler'];
+            $geschuetzt = material_geschuetzt($m);
+            if ($quelle === 'link') {
+                if ($alt) {
+                    material_dateien_loeschen($alt);
                 }
-            } elseif ($quelle === 'link') {
-                if ($alt && $alt['datei'] !== '') {
-                    eigene_datei_loeschen(material_datei_pfad($alt));
-                }
-                $m['datei'] = $m['datei_pfad'] = $m['datei_name'] = '';
+                $dateienGeaendert = (bool) $m['dateien'];
+                $m = material_dateien_setzen($m, []);
                 $m['link'] = $neuerLink;
-            } elseif ($alt) {
-                // Keine neue Datei: bestehende Datei bei Bedarf zwischen öffentlich/geschützt verschieben
-                $m = material_zugriff_wechseln($alt, $m);
+            } else {
+                $m['link'] = '';
+                $teile = $alt ? $alt['dateien'] : [];
+                // bei geändertem Zugriff zwischen öffentlich und geschützt verschieben
+                $verschoben = material_teile_verschieben($teile, $alt ? material_geschuetzt($alt) : $geschuetzt, $geschuetzt);
+                if ($verschoben === null) {
+                    $fehler[] = 'Die Dateien konnten nicht verschoben werden. Bitte noch einmal versuchen.';
+                } else {
+                    $teile = $verschoben;
+                    foreach ($ersetzen as $k => $u) {
+                        if (!isset($teile[$k])) {
+                            continue;
+                        }
+                        $r = material_datei_annehmen($u, $m['id'], $geschuetzt);
+                        if ($r['ok']) {
+                            eigene_datei_loeschen(teil_ort($teile[$k], $geschuetzt));
+                            $teile[$k] = ['datei' => $r['datei'], 'datei_pfad' => $r['datei_pfad'], 'datei_name' => $teile[$k]['datei_name']];
+                            $dateienGeaendert = true;
+                        } else {
+                            $hinweise[] = $r['fehler'];
+                        }
+                    }
+                    foreach (array_unique(array_map('intval', (array) ($_POST['datei_entfernen'] ?? []))) as $k) {
+                        if (isset($teile[$k])) {
+                            eigene_datei_loeschen(teil_ort($teile[$k], $geschuetzt));
+                            unset($teile[$k]);
+                            $dateienGeaendert = true;
+                        }
+                    }
+                    foreach ($neueDateien as $u) {
+                        $r = material_datei_annehmen($u, $m['id'], $geschuetzt);
+                        if ($r['ok']) {
+                            $teile[] = ['datei' => $r['datei'], 'datei_pfad' => $r['datei_pfad'], 'datei_name' => $r['datei_name']];
+                            $dateienGeaendert = true;
+                        } else {
+                            $hinweise[] = $r['fehler'];
+                        }
+                    }
+                    $m = material_dateien_setzen($m, $teile);
+                }
             }
         }
 
         if (!$fehler) {
-            $hinweise = [];
+            // Einblick: Seite 1 jeder PDF mit Schriftzug, weitere Seiten verschwommen (Bilder kommen aus dem Browser)
+            $m['einblick_aus'] = empty($_POST['einblick_zeigen']);
+            if ($quelle === 'link' || $m['einblick_aus']) {
+                material_einblick_loeschen($m);
+                $m['seiten'] = [];
+            } elseif (($neueSeiten = einblick_annehmen($m['id'])) !== null) {
+                material_einblick_loeschen($m);
+                $m['seiten'] = $neueSeiten;
+            } elseif ($dateienGeaendert) {
+                material_einblick_loeschen($m); // veraltet – passt nicht mehr zu den Dateien
+                $m['seiten'] = [];
+            }
+
             // Vorschaubild (Probleme damit verhindern das Speichern nicht)
             if (!empty($_POST['bild_entfernen'])) {
                 vorschaubild_loeschen($m['bild']);
@@ -127,8 +194,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && empty($_POST) && (int) ($_SERVER['C
                 } else {
                     $hinweise[] = 'Vorschaubild: ' . $bildFehler;
                 }
-            } elseif ($m['bild'] === '' && !empty($_POST['auto_vorschau']) && $m['datei'] !== '' && str_ends_with(strtolower($m['datei']), '.pdf')) {
-                $auto = vorschaubild_aus_pdf((string) material_datei_pfad($m), $m['id']);
+            } elseif ($m['bild'] === '' && !empty($_POST['auto_vorschau']) && ($erstePdf = material_erste_pdf($m)) !== null) {
+                $auto = vorschaubild_aus_pdf($erstePdf, $m['id']);
                 if ($auto) {
                     $m['bild'] = $auto;
                 }
@@ -150,7 +217,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && empty($_POST) && (int) ($_SERVER['C
             if (inhalt_speichern($faecher, $materialien)) {
                 $was = $m['status'] === 'entwurf' ? 'als Entwurf gespeichert' : ($alt ? 'gespeichert' : 'veröffentlicht');
                 meldung_setzen('«' . $m['titel'] . '» wurde ' . $was . '.' . ($hinweise ? ' ' . implode(' ', $hinweise) : ''), $hinweise ? 'info' : 'ok');
-                header('Location: verwaltung.php');
+                header('Location: verwaltung.php#m-' . rawurlencode($m['id']));
                 exit;
             }
             $fehler[] = 'Speichern hat nicht geklappt. Ist der Ordner «daten» auf dem Server beschreibbar?';
@@ -183,7 +250,7 @@ require __DIR__ . '/inc/kopf.php';
 
           <!-- 1 Datei -->
           <fieldset class="v-schritt">
-            <legend><span class="v-nr">1</span> Datei</legend>
+            <legend><span class="v-nr">1</span> Dateien</legend>
             <div class="v-umschalter" role="radiogroup" aria-label="Art des Materials">
               <label><input type="radio" name="quelle" value="datei"<?= $quelle === 'datei' ? ' checked' : '' ?>> Datei hochladen</label>
               <label><input type="radio" name="quelle" value="link"<?= $quelle === 'link' ? ' checked' : '' ?>> Link (z. B. Online-Übung)</label>
@@ -191,17 +258,36 @@ require __DIR__ . '/inc/kopf.php';
 
             <div class="v-quelle" data-quelle="datei">
               <label class="dropzone" data-limit="<?= $limit ?>">
-                <input type="file" name="datei" accept=".<?= implode(',.', ERLAUBTE_ENDUNGEN) ?>">
+                <input type="file" name="dateien[]" multiple accept=".<?= implode(',.', ERLAUBTE_ENDUNGEN) ?>">
                 <?= icon('download', 'dropzone-icon') ?>
-                <strong class="dropzone-text"><?= $m['datei'] ? 'Neue Datei wählen, um sie zu ersetzen' : 'Datei hierher ziehen oder klicken' ?></strong>
-                <small>PDF, Word, PowerPoint, Excel, ZIP, Bilder, Audio · höchstens <?= e(groesse_text($limit)) ?></small>
+                <strong class="dropzone-text"><?= $m['dateien'] ? 'Weitere Dateien hierher ziehen oder klicken' : 'Dateien hierher ziehen oder klicken' ?></strong>
+                <small>Auch mehrere Dateien auf einmal · PDF, Word, PowerPoint, Excel, ZIP, Bilder, Audio · zusammen höchstens <?= e(groesse_text($limit)) ?></small>
                 <span class="dropzone-datei" hidden></span>
               </label>
-              <?php if ($m['datei']):
-                $pfad = material_datei_pfad($m); ?>
-                <p class="v-aktuell"><?= icon('file-text') ?> Aktuelle Datei: <strong><?= e($m['datei_name'] ?: $m['datei']) ?></strong>
-                  <?= $pfad && is_file($pfad) ? '(' . e(groesse_text((int) filesize($pfad))) . ')' : '<em>(Datei fehlt auf dem Server)</em>' ?></p>
-              <?php endif; ?>
+
+              <!-- Dateien des Materials; bei PDFs: Seiten ansehen und einzelne Seiten entfernen -->
+              <div class="v-dateien" data-dateien data-material="<?= $neu ? '' : e($m['id']) ?>" data-vendor="assets/vendor/"<?= $m['seiten'] ? ' data-einblick' : '' ?>>
+                <?php foreach ($m['dateien'] as $nr => $t):
+                  $pfad = material_teil_pfad($m, $t);
+                  $da = $pfad && is_file($pfad);
+                  $istPdf = strtolower(pathinfo($t['datei'], PATHINFO_EXTENSION)) === 'pdf'; ?>
+                  <div class="v-dok" data-gespeichert="<?= $nr ?>"<?= $da && $istPdf ? ' data-pdf' : '' ?> data-name="<?= e($t['datei_name']) ?>">
+                    <div class="v-datei-kopf">
+                      <?= icon('file-text') ?>
+                      <span class="v-datei-name"><strong><?= e($t['datei_name']) ?></strong>
+                        <small><?= $da ? e(groesse_text((int) filesize($pfad))) : '<em>Datei fehlt auf dem Server</em>' ?><span data-seitenzahl></span></small></span>
+                      <span class="v-datei-knoepfe">
+                        <?php if ($da && $istPdf): ?><button class="knopf knopf-klein knopf-hell" type="button" data-seiten-zeigen aria-expanded="false">Seiten ansehen</button><?php endif; ?>
+                        <label class="v-datei-weg"><input type="checkbox" name="datei_entfernen[]" value="<?= $nr ?>"> Entfernen</label>
+                      </span>
+                    </div>
+                  </div>
+                <?php endforeach; ?>
+              </div>
+              <p class="v-hinweis" data-dateien-leer<?= $m['dateien'] ? ' hidden' : '' ?>>Noch keine Datei. Ohne Datei erscheint das Material mit «Folgt bald».</p>
+              <input type="hidden" name="einblick_info" value="">
+              <input type="file" name="einblick[]" multiple hidden tabindex="-1" aria-hidden="true">
+              <label class="v-check"><input type="checkbox" name="einblick_zeigen" value="1"<?= $m['einblick_aus'] ? '' : ' checked' ?>> Einblick zeigen: Seite 1 jeder PDF mit «© fabulousteaching» darüber, die weiteren Seiten verschwommen</label>
             </div>
 
             <div class="v-quelle" data-quelle="link">
@@ -220,7 +306,11 @@ require __DIR__ . '/inc/kopf.php';
               <input id="titel" name="titel" type="text" maxlength="140" required value="<?= e($m['titel']) ?>" placeholder="z. B. Wortarten-Detektive">
             </div>
             <div class="feld">
-              <label for="beschreibung" id="beschreibung-titel">Beschreibung</label>
+              <label for="kurz">Kurzbeschreibung <small>(steht in der Übersicht unter dem Titel)</small></label>
+              <input id="kurz" name="kurz" type="text" maxlength="<?= KURZ_MAX ?>" value="<?= e($m['kurz']) ?>" placeholder="Leer lassen: Es wird der Anfang der Beschreibung genommen">
+            </div>
+            <div class="feld">
+              <label for="beschreibung" id="beschreibung-titel">Beschreibung <small>(erscheint, wenn man das Material anklickt)</small></label>
               <div class="tf" data-textformat data-max="<?= BESCHREIBUNG_MAX ?>" data-formate="<?= e(json_encode(TEXT_FORMATE, JSON_UNESCAPED_UNICODE)) ?>">
                 <div class="tf-leiste" role="toolbar" aria-label="Text formatieren" aria-controls="beschreibung-editor" hidden>
                   <select data-tf-gruppe="schrift" aria-label="Schriftart" title="Schriftart">
@@ -374,10 +464,11 @@ require __DIR__ . '/inc/kopf.php';
 
         <aside class="v-vorschau" aria-label="Vorschau">
           <span class="vorzeile-klein">Vorschau</span>
-          <p class="v-vorschau-text">So erscheint die Karte bei den Unterrichtsmaterialien:</p>
-          <div class="v-vorschau-karte" data-zyklen='<?= e(json_encode(array_map('strval', $zyklen), JSON_UNESCAPED_UNICODE)) ?>'>
-            <?= material_karte($m, $faecher, $zyklen) ?>
+          <p class="v-vorschau-text">So erscheint das Material in der Übersicht:</p>
+          <div class="v-vorschau-karte">
+            <?= material_kachel($m, $faecher) ?>
           </div>
+          <?php if (!$neu): ?><p class="v-vorschau-text"><a class="pfeil-link" href="material.php?id=<?= e(rawurlencode($m['id'])) ?>" target="_blank" rel="noopener">Gespeicherte Detailansicht öffnen <?= icon('external-link') ?></a></p><?php endif; ?>
         </aside>
       </div>
     </form>

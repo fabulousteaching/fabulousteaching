@@ -63,6 +63,20 @@ function material_normalisieren(array $m, int $i = 0): array
     if (is_string($tags)) {
         $tags = array_filter(array_map('trim', explode(',', $tags)));
     }
+    // Dateien: Liste «dateien»; ältere Einträge haben nur die Felder datei/datei_pfad/datei_name
+    $dateien = [];
+    $roh = array_key_exists('dateien', $m) ? (array) $m['dateien']
+        : (($m['datei'] ?? '') !== '' ? [['datei' => $m['datei'], 'datei_pfad' => $m['datei_pfad'] ?? '', 'datei_name' => $m['datei_name'] ?? '']] : []);
+    foreach ($roh as $t) {
+        if (is_array($t) && (string) ($t['datei'] ?? '') !== '') {
+            $dateien[] = [
+                'datei'      => (string) $t['datei'],
+                'datei_pfad' => (string) ($t['datei_pfad'] ?? ''),
+                'datei_name' => (string) (($t['datei_name'] ?? '') !== '' ? $t['datei_name'] : $t['datei']),
+            ];
+        }
+    }
+    $erste = $dateien[0] ?? ['datei' => '', 'datei_pfad' => '', 'datei_name' => ''];
     return [
         'id'             => (string) ($m['id'] ?? substr(md5(($m['titel'] ?? '') . '|' . $i), 0, 12)),
         'titel'          => (string) ($m['titel'] ?? ''),
@@ -73,9 +87,14 @@ function material_normalisieren(array $m, int $i = 0): array
         'umfang'         => (string) ($m['umfang'] ?? ''),
         'schlagwoerter'  => array_values(array_map('strval', (array) $tags)),
         'bild'           => (string) ($m['bild'] ?? ''),
-        'datei'          => (string) ($m['datei'] ?? ''),
-        'datei_pfad'     => (string) ($m['datei_pfad'] ?? ''),
-        'datei_name'     => (string) ($m['datei_name'] ?? ($m['datei'] ?? '')),
+        'kurz'           => (string) ($m['kurz'] ?? ''), // Kurzbeschreibung für die Übersicht
+        'dateien'        => $dateien,
+        'seiten'         => material_seiten_normalisieren($m['seiten'] ?? []), // Einblick (Vorschaubilder der PDF-Seiten)
+        'einblick_aus'   => !empty($m['einblick_aus']),
+        // Die erste Datei (für Prüfungen wie «hat eine Datei»; Quelle ist die Liste «dateien»)
+        'datei'          => $erste['datei'],
+        'datei_pfad'     => $erste['datei_pfad'],
+        'datei_name'     => $erste['datei_name'],
         'link'           => (string) ($m['link'] ?? ''),
         'nur_angemeldet' => !empty($m['nur_angemeldet']) && empty($m['preis']),
         'preis'          => max(0, (int) ($m['preis'] ?? 0)), // in Rappen, 0 = gratis
@@ -87,6 +106,25 @@ function material_normalisieren(array $m, int $i = 0): array
         'geaendert'      => (string) ($m['geaendert'] ?? ''),
         'quelle'         => (string) ($m['quelle'] ?? ''), // Kennung aus dem Import (verhindert doppelte Einträge)
     ];
+}
+
+/** Einblick-Bilder: pro PDF Name, Seitenzahl, Seite 1 (mit Schriftzug) und weitere (verschwommen). */
+function material_seiten_normalisieren($roh): array
+{
+    $ok = fn($p) => is_string($p) && preg_match('~^uploads/seiten/[A-Za-z0-9_-]+/[A-Za-z0-9_-]+\.(jpg|webp|png)$~', $p);
+    $liste = [];
+    foreach ((array) $roh as $s) {
+        if (!is_array($s)) {
+            continue;
+        }
+        $liste[] = [
+            'name'    => (string) ($s['name'] ?? ''),
+            'anzahl'  => max(0, (int) ($s['anzahl'] ?? 0)),
+            'erste'   => $ok($s['erste'] ?? null) ? (string) $s['erste'] : '',
+            'weitere' => array_values(array_filter(array_map('strval', (array) ($s['weitere'] ?? [])), $ok)),
+        ];
+    }
+    return $liste;
 }
 
 /**
@@ -145,6 +183,22 @@ function import_paket(): ?array
     $datei = IMPORT_ORDNER . '/materialien.json';
     $d = is_file($datei) ? json_decode((string) file_get_contents($datei), true) : null;
     return is_array($d) && is_array($d['materialien'] ?? null) ? $d : null;
+}
+
+/** Wie viele angelegte Materialien könnten noch die Kurzbeschreibung aus dem Paket bekommen? */
+function import_kurz_offen(array $materialien): int
+{
+    $paket = import_paket();
+    if (!$paket) {
+        return 0;
+    }
+    $kurz = [];
+    foreach ($paket['materialien'] as $p) {
+        if (trim((string) ($p['kurz'] ?? '')) !== '') {
+            $kurz[(string) ($p['quelle'] ?? '')] = true;
+        }
+    }
+    return count(array_filter($materialien, fn($m) => $m['quelle'] !== '' && isset($kurz[$m['quelle']]) && trim($m['kurz']) === ''));
 }
 
 /** Wie viele Materialien aus dem Paket sind noch nicht angelegt? */
@@ -253,19 +307,72 @@ function material_geschuetzt(array $m): bool
     return $m['nur_angemeldet'] || $m['preis'] > 0;
 }
 
-/** Ordner + Dateiname einer Materialdatei auf dem Server. */
+/** Ort einer Materialdatei auf dem Server – geschützt (daten/dateien) oder öffentlich. */
+function teil_ort(array $t, bool $geschuetzt): string
+{
+    if ($geschuetzt) {
+        return GESCHUETZT_ORDNER . '/' . basename($t['datei']);
+    }
+    if (($t['datei_pfad'] ?? '') !== '') {
+        return __DIR__ . '/../' . $t['datei_pfad'];
+    }
+    return __DIR__ . '/../downloads/' . basename($t['datei']);
+}
+
+/** Pfad einer Datei (Eintrag aus «dateien») des Materials. */
+function material_teil_pfad(array $m, array $t): ?string
+{
+    return ($t['datei'] ?? '') === '' ? null : teil_ort($t, material_geschuetzt($m));
+}
+
+/** Pfad der ersten Datei eines Materials. */
 function material_datei_pfad(array $m): ?string
 {
-    if ($m['datei'] === '') {
-        return null;
+    return $m['dateien'] ? material_teil_pfad($m, $m['dateien'][0]) : null;
+}
+
+/** Vorhandene Dateien eines Materials: [[Pfad, Anzeigename], …] */
+function material_dateien_vorhanden(array $m): array
+{
+    $liste = [];
+    foreach ($m['dateien'] as $t) {
+        $pfad = material_teil_pfad($m, $t);
+        if ($pfad && is_file($pfad)) {
+            $liste[] = [$pfad, $t['datei_name']];
+        }
     }
-    if (material_geschuetzt($m)) {
-        return GESCHUETZT_ORDNER . '/' . basename($m['datei']);
+    return $liste;
+}
+
+/** Pfad der ersten PDF eines Materials (für das automatische Vorschaubild). */
+function material_erste_pdf(array $m): ?string
+{
+    foreach ($m['dateien'] as $t) {
+        $pfad = material_teil_pfad($m, $t);
+        if ($pfad && is_file($pfad) && strtolower(pathinfo($pfad, PATHINFO_EXTENSION)) === 'pdf') {
+            return $pfad;
+        }
     }
-    if ($m['datei_pfad'] !== '') {
-        return __DIR__ . '/../' . $m['datei_pfad'];
+    return null;
+}
+
+/** Setzt die Dateiliste und die Felder der ersten Datei. */
+function material_dateien_setzen(array $m, array $teile): array
+{
+    $m['dateien'] = array_values($teile);
+    $erste = $m['dateien'][0] ?? ['datei' => '', 'datei_pfad' => '', 'datei_name' => ''];
+    $m['datei'] = $erste['datei'];
+    $m['datei_pfad'] = $erste['datei_pfad'];
+    $m['datei_name'] = $erste['datei_name'];
+    return $m;
+}
+
+/** Löscht alle Dateien eines Materials (nur solche, die die Verwaltung abgelegt hat). */
+function material_dateien_loeschen(array $m): void
+{
+    foreach ($m['dateien'] as $t) {
+        eigene_datei_loeschen(material_teil_pfad($m, $t));
     }
-    return __DIR__ . '/../downloads/' . basename($m['datei']);
 }
 
 /** Nur Dateien löschen, die die Verwaltung selbst abgelegt hat. */
@@ -285,57 +392,73 @@ function eigene_datei_loeschen(?string $pfad): void
 }
 
 /**
- * Verschiebt die Datei eines Materials zwischen öffentlich und geschützt.
- * Gibt das angepasste Material zurück.
+ * Verschiebt Dateien zwischen öffentlich und geschützt (wenn sich der Zugriff ändert).
+ * Gibt die angepassten Einträge zurück, oder null, wenn es nicht ging (dann bleibt alles, wie es war).
  */
-function material_zugriff_wechseln(array $alt, array $neu): array
+function material_teile_verschieben(array $teile, bool $von, bool $nach): ?array
 {
-    if ($neu['datei'] === '' || material_geschuetzt($alt) === material_geschuetzt($neu)) {
-        return $neu;
+    if ($von === $nach) {
+        return $teile;
     }
-    $von = material_datei_pfad($alt);
-    if ($von === null || !is_file($von)) {
-        return $neu;
+    $erledigt = [];
+    foreach ($teile as $i => $t) {
+        $quelle = teil_ort($t, $von);
+        if (!is_file($quelle)) {
+            continue;
+        }
+        $name = basename($quelle);
+        if ($nach) {
+            ordner_sicherstellen(GESCHUETZT_ORDNER);
+            $ziel = GESCHUETZT_ORDNER . '/' . $name;
+            $pfad = '';
+        } else {
+            ordner_sicherstellen(UPLOAD_ORDNER . '/materialien');
+            $ziel = UPLOAD_ORDNER . '/materialien/' . $name;
+            $pfad = 'uploads/materialien/' . $name;
+        }
+        if (!@rename($quelle, $ziel)) {
+            foreach (array_reverse($erledigt) as [$a, $b]) {
+                @rename($b, $a);
+            }
+            return null;
+        }
+        $erledigt[] = [$quelle, $ziel];
+        $teile[$i]['datei'] = $name;
+        $teile[$i]['datei_pfad'] = $pfad;
     }
-    $name = basename($von);
-    if (material_geschuetzt($neu)) {
-        ordner_sicherstellen(GESCHUETZT_ORDNER);
-        $ziel = GESCHUETZT_ORDNER . '/' . $name;
-        $pfad = '';
-    } else {
-        ordner_sicherstellen(UPLOAD_ORDNER . '/materialien');
-        $ziel = UPLOAD_ORDNER . '/materialien/' . $name;
-        $pfad = 'uploads/materialien/' . $name;
+    return $teile;
+}
+
+/** Prüft eine hochgeladene Materialdatei. Rückgabe: Fehlertext oder null. */
+function material_datei_pruefen(array $upload): ?string
+{
+    if (($upload['error'] ?? UPLOAD_ERR_NO_FILE) !== UPLOAD_ERR_OK) {
+        return upload_fehler_text((int) ($upload['error'] ?? UPLOAD_ERR_NO_FILE));
     }
-    if (@rename($von, $ziel)) {
-        $neu['datei'] = $name;
-        $neu['datei_pfad'] = $pfad;
-    } else {
-        // Verschieben ging nicht: Zugriff bleibt wie bisher, damit Datei und Eintrag zusammenpassen
-        $neu['nur_angemeldet'] = $alt['nur_angemeldet'];
-        $neu['preis'] = $alt['preis'];
+    $endung = strtolower(pathinfo((string) ($upload['name'] ?? ''), PATHINFO_EXTENSION));
+    if (!in_array($endung, ERLAUBTE_ENDUNGEN, true)) {
+        return '«' . (string) ($upload['name'] ?? '') . '»: Dieser Dateityp ist nicht erlaubt. Erlaubt: ' . implode(', ', ERLAUBTE_ENDUNGEN) . '.';
     }
-    return $neu;
+    if (!is_uploaded_file((string) ($upload['tmp_name'] ?? ''))) {
+        return 'Die Datei konnte nicht übernommen werden.';
+    }
+    return null;
 }
 
 /**
- * Nimmt eine hochgeladene Materialdatei an.
+ * Nimmt eine hochgeladene Materialdatei an. Der Originalname bleibt als Name beim Herunterladen.
  * Rückgabe: ['ok' => true, 'datei' => …, 'datei_pfad' => …, 'datei_name' => …] oder ['ok' => false, 'fehler' => …]
  */
 function material_datei_annehmen(array $upload, string $id, bool $geschuetzt): array
 {
-    if (($upload['error'] ?? UPLOAD_ERR_NO_FILE) !== UPLOAD_ERR_OK) {
-        return ['ok' => false, 'fehler' => upload_fehler_text((int) ($upload['error'] ?? UPLOAD_ERR_NO_FILE))];
+    $fehler = material_datei_pruefen($upload);
+    if ($fehler !== null) {
+        return ['ok' => false, 'fehler' => $fehler];
     }
-    $original = (string) ($upload['name'] ?? 'material');
+    $original = str_replace(['/', '\\', "\0"], '', (string) ($upload['name'] ?? 'material'));
     $endung = strtolower(pathinfo($original, PATHINFO_EXTENSION));
-    if (!in_array($endung, ERLAUBTE_ENDUNGEN, true)) {
-        return ['ok' => false, 'fehler' => 'Dieser Dateityp ist nicht erlaubt. Erlaubt: ' . implode(', ', ERLAUBTE_ENDUNGEN) . '.'];
-    }
-    if (!is_uploaded_file((string) $upload['tmp_name'])) {
-        return ['ok' => false, 'fehler' => 'Die Datei konnte nicht übernommen werden.'];
-    }
-    $name = $id . '-' . datei_slug(pathinfo($original, PATHINFO_FILENAME)) . '.' . $endung;
+    // Eindeutiger Name auf dem Server (gleichnamige Dateien überschreiben sich so nie)
+    $name = $id . '-' . substr(datei_slug(pathinfo($original, PATHINFO_FILENAME)), 0, 50) . '-' . bin2hex(random_bytes(3)) . '.' . $endung;
     if ($geschuetzt) {
         $ordner = GESCHUETZT_ORDNER;
         $pfad = '';
@@ -348,6 +471,29 @@ function material_datei_annehmen(array $upload, string $id, bool $geschuetzt): a
     }
     @chmod($ordner . '/' . $name, 0644);
     return ['ok' => true, 'datei' => $name, 'datei_pfad' => $pfad, 'datei_name' => $original];
+}
+
+/** Alle hochgeladenen Dateien eines Felds (auch «feld[]» mit mehreren Dateien), ohne leere. */
+function hochgeladene_dateien(string $feld): array
+{
+    $f = $_FILES[$feld] ?? null;
+    if (!is_array($f) || !isset($f['name'])) {
+        return [];
+    }
+    $liste = [];
+    if (is_array($f['name'])) {
+        foreach (array_keys($f['name']) as $k) {
+            if (is_array($f['name'][$k])) {
+                continue; // tiefer verschachtelte Felder gibt es hier nicht
+            }
+            $liste[$k] = ['name' => $f['name'][$k], 'type' => $f['type'][$k] ?? '', 'tmp_name' => $f['tmp_name'][$k] ?? '',
+                'error' => (int) ($f['error'][$k] ?? UPLOAD_ERR_NO_FILE), 'size' => (int) ($f['size'][$k] ?? 0)];
+        }
+    } else {
+        $liste[] = $f;
+    }
+    // Schlüssel bleiben erhalten (z. B. «ersetzen[2]» → 2)
+    return array_filter($liste, fn($u) => (int) ($u['error'] ?? UPLOAD_ERR_NO_FILE) !== UPLOAD_ERR_NO_FILE);
 }
 
 /**
@@ -435,8 +581,10 @@ function vorschaubild_loeschen(string $bild): void
 function material_zur_datei(string $datei): ?array
 {
     foreach (inhalt_laden()['materialien'] as $m) {
-        if ($m['datei'] !== '' && basename($m['datei']) === $datei) {
-            return $m;
+        foreach ($m['dateien'] as $t) {
+            if (basename($t['datei']) === $datei) {
+                return $m;
+            }
         }
     }
     return null;
@@ -467,11 +615,174 @@ function datei_senden(string $pfad, string $anzeigeName): void
     if (strtolower(pathinfo($name, PATHINFO_EXTENSION)) !== $endung) {
         $name .= '.' . $endung;
     }
-    $ascii = preg_replace('/[^A-Za-z0-9._ -]/', '_', strtr($name, ['ä' => 'ae', 'ö' => 'oe', 'ü' => 'ue', 'Ä' => 'Ae', 'Ö' => 'Oe', 'Ü' => 'Ue']));
     header('Content-Type: ' . ($typen[$endung] ?? 'application/octet-stream'));
     header('Content-Length: ' . filesize($pfad));
-    header('Content-Disposition: attachment; filename="' . $ascii . '"; filename*=UTF-8\'\'' . rawurlencode($name));
+    download_kopf($name);
     header('Cache-Control: private, no-store');
+    if (session_status() === PHP_SESSION_ACTIVE) {
+        session_write_close(); // andere Seiten nicht blockieren, solange die Datei lädt
+    }
+    while (ob_get_level()) {
+        ob_end_clean();
+    }
     readfile($pfad);
     exit;
+}
+
+/** Dateiname für Content-Disposition: lesbarer Name und ASCII-Ersatz. */
+function download_kopf(string $name): void
+{
+    $name = str_replace(['"', "\r", "\n", '/', '\\'], '', $name);
+    $ascii = preg_replace('/[^A-Za-z0-9._ ()-]/', '_', strtr($name, ['ä' => 'ae', 'ö' => 'oe', 'ü' => 'ue', 'Ä' => 'Ae', 'Ö' => 'Oe', 'Ü' => 'Ue']));
+    header('Content-Disposition: attachment; filename="' . $ascii . '"; filename*=UTF-8\'\'' . rawurlencode($name));
+}
+
+/**
+ * Schickt mehrere Dateien als ZIP (ohne Kompression – PDFs sind schon komprimiert) und beendet das Skript.
+ * $teile = [[Pfad, Name in der ZIP-Datei], …]
+ */
+function zip_senden(array $teile, string $zipName): void
+{
+    $eintraege = [];
+    $gesehen = [];
+    foreach ($teile as [$pfad, $name]) {
+        $name = trim(str_replace(['/', '\\', "\0"], '-', (string) $name)) ?: basename($pfad);
+        $basis = pathinfo($name, PATHINFO_FILENAME);
+        $endung = pathinfo($name, PATHINFO_EXTENSION);
+        for ($n = 2; isset($gesehen[mb_strtolower($name, 'UTF-8')]); $n++) {
+            $name = $basis . ' (' . $n . ')' . ($endung !== '' ? '.' . $endung : '');
+        }
+        $gesehen[mb_strtolower($name, 'UTF-8')] = true;
+        $d = getdate((int) filemtime($pfad));
+        $eintraege[] = [
+            'pfad'   => $pfad,
+            'name'   => $name,
+            'groesse'=> (int) filesize($pfad),
+            'crc'    => (int) hexdec((string) hash_file('crc32b', $pfad)),
+            'zeit'   => ($d['hours'] << 11) | ($d['minutes'] << 5) | intdiv($d['seconds'], 2),
+            'datum'  => (max(0, $d['year'] - 1980) << 9) | ($d['mon'] << 5) | $d['mday'],
+        ];
+    }
+    $laenge = 22;
+    foreach ($eintraege as $e) {
+        $laenge += 30 + 46 + 2 * strlen($e['name']) + $e['groesse'];
+    }
+    if (!str_ends_with(strtolower($zipName), '.zip')) {
+        $zipName .= '.zip';
+    }
+    header('Content-Type: application/zip');
+    header('Content-Length: ' . $laenge);
+    download_kopf($zipName);
+    header('Cache-Control: private, no-store');
+    if (session_status() === PHP_SESSION_ACTIVE) {
+        session_write_close();
+    }
+    while (ob_get_level()) {
+        ob_end_clean();
+    }
+    $offset = 0;
+    $zentral = '';
+    foreach ($eintraege as $e) {
+        $kopf = pack('VvvvvvVVVvv', 0x04034b50, 20, 0x0800, 0, $e['zeit'], $e['datum'], $e['crc'], $e['groesse'], $e['groesse'], strlen($e['name']), 0) . $e['name'];
+        echo $kopf;
+        readfile($e['pfad']);
+        $zentral .= pack('VvvvvvvVVVvvvvvVV', 0x02014b50, 20, 20, 0x0800, 0, $e['zeit'], $e['datum'], $e['crc'], $e['groesse'], $e['groesse'],
+            strlen($e['name']), 0, 0, 0, 0, 0, $offset) . $e['name'];
+        $offset += strlen($kopf) + $e['groesse'];
+    }
+    echo $zentral;
+    echo pack('VvvvvVVv', 0x06054b50, 0, 0, count($eintraege), count($eintraege), strlen($zentral), $offset, 0);
+    exit;
+}
+
+/** Alle Dateien eines Materials senden: eine direkt, mehrere als ZIP (benannt nach dem Titel). */
+function material_dateien_senden(array $m, array $vorhanden): void
+{
+    if (count($vorhanden) === 1) {
+        datei_senden($vorhanden[0][0], $vorhanden[0][1]);
+    }
+    $titel = trim(preg_replace('~[\\\\/:*?"<>|]+~', ' ', $m['titel']) ?? '') ?: 'Material';
+    zip_senden($vorhanden, mb_substr($titel, 0, 80));
+}
+
+// ---------- Einblick (Vorschaubilder der PDF-Seiten) ----------
+
+const EINBLICK_ORDNER = __DIR__ . '/../uploads/seiten';
+
+/** Löscht die Einblick-Bilder eines Materials (ganzer Ordner). */
+function material_einblick_loeschen(array $m): void
+{
+    $ordner = [];
+    foreach ($m['seiten'] as $s) {
+        foreach (array_merge([$s['erste']], $s['weitere']) as $p) {
+            if ($p !== '') {
+                $ordner[dirname($p)] = true;
+            }
+        }
+    }
+    foreach (array_keys($ordner) as $o) {
+        if (!preg_match('~^uploads/seiten/[A-Za-z0-9_-]+$~', $o)) {
+            continue;
+        }
+        $pfad = __DIR__ . '/../' . $o;
+        foreach (glob($pfad . '/*') ?: [] as $f) {
+            @unlink($f);
+        }
+        @rmdir($pfad);
+    }
+}
+
+/**
+ * Übernimmt die im Browser erzeugten Einblick-Bilder (Feld «einblick[]») samt Beschreibung («einblick_info», JSON).
+ * Rückgabe: Liste für das Feld «seiten» oder null, wenn nichts Brauchbares kam.
+ */
+function einblick_annehmen(string $id): ?array
+{
+    $info = json_decode((string) ($_POST['einblick_info'] ?? ''), true);
+    $bilder = hochgeladene_dateien('einblick');
+    if (!is_array($info) || !$bilder || count($bilder) > 400) {
+        return null;
+    }
+    $ordnerName = preg_replace('~[^A-Za-z0-9_-]~', '', $id) . '-' . bin2hex(random_bytes(4));
+    $ordner = EINBLICK_ORDNER . '/' . $ordnerName;
+    if (!ordner_sicherstellen($ordner)) {
+        return null;
+    }
+    // Bilder prüfen und speichern: nur echte JPG/WebP/PNG, Seite 1 höchstens 1600 px, die übrigen klein
+    $gespeichert = [];
+    foreach ($bilder as $k => $b) {
+        if (($b['error'] ?? 1) !== UPLOAD_ERR_OK || ($b['size'] ?? 0) > 3 * 1024 * 1024 || !is_uploaded_file((string) $b['tmp_name'])) {
+            continue;
+        }
+        $g = @getimagesize((string) $b['tmp_name']);
+        $typen = [IMAGETYPE_JPEG => 'jpg', IMAGETYPE_WEBP => 'webp', IMAGETYPE_PNG => 'png'];
+        if (!$g || !isset($typen[$g[2]]) || $g[0] > 1600 || $g[1] > 2400) {
+            continue;
+        }
+        $name = 'b' . $k . '.' . $typen[$g[2]];
+        if (move_uploaded_file((string) $b['tmp_name'], $ordner . '/' . $name)) {
+            @chmod($ordner . '/' . $name, 0644);
+            $gespeichert[$k] = ['pfad' => 'uploads/seiten/' . $ordnerName . '/' . $name, 'breite' => $g[0]];
+        }
+    }
+    $liste = [];
+    foreach (array_slice($info, 0, 50) as $d) {
+        if (!is_array($d)) {
+            continue;
+        }
+        $erste = isset($d['erste']) && isset($gespeichert[(int) $d['erste']]) ? $gespeichert[(int) $d['erste']]['pfad'] : '';
+        $weitere = [];
+        foreach (array_slice((array) ($d['weitere'] ?? []), 0, 12) as $k) {
+            // verschwommene Seiten werden nur in kleiner Grösse angenommen
+            if (isset($gespeichert[(int) $k]) && $gespeichert[(int) $k]['breite'] <= 200) {
+                $weitere[] = $gespeichert[(int) $k]['pfad'];
+            }
+        }
+        $liste[] = ['name' => mb_substr((string) ($d['name'] ?? ''), 0, 160), 'anzahl' => max(0, (int) ($d['anzahl'] ?? 0)), 'erste' => $erste, 'weitere' => $weitere];
+    }
+    if (!$liste) {
+        @rmdir($ordner);
+        return null;
+    }
+    return material_seiten_normalisieren($liste);
 }

@@ -42,6 +42,7 @@ const TEXT_FORMATE = [
 
 /** Höchstlänge der Kurzbeschreibung (sichtbare Zeichen) */
 const BESCHREIBUNG_MAX = 2000;
+const KURZ_MAX = 160; // Kurzbeschreibung für die Übersicht
 
 /** Ist der gespeicherte Text schon formatiert (neues Format)? */
 function text_ist_formatiert(string $s): bool

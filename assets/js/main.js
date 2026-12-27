@@ -135,6 +135,8 @@
       box.setAttribute('role', 'status');
       document.body.appendChild(box);
     }
+    var wirt = document.querySelector('dialog[open]') || document.body;
+    if (box.parentNode !== wirt) wirt.appendChild(box);
     box.innerHTML = '';
     var span = document.createElement('span'); span.textContent = text;
     var link = document.createElement('a'); link.href = 'warenkorb.php'; link.textContent = 'Zum Warenkorb';
@@ -143,26 +145,31 @@
     clearTimeout(korbMeldung.t);
     korbMeldung.t = setTimeout(function () { box.classList.remove('sichtbar'); }, 3500);
   };
-  Array.prototype.forEach.call(document.querySelectorAll('.korb-form'), function (form) {
+  var korbMarkieren = function (knopf) {
+    knopf.classList.add('im-korb');
+    knopf.innerHTML = '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg> Im Warenkorb';
+  };
+  window.ftKorbPruefen = function (wurzel) {
+    var ids = korbLesen();
+    Array.prototype.forEach.call((wurzel || document).querySelectorAll('.korb-knopf'), function (knopf) {
+      if (ids.indexOf(knopf.getAttribute('data-id')) !== -1) korbMarkieren(knopf);
+    });
+  };
+  window.ftKorbPruefen(document);
+  document.addEventListener('submit', function (e) {
+    var form = e.target;
+    if (!form.classList || !form.classList.contains('korb-form')) return;
     var knopf = form.querySelector('.korb-knopf');
     if (!knopf) return;
-    var markieren = function () {
-      knopf.classList.add('im-korb');
-      knopf.innerHTML = '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg> Im Warenkorb';
-    };
-    if (korbLesen().indexOf(knopf.getAttribute('data-id')) !== -1) markieren();
-    form.addEventListener('submit', function (e) {
-      e.preventDefault();
-      if (knopf.classList.contains('im-korb')) { location.href = 'warenkorb.php'; return; }
-      var ids = korbLesen();
-      var id = knopf.getAttribute('data-id');
-      if (ids.indexOf(id) === -1) ids.push(id);
-      korbSchreiben(ids);
-      markieren();
-      korbZahlZeigen(ids.length);
-      var titel = form.closest('.karte') && form.closest('.karte').querySelector('h3');
-      korbMeldung('«' + (titel ? titel.textContent : 'Material') + '» liegt im Warenkorb.');
-    });
+    e.preventDefault();
+    if (knopf.classList.contains('im-korb')) { location.href = 'warenkorb.php'; return; }
+    var ids = korbLesen();
+    var id = knopf.getAttribute('data-id');
+    if (ids.indexOf(id) === -1) ids.push(id);
+    korbSchreiben(ids);
+    korbMarkieren(knopf);
+    korbZahlZeigen(ids.length);
+    korbMeldung('«' + (form.getAttribute('data-titel') || 'Material') + '» liegt im Warenkorb.');
   });
 
   // ---------- Bestellung: auf die Bestätigung der Zahlung warten ----------
@@ -180,7 +187,7 @@
   var raster = document.getElementById('raster');
   if (!raster) return;
 
-  var karten = Array.prototype.slice.call(raster.querySelectorAll('.karte'));
+  var karten = Array.prototype.slice.call(raster.querySelectorAll('.mat-kachel'));
   var fachKnoepfe = Array.prototype.slice.call(document.querySelectorAll('.reiter-tab'));
   var suchfeld = document.getElementById('suchfeld');
   var zahl = document.getElementById('treffer-zahl');
@@ -259,17 +266,66 @@
   anwenden(false);
 })();
 
-// ---------- Lange Beschreibungen auf den Karten auf- und zuklappen ----------
+// ---------- Material anklicken: Details im Fenster ----------
 (function () {
-  Array.prototype.forEach.call(document.querySelectorAll('.karte-mehr'), function (knopf) {
-    var text = document.getElementById(knopf.getAttribute('aria-controls'));
-    if (!text) return;
-    text.classList.add('gekuerzt');
-    knopf.hidden = false;
-    knopf.addEventListener('click', function () {
-      var offen = text.classList.toggle('offen');
-      knopf.setAttribute('aria-expanded', String(offen));
-      knopf.textContent = offen ? 'Weniger anzeigen' : 'Mehr lesen';
-    });
+  var fenster = document.getElementById('detail-fenster');
+  var raster = document.getElementById('raster');
+  if (!fenster || !raster || typeof fenster.showModal !== 'function') return; // sonst normale Seite material.php
+  var inhalt = fenster.querySelector('[data-detail-inhalt]');
+  var ausloeser = null;
+  var anfrage = 0;
+
+  function schliessen() { if (fenster.open) fenster.close(); }
+
+  raster.addEventListener('click', function (e) {
+    var kachel = e.target.closest('.mat-kachel');
+    if (!kachel || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    ausloeser = kachel;
+    var nr = ++anfrage;
+    inhalt.innerHTML = '<p class="detail-laden">Wird geladen …</p>';
+    if (!fenster.open) {
+      fenster.showModal();
+      history.pushState({ ftDetail: kachel.getAttribute('data-id') }, '');
+    }
+    fetch(kachel.getAttribute('href') + '&fenster=1', { credentials: 'same-origin' })
+      .then(function (r) { if (!r.ok && r.status !== 404) throw new Error(r.status); return r.text(); })
+      .then(function (html) {
+        if (nr !== anfrage) return;
+        inhalt.innerHTML = html;
+        if (window.ftKorbPruefen) window.ftKorbPruefen(inhalt);
+        var titel = inhalt.querySelector('.detail-titel');
+        if (titel) { fenster.setAttribute('aria-label', titel.textContent); }
+        inhalt.scrollTop = 0;
+        fenster.scrollTop = 0;
+      })
+      .catch(function () { location.href = kachel.getAttribute('href'); });
+  });
+
+  fenster.addEventListener('click', function (e) {
+    if (e.target === fenster || e.target.closest('[data-detail-zu]')) schliessen(); // Klick neben das Fenster oder auf ×
+  });
+  fenster.addEventListener('close', function () {
+    anfrage++;
+    if (history.state && history.state.ftDetail) history.back();
+    if (ausloeser) ausloeser.focus({ preventScroll: true });
+  });
+  window.addEventListener('popstate', schliessen); // «Zurück» auf dem Handy schliesst das Fenster
+})();
+
+// ---------- Einblick: Seite 1 grösser ansehen; Bilder nicht einfach speichern ----------
+(function () {
+  document.addEventListener('click', function (e) {
+    var knopf = e.target.closest && e.target.closest('.einblick-erste');
+    if (!knopf) return;
+    var gross = knopf.classList.toggle('gross');
+    knopf.setAttribute('aria-expanded', String(gross));
+    knopf.title = gross ? 'Kleiner anzeigen' : 'Grösser anzeigen';
+  });
+  document.addEventListener('contextmenu', function (e) {
+    if (e.target.closest && e.target.closest('.einblick')) e.preventDefault();
+  });
+  document.addEventListener('dragstart', function (e) {
+    if (e.target.closest && e.target.closest('.einblick')) e.preventDefault();
   });
 })();

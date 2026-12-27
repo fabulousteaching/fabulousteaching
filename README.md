@@ -9,15 +9,16 @@ Rätsellabor, Lerntools und Verwaltung. Farben und Stil kommen aus dem Logo
 | Datei | Inhalt |
 |---|---|
 | `index.php` | Home: Begrüssung, **Über mich** (Foto + Text), Überblick, Materialvorschau |
-| `unterrichtsmaterialien.php` | Materialien mit Fach-Reitern, Zyklus-Filter und Suche |
+| `unterrichtsmaterialien.php` | Bibliothek: kleine Kacheln (Titelbild, Titel, Kurzbeschreibung, Preis) mit Fach-Reitern und Suche; ein Klick öffnet die Details im Fenster |
+| `material.php` | Alle Angaben zu einem Material (eigene Seite zum Teilen; `?fenster=1` liefert den Inhalt fürs Fenster) |
 | `raetsellabor.php` | Infoseite mit Knopf zu https://raetsellabor.fabulousteaching.ch |
 | `tools.php` | Lerntools: Vokaboom, Teilmal, der Adventskalender «Der Advents-Fall» und die Klassen-Tafel (Classroom-Screen) (`lerntools.php` leitet vorübergehend hierher weiter) |
 | `uebungslabor.php` | Übungslabor: Fach wählen (Mathematik, Englisch, NMG), dann üben |
 | Reiter «Arbeitsblattgenerator» | keine eigene Seite: führt direkt (neuer Tab) zu https://arbeitsblattgenerator.fabulousteaching.ch (`ARBEITSBLATT_URL` in `inc/start.php`) |
 | `login.php` | Anmeldung (beim allerersten Aufruf: eigenes Konto einrichten). Nirgends verlinkt – der Login-Knopf erscheint nur auf Geräten, auf denen du dich schon angemeldet hast |
 | `bereich.php` | «Mein Bereich» nach dem Login: geschützte Materialien, Abmelden |
-| `download.php` | liefert geschützte Dateien nur an angemeldete Personen aus |
-| `verwaltung.php` | **Verwaltung** (nur Administrator): alle Materialien, Reihenfolge, Entwürfe |
+| `download.php` | Gratis-Downloads (`?material=ID`): eine Datei unter ihrem Originalnamen, mehrere als ZIP; «nur nach dem Login» erst nach der Anmeldung |
+| `verwaltung.php` | **Verwaltung** (nur Administrator): alle Materialien mit Auswahl nach Status, Fach und Titel; Reihenfolge, Entwürfe |
 | `verwaltung-material.php` | Material hochladen bzw. bearbeiten |
 | `verwaltung-faecher.php` | Fächer anlegen, umbenennen, sortieren (= Reiter) |
 | `verwaltung-zahlung.php` | **Zahlungen einrichten** (Payrexx, Angaben zur Anbieterin, Verkauf aus/Test/an) |
@@ -81,15 +82,30 @@ direkt darin liegt. Die versteckten `.htaccess`-Dateien unbedingt mitkopieren
 Nach dem Login unter **Mein Bereich → Verwaltung** (nur für Administratoren).
 
 1. **Material hochladen** – in vier Schritten:
-   1. *Datei* hineinziehen oder auswählen (PDF, Word, PowerPoint, Excel, ZIP, Bilder,
-      Audio) – oder einen *Link* angeben.
-   2. *Beschreibung*: Titel und Beschreibung (mit Formatierungsleiste, siehe unten).
+   1. *Dateien* hineinziehen oder auswählen – auch mehrere (PDF, Word, PowerPoint, Excel,
+      ZIP, Bilder, Audio) – oder einen *Link* angeben. Bei PDFs zeigt «Seiten ansehen» alle
+      Seiten als Bildchen (gross ansehen mit Klick, blättern mit den Pfeiltasten); mit dem
+      Papierkorb markierte Seiten werden beim Speichern entfernt. Gespeicherte Dateien lassen
+      sich genauso ansehen, kürzen oder entfernen.
+   2. *Beschreibung*: Titel, Kurzbeschreibung (für die Kachel; leer = Anfang der
+      Beschreibung ohne Zwischentitel) und Beschreibung (mit Formatierungsleiste, siehe unten).
    3. *Einordnung*: ein oder mehrere Fächer, Stufe, Materialart, Umfang, Schlagwörter.
    4. *Vorschau & Sichtbarkeit*: Vorschaubild (auch mit Ctrl + V aus der Zwischenablage), «Alle», «Nur für mich (nach dem Login)» oder «Kostenpflichtig»,
       «Veröffentlicht» oder «Entwurf», Abzeichen «Neu».
-   Rechts zeigt eine Live-Vorschau, wie die Karte aussehen wird.
-2. **Übersicht**: bearbeiten, veröffentlichen/zurückziehen, Reihenfolge ändern, löschen
-   (die Datei wird mitgelöscht). «Alle Beispiele löschen» entfernt die Platzhalter.
+   Rechts zeigt eine Live-Vorschau, wie die Kachel aussehen wird.
+
+   **Einblick:** Beim Speichern erzeugt der Browser aus jeder PDF ein Bild der ersten Seite
+   mit grossem «© fabulousteaching» darüber und winzige, verschwommene Bildchen der weiteren
+   Seiten (`uploads/seiten/`). Diese erscheinen in der Detailansicht. Abschalten mit dem
+   Häkchen «Einblick zeigen». Bildschirmfotos lassen sich technisch nie ganz verhindern –
+   der Schriftzug macht sie aber unbrauchbar.
+
+   **Herunterladen:** Eine Datei heisst beim Herunterladen so wie beim Hochladen. Mehrere
+   Dateien kommen als ZIP-Datei mit dem Titel des Materials (auch nach dem Kauf).
+2. **Übersicht**: Klick auf «veröffentlicht» oder «Entwürfe» zeigt nur diese (nochmals
+   klicken: alle), die Fach-Reiter und die Suche grenzen weiter ein; die Auswahl bleibt nach
+   dem Bearbeiten erhalten. Bearbeiten, veröffentlichen/zurückziehen, Reihenfolge ändern,
+   löschen (die Dateien werden mitgelöscht). «Alle Beispiele löschen» entfernt die Platzhalter.
 3. **Fächer verwalten**: Name, Farbe und Symbol; die Reihenfolge ist die der Reiter.
    Ein Fach lässt sich erst löschen, wenn kein Material mehr dazugehört.
 4. **Materialien übernehmen** (`verwaltung-import.php`): Liegt ein vorbereitetes Paket in
@@ -97,7 +113,13 @@ Nach dem Login unter **Mein Bereich → Verwaltung** (nur für Administratoren).
    einen Hinweis. Auf der Seite ordnest du die Fächer zu (fehlende werden neu angelegt),
    wählst Entwurf oder veröffentlicht und legst die Materialien mit einem Klick an.
    Jedes Material merkt sich seine Herkunft (Feld `quelle`) und wird nie doppelt angelegt.
-   Die Dateien lädst du danach pro Material mit «Bearbeiten» hoch.
+   Die Dateien lädst du danach pro Material mit «Bearbeiten» hoch. Enthält das Paket
+   Kurzbeschreibungen (Feld `kurz`), bekommen neue Materialien sie gleich mit; für schon
+   angelegte bietet die Übersicht «Kurzbeschreibungen ergänzen» an (überschreibt keine
+   eigenen).
+
+Die Seitenvorschau nutzt PDF.js und pdf-lib; beide liegen in `assets/vendor/` (Lizenzen
+und Versionen in `assets/vendor/LIESMICH.txt`) und werden nur in der Verwaltung geladen.
 
 Wo die Daten liegen (nur auf dem Server, nie im Repository – der automatische
 Upload überschreibt sie deshalb nicht):
@@ -109,6 +131,7 @@ Upload überschreibt sie deshalb nicht):
 | Öffentliche Dateien | `uploads/materialien/` |
 | Geschützte Dateien | `daten/dateien/` |
 | Vorschaubilder | `uploads/vorschau/` |
+| Einblick (Seitenbilder) | `uploads/seiten/` |
 | Zahlungs-Einstellungen inkl. Payrexx-Schlüssel | `daten/zahlung.php` |
 | Bestellungen | `daten/bestellungen/` |
 | Protokoll der Zahlungen (ohne Schlüssel) | `daten/zahlung.log` |
@@ -126,8 +149,8 @@ den PHP-Einstellungen `upload_max_filesize` und `post_max_size` erhöhen.
 rund, verspielt, Handschrift), Grösse, Fett, Kursiv, Unterstrichen, sieben Schriftfarben,
 vier Textmarker, Aufzählung, nummerierte Liste und «Formatierung entfernen». Die
 Tastenkürzel Ctrl + B / I / U funktionieren auch. Eingefügter Text kommt immer ohne fremde
-Formatierung (z. B. aus Word) an. Gezählt werden nur die sichtbaren Zeichen (höchstens 2000). Lange Beschreibungen
-zeigt die Karte gekürzt mit «Mehr lesen».
+Formatierung (z. B. aus Word) an. Gezählt werden nur die sichtbaren Zeichen (höchstens 2000). Die ganze Beschreibung
+erscheint in der Detailansicht, auf der Kachel steht die Kurzbeschreibung.
 Der Server speichert nur erlaubte Formatierungen (`inc/textformat.php`); alles andere,
 etwa Links, Bilder oder Skripte, wird entfernt. Ältere Beschreibungen ohne Formatierung
 erscheinen unverändert.

@@ -4,6 +4,7 @@
         {
             "quelle": "import-2630599",
             "titel": "Materialpaket Einmaleins-Spiele",
+            "kurz": "Bündelt vier Spiele zum Einmaleins: das Kettenspiel «Ich habe, wer hat», Domino, Leiterspiel und Bingo.",
             "beschreibung": "<p>Hier im Materialpaket findest du:</p><p><br></p><ul><li>Einmaleins: Ich habe wer hat?</li><li>Einmaleins: Domino</li><li>Einmaleins: Leiter-Spiel</li><li>Einmaleins: Bingo</li></ul>",
             "faecher": [
                 "Mathematik"
@@ -21,6 +22,7 @@
         {
             "quelle": "import-1785117",
             "titel": "Weihnachts-Logical",
+            "kurz": "Weihnachtliches Logikrätsel zum Trainieren des logischen Denkens in der Adventszeit, mit Lösungen.",
             "beschreibung": "<p>Suchst Du nach einer spannenden und weihnachtlichen Herausforderung für deine Schüler*innen? Dann ist dieses Weihnachts-Logical genau das Richtige für Dich! Es bietet eine unterhaltsame Möglichkeit, logisches Denken zu trainieren und die Vorweihnachtszeit spielerisch zu gestalten.</p><p>Inkl. Lösungen!</p>",
             "faecher": [
                 "Deutsch"
@@ -50,6 +52,7 @@
         {
             "quelle": "import-1763442",
             "titel": "Weihnachtsmandalas - Weihnachtsbaum kostenlos",
+            "kurz": "Zehn Ausmalbilder mit Weihnachtsbaum-Motiven als kreative Auszeit in der Weihnachtszeit.",
             "beschreibung": "<p>Biete Deinen Schüler*innen eine kreative Auszeit in der besinnlichen Weihnachtszeit! Mit diesem Material erhältst Du 10 Weihnachtsbaum-Ausmalbilder zum Ausmalen.</p>",
             "faecher": [
                 "Kunst"
@@ -84,6 +87,7 @@
         {
             "quelle": "import-1637757",
             "titel": "Schall und Licht: XXL Materialpaket",
+            "kurz": "Bündelt alle Arbeitsblätter, Lösungen, eine Prüfung und Lernziele zu Licht und Schall, mit Fokus auf Experimenten.",
             "beschreibung": "<p>Es handelt sich hier um ein XXL Materialpaket mit allen Arbeitsblättern, Lösungen einer Prüfung und Lernzielen zum Thema Licht und Schall. Das Thema wird auf verschiedenen Ebenen behandelt. Experimente und erkundendes Lernen stehen dabei im Zentrum.</p><p>Die Arbeitsblätter sind liebevoll und übersichtlich gestaltet. Es gibt Musterlösungen, welche dir einen Überblick verschaffen oder auch Selbstkorrektur ermöglichen. </p><p>Geeignet für 5./6. Klasse oder Sekundarstufe.</p>",
             "faecher": [
                 "Physik"
@@ -117,6 +121,7 @@
         {
             "quelle": "import-1468093",
             "titel": "Elektrizität: Der Kurzschluss",
+            "kurz": "Führt den Kurzschluss mit Merksatz, Transferaufgaben und Schaltplan-Übungen ein, mit Lösungen.",
             "beschreibung": "<p>Elektrizität: Der Kurzschluss</p><p>Mit diesem Arbeitsblatt wir das Prinzip des Kurzschlusses eingeführt.</p><p>Den Schüler*innen wird zuerst aufgezeigt, was es für einen Kurzschluss braucht. Anschliessend wird dazu ein Merksatz notiert.</p><p>Anschliessend wird durch zwei Transfer-Aufgaben das Verständnis gefestigt und mit der Schaltplan-Darstellung verbunden.</p><p>Abschliessend wird die Thematik mit weiteren Schaltplan-Aufgaben gefestigt.</p><p><br></p><p>Lösungen sind inklusive.</p>",
             "faecher": [
                 "Physik"
@@ -146,6 +151,7 @@
         {
             "quelle": "import-1518428",
             "titel": "1x1 Domino-Spielkarten",
+            "kurz": "Legespiel mit Domino-Karten, bei dem Einmaleins-Rechnungen an die passenden Ergebnisse angelegt werden.",
             "beschreibung": "<p><b>Beschreibung des Lehrmaterials</b></p><p><b>Spiel-Erklärung:</b> 1x1-Domino ist ein Legespiel, bei dem rechteckige Spielkarten mit einer Lösungsseite und einer 1x1-Rechnung aneinandergelegt werden. Jeder Spieler versucht, seine Karten so anzulegen, dass die Rechnungsseite auf einer Hälfte seiner Karte mit der Lösungsseite eines bereits gelegten Karte übereinstimmt. Ziel ist es, alle eigenen Karten abzulegen, bevor es die  mitspielenden Personen getan haben oder keine Züge mehr möglich sind. Gewonnen hat, wer zuerst keine Karten mehr hat.</p><p>Dieses Material bietet eine spannende Möglichkeit, das Multiplikationsverständnis der Schüler*innen zu fördern. Es ist ideal für den Einsatz im Unterricht oder für das selbstständige Üben in Gruppen. Die Schüler*innen lernen, Multiplikationen schnell und sicher zu lösen, während sie gleichzeitig Spass haben.</p><p><b>Materialübersicht</b></p><ul><li>Enthält 4 unterschiedliche Spielsets mit jeweils 36 Spielkarten .</li><li>Das Spiel kann in Gruppen oder im Klassenverband durchgeführt werden.</li><li>Ein einfaches und effektives Werkzeug, um das spielerische Lernen zu fördern.</li></ul>",
             "faecher": [
                 "Mathematik"
@@ -179,6 +185,7 @@
         {
             "quelle": "import-1518405",
             "titel": "\"Ich habe, wer hat?\" - Einmaleins-Version",
+            "kurz": "Kettenspiel mit Karten, bei dem die Klasse reihum Einmaleins-Aufgaben vorliest und die passende Lösung findet.",
             "beschreibung": "<p><b>Ich habe, wer hat? - Einmaleins Version</b></p><p><b>Spiel-Erklärung:</b> „Ich habe, wer hat?“ ist ein spielerisches Lernkartenspiel, das oft in der Schule eingesetzt wird. Jeder Mitspieler erhält eine oder mehrere Karten mit zwei Aussagen: einer Antwort („Ich habe …“) und einer Frage („Wer hat …?“). Das Spiel beginnt mit der Startkarte, auf der „Ich habe die Startkarte“ steht. Die spielende Person liest laut vor, und diejenige, der die passende Antwort auf seiner Karte hat, liest als Nächstes – so entsteht eine Kette. Ziel ist es, dass alle Karten in der richtigen Reihenfolge vorgelesen werden, bis die letzte Karte das Spielende markiert.</p><p>Dieses interaktive Material fördert das mathematische Denken und die Multiplikationsfähigkeiten der Schüler*innen. Es bietet eine spielerische Möglichkeit, die Reihen-Rechnungen von 1x1 bis 10x12 zu vertiefen.</p><p><b>Materialübersicht</b></p><ul><li>Enthält 4 unterschiedliche Spielsets mit jeweils 32 Spielkarten .</li><li>Das Spiel kann in Gruppen oder im Klassenverband durchgeführt werden.</li><li>Ein einfaches und effektives Werkzeug, um das spielerische Lernen zu fördern.</li></ul>",
             "faecher": [
                 "Mathematik"
@@ -212,6 +219,7 @@
         {
             "quelle": "import-1505645",
             "titel": "1x1-Bingo",
+            "kurz": "Bingo-Karten und Rechnungszettel: Die Lehrperson liest Einmaleins-Aufgaben vor, die Klasse sucht die Ergebnisse.",
             "beschreibung": "<p>1x1 Bingo - Lehrmaterial</p><p><b>1x1 Bingo - Lehrmaterial</b></p><p>Dieses Material bietet eine unterhaltsame Möglichkeit, das Einmaleins zu üben. Es fördert das mathematische Verständnis und macht das Lernen spielerisch. Die Schüler*innen können ihre Fähigkeiten im Rechnen verbessern und gleichzeitig Spass haben.</p><p><b>Materialien</b></p><ul><li>Vorbereitete Bingo-Karten (ausdrucken und ggf. laminieren)</li><li>1x1 Zettelchen (ausdrucken, laminieren und ausschneiden)</li></ul><p><b>Ablauf des Spiels</b></p><ol><li>Das Spiel wird von der Lehrperson geleitet.</li><li>Alle Schüler*innen erhalten eine Bingo-Karte mit Ergebnissen von 1x1 Rechnungen.</li><li>Die Lehrperson zieht nacheinander verdeckte Zettelchen und liest die Rechnungen vor.</li><li>Die Schüler*innen rechnen die Ergebnisse aus. Ist das Ergebnis auf der Bingo-Karte, darf es abgedeckt werden.</li><li>Hat ein Kind eine volle Reihe (senkrecht oder waagrecht), ruft es „Bingo“.</li><li>Hat ein Kind die ganze Karte abgedeckt, ruft es „Mega-Bingo“.</li></ol><p><b>Alternative Methode</b></p><p>Die Schüler*innen füllen eine leere Bingo-Karte mit eigenen Ergebnissen aus (leere Vorlage ist enthalten).</p><p><b>Zusätzliche Materialien</b></p><ul><li>Visualisierungen der Einmaleins-Reihen (z.B. Tafelbilder)</li><li>Übungsblätter zur Vertiefung der Inhalte</li></ul><p>Mit diesem Material wird das Lernen des Einmaleins zum Kinderspiel! Es ist ideal für den Einsatz im Unterricht oder für die individuelle Förderung. Viel Spass beim Spielen und Lernen!</p>",
             "faecher": [
                 "Mathematik"
@@ -245,6 +253,7 @@
         {
             "quelle": "import-1504519",
             "titel": "Einmaleins + Einsdurcheins Leiterspiel",
+            "kurz": "Vier Varianten des Leiterspiels zum Multiplizieren und Dividieren bis zur 10er- und 12er-Reihe, mit Spielregeln.",
             "beschreibung": "<p>1x1-Leiterspiel</p><p><b>1x1- und 1:1-Leiterspiel bis 10er- und 12er-Reihe</b></p><p>Mit diesem spannenden 1x1- und 1:1-Leiterspiel lernen Schüler*innen spielerisch die Multiplikation und die Division auf Basisniveau. Die bunten und ansprechenden Designs motivieren zum Mitmachen und fördern das Lernen in einer entspannten Atmosphäre.</p><p>Geeignet für:</p><ul><li>Verständnis der Multiplikation und Division bis zur 10er- und 12er-Reihe</li><li>Verbesserung der Rechenfertigkeiten durch wiederholtes Üben</li><li>Förderung der Teamarbeit und sozialen Interaktion beim Spielen</li><li>Entwicklung von strategischem Denken und Problemlösungsfähigkeiten</li></ul><p><b>Materialbeschreibung</b></p><p>Das Material umfasst vier verschiedene Spielvarianten:</p><ul><li><b>1x1-Leiterspiel bis 10er-Reihe:</b> Ideal für den Einstieg in die Multiplikation.</li><li><b>1x1-Leiterspiel bis 12er-Reihe:</b> Für fortgeschrittene Schüler*innen, die ihre Kenntnisse vertiefen möchten.</li><li><b>1:1-Leiterspiel bis 10er-Reihe:</b> Fördert das Verständnis für die Multiplikation.</li><li><b>1:1-Leiterspiel bis 12er-Reihe:</b> Eine Herausforderung für alle, die ihre Fähigkeiten weiter ausbauen wollen.</li><li><b>Spielregeln:</b>Für Lehrperson oder zum Abgeben an die Kinder</li></ul>",
             "faecher": [
                 "Mathematik"
@@ -278,6 +287,7 @@
         {
             "quelle": "import-2036183",
             "titel": "Materialpaket: Sexualkunde Begriffelernen männliche & weibliche Geschlechtsorgane",
+            "kurz": "Bündelt die Arbeitsblätter zu beiden Geschlechtern: beschriftete und leere Schaubilder in zwei Ansichten, teils mit Wortspeicher.",
             "beschreibung": "<p>Dieses Material bietet dir eine umfassende und anschauliche Grundlage, um das männliche &amp; weibliche Geschlechtsorgan im Unterricht zu behandeln. Du findest hier alles, was Du für eine spannende und effektive Lerneinheit brauchst.</p><p><b>Das erwartet dich in diesem Material:</b></p><ul><li><b>Zwei detaillierte Übersichten:</b> Du erhältst anschauliche Diagramme der männlichen &amp; weibliche Geschlechtsorgane – einmal im Querschnitt von vorne und einmal von der Seite. So können deine Lernenden die Strukturen optimal erfassen.</li><li><b>Vollständig beschriftete Modelle:</b> Jedes Diagramm gibt es in einer Version mit allen wichtigen Bezeichnungen. Perfekt zum Kennenlernen und Verstehen der Anatomie.</li><li><b>Unbeschriftete Übungsblätter:</b> Für die aktive Wiederholung und zur Überprüfung des Wissens stehen dir unbeschriftete Modelle zur Verfügung. Deine Schüler*innen können hier selbstständig die Organe benennen.</li><li><b>Arbeitsblätter mit Wortspeicher:</b> Um den Einstieg zu erleichtern oder zur Differenzierung gibt es auch Versionen mit einem praktischen Wortspeicher. So finden sich alle Lernenden gut zurecht.</li><li><b>Alle wichtigen Begriffe enthalten:</b> Von der Blase über den Hoden bis zur Prostata – alle relevanten männlichen Geschlechtsorgane sind klar dargestellt und benannt.</li></ul>",
             "faecher": [
                 "Biologie"
@@ -308,6 +318,7 @@
         {
             "quelle": "import-1802751",
             "titel": "11 Ausmalbilder - Weihnachten",
+            "kurz": "Elf weihnachtliche Ausmalbilder, darunter Adventskranz, Winterhaus und Weihnachtsmänner mit Rentieren.",
             "beschreibung": "<p>Biete deinen Schüler*innen eine kreative Auszeit in der besinnlichen Weihnachtszeit! Mit diesem Material erhältst Du 11 Ausmalbilder. Darunter:</p><p>- Kamine mit Weihnachtsdeko</p><p>- Weihnachtsmänner mit Rentieren</p><p>- Adventskranz</p><p>- Winterhaus</p><p>- Weihnachtsbaum mit Geschenk</p>",
             "faecher": [
                 "Kunst"
@@ -342,6 +353,7 @@
         {
             "quelle": "import-1741692",
             "titel": "Zeitformen Spiel: Unregelmässige Verben konjugieren",
+            "kurz": "Kartenspiel zu zweit zum Konjugieren unregelmässiger Verben in fünf Zeitformen, mit Lösungen auf der Rückseite.",
             "beschreibung": "<p>Du suchst nach einer interaktiven und motivierenden Methode, um das Konjugieren von Verben in verschiedenen Zeitformen zu festigen? Dann ist dieses Material genau das Richtige für dich und deine Schüler*innen! Mit diesem spielerischen Kartenset üben deine Lernenden aktiv und selbstständig die korrekte Verbkonjugation in Präsens, Präteritum, Perfekt, Plusquamperfekt und Futur.</p><p><b>So funktioniert&#039;s:</b></p><ul><li>Drucke die Karten einfach doppelseitig aus. Auf der Vorderseite findest du das Verb mit der passenden Personalform. Die Rückseite zeigt dir direkt die Lösungen in allen wichtigen Zeitformen.</li><li>Das Spiel besteht aus zwei Kartentypen: Zeitformen-Karten und Verben-Karten.</li><li>Jede*r Schüler*in startet mit einer Zeitformen- und einer Verben-Karte.</li><li>Danach suchen sich die Schüler*innen eine*n Spielpartner*in.</li><li>Halte deine beiden Karten hoch, sodass dein*e Partner*in das Verb und die Personalform lesen kann. Dein*e Partner*in konjugiert dann das Verb in der auf deiner Zeitformen-Karte geforderten Zeitform.</li><li>Die Rückseite der Zeitformen-Karten hilft euch sofort bei der Kontrolle. Die farbliche Markierung zeigt die richtige Konjugation an.</li><li>Anschliessend tauscht ihr die Rollen: Dein*e Partner*in hält die Karten hoch und du konjugierst.</li><li>Nach jeder Runde tauscht ihr eine der beiden Karten aus (achte darauf, dass es die gleiche Kartenart ist).</li><li>Dann suchst du dir eine*n neue*n Spielpartner*in für die nächste Runde.</li><li>Du kannst das Spiel flexibel anpassen! Wähle nur die Zeitformen-Karten aus, die du gerade üben möchtest.</li></ul>",
             "faecher": [
                 "Deutsch"
@@ -375,6 +387,7 @@
         {
             "quelle": "import-1476133",
             "titel": "Materialpaket: Elektrizität",
+            "kurz": "Bündelt Material für die 5. bis 7. Klasse zu Stromkreisen, Schaltungen, Kurzschluss und Leitfähigkeit, mit Lernzielkontrolle.",
             "beschreibung": "<p>Dieses Materialpaket bietet sich perfekt an, um das Thema Elektrizität auf der 5./ 6. oder 7. Klasse einzuführen und zu behandeln.</p><p>Der Fokus des Paket liegt auf folgenden Punkten:</p><p>- Elektrische Energie (Bedeutung und Vorkommen im Alltag)</p><p>- Stromkreise und Schaltungen (Funktionierender Stromkreis, parallele und serielle Schaltung, Kurzschluss und Vertiefungsübungen)</p><p>- Leitfähigkeit von Stoffen</p><p>- Lernziele und Lernzielkontrolle zur Überprüfung</p><p><br></p><p>Für die Bearbeitung ausgewählter Unterrichtsteile wird folgendes Gruppen-Material (2-4er Gruppen) benötigt:</p><ul><li>4.5 Volt Batterie</li><li>2 Lämpchen</li><li>2 Schalter</li><li>8 Kabel (Am besten Klemmkabel)</li></ul><p>Mit dem Material kann das Thema Elektrizität mit einer guten Mischung aus Theorie und praktischen Anwendungen erarbeitet werden.</p>",
             "faecher": [
                 "Physik"
@@ -408,6 +421,7 @@
         {
             "quelle": "import-1301457",
             "titel": "Merkblatt: Beispiele für Satzanfänge von Gruselgeschichten",
+            "kurz": "Sammlung fantasievoller Satzanfänge und Anregungen als Schreibhilfe für eigene Gruselgeschichten.",
             "beschreibung": "<p>Diese Unterrichtsmaterialien helfen Schüler*innen dabei, kreative Gruselgeschichten zu schreiben, indem sie fantasievolle Satzanfänge nutzen.</p><p>Dieses Material enthält:</p><ul><li>Satzanfänge von Gruselgeschichten: Ideenreiche Vorschläge für den Beginn spannender Sätze.</li><li>Anregungen zur Satzgestaltung: Unterstützung beim Entwickeln der Geschichtenhandlung.</li></ul>",
             "faecher": [
                 "Deutsch"
@@ -439,6 +453,7 @@
         {
             "quelle": "import-1637749",
             "titel": "Schall und Akustik: Materialpaket",
+            "kurz": "Bündelt Arbeitsblätter mit Experimenten und Musterlösungen zum Thema Schall für die 5./6. Klasse oder Sekundarstufe.",
             "beschreibung": "<p>Es handelt sich hier um ein Materialpaket zum Thema Schall und Akustik. Das Thema Schall wird auf verschiedenen Ebenen behandelt. Experimente und erkundendes Lernen stehen dabei im Zentrum.</p><p>Die Arbeitsblätter sind liebevoll und übersichtlich gestaltet. Es gibt Musterlösungen, welche dir einen Überblick verschaffen oder auch Selbstkorrektur ermöglichen. </p><p>Geeignet für 5./6. Klasse oder Sekundarstufe.</p>",
             "faecher": [
                 "Physik"
@@ -470,6 +485,7 @@
         {
             "quelle": "import-1637696",
             "titel": "Schall und Akustik: Schallgeschwindigkeit",
+            "kurz": "Outdoor-Experiment in Vierergruppen zum Messen der Schallgeschwindigkeit, mit Anleitung und Knobelaufgaben.",
             "beschreibung": "<p>Lass deine Schüler*innen die Schallgeschwindigkeit selbst entdecken! Mit diesem praktischen Outdoor-Experiment tauchen sie aktiv in die Welt der Physik ein und erleben, wie sich Schall ausbreitet.</p><p>Dieses Material bietet euch:</p><ul><li>Ein komplettes Outdoor-Experiment zur Schallgeschwindigkeit.</li><li>Schüler*innen arbeiten in 4er-Gruppen und führen den Versuch selbstständig durch.</li><li>Ihr braucht nur eine Stoppuhr, eine Pfeife, das Arbeitsblatt und einen Stift.</li><li>Eine detaillierte Anleitung führt durch den Versuch und die Datenerfassung.</li><li>Ein übersichtliches Arbeitsblatt hilft bei der strukturierten Dokumentation der Messergebnisse.</li><li>Spannende Knobelaufgaben vertiefen das Verständnis für Phänomene wie Blitz und Donner oder das Echo.</li><li>Ein prägnanter Merksatz fasst die zentralen Erkenntnisse zusammen.</li></ul>",
             "faecher": [
                 "Physik"
@@ -502,6 +518,7 @@
         {
             "quelle": "import-1634652",
             "titel": "Optik: Der Weg des Lichts",
+            "kurz": "Lückentext zu Lichtquelle, Lichtstrahlen und Lichtbündel mit Denkaufgabe zur Taschenlampe, Merksatz und Lösungen.",
             "beschreibung": "<p>Mit diesem Material tauchen deine Schüler*innen in die faszinierende Welt des Lichts ein. Sie lernen, wie Licht sich ausbreitet und welche wichtigen Begriffe dabei eine Rolle spielen.Dieses Material bietet:</p><p><br></p><ul><li>Ein spannendes Arbeitsblatt zum Thema &quot;Der Weg des Lichts&quot;, das die Grundlagen der Lichtausbreitung einfach erklärt.</li><li>Einen klar strukturierten Lückentext, der wichtige Fachbegriffe wie Lichtquelle, Lichtstrahlen, Lichtbündel und Randstrahlen festigt.</li><li>Eine knifflige Denkaufgabe mit praktischer Umsetzungsmöglichkeit, bei der Ihre Schüler*innen selbstständig herausfinden, wie sich der Lichtkegel einer Taschenlampe verändert.</li><li>Einen prägnanten Merksatz, der das zentrale Lernziel zusammenfasst und leicht zu merken ist.</li><li>Umfassende Lösungen, die dir die Korrektur erleichtern und den Schüler*innen eine schnelle Selbstkontrolle ermöglichen.</li></ul>",
             "faecher": [
                 "Physik"
@@ -534,6 +551,7 @@
         {
             "quelle": "import-1637643",
             "titel": "Akustik und Schall: Unser Ohr",
+            "kurz": "Aufbau und Funktion des Ohrs mit Zuordnungsaufgabe, Infos zu Hörverlust, Merksatz und Lösungen.",
             "beschreibung": "<p>Mit diesem Arbeitsblatt entdecken deine Schüler*innen den Aufbau und die Funktionen des menschlichen Ohrs. Sie lernen, wie wir hören und welche Ursachen zu Hörverlust führen können.</p><p>Du bekommst ein sofort einsetzbares Material, das den komplexen Aufbau des Ohrs ganz einfach und verständlich erklärt. Es ist perfekt für den Biologieunterricht oder Sachkundeunterricht geeignet und spart dir wertvolle Vorbereitungszeit.</p><ul><li>Ein klares und ansprechendes Arbeitsblatt zum Aufbau des menschlichen Ohrs.</li><li>Übersichtliche Beschriftungen und präzise Erklärungen zu jedem Ohrteil wie Ohrmuschel, Gehörgang, Trommelfell, Gehörknöchelchen und Schnecke.</li><li>Eine interaktive Zuordnungsaufgabe, die das Verständnis der Funktionen festigt.</li><li>Wichtige Informationen zu den häufigsten Ursachen von Hörverlust und der Rolle der Haarzellen.</li><li>Eine spannende Denkaufgabe zur Funktionsweise von Hörgeräten.</li><li>Ein prägnanter Merksatz, der die Kernbotschaft zusammenfasst.</li><li>Alle Lösungen sind natürlich enthalten, damit du sofort loslegen kannst.</li></ul>",
             "faecher": [
                 "Physik"
@@ -566,6 +584,7 @@
         {
             "quelle": "import-1474505",
             "titel": "Elektrizität: Lernzielkontrolle inkl. Lösungen und Lernzielen",
+            "kurz": "Prüfung zu Stromkreisen, Schaltplänen und Leitfähigkeit von Stoffen, mit Lernzielen und Lösungen.",
             "beschreibung": "<p><b>Lernzielkontrolle Elektrizität</b></p><p>Dieses Material bietet eine Lernzielkontrolle inkl. Lösungen und Lernzielen zum Thema Elektrizität mit dem Fokus Stromkreise und Schaltpläne.</p><p><b>Die Lernziele und die Prüfung basieren auf der folgenden Lernbasis:</b></p><ul><li>Verständnis der grundlegenden Konzepte von elektrischer Energie (auch Kurzschluss).</li><li>Fähigkeit, einfache Stromkreise zu zeichnen und zu analysieren.</li><li>Erkennen der verschiedenen Wirkungen elektrischer Energie in Geräten.</li><li>Unterscheidung zwischen leitenden und nicht-leitenden Materialien.</li><li>Entwicklung von Problemlösungsfähigkeiten durch Vorstellungsvermögen.</li></ul><p>Das Die Lernzielkontrolle inkl. Lösungen und Lernzielen ist Teil meiner Unterrichtsreihe mit diversen Arbeitsblättern, die hier ebenfalls erhältlich sind (Auch als Materialpaket kaufbar).</p>",
             "faecher": [
                 "Physik"
@@ -599,6 +618,7 @@
         {
             "quelle": "import-2178126",
             "titel": "Brüche Tafelmaterial",
+            "kurz": "Karten zum Laminieren für die Wandtafel: Brüche bis zu Zwölfteln als Zahl, Wort, Kreis- und Rechteckbild.",
             "beschreibung": "<p>Du suchst nach einer anschaulichen und  Möglichkeit, Brüche in deiner Klasse einzuführen oder zu festigen? Dann ist dieses Material genau das Richtige für dich und deine Lernenden!</p><p>Dieses umfassende Tafelmaterial bietet dir alles, was du zum Starten ins Thema Bruchrechnen brauchst:</p><ul><li><b>Klar strukturierte Karten:</b> Du erhältst Bennenungskarten für Zähler, Bruchstrich und Nenner. Diese sind farblich passend zu den Bruchzahlen gestaltet. So lernen deine Schüler*innen die Bestandteile eines Bruches sofort zu benennen.</li><li><b>Vielfältige Darstellungen:</b> Jede Bruchzahl kommt in vier Formen vor: als Zahl, als Wort (zum Beispiel „ein Zweitel“) und als anschauliches Bild (im Kreis sowie im Rechteck). Das fördert das Verständnis auf verschiedenen Ebenen.</li><li><b>Umfangreicher Bruchzahlenbereich:</b> Vom Ganzen bis  hin zu Zwölfteln sind alle wichtigen Brüche enthalten. Du findest sowohl einzelne Teile (wie ein Viertel) als auch ganze Einheiten (wie vier Viertel).</li><li><b>Sofort einsatzbereit:</b> Einfach ausdrucken, laminieren und ausschneiden – schon hast du robustes Material. Es eignet sich perfekt als Tafelmaterial.</li></ul>",
             "faecher": [
                 "Mathematik"
@@ -629,6 +649,7 @@
         {
             "quelle": "import-2178152",
             "titel": "Materialpaket Brüche",
+            "kurz": "Bündelt Tafelkarten zu Brüchen bis zu Zwölfteln und zwei Domino-Spiele mit Kreis- und Rechteckmodell.",
             "beschreibung": "<p>Mit diesem  Materialpaket erhälst du folgendes:<br><br>1. Tafelmaterial:<br><b>Klar strukturierte Karten:</b>Du erhältst Bennenungskarten für Zähler, Bruchstrich und Nenner. Diese sind farblich passend zu den Bruchzahlen gestaltet. So lernen deine Schüler*innen die Bestandteile eines Bruches sofort zu benennen.<br><b>Vielfältige Darstellungen:</b>Jede Bruchzahl kommt in vier Formen vor: als Zahl, als Wort (zum Beispiel „ein Zweitel“) und als anschauliches Bild (im Kreis sowie im Rechteck). Das fördert das Verständnis auf verschiedenen Ebenen.<br><b>Umfangreicher Bruchzahlenbereich:</b>Vom Ganzen bis hin zu Zwölfteln sind alle wichtigen Brüche enthalten. Du findest sowohl einzelne Teile (wie ein Viertel) als auch ganze Einheiten (wie vier Viertel).<br><b>Sofort einsatzbereit:</b>Einfach ausdrucken, laminieren und ausschneiden – schon hast du robustes Material. Es eignet sich perfekt als Tafelmaterial.<br><br>2. Dominos:<br>Zwei komplette Domino-Spiele zum Thema Brüche.</p><p>Ein Spiel mit <b>Kreisdarstellungen</b>der Brüche.</p><p>Ein Spiel mit <b>Rechteckdarstellungen</b>der Brüche.</p><p>Jedes Spiel enthält &quot;Start&quot;- und &quot;Ende&quot;-Karten für einen klaren Anfang und Schluss.</p>",
             "faecher": [
                 "Mathematik"
@@ -660,6 +681,7 @@
         {
             "quelle": "import-2160100",
             "titel": "Bruchrechnen: Domino Kreis- und Rechteckmodell",
+            "kurz": "Zwei Domino-Spiele, in denen Bruchzahlen den passenden Kreis- bzw. Rechteckdarstellungen zugeordnet werden.",
             "beschreibung": "<p>Mit diesem spannenden Domino-Spiel bringst Du Deinen Schüler*innen Brüche auf eine spielerische und effektive Weise näher. Sie üben dabei, Bruchzahlen und ihre bildlichen Darstellungen sicher einander zuzuordnen und entwickeln ein solides Bruchverständnis.</p><ul><li><b>Was Du bekommst:</b><ul><li>Zwei komplette Domino-Spiele zum Thema Brüche.</li><li>Ein Spiel mit <b>Kreisdarstellungen</b> der Brüche.</li><li>Ein Spiel mit <b>Rechteckdarstellungen</b> der Brüche.</li><li>Jedes Spiel enthält &quot;Start&quot;- und &quot;Ende&quot;-Karten für einen klaren Anfang und Schluss.</li></ul></li></ul>",
             "faecher": [
                 "Mathematik"
@@ -689,6 +711,7 @@
         {
             "quelle": "import-2039419",
             "titel": "Geometrie: Körper Tafelbilder",
+            "kurz": "Elf Bildkarten zu geometrischen Körpern wie Würfel, Quader, Prismen, Pyramide, Zylinder, Kegel und Kugel.",
             "beschreibung": "<p>Mit diesem Material lernen Deine Schüler*innen geometrische Körper sicher zu erkennen und richtig zu benennen. Die ansprechend gestalteten Bildkarten sind perfekt, um das Thema Geometrie lebendig zu gestalten und das Verständnis für die gängigen Körper im Unterricht zu festigen.</p><p><b>Was Dich erwartet:</b></p><ul><li><b>Umfassende Sammlung:</b>Du findest hier 11 verschiedene geometrische Körper auf einzelnen Bildkarten. Dazu gehören: Pyramide, diverse Prismas, Tetraeder, Würfel, Quader, Zylinder, Kegel und Kugel.</li></ul>",
             "faecher": [
                 "Mathematik"
@@ -721,6 +744,7 @@
         {
             "quelle": "import-2038208",
             "titel": "Geometrie: Formen Tafelbilder",
+            "kurz": "15 Bildkarten zu Dreiecken, Vierecken, regelmässigen Vielecken und Kreis zum Erkennen und Benennen.",
             "beschreibung": "<p>Mit diesem Material lernen Deine Schüler*innen geometrische Formen sicher zu erkennen und richtig zu benennen. Die ansprechend gestalteten Bildkarten sind perfekt, um das Thema Geometrie lebendig zu gestalten und das Verständnis für grundlegende Formen zu festigen.</p><p><b>Was Dich erwartet:</b></p><ul><li><b>Umfassende Sammlung:</b> Du findest hier 15 verschiedene geometrische Formen auf einzelnen Bildkarten. Dazu gehören: rechtwinklige, gleichschenklige und gleichseitige Dreiecke, sowie Viereck, Quadrat, Rechteck, Parallelogramm, Rhombus, Drachenviereck, Trapez, regelmässiges Fünfeck, regelmässiges Sechseck und regelmässiges Achteck, Kreis und das Vieleck.</li></ul>",
             "faecher": [
                 "Mathematik"
@@ -749,6 +773,7 @@
         {
             "quelle": "import-2036634",
             "titel": "Recycling: 10 Müllkategorien Tafelbilder",
+            "kurz": "Zehn illustrierte Karten zu Müllarten wie PET, Glas, Kompost und Elektroschrott, z.B. als Sortierspiel oder Müll-Ecke.",
             "beschreibung": "<p>Dieses Material hilft Dir und Deinen Schüler*innen, das wichtige Thema Mülltrennung anschaulich zu entdecken. Es macht das Lernen über Umweltschutz und Recycling greifbar und spannend.</p><p><b>Was Dich in diesem Material erwartet:</b></p><ul><li><b>10 liebevoll gestaltete Karten:</b> Jede Karte zeigt eine Müllart mit einer passenden, kindgerechten Illustration.</li><li><b>Klare Kategorien:</b> Deine Schüler*innen lernen so ganz einfach, was zu PET, Plastik, Glas, Karton, Tetrapack, Alu/Dosen, Kompost, Batterien, Restmüll und Elektroschrott gehört.</li><li><b>Vielseitig einsetzbar:</b> Du kannst die Karten als interaktives Sortierspiel nutzen, eine anschauliche Müll-Ecke im Klassenzimmer gestalten oder sie als Diskussionsgrundlage verwenden.</li><li><b>Sofort einsatzbereit:</b> Einfach ausdrucken, laminieren und loslegen!</li></ul>",
             "faecher": [
                 "Sachunterricht"
@@ -783,6 +808,7 @@
         {
             "quelle": "import-2036618",
             "titel": "Recycling: 24 Bingo-Karten",
+            "kurz": "24 verschiedene Bingo-Karten mit illustrierten Abfallarten zum spielerischen Lernen der Mülltrennung.",
             "beschreibung": "<p>Bring Deinen Schüler*innen das wichtige Thema Mülltrennung auf eine spannende und interaktive Weise näher! Mit diesem Bingo-Spiel lernen sie spielerisch, welche Abfälle in welche Tonne gehören und warum Recycling so wichtig ist.</p><p><b>Was Dich erwartet:</b></p><ul><li><b>Umfangreiches Material:</b> Du erhältst 24 unterschiedliche Bingo-Karten, die Du direkt ausdrucken kannst. So ist für jede*n Schüler*in eine eigene Karte dabei.</li><li><b>Vielfältige Abfallarten:</b> Das Spiel deckt alle gängigen Müllkategorien ab, darunter Kompost, Karton, Plastik, Glas, Batterien, Alu/Dosen, Restmüll, Tetrapak, Papier, Elektroschrott und PET.</li><li><b>Visuell ansprechend:</b> Jede Abfallart ist mit einem passenden Bild illustriert, was das Zuordnen besonders für jüngere Lernende erleichtert.</li><li><b>Einfache Vorbereitung:</b> Einfach ausdrucken, eventuell laminieren und schon kann der Spielspaß beginnen. Du kannst die Abfallbilder auch als Ziehkarten nutzen.</li><li><b>Flexibel einsetzbar:</b> Perfekt für den Sachunterricht, Vertretungsstunden oder als Auflockerung zwischendurch.</li></ul>",
             "faecher": [
                 "Sachunterricht"
@@ -817,6 +843,7 @@
         {
             "quelle": "import-2036100",
             "titel": "Sexualkunde: Bildkarten weibliche Geschlechtsorgane",
+            "kurz": "Bildkarten mit farbig hervorgehobenen weiblichen Organen in Front- und Seitenansicht, für Tafel oder Lernstationen.",
             "beschreibung": "<p>Du suchst nach einem anschaulichen Material, um das weibliche Fortpflanzungssystem im Unterricht zu behandeln? Mit diesem Tafelmaterial, welches auch als Flashcards benutzt werden kann, lernen deine Schüler*innen die wichtigsten Organe kennen und benennen.</p><p>Dieses Material bietet dir:</p><ul><li><b>Umfassendes Tafelmaterial:</b> Du erhältst eine Reihe von Karten, die die zentralen Organe des weiblichen Fortpflanzungssystems detailliert aus verschiedenen Perspektiven darstellen (Front und Seitenansicht).</li><li><b>Klare Illustrationen:</b> Jede Karte zeigt eine hochwertige Abbildung, bei der das jeweilige Organ farblich hervorgehoben ist. So erkennen deine Lernenden sofort, worum es geht.</li><li><b>Vielseitig einsetzbar:</b> Nutze die Karten zur Einführung eines Themas, zur Wiederholung, für Partnerarbeit oder als Teil einer Lernstation.</li><li><b>Sofort einsatzbereit:</b> Einfach ausdrucken, ausschneiden, gegebenenfalls laminieren und loslegen!</li></ul>",
             "faecher": [
                 "Biologie"
@@ -848,6 +875,7 @@
         {
             "quelle": "import-2036125",
             "titel": "Sexualkunde: Bildkarten männliche Geschlechtsorgane",
+            "kurz": "Bildkarten mit farbig hervorgehobenen männlichen Organen in Front- und Seitenansicht, für Tafel oder Lernstationen.",
             "beschreibung": "<p>Du suchst nach einem anschaulichen Material, um das männliche Geschlechtsorgan im Unterricht zu behandeln? Mit diesem Tafelmaterial, welches auch als Flashcards benutzt werden kann, lernen deine Schüler*innen die wichtigsten Organe kennen und benennen.</p><p>Dieses Material bietet dir:</p><ul><li><b>Umfassendes Tafelmaterial:</b>Du erhältst eine Reihe von Karten, die die zentralen Organe des männlichen Fortpflanzungssystems detailliert aus verschiedenen Perspektiven darstellen (Front und Seitenansicht).</li><li><b>Klare Illustrationen:</b>Jede Karte zeigt eine hochwertige Abbildung, bei der das jeweilige Organ farblich hervorgehoben ist. So erkennen deine Lernenden sofort, worum es geht.</li><li><b>Vielseitig einsetzbar:</b>Nutze die Karten zur Einführung eines Themas, zur Wiederholung, für Partnerarbeit oder als Teil einer Lernstation.</li><li><b>Sofort einsatzbereit:</b>Einfach ausdrucken, ausschneiden, gegebenenfalls laminieren und loslegen!</li></ul>",
             "faecher": [
                 "Biologie"
@@ -877,6 +905,7 @@
         {
             "quelle": "import-2036136",
             "titel": "Materialpaket: Bildkarten weibliche & männliche Geschlechtsorgane",
+            "kurz": "Bündelt die Bildkarten zu den weiblichen und männlichen Organen in Front- und Seitenansicht, auch als Flashcards.",
             "beschreibung": "<p>Du suchst nach einem anschaulichen Material, um die männlichen und weiblichen Geschlechtsorgane im Unterricht zu behandeln? Mit diesem Tafelmaterial, welches auch als Flashcards benutzt werden kann, lernen deine Schüler*innen die wichtigsten Organe kennen und benennen.</p><p>Dieses Material bietet dir:</p><ul><li><b>Umfassendes Tafelmaterial:</b>Du erhältst eine Reihe von Karten, die die zentralen Organe des männlichen &amp; weiblichen Fortpflanzungssystems detailliert aus verschiedenen Perspektiven darstellen (Front und Seitenansicht).</li><li><b>Klare Illustrationen:</b>Jede Karte zeigt eine hochwertige Abbildung, bei der das jeweilige Organ farblich hervorgehoben ist. So erkennen deine Lernenden sofort, worum es geht.</li><li><b>Vielseitig einsetzbar:</b>Nutze die Karten zur Einführung eines Themas, zur Wiederholung, für Partnerarbeit oder als Teil einer Lernstation.</li><li><b>Sofort einsatzbereit:</b>Einfach ausdrucken, ausschneiden, gegebenenfalls laminieren und loslegen!</li></ul>",
             "faecher": [
                 "Biologie"
@@ -909,6 +938,7 @@
         {
             "quelle": "import-2036638",
             "titel": "Materialpaket: Recycling",
+            "kurz": "Bündelt 24 Bingo-Karten und zehn Tafelbilder zu den verschiedenen Recycling-Kategorien.",
             "beschreibung": "<p>In diesem Materialpaket zum Thema Recycling erhälst du:</p><ul><li>24 Bingokarten mit 10 verschiedlichen Recycling-Kategorien</li><li>10 unterschiedliche Tafelbilder zu Recyclingkategorien</li></ul><p>Ideal als Ergänzung zu deinem Umweltunterricht!</p>",
             "faecher": [
                 "Sachunterricht"
@@ -943,6 +973,7 @@
         {
             "quelle": "import-2036175",
             "titel": "Weibliche Geschlechtsorgane: Arbeitsblatt Begriffelernen",
+            "kurz": "Beschriftete und unbeschriftete Schaubilder in Front- und Seitenansicht zum Benennen der Organe, teils mit Wortspeicher.",
             "beschreibung": "<p>Dieses Material bietet dir eine umfassende und anschauliche Grundlage, um das weibliche Geschlechtsorgan im Unterricht zu behandeln. Du findest hier alles, was Du für eine spannende und effektive Lerneinheit brauchst.</p><p><b>Das erwartet dich in diesem Material:</b></p><ul><li><b>Zwei detaillierte Übersichten:</b> Du erhältst anschauliche Diagramme der weiblichen Geschlechtsorgane – einmal im Querschnitt von vorne und einmal von der Seite. So können deine Lernenden die Strukturen optimal erfassen.</li><li><b>Vollständig beschriftete Modelle:</b> Jedes Diagramm gibt es in einer Version mit allen wichtigen Bezeichnungen. Perfekt zum Kennenlernen und Verstehen der Anatomie.</li><li><b>Unbeschriftete Übungsblätter:</b> Für die aktive Wiederholung und zur Überprüfung des Wissens stehen dir unbeschriftete Modelle zur Verfügung. Deine Schüler*innen können hier selbstständig die Organe benennen.</li><li><b>Arbeitsblätter mit Wortspeicher:</b> Um den Einstieg zu erleichtern oder zur Differenzierung gibt es auch Versionen mit einem praktischen Wortspeicher. So finden sich alle Lernenden gut zurecht.</li><li><b>Alle wichtigen Begriffe enthalten:</b> Von der Blase über den Hoden bis zur Prostata – alle relevanten männlichen Geschlechtsorgane sind klar dargestellt und benannt.</li></ul>",
             "faecher": [
                 "Biologie"
@@ -974,6 +1005,7 @@
         {
             "quelle": "import-2036241",
             "titel": "Kinder planen Sportlektionen: Planungsdossier",
+            "kurz": "Dossier, mit dem Kinder eine 45-minütige Sportlektion planen, leiten und mit einer Beurteilungstabelle reflektieren.",
             "beschreibung": "<p>Möchtest du, dass deine Schüler*innen lernen, wie sie eine spannende Sportlektion selbstständig planen und leiten können? Dieses Material begleitet sie Schritt für Schritt durch den gesamten Prozess – von der ersten Idee bis zur detaillierten Durchführung.</p><p>Mit diesem umfassenden Materialpaket gibst du deinen Schüler*innen ein starkes Werkzeug an die Hand, um ihre eigene Sportstunde zu gestalten. Es führt sie durch alle wichtigen Phasen der Lektionsplanung und -leitung:</p><ul><li><b>Interessen und Stärken entdecken:</b> Deine Schüler*innen überlegen, welche Sportthemen sie besonders begeistern und wo ihre individuellen Stärken liegen.</li><li><b>Teamarbeit fördern:</b> Sie finden passende Partner*innen oder bilden Teams, um gemeinsam eine Lektion zu entwickeln und Ideen auszutauschen.</li><li><b>Struktur verstehen:</b> Das Material hilft ihnen, eine Sportlektion klar in Einstieg, Hauptteil und Schluss zu gliedern und die Bedeutung jeder Phase zu erkennen.</li><li><b>Zeitmanagement üben:</b> Sie lernen, die vorgegebene Lektionszeit von 45 Minuten sinnvoll auf die einzelnen Abschnitte aufzuteilen.</li><li><b>Materialien planen:</b> Deine Schüler*innen identifizieren und organisieren alle benötigten Materialien für ihre Sportstunde.</li><li><b>Sozialformen berücksichtigen:</b> Sie setzen sich mit verschiedenen Sozialformen wie Gruppen-, Partner- oder Einzelarbeit auseinander und wählen die passenden für ihre Übungen aus.</li><li><b>Erklärungen präzise formulieren:</b> Sie üben, Anweisungen und Erklärungen so klar zu formulieren, dass jede*r sie sofort versteht.</li><li><b>Feinplanung erstellen:</b> Das Material leitet sie an, eine detaillierte Planung zu erstellen, die sogar eine Vertretung ohne Vorkenntnisse umsetzen könnte.</li><li><b>Reflexion und Feedback:</b> Eine integrierte Beurteilungstabelle ermöglicht es den Schüler*innen, ihre eigene Lektion und die ihrer Mitschüler*innen kritisch zu reflektieren und wertvolles Feedback zu geben.</li></ul>",
             "faecher": [
                 "Pädagogik (Schulfach)"
@@ -1007,6 +1039,7 @@
         {
             "quelle": "import-2036201",
             "titel": "XXL Materialpaket: Weibliche & Männliche Geschlechtsorgane",
+            "kurz": "Bündelt 46 Bildkarten, differenzierte Zuordnungsblätter sowie Domino- und Kettenspiele zu beiden Geschlechtern.",
             "beschreibung": "<p>In diesem XXL-Materialpaket &quot;Sexualkunde - Geschlechtsorgane&quot; findest du ALLES, was du zum Lernen der männlichen und weiblichen Geschlechtsorgane brauchst:</p><ul><li><b>Bildkarten</b>: 46 Flashcards zu männlichen und weiblichen Geschlechtsorganen.</li><li><b>Arbeitsblätter</b>: Differenzierte Zuordnungsübungen zum Begriffelernen der männlichen und weiblichen Geschlechtsorganen.</li><li><b>Spiele</b>: Dominos &amp; &quot;Ich habe wer hat&quot; zu männlichen und weiblichen Geschlechtsorganen.</li></ul><p>Ästetisch und sorgfältig gestaltet, damit das Lernen auch wirklich Spass macht!</p>",
             "faecher": [
                 "Biologie"
@@ -1041,6 +1074,7 @@
         {
             "quelle": "import-2035693",
             "titel": "Diagramme: Tafelbilder & Übersicht",
+            "kurz": "Tafelbilder und Übersicht zu neun Diagrammarten, etwa Säulen-, Kuchen-, Linien- und Netzdiagramm.",
             "beschreibung": "<p>Möchtest du deinen Schüler*innen ins Thema Diagramme starten? Dieses Material ist perfekt dafür! Es hilft deinen Lernenden, die wichtigsten Diagrammarten zu erkennen. Im Material enthalten sind Tafelbilder und eine Übersicht.</p><p>Insgesamt sind 9 Diagrammarten enthalten (Säulendiagramm, Kuchendiagramm, Donutdiagramm, Stapeldiagramm, Punktediagramm, Liniendiagramm, Flächendiagramm, Netzdiagramm und Balkendiagramm).</p><p><br></p><p>Du suchst dir selber aus, welche du für die EInführung mit deiner Klasse benutzen möchtest!</p>",
             "faecher": [
                 "Mathematik"
@@ -1065,6 +1099,7 @@
         {
             "quelle": "import-2036165",
             "titel": "Männliche Geschlechtsorgane: Arbeitsblatt Begriffelernen",
+            "kurz": "Beschriftete und unbeschriftete Schaubilder in Front- und Seitenansicht zum Benennen der Organe, teils mit Wortspeicher.",
             "beschreibung": "<p>Dieses Material bietet dir eine umfassende und anschauliche Grundlage, um das männliche Geschlechtsorgan im Unterricht zu behandeln. Du findest hier alles, was Du für eine spannende und effektive Lerneinheit brauchst.</p><p><b>Das erwartet dich in diesem Material:</b></p><ul><li><b>Zwei detaillierte Übersichten:</b> Du erhältst anschauliche Diagramme der männlichen Geschlechtsorgane – einmal im Querschnitt von vorne und einmal von der Seite. So können deine Lernenden die Strukturen optimal erfassen.</li><li><b>Vollständig beschriftete Modelle:</b> Jedes Diagramm gibt es in einer Version mit allen wichtigen Bezeichnungen. Perfekt zum Kennenlernen und Verstehen der Anatomie.</li><li><b>Unbeschriftete Übungsblätter:</b> Für die aktive Wiederholung und zur Überprüfung des Wissens stehen dir unbeschriftete Modelle zur Verfügung. Deine Schüler*innen können hier selbstständig die Organe benennen.</li><li><b>Arbeitsblätter mit Wortspeicher:</b> Um den Einstieg zu erleichtern oder zur Differenzierung gibt es auch Versionen mit einem praktischen Wortspeicher. So finden sich alle Lernenden gut zurecht.</li><li><b>Alle wichtigen Begriffe enthalten:</b> Von der Blase über den Hoden bis zur Prostata – alle relevanten männlichen Geschlechtsorgane sind klar dargestellt und benannt.</li></ul>",
             "faecher": [
                 "Biologie"
@@ -1096,6 +1131,7 @@
         {
             "quelle": "import-1991221",
             "titel": "Sexualkunde: Weibliche Geschlechtsorgane - Ich habe wer hat?",
+            "kurz": "Kettenspiel mit Fachbegriffen und Bildkarten, auf denen Pfeile die Teile und ihre Lage zeigen.",
             "beschreibung": "<p>Du suchst nach einer interaktiven Möglichkeit, das weibliche Geschlechtsorgan im NMG-/Biologieunterricht zu behandeln? Mit diesem Material lernen deine Schüler*innen die wichtigsten Teile und ihre Lage kennen.</p><p>Dieses Material bietet dir:</p><ul><li>Ein interaktives Zuordnungsspiel</li><li>Karten mit klaren Fachbegriffen und passende Bildern, die mit Pfeilen auf die jeweiligen Teile deuten.</li><li>Die Möglichkeit, das Material flexibel einzusetzen: Es eignet sich hervorragend für die Einführung eines Themas, zur Wiederholung oder zur Festigung des Gelernten.</li><li>Farbenfroh und ansprechend gestaltete Karten, die das Lernen erleichtern.</li><li>Einfache Handhabung: Du kannst die Karten direkt ausdrucken, laminieren und ausschneiden – schon sind sie einsatzbereit!</li></ul>",
             "faecher": [
                 "Biologie"
@@ -1129,6 +1165,7 @@
         {
             "quelle": "import-1991236",
             "titel": "Materialpaket: Geschlechtsorgan-Spiele",
+            "kurz": "Bündelt Domino und das Kettenspiel «Ich habe, wer hat» zu den männlichen und weiblichen Geschlechtsorganen.",
             "beschreibung": "<p>Du suchst nach einer interaktiven Möglichkeit, das männliche und weibliche Geschlechtsorgan im NMG-/Biologieunterricht zu behandeln? Mit diesem Material bekommst du zwei Spiele: I have who has und Domino, mit denen die Schüler*innen die wichtigsten Teile und ihre Lage kennenlernen.</p><p>Beim männlichen Domino Material sind zudem zwei Versionen enthalten: Einmal nur mit Seitenansichten und einmal mit Seiten- und Frontansichten.</p><p><br></p><p>Dieses Material bietet dir:</p><ul><li>Ein interaktives Zuordnungsspiel</li><li>Karten mit klaren Fachbegriffen und passende Bildern, die mit Pfeilen auf die jeweiligen Teile deuten.</li><li>Die Möglichkeit, das Material flexibel einzusetzen: Es eignet sich hervorragend für die Einführung eines Themas, zur Wiederholung oder zur Festigung des Gelernten.</li><li>Farbenfroh und ansprechend gestaltete Karten, die das Lernen erleichtern.</li><li>Einfache Handhabung: Du kannst die Karten direkt ausdrucken, laminieren und ausschneiden – schon sind sie einsatzbereit!</li></ul>",
             "faecher": [
                 "Biologie"
@@ -1163,6 +1200,7 @@
         {
             "quelle": "import-1991212",
             "titel": "Sexualkunde: Männliches Geschlechtsorgan - Ich habe wer hat?",
+            "kurz": "Kettenspiel mit Fachbegriffen und Bildkarten, auf denen Pfeile die Teile und ihre Lage zeigen.",
             "beschreibung": "<p>Du suchst nach einer interaktiven Möglichkeit, das männliche Geschlechtsorgan im NMG-/Biologieunterricht zu behandeln? Mit diesem Material lernen deine Schüler*innen die wichtigsten Teile und ihre Lage kennen.</p><p><br></p><p>Dieses Material bietet dir:</p><ul><li>Ein interaktives Zuordnungsspiel</li><li>Karten mit klaren Fachbegriffen und passende Bildern, die mit Pfeilen auf die jeweiligen Teile deuten.</li><li>Die Möglichkeit, das Material flexibel einzusetzen: Es eignet sich hervorragend für die Einführung eines Themas, zur Wiederholung oder zur Festigung des Gelernten.</li><li>Farbenfroh und ansprechend gestaltete Karten, die das Lernen erleichtern.</li><li>Einfache Handhabung: Du kannst die Karten direkt ausdrucken, laminieren und ausschneiden – schon sind sie einsatzbereit!</li></ul>",
             "faecher": [
                 "Biologie"
@@ -1196,6 +1234,7 @@
         {
             "quelle": "import-1991152",
             "titel": "Sexualkunde: Männliches Geschlechtsorgan - Domino",
+            "kurz": "Zuordnungsspiel mit Fachbegriffen und Bildern, in zwei Versionen: nur Seitenansicht oder Seiten- und Frontansicht.",
             "beschreibung": "<p>Du suchst nach einer interaktiven Möglichkeit, das männliche Geschlechtsorgan im NMG-/Biologieunterricht zu behandeln? Mit diesem Material lernen deine Schüler*innen die wichtigsten Teile und ihre Lage kennen.</p><p>Im Material sind zwei Versionen enthalten: Einmal nur mit Seitenansichten und einmal mit Seiten- und Frontansichten.</p><p>Dieses Material bietet dir:</p><ul><li>Ein interaktives Zuordnungsspiel</li><li>Karten mit klaren Fachbegriffen und passende Bildern, die mit Pfeilen auf die jeweiligen Teile deuten.</li><li>Die Möglichkeit, das Material flexibel einzusetzen: Es eignet sich hervorragend für die Einführung eines Themas, zur Wiederholung oder zur Festigung des Gelernten.</li><li>Farbenfroh und ansprechend gestaltete Karten, die das Lernen erleichtern.</li><li>Einfache Handhabung: Du kannst die Karten direkt ausdrucken, laminieren und ausschneiden – schon sind sie einsatzbereit!</li></ul>",
             "faecher": [
                 "Biologie"
@@ -1226,6 +1265,7 @@
         {
             "quelle": "import-1991176",
             "titel": "Sexualkunde: Weibliche Geschlechtsorgane - Domino",
+            "kurz": "Zuordnungsspiel, bei dem Fachbegriffe an Bilder mit Pfeilen auf die jeweiligen Organe angelegt werden.",
             "beschreibung": "<p>Du suchst nach einer interaktiven Möglichkeit, das weibliche Geschlechtsorgan im NMG-/Biologieunterricht zu behandeln? Mit diesem Material lernen deine Schüler*innen die wichtigsten Teile und ihre Lage kennen.</p><p><br></p><p>Dieses Material bietet dir:</p><ul><li>Ein interaktives Zuordnungsspiel</li><li>Karten mit klaren Fachbegriffen und passende Bildern, die mit Pfeilen auf die jeweiligen Teile deuten.</li><li>Die Möglichkeit, das Material flexibel einzusetzen: Es eignet sich hervorragend für die Einführung eines Themas, zur Wiederholung oder zur Festigung des Gelernten.</li><li>Farbenfroh und ansprechend gestaltete Karten, die das Lernen erleichtern.</li><li>Einfache Handhabung: Du kannst die Karten direkt ausdrucken, laminieren und ausschneiden – schon sind sie einsatzbereit!</li></ul>",
             "faecher": [
                 "Biologie"
@@ -1256,6 +1296,7 @@
         {
             "quelle": "import-1991229",
             "titel": "Materialpaket: Sexualkunde - Ich habe wer hat? - Geschlechtsorgane",
+            "kurz": "Bündelt die beiden Kettenspiele mit Fachbegriffen und Bildkarten zu den männlichen und weiblichen Geschlechtsorganen.",
             "beschreibung": "<p>Du suchst nach einer interaktiven Möglichkeit, das männliche und weibliche Geschlechtsorgan im NMG-/Biologieunterricht zu behandeln? Mit diesem Material lernen deine Schüler*innen die wichtigsten Teile und ihre Lage kennen.</p><p><br></p><p>Dieses Material bietet dir:</p><ul><li>Ein interaktives Zuordnungsspiel</li><li>Karten mit klaren Fachbegriffen und passende Bildern, die mit Pfeilen auf die jeweiligen Teile deuten.</li><li>Die Möglichkeit, das Material flexibel einzusetzen: Es eignet sich hervorragend für die Einführung eines Themas, zur Wiederholung oder zur Festigung des Gelernten.</li><li>Farbenfroh und ansprechend gestaltete Karten, die das Lernen erleichtern.</li><li>Einfache Handhabung: Du kannst die Karten direkt ausdrucken, laminieren und ausschneiden – schon sind sie einsatzbereit!</li></ul>",
             "faecher": [
                 "Biologie"
@@ -1290,6 +1331,7 @@
         {
             "quelle": "import-1991194",
             "titel": "Materialpaket: Domino's Geschlechtsorgane",
+            "kurz": "Bündelt die Domino-Spiele zu den männlichen und weiblichen Geschlechtsorganen, das männliche in zwei Versionen.",
             "beschreibung": "<p>Du suchst nach einer interaktiven Möglichkeit, das männliche und weibliche Geschlechtsorgan im NMG-/Biologieunterricht zu behandeln? Mit diesem Material lernen deine Schüler*innen die wichtigsten Teile und ihre Lage kennen.</p><p>Beim männlichen Domino Material sind zwei Versionen enthalten: Einmal nur mit Seitenansichten und einmal mit Seiten- und Frontansichten.</p><p>Dieses Material bietet dir:</p><ul><li>Ein interaktives Zuordnungsspiel</li><li>Karten mit klaren Fachbegriffen und passende Bildern, die mit Pfeilen auf die jeweiligen Teile deuten.</li><li>Die Möglichkeit, das Material flexibel einzusetzen: Es eignet sich hervorragend für die Einführung eines Themas, zur Wiederholung oder zur Festigung des Gelernten.</li><li>Farbenfroh und ansprechend gestaltete Karten, die das Lernen erleichtern.</li><li>Einfache Handhabung: Du kannst die Karten direkt ausdrucken, laminieren und ausschneiden – schon sind sie einsatzbereit!</li></ul>",
             "faecher": [
                 "Biologie"
@@ -1322,6 +1364,7 @@
         {
             "quelle": "import-1836283",
             "titel": "Arbeitsblätter Schriftliche Subtraktion 3 Niveaus",
+            "kurz": "Je 18 Aufgaben auf drei Niveaus von drei- bis sechsstelligen Zahlen, mit und ohne Stellenwerttafel, inkl. Lösungswegen.",
             "beschreibung": "<p>Du suchst nach Material, um die schriftliche Subtraktion mit deinen Schüler*innen zu üben und zu festigen? Dann bist Du hier genau richtig! Dieses Paket bietet Dir eine Sammlung an Arbeitsblättern, die auf unterschiedliche Lernstände abgestimmt sind.</p><p><b>Was Dich erwartet:</b></p><ul><li><b>Drei Differenzierungsstufen:</b> Von der Subtraktion dreistelliger Zahlen bis hin zu komplexeren Aufgaben mit sechsstelligen Zahlen – Du findest für fast jede*n Lernende*n die passende Herausforderung.</li><li><b>18 Aufgaben pro Stufe:</b> Jedes Arbeitsblatt enthält 18 abwechslungsreiche Aufgaben, die das sichere Anwenden der schriftlichen Subtraktion trainieren.</li><li><b>Mit und ohne Stellenwerttafel:</b> Wähle zwischen Versionen mit farbiger Stellenwert-Kennzeichnung zur Unterstützung oder blanko Vorlagen für fortgeschrittene Schüler*innen.</li><li><b>Inklusive Lösungen:</b> Zu jeder Aufgabenreihe gibt es ein passendes Lösungsblatt inkl. schriftlichem Lösungsweg. Das spart Dir Zeit beim Korrigieren und ermöglicht den Schüler*innen eine schnelle Selbstkontrolle.</li><li><b>Sofort einsatzbereit:</b> Einfach ausdrucken und loslegen! Das Material ist ideal für den Unterricht, die Hausaufgaben oder als zusätzliche Übung.</li></ul>",
             "faecher": [
                 "Mathematik"
@@ -1354,6 +1397,7 @@
         {
             "quelle": "import-1836200",
             "titel": "Winter-Logical",
+            "kurz": "Winterliches Logikrätsel rund um Schneemänner zum Trainieren des logischen Denkens, mit Lösungen.",
             "beschreibung": "<p>Suchst Du nach einer spannenden und winterlichen Schneemann-Herausforderung für deine Schüler*innen? Dann ist dieses Winter-Logical genau das Richtige für Dich! Es bietet eine unterhaltsame Möglichkeit, logisches Denken zu trainieren und frostige Winterzeit spielerisch zu gestalten.</p><p>Inkl. Lösungen!</p>",
             "faecher": [
                 "Deutsch"
@@ -1383,6 +1427,7 @@
         {
             "quelle": "import-1836295",
             "titel": "Materialpaket schriftliche Addition + Subtraktion",
+            "kurz": "Bündelt die dreifach differenzierten Arbeitsblätter zur schriftlichen Addition und Subtraktion, mit Lösungen.",
             "beschreibung": "<p>Du suchst nach Material, um die schriftliche Addition + Subtraktion mit Deinen Schüler*innen zu üben und zu festigen? Dann bist Du hier genau richtig! Dieses Paket bietet Dir eine Sammlung an Arbeitsblättern, die auf unterschiedliche Lernstände abgestimmt sind.</p><p><b>Was Dich erwartet:</b></p><ul><li><b>Drei Differenzierungsstufen:</b> Von der Addition + Subtraktion dreistelliger Zahlen bis hin zu komplexeren Aufgaben mit sechsstelligen Zahlen – Du findest fast jede*n Lernende*n die passende Herausforderung.</li><li><b>18 Aufgaben pro Stufe:</b> Jedes Arbeitsblatt enthält 18 abwechslungsreiche Aufgaben, die das sichere Anwenden der schriftlichen Addition + Subtraktion trainieren.</li><li><b>Mit und ohne Stellenwerttafel:</b> Wähle zwischen Versionen mit farbiger Stellenwert-Kennzeichnung zur Unterstützung oder blanko Vorlagen für fortgeschrittene Schüler*innen.</li><li><b>Inklusive Lösungen:</b> Zu jeder Aufgabenreihe gibt es ein passendes Lösungsblatt inkl. schriftlichem Rechenweg. Das spart Dir Zeit beim Korrigieren und ermöglicht den Schüler*innen eine schnelle Selbstkontrolle.</li><li><b>Sofort einsatzbereit:</b> Einfach ausdrucken und loslegen! Das Material ist ideal für den Unterricht, die Hausaufgaben oder als zusätzliche Übung.</li></ul>",
             "faecher": [
                 "Mathematik"
@@ -1416,6 +1461,7 @@
         {
             "quelle": "import-1817817",
             "titel": "Umrechentabellen: Längen, Flächen & Volumen",
+            "kurz": "Tabellen zum Umrechnen von Längen-, Flächen- und Volumeneinheiten, zum Laminieren oder als Druckvorlage.",
             "beschreibung": "<p><b>Umrechnungstabellen Masseinheiten</b></p><p><br></p><p>Dieses Material bietet eine praktische und übersichtliche Sammlung von Tabellen zur Umrechnung von Längen, Flächen und Volumen. Es unterstützt Schüler*innen dabei, Masseinheiten umzurechnen und das Verhältnis der Masseinheiten besser zu verstehen. Die klar strukturierten Tabellen fördern das selbstständige Arbeiten und das Üben von Umrechnungen.</p><p>Die Tabellen können für die Wiederverwendung laminiert, oder als Druckvorlage verwendet werden.</p>",
             "faecher": [
                 "Mathematik"
@@ -1449,6 +1495,7 @@
         {
             "quelle": "import-1817803",
             "titel": "Masseinheiten Übersichtsblatt (Längen, Flächen & Volumen)",
+            "kurz": "Übersicht zum Umrechnen von Längen, Flächen und Volumen in mehreren Versionen, mit und ohne Aren, Hektaren und km².",
             "beschreibung": "<p><b>Masseinheiten Umrechnen</b></p><p>Dieses Material hilft Schüler*innen, verschiedene Masseinheiten einfach und verständlich umzurechnen. Es fördert das mathematische Verständnis und die Anwendung von Umrechnungsfaktoren in verschiedenen Kontexten. Die Schüler*innen lernen, wie sie Längen, Flächen und Volumen umwandeln können.</p><p>Mehrere Versionen enthalten (vereinfachte und ausführlichere Versionen mit und ohne Aren/Hektaren/km² und km³)</p>",
             "faecher": [
                 "Mathematik"
@@ -1482,6 +1529,7 @@
         {
             "quelle": "import-1817787",
             "titel": "Merkposter: Längen, Flächen & Volumen umrechnen",
+            "kurz": "Poster für das Schulzimmer zum Umrechnen von Längen, Flächen und Volumen, in mehreren Versionen.",
             "beschreibung": "<p><b>Masseinheiten-Poster</b></p><p>Dieses Material hilft Schüler*innen, verschiedene Masseinheiten zu verstehen und umzurechnen. Es deckt die wichtigsten Masseinheiten in den Bereichen Längen, Flächen und Volumen ab. Es handelt sich um Tafel- oder Klassenzimmermaterial, das als visuelle Stütze im Klassenzimmer aufgehängt werden kann.</p><p><b>Inhalte des Materials:</b></p><ul><li><b>Längen:</b> Umrechnung zwischen km, m, dm, cm und mm.</li><li><b>Flächen:</b> Umrechnung zwischen mm² cm² dm² m² a ha km² (mehrere Versionen mit und ohne Are/Hektare, sowie mit und ohne km²)</li><li><b>Volumen:</b> Umrechnung zwischen mm³, cm³, dm³, m³ und km³ (mehrere Versionen: mit und ohne km³)</li></ul>",
             "faecher": [
                 "Mathematik"
@@ -1515,6 +1563,7 @@
         {
             "quelle": "import-1817834",
             "titel": "XXL-Materialpaket: Masseinheiten",
+            "kurz": "Bündelt Umrechentabellen, Merkposter und Merkblatt zu Längen, Flächen, Volumen, Gewicht, Hohlmass, Zeit und Geld.",
             "beschreibung": "<p>Dieses Materialpaket besteht aus folgenden Materialien:</p><ul><li><b>Umrechentabellen: </b>praktische und übersichtliche Sammlung von Tabellen zur Umrechnung von Längen, Flächen, Volumen, Gewichten und Hohlmassen. Es unterstützt Schüler*innen dabei, Masseinheiten umzurechnen und das Verhältnis der Masseinheiten besser zu verstehen. Die klar strukturierten Tabellen fördern das selbstständige Arbeiten und das Üben von Umrechnungen. Die Tabellen können für die Wiederverwendung laminiert, oder als Druckvorlage verwendet werden.</li><li><b>Merkposter</b>: Es deckt die wichtigsten Masseinheiten in den Bereichen Längen, Flächen, Volumen, Gewichte, Hohlmasse, Zeit und Geld ab. Es handelt sich um Tafel- oder Klassenzimmermaterial, das als visuelle Stütze im Klassenzimmer aufgehängt werden kann.<ul><li><b>Längen:</b> Umrechnung zwischen km, m, dm, cm und mm.</li><li><b>Flächen: </b>Umrechnung zwischen mm² cm² dm² m² a ha km².</li><li><b>Volumen: </b>Umrechnung zwischen mm³ cm³ dm³ m³ km³.</li><li><b>Gewichte:</b> Umrechnung zwischen t, kg, g und mg.</li><li><b>Hohlmasse:</b> Umrechnung zwischen hl, l, dl, cl und ml.</li><li><b>Zeit:</b> Umrechnung zwischen Tagen, Stunden, Minuten und Sekunden.</li><li><b>Geld:</b> Umrechnung zwischen Franken, Rappen (CH-Version) oder Euro und Cent (DE/AUT-Version)</li></ul></li><li><b>Merkblatt</b>: Es fördert das mathematische Verständnis und die Anwendung von Umrechnungsfaktoren in verschiedenen Kontexten. Die Schüler*innen lernen, wie sie Längen, Flächen, Volumen, Hohlmasse, Gewichte, Zeit und Geld umwandeln können.Zwei Versionen Enthalten (CH-Version mit Schweizer Franken und DE/AUT-Version mit Euro)<br>Einmal als Einzelblatt und einmal als Streifen dupliziert.<br>Für das komplette Material sind verschiedene Versionen gestaltet (mit und ohne Aren/Hektaren/km² und km³).</li></ul>",
             "faecher": [
                 "Mathematik"
@@ -1548,6 +1597,7 @@
         {
             "quelle": "import-1817825",
             "titel": "Materialpaket: Längen, Flächen & Volumen",
+            "kurz": "Bündelt Umrechentabellen, Merkposter und Merkblatt zum Umrechnen von Längen, Flächen und Volumen.",
             "beschreibung": "<p>Dieses Materialpaket besteht aus folgenden Materialien:</p><ul><li><b>Umrechentabellen: </b>praktische und übersichtliche Sammlung von Tabellen zur Umrechnung von Längen, Flächen und Volumen. Es unterstützt Schüler*innen dabei, Masseinheiten umzurechnen und das Verhältnis der Masseinheiten besser zu verstehen. Die klar strukturierten Tabellen fördern das selbstständige Arbeiten und das Üben von Umrechnungen. Die Tabellen können für die Wiederverwendung laminiert, oder als Druckvorlage verwendet werden.</li><li><b>Merkposter</b>: Es deckt die wichtigsten Masseinheiten in den Bereichen Längen, Flächen und Volumen ab. Es handelt sich um Tafel- oder Klassenzimmermaterial, das als visuelle Stütze im Klassenzimmer aufgehängt werden kann.<ul><li><b>Längen:</b> Umrechnung zwischen km, m, dm, cm und mm.</li><li><b>Flächen:</b> Umrechnung zwischen mm² cm² dm² m² a ha km².</li><li><b>Volumen:</b> Umrechnung zwischen mm³ cm³ dm³ m³ km³.</li></ul></li><li><b>Merkblatt</b>: Es fördert das mathematische Verständnis und die Anwendung von Umrechnungsfaktoren in verschiedenen Kontexten. Die Schüler*innen lernen, wie sie Längen, Flächen und Volumen umwandeln können.<br><br>Für das komplette Material sind verschiedene Versionen gestaltet (mit und ohne Aren/Hektaren/km² und km³).</li></ul>",
             "faecher": [
                 "Mathematik"
@@ -1580,6 +1630,7 @@
         {
             "quelle": "import-1767728",
             "titel": "Weihnachtsmandalas - Sternformen kostenlos",
+            "kurz": "Zehn Ausmalbilder mit Weihnachtssternen als kreative Auszeit in der Weihnachtszeit.",
             "beschreibung": "<p>Biete Deinen Schüler*innen eine kreative Auszeit in der besinnlichen Weihnachtszeit! Mit diesem Material erhältst Du 10 Weihnachtsstern-Bilder zum Ausmalen.</p>",
             "faecher": [
                 "Kunst"
@@ -1614,6 +1665,7 @@
         {
             "quelle": "import-1753785",
             "titel": "Arbeitsblätter Schriftliche Addition dreifach differenziert",
+            "kurz": "Je 18 Aufgaben auf drei Niveaus von drei- bis sechsstelligen Zahlen, mit und ohne Stellenwerttafel, mit Lösungen.",
             "beschreibung": "<p>Du suchst nach Material, um die schriftliche Addition mit Deinen Schüler*innen zu üben und zu festigen? Dann bist Du hier genau richtig! Dieses Paket bietet Dir eine Sammlung an Arbeitsblättern, die auf unterschiedliche Lernstände abgestimmt sind.</p><p><b>Was Dich erwartet:</b></p><ul><li><b>Drei Differenzierungsstufen:</b> Von der Addition dreistelliger Zahlen bis hin zu komplexeren Aufgaben mit sechsstelligen Zahlen – Du findest fast jede*n Lernende*n die passende Herausforderung.</li><li><b>18 Aufgaben pro Stufe:</b> Jedes Arbeitsblatt enthält 18 abwechslungsreiche Aufgaben, die das sichere Anwenden der schriftlichen Addition trainieren.</li><li><b>Mit und ohne Stellenwerttafel:</b> Wähle zwischen Versionen mit farbiger Stellenwert-Kennzeichnung zur Unterstützung oder blanko Vorlagen für fortgeschrittene Schüler*innen.</li><li><b>Inklusive Lösungen:</b> Zu jeder Aufgabenreihe gibt es ein passendes Lösungsblatt. Das spart Dir Zeit beim Korrigieren und ermöglicht den Schüler*innen eine schnelle Selbstkontrolle.</li><li><b>Sofort einsatzbereit:</b> Einfach ausdrucken und loslegen! Das Material ist ideal für den Unterricht, die Hausaufgaben oder als zusätzliche Übung.</li></ul>",
             "faecher": [
                 "Mathematik"
@@ -1646,6 +1698,7 @@
         {
             "quelle": "import-1741642",
             "titel": "Arbeitsblatt Umgekehrte Proportionalität inkl. Lösungen",
+            "kurz": "Anhand von Bildern erkennen, wie sich Grössen gegenläufig verändern, und passende Je-desto-Sätze bilden, mit Lösungen.",
             "beschreibung": "<p>Entdecke mit diesem Arbeitsblatt die Welt der umgekehrten Proportionalität! Deine Schüler*innen lernen durch Bilder, wie sich Grössen zueinander verhalten, wenn das eine mehr wird und das andere weniger. Sie üben, passende &quot;je-desto&quot;-Sätze zu formulieren und so das Prinzip der umgekehrten Proportionalität zu verstehen.</p>",
             "faecher": [
                 "Mathematik"
@@ -1674,6 +1727,7 @@
         {
             "quelle": "import-1691804",
             "titel": "Materialpaket: Arbeitsblätter Zeitformen differenziert",
+            "kurz": "Bündelt differenzierte Arbeitsblätter zum Konjugieren in allen Zeitformen, mit Lösungen.",
             "beschreibung": "<p>Du möchtest Deinen Schüler*innen helfen, die Konjugation von Verben in allen Zeitformen sicher zu beherrschen? Dieses Übungsmaterial bietet Dir eine umfassende Sammlung an Aufgaben, um genau das zu erreichen. Was Dich in diesem Material erwartet:</p><p><br></p><ul><li><b>Drei abwechslungsreiche Arbeitsblätter</b> zum Thema Konjugation aller Zeitformen.</li><li><b>Übungsformate</b>, die das Einsetzen der richtigen Verbendungen, das Konjugieren von Infinitiven und das Bilden eigener Sätze umfassen.</li><li><b>Lösungen</b> zu allen Aufgaben, die eine schnelle Selbstkontrolle oder Korrektur ermöglichen.</li><li>Ideal für den Einsatz im Unterricht, als Hausaufgabe oder zur individuellen Förderung.</li><li>Geeignet für verschiedene Niveaustufen, um die Zeitformen zu festigen oder neu einzuführen.</li></ul>",
             "faecher": [
                 "Deutsch"
@@ -1707,6 +1761,7 @@
         {
             "quelle": "import-1691834",
             "titel": "XXL-Materialpaket: Zeitformen",
+            "kurz": "Bündelt Merkblätter, Merkposter, Zeitstrahl und dreifach differenzierte Arbeitsblätter zu allen fünf Zeitformen.",
             "beschreibung": "<p>In diesem Materialpaket findest du alles was du zum Üben der Zeitformen brauchst:</p><ul><li><b>Merkblätter</b> zu allen Zeitformen (Präsens, Präteritum, Perfekt, Plusquamperfekt und Futur)</li><li><b>Merkposter</b> zu den Konjugationen aller Zeitformen</li><li><b>Zeitstrahl</b> mit Beispielen</li><li><b>Arbeitsblätter</b> (dreifach differenziert) zu allen Zeitformen, inkl. Lösungen.</li></ul><p>Das perfekte Paket, direkt einsetzbar, ohne grossen Aufwand!</p>",
             "faecher": [
                 "Deutsch"
@@ -1740,6 +1795,7 @@
         {
             "quelle": "import-1691767",
             "titel": "Zeitformen: Arbeitsblatt Perfekt dreifach differenziert",
+            "kurz": "Drei Arbeitsblätter zum Konjugieren im Perfekt: Endungen einsetzen, Infinitive umformen, eigene Sätze bilden, mit Lösungen.",
             "beschreibung": "<p>Du möchtest Deinen Schüler*innen helfen, die Konjugation von Verben im Perfekt sicher zu beherrschen? Dieses Übungsmaterial bietet Dir eine umfassende Sammlung an Aufgaben, um genau das zu erreichen. Was Dich in diesem Material erwartet:</p><p><br></p><ul><li><b>Drei abwechslungsreiche Arbeitsblätter</b> zum Thema Konjugation im Perfekt.</li><li><b>Übungsformate</b>, die das Einsetzen der richtigen Verbendungen, das Konjugieren von Infinitiven und das Bilden eigener Sätze umfassen.</li><li><b>Lösungen</b> zu allen Aufgaben, die eine schnelle Selbstkontrolle oder Korrektur ermöglichen.</li><li>Ideal für den Einsatz im Unterricht, als Hausaufgabe oder zur individuellen Förderung.</li><li>Geeignet für verschiedene Niveaustufen, um das Perfekt zu festigen oder neu einzuführen.</li></ul>",
             "faecher": [
                 "Deutsch"
@@ -1770,6 +1826,7 @@
         {
             "quelle": "import-1691798",
             "titel": "Zeitformen: Arbeitsblatt Futur dreifach differenziert",
+            "kurz": "Drei Arbeitsblätter zum Konjugieren im Futur: Endungen einsetzen, Infinitive umformen, eigene Sätze bilden, mit Lösungen.",
             "beschreibung": "<p>Du möchtest Deinen Schüler*innen helfen, die Konjugation von Verben im Futur sicher zu beherrschen? Dieses Übungsmaterial bietet Dir eine umfassende Sammlung an Aufgaben, um genau das zu erreichen. Was Dich in diesem Material erwartet:</p><p><br></p><ul><li><b>Drei abwechslungsreiche Arbeitsblätter</b> zum Thema Konjugation im Futur.</li><li><b>Übungsformate</b>, die das Einsetzen der richtigen Verbendungen, das Konjugieren von Infinitiven und das Bilden eigener Sätze umfassen.</li><li><b>Lösungen</b> zu allen Aufgaben, die eine schnelle Selbstkontrolle oder Korrektur ermöglichen.</li><li>Ideal für den Einsatz im Unterricht, als Hausaufgabe oder zur individuellen Förderung.</li><li>Geeignet für verschiedene Niveaustufen, um das Futur zu festigen oder neu einzuführen.</li></ul>",
             "faecher": [
                 "Deutsch"
@@ -1803,6 +1860,7 @@
         {
             "quelle": "import-1691784",
             "titel": "Zeitformen: Arbeitsblatt Plusquamperfekt dreifach differenziert",
+            "kurz": "Drei Arbeitsblätter zum Plusquamperfekt: Endungen einsetzen, Infinitive umformen, eigene Sätze bilden, mit Lösungen.",
             "beschreibung": "<p>Du möchtest Deinen Schüler*innen helfen, die Konjugation von Verben im Plusquamperfekt sicher zu beherrschen? Dieses Übungsmaterial bietet Dir eine umfassende Sammlung an Aufgaben, um genau das zu erreichen. Was Dich in diesem Material erwartet:</p><p><br></p><ul><li><b>Drei abwechslungsreiche Arbeitsblätter</b> zum Thema Konjugation im Plusquamperfekt.</li><li><b>Übungsformate</b>, die das Einsetzen der richtigen Verbendungen, das Konjugieren von Infinitiven und das Bilden eigener Sätze umfassen.</li><li><b>Lösungen</b> zu allen Aufgaben, die eine schnelle Selbstkontrolle oder Korrektur ermöglichen.</li><li>Ideal für den Einsatz im Unterricht, als Hausaufgabe oder zur individuellen Förderung.</li><li>Geeignet für verschiedene Niveaustufen, um das Plusquamperfekt zu festigen oder neu einzuführen.</li></ul>",
             "faecher": [
                 "Deutsch"
@@ -1833,6 +1891,7 @@
         {
             "quelle": "import-1691729",
             "titel": "Zeitformen: Arbeitsblatt Präsens dreifach differenziert",
+            "kurz": "Drei Arbeitsblätter zum Konjugieren im Präsens: Endungen einsetzen, Infinitive umformen, eigene Sätze bilden, mit Lösungen.",
             "beschreibung": "<p>Du möchtest Deinen Schüler*innen helfen, die Konjugation von Verben im Präsens sicher zu beherrschen? Dieses Übungsmaterial bietet Dir eine umfassende Sammlung an Aufgaben, um genau das zu erreichen.  Was Dich in diesem Material erwartet:</p><p><br></p><ul><li><b>Drei abwechslungsreiche Arbeitsblätter</b> zum Thema Konjugation im Präsens.</li><li><b>Übungsformate</b>, die das Einsetzen der richtigen Verbendungen, das Konjugieren von Infinitiven und das Bilden eigener Sätze umfassen.</li><li><b>Lösungen</b> zu allen Aufgaben, die eine schnelle Selbstkontrolle oder Korrektur ermöglichen.</li><li>Ideal für den Einsatz im Unterricht, als Hausaufgabe oder zur individuellen Förderung.</li><li>Geeignet für verschiedene Niveaustufen, um das Präsens zu festigen oder neu einzuführen.</li></ul>",
             "faecher": [
                 "Deutsch"
@@ -1862,6 +1921,7 @@
         {
             "quelle": "import-1691760",
             "titel": "Zeitformen: Arbeitsblatt Präteritum dreifach differenziert",
+            "kurz": "Drei Arbeitsblätter zum Präteritum: Endungen einsetzen, Infinitive umformen, eigene Sätze bilden, mit Lösungen.",
             "beschreibung": "<p>Du möchtest Deinen Schüler*innen helfen, die Konjugation von Verben im Präteritum sicher zu beherrschen? Dieses Übungsmaterial bietet Dir eine umfassende Sammlung an Aufgaben, um genau das zu erreichen. Was Dich in diesem Material erwartet:</p><p><br></p><ul><li><b>Drei abwechslungsreiche Arbeitsblätter</b> zum Thema Konjugation im Präteritum.</li><li><b>Übungsformate</b>, die das Einsetzen der richtigen Verbendungen, das Konjugieren von Infinitiven und das Bilden eigener Sätze umfassen.</li><li><b>Lösungen</b> zu allen Aufgaben, die eine schnelle Selbstkontrolle oder Korrektur ermöglichen.</li><li>Ideal für den Einsatz im Unterricht, als Hausaufgabe oder zur individuellen Förderung.</li><li>Geeignet für verschiedene Niveaustufen, um das Präteritum zu festigen oder neu einzuführen.</li></ul>",
             "faecher": [
                 "Deutsch"
@@ -1894,6 +1954,7 @@
         {
             "quelle": "import-1689131",
             "titel": "Direkte Rede: Merkblatt mit Beispielen",
+            "kurz": "Erklärt Anführungszeichen, Begleitsatz und die drei Stellungen der direkten Rede mit Beispielen.",
             "beschreibung": "<p>Mit diesem Merkblatt führst oder repetierst du deine Schüler*innen ins Thema der direkten Rede ein. Deine Schüler*innen lernen, wie man Gesagtes oder Gedachtes wörtlich wiedergibt und dabei die richtigen Satzzeichen setzt. Dieses Material hilft dir, das Thema einfach und verständlich zu vermitteln.</p><ul><li><b>Was ist direkte Rede?</b> Eine klare und einfache Erklärung führt deine Schüler*innen ins Thema ein.</li><li><b>Die wichtigen Gänsefüsschen:</b> Du zeigst, wann und wie man Anführungs- und Schlusszeichen richtig setzt.</li><li><b>Der Begleitsatz:</b> Erfahre, wie der Begleitsatz die direkte Rede begleitet und welche Rolle er spielt.</li><li><b>Aussage, Ausruf, Frage:</b> Entdecke die drei Arten der direkten Rede und ihre spezielle Zeichensetzung.</li><li><b>Drei Formen der direkten Rede:</b> Ob vorangestellt, nachgestellt oder eingeschoben – hier findest du klare Beispiele für jede Variante.</li></ul>",
             "faecher": [
                 "Deutsch"
@@ -1925,6 +1986,7 @@
         {
             "quelle": "import-1674179",
             "titel": "Zeitformen-Poster: Plusquamperfekt Konjugationen",
+            "kurz": "Übersicht der Plusquamperfekt-Formen für alle Personen mit «haben» im Präteritum am Beispiel «gekauft».",
             "beschreibung": "<p>Möchtest Du Deinen Schüler*innen die Konjugation des Plusquamperfekts verständlich und einprägsam vermitteln? Dieses Material bietet Dir eine klare und visuell ansprechende Unterstützung, um diese wichtige Zeitform im Deutschunterricht zu festigen.</p><p>Dieses Material bietet Dir:</p><ul><li>Eine übersichtliche Darstellung der Plusquamperfekt-Konjugation.</li><li>Alle wichtigen Personalpronomen (ich, du, er/sie/es, wir, ihr, sie) mit dem passenden Hilfsverb &quot;haben&quot; im Präteritum und einem Beispiel-Partizip II (&quot;gekauft&quot;).</li><li>Ideal als Poster für Dein Klassenzimmer oder als praktisches Handout für Deine Schüler*innen.</li><li>Sofort einsatzbereit für den Deutschunterricht, sowie DaF- oder DaZ-Kurse.</li></ul>",
             "faecher": [
                 "Deutsch"
@@ -1954,6 +2016,7 @@
         {
             "quelle": "import-1674118",
             "titel": "Zeitformen: Theorieblatt Plusquamperfekt",
+            "kurz": "Erklärt die Vorvergangenheit mit Definition, Beispielsatz und Schritt-für-Schritt-Anleitung zur Bildung mit haben und sein.",
             "beschreibung": "<p>Entdecke ein übersichtliches Material, das deinen Schüler*innen hilft, das Plusquamperfekt – die sogenannte Vorvergangenheit – sicher zu verstehen und korrekt anzuwenden. Mit diesem Arbeitsblatt lernen sie, wann und wie man diese wichtige Zeitform im Deutschen bildet und nutzt.</p><p><b>Was dich und deine Schüler*innen erwartet:</b></p><ul><li><b>Klare Definition:</b> Du findest eine einfache Erklärung, was das Plusquamperfekt ist und wann du es brauchst. Es zeigt dir, wie du Ereignisse in der Vergangenheit zeitlich richtig einordnest.</li><li><b>Anschauliche Beispiele:</b> Ein klares Beispiel verdeutlicht sofort, wie die Vorvergangenheit funktioniert: „Bevor ich ins Kino ging, hatte ich zu Abend gegessen.“</li><li><b>Schritt-für-Schritt-Anleitung zur Bildung:</b> Das Material erklärt detailliert, wie das Plusquamperfekt gebildet wird. Du siehst genau, welche Hilfsverben („haben“ oder „sein“) du im Präteritum brauchst und wie das Partizip Perfekt dazu kommt.</li><li><b>Praktische Anwendungsbeispiele:</b> Ein weiteres Beispiel zeigt dir den Aufbau vom einfachen Satz „Ich kaufe im Supermarkt ein“ zum Plusquamperfekt-Satz „Ich hatte im Supermarkt eingekauft“.</li><li><b>Wichtige Signalwörter:</b> Eine übersichtliche Liste mit den wichtigsten Signalwörtern wie „nachdem“, „bevor“, „als“, „bis“ und „vorher“ hilft deinen Schüler*innen, das Plusquamperfekt schnell zu erkennen.</li><li><b>Abwechslungsreiche Übungssätze:</b> Fünf Beispielsätze festigen das Gelernte und zeigen die Anwendung der Signalwörter im Kontext.</li></ul>",
             "faecher": [
                 "Deutsch"
@@ -1982,6 +2045,7 @@
         {
             "quelle": "import-1674112",
             "titel": "Zeitformen: Theorieblatt Perfekt",
+            "kurz": "Erklärt Gebrauch und Bildung des Perfekts mit haben und sein, mit Beispielsätzen und Signalwörtern.",
             "beschreibung": "<p>Entdecke mein anschauliches Material zum deutschen Perfekt! Es bietet Deinen Schüler*innen eine klare Einführung in diese wichtige Zeitform und zeigt ihnen, wie sie abgeschlossene Handlungen in der Vergangenheit korrekt ausdrücken.</p><p>Dieses Material ist perfekt für Dich, wenn Du Deinen Lernenden das Perfekt einfach und verständlich näherbringen möchtest. Es enthält:</p><ul><li><b>Was ist das Perfekt?</b> Eine einfache Definition, die erklärt, wann und wofür wir das Perfekt nutzen – besonders für abgeschlossene Handlungen in der Vergangenheit und oft in der gesprochenen Sprache.</li><li><b>Wie bilde ich das Perfekt?</b> Eine Schritt-für-Schritt-Anleitung zur Bildung mit den Hilfsverben „haben“ und „sein“ sowie dem Partizip Perfekt der Hauptverben.</li><li><b>Praktische Beispiele:</b> Klare Beispiele zeigen Deinen Lernenden, wie sich Sätze vom Präsens ins Perfekt umwandeln lassen und wie die Satzstellung funktioniert.</li><li><b>Wichtige Signalwörter:</b> Eine übersichtliche Liste mit den häufigsten Signalwörtern wie „gestern“, „letzte Woche“ oder „damals“, die Deinen Schüler*innen helfen, das Perfekt schnell zu erkennen.</li><li><b>Anschauliche Beispielsätze:</b> Fünf abwechslungsreiche Sätze, die das Gelernte festigen und die Anwendung in verschiedenen Kontexten zeigen.</li></ul>",
             "faecher": [
                 "Deutsch"
@@ -2009,6 +2073,7 @@
         {
             "quelle": "import-1674129",
             "titel": "Zeitformen-Poster: Präteritum Konjugationen",
+            "kurz": "Baum-Grafik zur Konjugation regelmässiger Verben im Präteritum für alle Personen am Beispiel «kaufen».",
             "beschreibung": "<p>Du suchst nach einer anschaulichen und effektiven Methode, um das Präteritum zu vermitteln oder zu wiederholen? Dieses Material bietet dir eine kreative Lösung, die deinen Schüler*innen hilft, die Konjugation regelmäßiger Verben im Präteritum spielerisch zu lernen und sicher anzuwenden.</p><ul><li><b>Einprägsame Visualisierung:</b> Das Präteritum wird als Baum dargestellt. Diese bildliche Darstellung macht die Konjugationsregeln besonders leicht verständlich und merkbar.</li><li><b>Fokus auf regelmäßige Verben:</b> Das Material konzentriert sich auf die klare Darstellung der Konjugation von regelmäßigen Verben, exemplarisch am Verb „kaufen“.</li><li><b>Alle Personalpronomen:</b> Deine Schüler*innen üben die Konjugation für alle wichtigen Personalpronomen: „ich“, „du“, „er/sie/es“, „wir“, „ihr“ und „sie“.</li><li><b>Vielseitig einsetzbar:</b> Nutze dieses Material flexibel. Es eignet sich hervorragend zur Einführung des Themas, zur gezielten Übung oder zur schnellen Wiederholung des Präteritums.</li><li><b>Sofort einsatzbereit:</b> Du kannst das Material direkt ausdrucken und als Plakat oder Arbeitsblatt verwenden. Auch die digitale Nutzung im Unterricht ist problemlos möglich.</li></ul>",
             "faecher": [
                 "Deutsch"
@@ -2040,6 +2105,7 @@
         {
             "quelle": "import-1674156",
             "titel": "Materialpaket: Zeitformen Theorieblätter",
+            "kurz": "Bündelt die Theorieblätter zu allen fünf Zeitformen und einen Zeitstrahl mit Beispielsätzen.",
             "beschreibung": "<p>In diesem Materialpaket sind alle Theorieblätter zu allen Zeitformen (Präsens, Präteritum, Perfekt, Plusquamperfekt und Futur) enthalten, sowie ein Zeitstrahl, auf dem alle Zeitformen inkl. Beispielsatz visualisiert sind.</p>",
             "faecher": [
                 "Deutsch"
@@ -2072,6 +2138,7 @@
         {
             "quelle": "import-1674173",
             "titel": "Zeitformen-Poster: Futur Konjugationen",
+            "kurz": "Übersicht zur Bildung des Futur I mit «werden» für alle Personen am Beispielverb «kaufen».",
             "beschreibung": "<p>Du suchst nach einer anschaulichen Möglichkeit, deinen Schüler*innen das Futur I näherzubringen? Dieses Material hilft dir dabei, die Konjugation deutscher Verben in der Zukunftsform einfach und verständlich zu vermitteln.</p><p><b>Was dich erwartet:</b></p><ul><li>Ein <b>übersichtliches Poster</b> oder Arbeitsblatt, das die Bildung des Futur I klar darstellt.</li><li>Die Konjugation des Hilfsverbs <b>&quot;werden&quot;</b> für alle Personalpronomen (ich, du, er/sie/es, wir, ihr, sie) wird anschaulich erklärt.</li><li>Das Beispielverb <b>&quot;kaufen&quot;</b> zeigt exemplarisch, wie der Infinitiv am Satzende steht.</li><li>Ideal für die <b>Einführung</b>, <b>Wiederholung</b> oder als <b>Merkblatt</b> für deine Schüler*innen.</li></ul>",
             "faecher": [
                 "Deutsch"
@@ -2102,6 +2169,7 @@
         {
             "quelle": "import-1674176",
             "titel": "Zeitformen-Poster: Perfekt Konjugationen",
+            "kurz": "Farbige Baum-Grafik zur Perfekt-Bildung mit «haben» für alle Personen am Beispiel «gekauft».",
             "beschreibung": "<p>Du suchst nach einer einfachen und visuellen Methode, um Deinen Lernenden das Perfekt beizubringen? Dieses Material hilft Dir dabei, die Konjugation des Perfekts mit dem Hilfsverb &quot;haben&quot; anschaulich zu erklären und zu festigen.</p><ul><li>Dieses Material ist ein klar strukturiertes Poster oder Arbeitsblatt, das die Bildung des Perfekts mit &quot;haben&quot; visualisiert.</li><li>Es zeigt die Konjugation anhand des Verbs &quot;kaufen&quot; (gekauft) für alle Personalpronomen (ich, du, er/sie/es, wir, ihr, sie).</li><li>Die farbenfrohe und baumähnliche Darstellung macht das Lernen spielerisch und einprägsam.</li><li>Du kannst es vielseitig einsetzen: als Klassenzimmer-Poster, als praktisches Handout für Deine Schüler*innen oder als übersichtlichen Spickzettel zur Wiederholung.</li><li>Es ist ideal als Lernhilfe für den Deutschunterricht, besonders für Anfänger*innen oder zur Festigung des Gelernten.</li></ul>",
             "faecher": [
                 "Deutsch"
@@ -2132,6 +2200,7 @@
         {
             "quelle": "import-1674191",
             "titel": "XL Materialpaket: Zeitformen Merkposter & Theorieblätter",
+            "kurz": "Bündelt alle Merkposter und Theorieblätter zu den fünf Zeitformen sowie einen Zeitstrahl mit Beispielsätzen.",
             "beschreibung": "<p>In diesem Materialpaket sind alle Merkblätter &amp; Theorieblätter zu allen Zeitformen (Präsens, Präteritum, Perfekt, Plusquamperfekt und Futur) enthalten, sowie ein Zeitstrahl, auf dem alle Zeitformen inkl. Beispielsatz visualisiert sind.</p>",
             "faecher": [
                 "Deutsch"
@@ -2165,6 +2234,7 @@
         {
             "quelle": "import-1674104",
             "titel": "Zeitformen: Theorieblatt Präsens",
+            "kurz": "Erklärt Gebrauch und Bildung des Präsens mit Beispielsätzen, Signalwörtern und Konjugationsübersicht.",
             "beschreibung": "<p>Möchtest Du Deinen Schüler*innen das Präsens einfach und verständlich näherbringen? Dieses Material ist perfekt dafür geeignet, die deutsche Gegenwart in klaren Schritten zu erklären und zu üben.</p><p><b>Was dieses Material bietet:</b></p><ul><li><b>Klare Definition des Präsens:</b> Deine Schüler*innen lernen, wann sie das Präsens verwenden – für Handlungen, die jetzt passieren, regelmäßig stattfinden oder allgemein gültig sind.</li><li><b>Praktische Beispiele:</b> Anschauliche Sätze zeigen die Anwendung des Präsens im Alltag und verdeutlichen die verschiedenen Nutzungsarten.</li><li><b>Schritt-für-Schritt-Anleitung zur Bildung:</b> Eine einfache Erklärung, wie man das Präsens aus dem Wortstamm und den Personalendungen bildet, inklusive eines konkreten Beispiels.</li><li><b>Wichtige Signalwörter:</b> Eine übersichtliche Liste der häufigsten Signalwörter, die auf das Präsens hinweisen (z.B. „gerade“, „momentan“, „jetzt“, „zurzeit“, „aktuell“).</li><li><b>Übersichtliche Konjugationstabelle:</b> Eine leicht verständliche Tabelle zur Konjugation regelmäßiger Verben im Präsens, die das Anwenden der Personalendungen visualisiert.</li></ul>",
             "faecher": [
                 "Deutsch"
@@ -2193,6 +2263,7 @@
         {
             "quelle": "import-1674120",
             "titel": "Zeitformen: Theorieblatt Futur",
+            "kurz": "Erklärt Gebrauch und Bildung des Futurs mit «werden», mit Signalwörtern und vielen Beispielsätzen.",
             "beschreibung": "<p>Du möchtest deinen Schüler*innen das Futur einfach und verständlich näherbringen? Dieses Material bietet dir eine klare und anschauliche Einführung in die Zukunftsform im Deutschen. Es ist perfekt geeignet, um das Futur zu erklären, zu üben und zu festigen.  Was dich in diesem Material erwartet:</p><ul><li>Eine präzise Definition des Futurs: Deine Schüler*innen lernen, wann und wofür wir die Zukunftsform verwenden – sei es für zukünftige Handlungen oder spannende Vorhersagen.</li><li>Die einfache Bildung des Futurs: Wir zeigen Schritt für Schritt, wie man das Hilfsverb „werden“ mit dem Infinitiv des Hauptverbs kombiniert.</li><li>Wichtige Signalwörter auf einen Blick: Eine übersichtliche Liste mit Wörtern wie „morgen“, „bald“ oder „nächstes Jahr“ hilft deinen Schüler*innen beim schnellen Erkennen der Zukunftsform.</li><li>Viele anschauliche Beispielsätze: So können deine Schüler*innen das Gelernte direkt anwenden und festigen.</li></ul>",
             "faecher": [
                 "Deutsch"
@@ -2222,6 +2293,7 @@
         {
             "quelle": "import-1674109",
             "titel": "Zeitformen: Theorieblatt Präteritum",
+            "kurz": "Erklärt Gebrauch und Bildung des Präteritums regelmässiger Verben mit Beispielen und Signalwörtern.",
             "beschreibung": "<p>Mit diesem anschaulichen Material vermittelst du deinen Schüler*innen das Präteritum ganz einfach und verständlich. Es bietet eine klare Übersicht über die Bildung und Anwendung dieser wichtigen Vergangenheitsform.</p><p><b>Was dich und deine Lernenden erwartet:</b></p><ul><li>Eine prägnante Definition: Du erfährst, was das Präteritum ist und wann wir es verwenden, besonders in der Schriftsprache für Geschichten oder Berichte.</li><li>Praktische Anwendungsbeispiele: Anhand klarer Sätze siehst du, wie das Präteritum im Kontext funktioniert.</li><li>Schritt-für-Schritt-Anleitung zur Bildung: Wir zeigen dir genau, wie du regelmässige Verben im Präteritum bildest – vom Wortstamm bis zur passenden Personalendung.</li><li>Wichtige Signalwörter: Eine übersichtliche Liste hilft deinen Schüler*innen, das Präteritum schnell zu erkennen und richtig einzusetzen (z.B. gestern, früher, letzte Woche).</li><li>Konjugationsbeispiele: Anhand eines regelmäßigen Verbs übst du die Konjugation in allen Personen, um ein sicheres Gefühl dafür zu bekommen.</li></ul>",
             "faecher": [
                 "Deutsch"
@@ -2251,6 +2323,7 @@
         {
             "quelle": "import-1674123",
             "titel": "Zeitformen-Poster: Präsens Konjugationen",
+            "kurz": "Baum-Grafik zu den Präsens-Endungen regelmässiger Verben für alle Personen am Beispiel «kaufen».",
             "beschreibung": "<p>Möchtest Du Deinen Schüler*innen die Präsens-Konjugation spielerisch und leicht verständlich näherbringen? Dieses Material hilft Dir dabei, die Bildung der Gegenwart im Deutschen klar und visuell zu vermitteln. Es ist perfekt, um die Grundlagen der Verbenkonjugation zu legen oder aufzufrischen.Hier sind die Details, die dieses Material so wertvoll machen:</p><ul><li><b>Übersichtliche Darstellung:</b> Eine ansprechende und leicht verständliche Grafik zeigt die Konjugation regelmäßiger Verben im Präsens.</li><li><b>Anschauliches Beispiel:</b> Das Verb &quot;kaufen&quot; dient als klares Modell, um die Endungen zu verdeutlichen.</li><li><b>Alle Personalpronomen:</b> Von &quot;ich&quot; bis &quot;sie&quot; sind alle Formen mit den passenden Verbendungen übersichtlich dargestellt.</li><li><b>Visuelles Lernprinzip:</b> Das Baum-Design unterstützt das visuelle Lernen und macht die Grammatik greifbar.</li><li><b>Vielseitig einsetzbar:</b> Nutze es als Tafelbild, Lernplakat, Handout oder als Grundlage für interaktive Übungen im Unterricht.</li><li><b>Für alle Lernenden:</b> Ideal für Schüler*innen, die Deutsch als Erst- oder Zweitsprache lernen und ihre Grammatikkenntnisse festigen möchten.</li></ul>",
             "faecher": [
                 "Deutsch"
@@ -2280,6 +2353,7 @@
         {
             "quelle": "import-1674133",
             "titel": "Zeitformen: Zeitstrahl",
+            "kurz": "Farbiger Zeitstrahl mit allen fünf Zeitformen und farbcodierten Beispielsätzen zum Verb «einkaufen».",
             "beschreibung": "<p>Du suchst nach einer klaren und einprägsamen Methode, um deinen Schüler*innen die deutschen Zeitformen näherzubringen? Dann ist dieser Zeitstrahl genau das Richtige für dich! Er hilft deinen Lernenden, die komplexen grammatischen Zeiten visuell zu erfassen und ihre Anwendung im Satz zu verstehen.</p><p><b>Was dich in diesem Material erwartet:</b></p><ul><li>Ein übersichtlicher und farbenfroher <b>Zeitstrahl</b>, der die fünf wichtigsten deutschen Zeitformen darstellt.</li><li>Klare Unterteilung in <b>Vorvergangenheit, Vergangenheit, Gegenwart</b> und <b>Zukunft</b>, um die zeitliche Einordnung zu verdeutlichen.</li><li>Jede Zeitform – <b>Plusquamperfekt, Perfekt, Präteritum, Präsens</b> und <b>Futur</b> – ist deutlich benannt und farblich hervorgehoben.</li><li>Konkrete <b>Beispielsätze</b> für jede Zeitform, die das Verb „einkaufen“ nutzen. So sehen deine Schüler*innen direkt die Veränderungen.</li><li>Die Verben und Hilfsverben in den Beispielsätzen sind <b>farbcodiert</b>. Das macht die Bildung der jeweiligen Zeitform besonders anschaulich.</li><li>Ideal für den Einsatz im Deutschunterricht ab der 5. Klasse, für DaF/DaZ-Lernende oder als schnelle Wiederholung für ältere Schüler*innen.</li></ul><p><b>Deine Schüler*innen lernen mit diesem Material:</b></p><ul><li>Das Konzept eines grammatischen Zeitstrahls zu verstehen und anzuwenden.</li><li>Die fünf zentralen deutschen Zeitformen (Plusquamperfekt, Perfekt, Präteritum, Präsens, Futur) sicher zu benennen und korrekt zuzuordnen.</li><li>Die Bildung der Verben in den verschiedenen Zeitformen zu erkennen und zu verinnerlichen.</li><li>Einfache Sätze mit den passenden Zeitformen grammatisch richtig zu formulieren.</li><li>Ereignisse in ihrer zeitlichen Abfolge sprachlich präzise auszudrücken.</li></ul>",
             "faecher": [
                 "Deutsch"
@@ -2311,6 +2385,7 @@
         {
             "quelle": "import-1674181",
             "titel": "Materialpaket: Zeitformen Merkposter",
+            "kurz": "Bündelt die Merkposter zu allen fünf Zeitformen und einen Zeitstrahl mit Beispielsätzen.",
             "beschreibung": "<p>In diesem Materialpaket sind alle Merkblätter zu allen Zeitformen (Präsens, Präteritum, Perfekt, Plusquamperfekt und Futur) enthalten, sowie ein Zeitstrahl, auf dem alle Zeitformen inkl. Beispielsatz visualisiert sind.</p>",
             "faecher": [
                 "Deutsch"
@@ -2344,6 +2419,7 @@
         {
             "quelle": "import-1635943",
             "titel": "Optik & Schall: Hören & Sehen bei Katze und Mensch",
+            "kurz": "Sachtexte und Aufgaben zum Vergleich von Augen und Ohren bei Katze und Mensch, mit Lösungen.",
             "beschreibung": "<p>Dieses Arbeitsblatt lädt deine Schüler*innen dazu ein, die Unterschiede zwischen den Sinnesorganen von Katze und Mensch zu entdecken. Sie tauchen ein in die Welt des Sehens und Hörens und lernen, wie Tiere an ihre Umgebung angepasst sind.</p><ul><li>Ein fertiges Arbeitsblatt, das du direkt im Unterricht einsetzen kannst.</li><li>Sachtexte erklären, wie Katzenaugen und Katzenohren funktionieren.</li><li>Deine Schüler*innen vergleichen diese Sinnesorgane direkt mit denen des Menschen.</li><li>Dazu gibt es passende Aufgaben, die zum genauen Lesen und Nachdenken anregen.</li><li>Alle Lösungen sind natürlich dabei – das spart dir Zeit bei der Korrektur!</li></ul>",
             "faecher": [
                 "Physik"
@@ -2377,6 +2453,7 @@
         {
             "quelle": "import-1635949",
             "titel": "Optik & Schall: Licht und Schall vergleichen",
+            "kurz": "Abschliessender Vergleich von Erzeugung, Wahrnehmung und Ausbreitung von Licht und Schall mit Leitfragen und Lösungen.",
             "beschreibung": "<p>Deine Schüler*innen vergleichen vergleichen zum Abschluss des gesamten Themas Licht und Schall und verstehen ihre wichtigsten Eigenschaften.Dieses Material bietet eine sofort einsetzbare Ressource für den Unterricht. Es enthält:</p><ul><li>Ein ansprechendes Arbeitsblatt, das deine Schüler*innen dazu anregt, Gemeinsamkeiten und Unterschiede von Licht und Schall zu erarbeiten und so das Thema nochmal bewusst zu durchleben.</li><li>Gezielte Leitfragen, die den Vergleich strukturieren und zum Nachdenken anregen. Deine Schüler*innen beschäftigen sich mit der Erzeugung, Wahrnehmung und Ausbreitung von Licht und Schall.</li><li>Ausführliche Lösungen, die eine schnelle und unkomplizierte Korrektur ermöglichen.</li></ul>",
             "faecher": [
                 "Physik"
@@ -2410,6 +2487,7 @@
         {
             "quelle": "import-1637682",
             "titel": "Schal und Akustik: Schallausbreitung",
+            "kurz": "Drei Outdoor-Experimente zur Schallausbreitung mit Platz für Hypothesen, Skizzen und Beobachtungen.",
             "beschreibung": "<p>Deine Schüler*innen erforschen mit diesem Outdoor-Experiment aktiv die Schallausbreitung. Sie entdecken, wie sich Schall in verschiedenen Umgebungen verhält und welche Rolle die Entfernung zur Schallquelle spielt.</p><p>Das Material enthält alles, was du für eine spannende Unterrichtsstunde brauchen:</p><ul><li>Ein detailliertes Arbeitsblatt für deine Schüler*innen.</li><li>Klare Anleitungen für drei verschiedene Experimente zur Schallausbreitung.</li><li>Abschnitte für eigene Hypothesen, Skizzen, Beobachtungen und die Formulierung eigener Erklärungen.</li><li>Benötigtes Material: Ein Fussballfeld (oder eine grosse Freifläche), eine Pfeife und Stifte.</li></ul>",
             "faecher": [
                 "Physik"
@@ -2443,6 +2521,7 @@
         {
             "quelle": "import-1637711",
             "titel": "Schall und Akustik: Schall unter Wasser",
+            "kurz": "Arbeitsblatt mit Erklärvideo und Quiz per QR-Code, Notizfeld und Merksatz zu Schall unter Wasser.",
             "beschreibung": "<p>Tauche mit diesem videobasierten Arbeitsblatt in die spannende Welt des Schalls unter Wasser ein! Deine Schüler*innen entdecken, wie sich Schall unter Wasser verhält und welche Rolle die Geschwindigkeit dabei spielt. Dieses Material bietet eine interaktive und selbstständige Lernerfahrung.</p><ul><li>Ein spannendes Erklärvideo zum Thema „Schall unter Wasser“ steht bereit. Deine Schüler*innen rufen es einfach per QR-Code ab.</li><li>Ein strukturiertes Notizfeld leitet deine Schüler*innen an. Sie halten wichtige Informationen fest. Die begrenzte Anzahl an Pausen fördert dabei das aufmerksame Zuhören.</li><li>Ein interaktives Quiz überprüft das Gelernte. Deine Schüler*innen erreichen es ebenfalls per QR-Code. So festigen sie ihr Wissen spielerisch.</li><li>Ein prägnanter Merksatz fasst die zentralen Erkenntnisse zusammen. Er sorgt für einen schnellen Überblick.</li><li>Das Material ist sofort einsatzbereit. Du kannst es im Unterricht oder für das selbstständige Lernen zu Hause nutzen.</li></ul>",
             "faecher": [
                 "Physik"
@@ -2473,6 +2552,7 @@
         {
             "quelle": "import-1637665",
             "titel": "Akustik und Schall: Was ist Schall?",
+            "kurz": "Lückentext mit Wortkasten zu Entstehung, Ausbreitung und Wahrnehmung von Schall.",
             "beschreibung": "<p>Mit diesem Arbeitsblatt tauchen deine Schüler*innen in die Welt des Schalls ein. Sie lernen die Grundlagen der Schallentstehung, -ausbreitung und -wahrnehmung kennen.</p><p>Das Material ist ein klar strukturierter Lückentext. Er hilft deinen Schüler*innen, wichtige Konzepte rund um das Thema Schall zu verstehen. Ein praktischer Wortkasten unterstützt sie beim Ausfüllen.</p><p>Bestandteile des Lückentexts sind:</p><ul><li><b>Was ist Schall?</b></li><li><b>Schallentstehung</b></li><li><b>Schallausbreitung</b></li><li><b>Luftbewegung</b></li><li><b>Schallwahrnehmung</b></li></ul>",
             "faecher": [
                 "Physik"
@@ -2503,6 +2583,7 @@
         {
             "quelle": "import-1637633",
             "titel": "Postenlauf: Experimente zum Thema Schall",
+            "kurz": "Acht Schall-Experimente als Posten mit Anleitungen, Materiallisten und Beobachtungsblatt inkl. Musterlösungen.",
             "beschreibung": "<p>Mit diesem Materialpaket entdecken deine Schüler*innen die faszinierende Welt des Schalls! Der „Schall-Postenlauf“ bietet acht spannende Experimente, die die Schüler*innen selbstständig mit dem jeweiligen Material durchführen können. So tauchen sie tief in die Geheimnisse der Akustik ein und erleben Physik hautnah.</p><p>Dieses Materialpaket enthält:</p><ul><li>Acht abwechslungsreiche Experimente, die das Thema Schall greifbar machen.</li><li>Detaillierte, leicht verständliche Anleitungen für jedes Experiment.</li><li>Übersichtliche Materiallisten, die dir die Vorbereitung erleichtern.</li><li>Ein Erkenntnissgewinnungsblatt, auf dem deine Schüler*innen ihre Beobachtungen und Erklärungen festhalten können (inkl. Musterlösungen dazu).</li></ul>",
             "faecher": [
                 "Physik"
@@ -2536,6 +2617,7 @@
         {
             "quelle": "import-1637741",
             "titel": "Schall und Licht: Lernzielkontrolle inkl. Lernziele",
+            "kurz": "Prüfung zu Auge, Ohr, Reflexion, Brechung, Laser und Schallgeschwindigkeit mit Lernzielen, Punkten und Selbsteinschätzung.",
             "beschreibung": "<p>Du suchst eine umfassende Lernzielkontrolle für das spannende Thema Licht und Schall? Dann ist dieses Material genau das Richtige für dich und deine Schüler*innen! Es hilft dir, das Wissen deiner Klasse zu diesen wichtigen physikalischen Phänomenen gezielt zu überprüfen.</p><p>Dieses Material bietet dir eine vielseitige Überprüfung mit:</p><ul><li><b>Abwechslungsreichen Aufgaben:</b> Deine Schüler*innen bearbeiten Fragen zum Aufbau des Auges und des Ohrs. Sie lösen Aufgaben zur Lichtausbreitung, Reflexion und Brechung. Auch Laser und Schallausbreitung sowie Schallgeschwindigkeit sind dabei.</li><li><b>Praxisnahen Beispielen:</b> Die Aufgaben sind lebensnah gestaltet. Sie umfassen zum Beispiel Fragen zu Taschenlampen, Spiegeln oder Alltagsgeräuschen.</li><li><b>Klar definierten Lernzielen:</b> Jede Aufgabe ist auf spezifische Kompetenzen zugeschnitten. So siehst du genau, was deine Schüler*innen beherrschen.</li><li><b>Übersichtlicher Punktevergabe:</b> Du findest eine klare Punkteverteilung für jede Aufgabe. Das erleichtert die Korrektur.</li><li><b>Selbsteinschätzung:</b> Ein Bereich für die Selbsteinschätzung der Schüler*innen fördert die Reflexion über das eigene Lernen.</li></ul>",
             "faecher": [
                 "Physik"
@@ -2569,6 +2651,7 @@
         {
             "quelle": "import-1637727",
             "titel": "Schall und Akustik: Schallleiter",
+            "kurz": "Einführung zu Schallleitern mit Tabelle der Schallgeschwindigkeiten, Wahr-falsch- und Rechenaufgaben, mit Lösungen.",
             "beschreibung": "<p>Entdecke mit deinen Schüler*innen die Welt des Schalls! Dieses Material hilft ihnen, Schallleiter zu verstehen und Schallberechnungen durchzuführen. Es ist sofort einsatzbereit und spart dir wertvolle Vorbereitungszeit.</p><p>Das Material enthält:</p><ul><li>Eine klare und verständliche Einführung in das Thema <b>Schallleiter</b>.</li><li>Eine übersichtliche Tabelle mit <b>Schallgeschwindigkeiten</b> in verschiedenen Materialien und bei unterschiedlichen Temperaturen.</li><li>&quot;Wahr oder falsch&quot;-Aufgaben, um das grundlegende Verständnis zu überprüfen.</li><li>Zwei alltagsnahe <b>Rechenaufgaben</b> (zum Beispiel zum Gewitter oder einem Handwerker), um die Anwendung der Schallberechnung zu üben.</li><li>Ausführliche <b>Lösungen</b> zu allen Aufgaben, die eine schnelle Korrektur ermöglichen.</li></ul>",
             "faecher": [
                 "Physik"
@@ -2601,6 +2684,7 @@
         {
             "quelle": "import-1635952",
             "titel": "Licht & Optik - Materialpaket",
+            "kurz": "Bündelt Arbeitsblätter mit Experimenten und Musterlösungen zum Thema Licht für die 5./6. Klasse oder Sekundarstufe.",
             "beschreibung": "<p>Es handelt sich hier um ein Materialpaket zum Thema Optik. Das Thema Licht wird auf verschiedenen Ebenen behandelt. Experimente und erkundendes Lernen stehen dabei im Zentrum.</p><p>Die Arbeitsblätter sind liebevoll und übersichtlich gestaltet. Es gibt Musterlösungen, welche dir einen Überblick verschaffen oder auch Selbstkorrektur ermöglichen. </p><p>Geeignet für 5./6. Klasse oder Sekundarstufe.</p>",
             "faecher": [
                 "Biologie",
@@ -2633,6 +2717,7 @@
         {
             "quelle": "import-1634959",
             "titel": "Optik: Wie funktioniert ein Laser?",
+            "kurz": "Erklärt Aufbau und Funktion eines Lasers mit Denkmodell, Vergleich zur Taschenlampe und Laserschwert-Aufgabe, mit Lösungen.",
             "beschreibung": "<p>Entdecke mit deinen Schüler*innen, wie Laserstrahlen entstehen! Dieses Arbeitsblatt macht das komplexe Thema Laserphysik verständlich und spannend.</p><p>Dieses Material bietet dir:</p><ul><li>Ein anschauliches Arbeitsblatt, das den Aufbau und die Funktionsweise eines Lasers erklärt.</li><li>Kindgerechte Erklärungen, die auch komplexe physikalische Vorgänge einfach darstellen.</li><li>Ein detailliertes Denkmodell, das die Entstehung von Laserstrahlen Schritt für Schritt visualisiert.</li><li>Zwei spannende Zusatzaufgaben: Vergleiche einen Laserstrahl mit einer Taschenlampe und entdecke physikalische &quot;Denkfehler&quot; bei Laserschwertern aus Filmen.</li><li>Umfassende Lösungen für alle Aufgaben, die dir die Korrektur erleichtern.</li><li>Ideal für den Naturkunde- oder Physikunterricht</li></ul>",
             "faecher": [
                 "Physik"
@@ -2665,6 +2750,7 @@
         {
             "quelle": "import-1634972",
             "titel": "Optik Ballon-Experimente mit Laserlicht",
+            "kurz": "Zwei Experimente mit Laserpointern und farbigen Ballons zur Farbabsorption, mit Anleitung, Merksatz und Lösungen.",
             "beschreibung": "<p>Mit diesem Material tauchen deine Schüler*innen in die spannende Welt der Laserstrahlen ein. Sie erforschen, wie Laserlicht mit farbigen Materialien interagiert und welche Laserfarben unterschiedlich stark sind.Dieses Material bietet dir:</p><ul><li>Zwei anschauliche Experimente mit Laserpointern und farbigen Ballons.</li><li>Klare Schritt-für-Schritt-Anleitungen führen durch die Versuche.</li><li>Vorgefertigte Felder bieten Raum für eigene Beobachtungen und erste Vermutungen.</li><li>Gezielte Fragen leiten zur Reflexion der Versuchsergebnisse an.</li><li>Ein prägnanter Merksatz fasst die zentralen Erkenntnisse über Laserlicht und Farbabsorption zusammen.</li><li>Umfassende Lösungen ermöglichen eine einfache Selbstkontrolle oder Korrektur.</li><li>Eine detaillierte Materialliste sorgt für eine einfache Vorbereitung.</li></ul>",
             "faecher": [
                 "Physik"
@@ -2698,6 +2784,7 @@
         {
             "quelle": "import-1634983",
             "titel": "Optik: Ballon-Experimente mit Laserlicht Teil 2",
+            "kurz": "Zwei weitere Versuche mit Laserpointern und farbigen Ballons zur Farbabsorption, mit Anleitung, Merksatz und Lösungen.",
             "beschreibung": "<p>Mit diesem Material tauchen deine Schüler*innen in die spannende Welt der Laserstrahlen ein. Sie erforschen, wie Laserlicht mit farbigen Materialien interagiert und welche Laserfarben unterschiedlich stark sind. Dieses Material bietet dir:</p><ul><li>Zwei anschauliche Experimente mit Laserpointern und farbigen Ballons.</li><li>Klare Schritt-für-Schritt-Anleitungen führen durch die Versuche.</li><li>Vorgefertigte Felder bieten Raum für eigene Beobachtungen und erste Vermutungen.</li><li>Gezielte Fragen leiten zur Reflexion der Versuchsergebnisse an.</li><li>Ein prägnanter Merksatz fasst die zentralen Erkenntnisse über Laserlicht und Farbabsorption zusammen.</li><li>Umfassende Lösungen ermöglichen eine einfache Selbstkontrolle oder Korrektur.</li><li>Eine detaillierte Materialliste sorgt für eine einfache Vorbereitung.</li></ul>",
             "faecher": [
                 "Physik"
@@ -2731,6 +2818,7 @@
         {
             "quelle": "import-1634630",
             "titel": "Unser Auge - Arbeitsblatt zum Aufbau de menschlichen Auges",
+            "kurz": "Zwei Arbeitsblätter zu Pupille, Linse, Netzhaut und Co. mit Zuordnungs- und Beschriftungsaufgaben, mit Lösungen.",
             "beschreibung": "<p>Dieses Material bietet eine klare und übersichliche Möglichkeit, den Aufbau und die grundlegende Funktion des menschlichen Auges zu erarbeiten. Deine Schüler*innen lernen dabei die wichtigsten Bestandteile des Auges kennen und verstehen, wie wir überhaupt sehen.</p><ul><li><b>Zwei Arbeitsblätter:</b> Ein umfassendes Set, das den Aufbau des Auges detailliert beleuchtet.</li><li><b>Klare Abbildungen:</b> Hochwertige Grafiken des Auges unterstützen das Verständnis.</li><li><b>Interaktive Aufgaben:</b> Schüler*innen ordnen Begriffe zu, beschriften Teile und denken über Sehprozesse nach.</li><li><b>Wichtige Begriffe:</b> Pupille, Linse, Hornhaut, Muskeln, Sehnerv, Iris und Netzhaut werden anschaulich erklärt.</li><li><b>Denkaufgabe zur Wahrnehmung:</b> Eine spannende Frage regt zum Nachdenken über die Rolle des Gehirns beim Sehen an.</li><li><b>Inklusive Lösungen:</b> Für eine schnelle und einfache Korrektur sind alle Lösungen direkt dabei.</li><li><b>Einsatzbereit:</b> Du kannst das Material sofort im Unterricht einsetzen, zum Beispiel im Sachunterricht oder Biologieunterricht.</li></ul>",
             "faecher": [
                 "Biologie"
@@ -2764,6 +2852,7 @@
         {
             "quelle": "import-1634742",
             "titel": "Optik: Lichtbrechung durch ein Prisma",
+            "kurz": "Experiment mit Prisma, Lupe und Taschenlampe zur Aufspaltung von Licht in Spektralfarben, mit Lösungen.",
             "beschreibung": "<p>Mit diesem Material entdecken deine Schüler*innen auf spannende Weise, wie Licht durch ein Prisma gebrochen wird und sich in seine Regenbogenfarben aufteilt. Sie führen ein einfaches Experiment durch und verstehen so das Phänomen der Lichtbrechung.</p><ul><li>Ein <b>fertiges Experiment</b> zur Lichtbrechung im Prisma.</li><li>Eine <b>Schritt-für-Schritt-Anleitung</b> für eine einfache Durchführung.</li><li>Bereiche für die <b>Hypothese</b> (Vermutung) und die <b>Beobachtung</b>. So halten Ihre Schüler*innen ihre Erkenntnisse fest.</li><li>Eine <b>klare Erklärung</b>, warum weisses Licht sich in Spektralfarben aufspaltet.</li><li><b>Passende Lösungen</b> sind direkt dabei. Das spart dir wertvolle Zeit bei der Vorbereitung.</li><li>Du brauchst nur ein Prisma, eine Lupe und eine Taschenlampe.</li></ul>",
             "faecher": [
                 "Physik"
@@ -2795,6 +2884,7 @@
         {
             "quelle": "import-1634668",
             "titel": "Optik: Den Lichtstrahlen auf der Spur",
+            "kurz": "Zwei einfache Versuche zur Ausbreitung von Licht mit Platz für Vermutungen und Skizzen, Transferaufgaben und Lösungen.",
             "beschreibung": "<p>Mit diesem Material entdecken deine Schüler*innen die spannende Welt der Lichtstrahlen. Sie lernen die grundlegenden Eigenschaften von Licht kennen und verstehen, wie es sich ausbreitet und sichtbar wird.</p><p>Dieses experimentbasierte Arbeitsblatt bietet alles, was du für eine lehrreiche Einheit brauchst:</p><ul><li>Ein <b>umfassendes Arbeitsblatt</b>, das deine Schüler*innen durch spannende Experimente zum Thema Lichtstrahlen führt.</li><li>Zwei <b>einfache und effektive Versuche</b>, die Schüler*innen selbstständig mit alltäglichen Materialien durchführen können.</li><li>Viel Platz für <b>eigene Vermutungen, Skizzen und detaillierte Beschreibungen</b> von Beobachtungen.</li><li>Aufgaben zum <b>Wissenstransfer</b>, die das Gelernte festigen und das kritische Denken fördern.</li><li><b>Detaillierte Lösungen</b> für alle Aufgaben und Experimente, die dir die Korrektur erleichtern.</li></ul>",
             "faecher": [
                 "Physik"
@@ -2828,6 +2918,7 @@
         {
             "quelle": "import-1634716",
             "titel": "Optik: Das Spiegelrätsel",
+            "kurz": "Rätselaufgaben zur Lichtreflexion und zur Positionierung von Spiegeln, mit Laminiervorlagen und Lösungen.",
             "beschreibung": "<p>Mit diesen <b>Spiegelrätseln</b> tauchen deine Schüler*innen spielerisch in die faszinierende Welt der <b>Lichtreflexion</b> ein. Sie entdecken dabei, wie Spiegel funktionieren und wie sich Lichtstrahlen verhalten. Dieses Material ist perfekt geeignet, um komplexe physikalische Konzepte anschaulich und interaktiv zu vermitteln.</p><p>Dieses Material enthält:</p><ul><li>Spannende und abwechslungsreiche <b>Rätselaufgaben</b>, die zum Nachdenken anregen.</li><li>Praktische <b>Anwendungsbeispiele</b> aus dem Alltag, wie die optimale Spiegelpositionierung.</li><li><b>Laminiervorlagen</b> für den wiederholten Einsatz im Unterricht.</li><li>Ausführliche <b>Lösungen</b> zu allen Aufgaben zur einfachen Selbstkontrolle oder Korrektur.</li></ul>",
             "faecher": [
                 "Physik"
@@ -2861,6 +2952,7 @@
         {
             "quelle": "import-1634699",
             "titel": "Optik: Das Reflexionsgesetz",
+            "kurz": "Experiment mit Spiegel und Taschenlampe zum Erforschen des Reflexionsgesetzes, mit Materialliste, Merksatz und Lösungen.",
             "beschreibung": "<p>Deine Schüler*innen tauchen mit diesem experimentbasierten Arbeitsblatt direkt in die Welt der Lichtreflexion ein. Sie erforschen das Reflexionsgesetz selbstständig und entdecken, wie Lichtstrahlen an einem Spiegel abprallen. Das Material führt sie Schritt für Schritt durch ein spannendes Experiment.Was dich erwartet:</p><p><br></p><ul><li>Ein umfassendes Arbeitsblatt zum Thema *Reflexion*.</li><li>Eine klare und einfache Anleitung für ein praktisches Experiment.</li><li>Eine detaillierte Materialliste, die du leicht zusammenstellen kannst (Spiegel, Taschenlampe, schwarzes Papierrohr, Kartonstück mit Schlitz).</li><li>Platz für eigene Beobachtungen und das Festhalten der Ergebnisse.</li><li>Ein Bereich zum Formulieren des Merksatzes, der das Gelernte zusammenfasst.</li><li>Inklusive Lösungen und dem fertigen Merksatz für dich als Lehrkraft.</li></ul>",
             "faecher": [
                 "Physik"
@@ -2892,6 +2984,7 @@
         {
             "quelle": "import-1634729",
             "titel": "Optik: Lichtbrechung im Wasser",
+            "kurz": "Experiment, bei dem ein verschwundenes Geldstück im Wasser wieder auftaucht, zur Brechung des Lichts.",
             "beschreibung": "<p>Entdeckt mit euren Schüler*innen das faszinierende Phänomen der Lichtbrechung! Dieses Material bietet ein spannendes Experiment, bei dem ein verschwundenes Geldstück plötzlich wieder auftaucht. Eure Klasse erforscht dabei, wie Wasser das Licht bricht und unseren Blickwinkel verändert.</p>",
             "faecher": [
                 "Physik"
@@ -2924,6 +3017,7 @@
         {
             "quelle": "import-1634737",
             "titel": "Optik: Lichtbündelung mit der Lupe",
+            "kurz": "Experiment, in dem Kinder erforschen, wie eine Lupe Licht bündelt, mit Zuordnungsaufgabe, Zusatzfrage und Lösungen.",
             "beschreibung": "<p>Lass deine Schüler*innen die spannende Welt der Optik entdecken! Mit diesem Material erforschen sie, wie eine Lupe Licht bündelt und was dabei passiert. Sie führen ein spannendes Experiment durch und verstehen wichtige physikalische Grundlagen.</p><ul><li>Ein <b>praktisches Experiment</b> zur Lichtbündelung mit der Lupe.</li><li>Eine <b>klare Anleitung</b> führt deine Schüler*innen Schritt für Schritt durch den Versuch.</li><li>Viel Platz für <b>eigene Vermutungen</b>, <b>Skizzen</b> und präzise <b>Beobachtungen</b>.</li><li>Eine <b>Zuordnungsaufgabe</b> vertieft das Verständnis für verschiedene Szenarien der Lichtbündelung.</li><li>Eine <b>Zusatzfrage</b> regt zum Nachdenken über verschiedene Lichtquellen an.</li><li><b>Ausführliche Erklärungen</b> und <b>Lösungen</b> sind direkt dabei, das spart dir Zeit bei der Vorbereitung.</li></ul>",
             "faecher": [
                 "Physik"
@@ -2955,6 +3049,7 @@
         {
             "quelle": "import-1512904",
             "titel": "Wochenend-Tagebuch Version 3",
+            "kurz": "Vorlagen zum Festhalten von Wochenenderlebnissen mit Spass-, Schreib- und Malseiten, auch als fertiges Heft für 10 Wochenenden.",
             "beschreibung": "<p><b>Wochenend-Tagebuch</b></p><p>Dieses Material lädt Schüler*innen ein, ihre Erlebnisse vom Wochenende festzuhalten. Es fördert die Schreibkompetenz und die Kreativität. Die Schüler*innen wählen eine Aktivität aus und berichten darüber. So lernen sie, ihre Gedanken klar und strukturiert auszudrücken.</p><p><b>Materialübersicht</b></p><ul><li><b>Spass-Seite:</b> Mit dieser Seite können die Schüler*innen locker und gemütlich in die Wochenend-Reflexion starten. Sie können ankreuzen, umkreisen, markieren und Stichworte schreiben! (Fürs selbständige Zusammenstellen des Tagebuchs)</li><li><b>Schreib-Seite:</b> Genügend Raum für ausführliche Erzählungen. Kann entweder mit grüner Mindestschreiblinie oder ohne eingegliedert werden. (Fürs selbständige Zusammenstellen des Tagebuchs)</li><li><b>Mal-Seite: </b>Hier können Schüler*innen ein passendes Bild zu ihrem Erlebnis zeichnen. (Fürs selbständige Zusammenstellen des Tagebuchs)</li><li><b>Zusätzlicher Platz zum Schreiben:</b> Sollte der Platz auf der Schreibseite nicht ausreichen, können hinten im Tagebuch zusätzliche Schreibseiten eingefügt werden. (Fürs selbständige Zusammenstellen des Tagebuchs)</li><li><b>Komplettes Tagebuch für ein Wochenende:</b> Ein PDF mit einem vorgefertigten Tagebuch für ein Wochenende.</li><li><b>Komplettes Tagebuch für 10 Wochenenden:</b> Ein PDF mit einem vorgefertigten Tagebuch für 10 Wochenenden.</li></ul><p><b>Warum dieses Material?</b></p><p>Es ist nicht nur eine tolle Möglichkeit, die Schreibfähigkeiten zu fördern, sondern auch eine Gelegenheit, die Schüler*innen ihr Wochenende bewusster erleben zu lassen. Zudem erhält man als Lehrperson jede Woche einen Einblick in die Wochenend-Aktivitäten der Schüler*innen, woraus tolle Gespräche und engere Beziehungen zu den Kindern deiner Klasse entstehen können.</p><p>Das Material ist ideal für den Einsatz im Unterricht oder für Hausaufgaben.</p>",
             "faecher": [
                 "Deutsch"
@@ -2988,6 +3083,7 @@
         {
             "quelle": "import-1513381",
             "titel": "Materialpaket - Weitermalbilder",
+            "kurz": "Bündelt angefangene Zeichnungen zum Weitermalen zu Steinzeit, Wikingern, Römern und Rittern.",
             "beschreibung": "<p>Diese Materialien sind perfekt, um die Fantasie deiner Schüler*innen anzuregen und gleichzeitig ihr Wissen über die folgenden Epochen zu vertiefen:</p><ul><li>Steinzeit</li><li>Wikingerzeit</li><li>Römerzeit</li><li>Ritterzeit</li></ul><p>Die Kinder können die angefangenen Zeichnungen vervollständigen und dabei ihre Kreativität entfalten!</p>",
             "faecher": [
                 "Kunst"
@@ -3021,6 +3117,7 @@
         {
             "quelle": "import-1513514",
             "titel": "Ferien-Rückblick Frühlingsferien V1",
+            "kurz": "Vorlage zum Rückblick auf die Frühlingsferien, mit der Erlebnisse schreibend und kreativ festgehalten werden.",
             "beschreibung": "<p><b>Frühlingsferien-Rückblick</b></p><p>Mit diesem Material können Schüler*innen ihre Frühlingsferien kreativ reflektieren. Es fördert nicht nur das Schreiben, sondern auch das kreative Denken. Die Schüler*innen haben die Möglichkeit, ihre Erlebnisse festzuhalten und ihre Erinnerungen auf abwechslungsreiche Weise auszudrücken.</p>",
             "faecher": [
                 "Deutsch",
@@ -3055,6 +3152,7 @@
         {
             "quelle": "import-1513523",
             "titel": "Ferien-Rückblick Frühlingsferien V2",
+            "kurz": "Alternative Vorlage zum Rückblick auf die Frühlingsferien, um Erlebnisse schreibend und kreativ festzuhalten.",
             "beschreibung": "<p><b>Frühlingsferien-Rückblick</b></p><p>Mit diesem Material können Schüler*innen ihre Frühlingsferien kreativ reflektieren. Es fördert nicht nur das Schreiben, sondern auch das kreative Denken. Die Schüler*innen haben die Möglichkeit, ihre Erlebnisse festzuhalten und ihre Erinnerungen auf abwechslungsreiche Weise auszudrücken.</p>",
             "faecher": [
                 "Deutsch",
@@ -3089,6 +3187,7 @@
         {
             "quelle": "import-1512433",
             "titel": "Weitermalbilder - Wikinger",
+            "kurz": "Angefangene Zeichnungen zur Wikingerzeit, die von den Kindern kreativ vervollständigt werden.",
             "beschreibung": "<p>Wikinger Weitermalbilder - Epochal Version</p><p><b>Wikinger Weitermalbilder</b></p><p>Entdecke die spannende Welt der Wikinger mit diesen kreativen Weitermalbildern!</p><p>Diese Materialien sind perfekt, um die Fantasie deiner Schüler*innen anzuregen und gleichzeitig ihr Wissen über die Wikingerzeit zu vertiefen. Die Kinder können die angefangenen Zeichnungen vervollständigen und dabei ihre Kreativität entfalten!</p>",
             "faecher": [
                 "Kunst"
@@ -3122,6 +3221,7 @@
         {
             "quelle": "import-1512467",
             "titel": "Weitermalbilder - Ritter",
+            "kurz": "Angefangene Zeichnungen zur Ritterzeit, die von den Kindern kreativ vervollständigt werden.",
             "beschreibung": "<p><b>Weitermalbilder - Ritter</b></p><p>Entdecke die spannende Welt der Ritter mit diesen kreativen Weitermalbildern!</p><p>Diese Materialien sind perfekt, um die Fantasie deiner Schüler*innen anzuregen und gleichzeitig ihr Wissen über die Ritterzeit zu vertiefen. Die Kinder können die angefangenen Zeichnungen vervollständigen und dabei ihre Kreativität entfalten!</p>",
             "faecher": [
                 "Kunst"
@@ -3155,6 +3255,7 @@
         {
             "quelle": "import-1512456",
             "titel": "Weitermalbilder - Römer",
+            "kurz": "Angefangene Zeichnungen zur Römerzeit, die von den Kindern kreativ vervollständigt werden.",
             "beschreibung": "<p><b>Weitermalbilder - Römer</b></p><p>Entdecke die spannende Welt der Römer mit diesen kreativen Weitermalbildern!</p><p>Diese Materialien sind perfekt, um die Fantasie deiner Schüler*innen anzuregen und gleichzeitig ihr Wissen über die Römerzeit zu vertiefen. Die Kinder können die angefangenen Zeichnungen vervollständigen und dabei ihre Kreativität entfalten!</p>",
             "faecher": [
                 "Kunst"
@@ -3188,6 +3289,7 @@
         {
             "quelle": "import-1512448",
             "titel": "Weitermalbilder - Steinzeit",
+            "kurz": "Angefangene Zeichnungen zur Steinzeit, die von den Kindern kreativ vervollständigt werden.",
             "beschreibung": "<p>Steinzeit Weitermalbilder</p><p><b>Steinzeit Weitermalbilder </b></p><p>Entdecke die spannende Welt der Steinzeit mit diesen kreativen Weitermalbildern!</p><p>Diese Materialien sind perfekt, um die Fantasie deiner Schüler*innen anzuregen und gleichzeitig ihr Wissen über die Steimzeit zu vertiefen. Die Kinder können die angefangenen Zeichnungen vervollständigen und dabei ihre Kreativität entfalten!</p>",
             "faecher": [
                 "Kunst"
@@ -3221,6 +3323,7 @@
         {
             "quelle": "import-1500641",
             "titel": "Dreiecks-Rätsel",
+            "kurz": "Im grossen Dreieck alle versteckten kleineren Dreiecke finden und zählen, als Einstieg oder Ausklang, mit Lösungen.",
             "beschreibung": "<p>Dreiecks-Rätsel</p><p><b>Dreiecks-Rätsel</b></p><p>In diesem Rätsel entdecken Schüler*innen die Welt der Dreiecke auf rätselhafte Weise. Das grosse Dreieck verbirgt viele kleine Dreiecke. Die Aufgabe ist es, alle versteckten Dreiecke zu finden und zu zählen. </p><p>Geeignet für</p><p>Diese Aufgabe eignet sich hervorragend für Einstiege und Ausklänge im Mathematikunterricht in der Grundschule aber auch in der Sekundarschule. Sie kann als Einzel-, Partner- oder Gruppenaufgabe gelöst werden.</p><p><b>Zusätzliche Hinweise</b></p><p>Die Lösungen sind ebenfalls enthalten, sodass Lehrer*innen die Ergebnisse schnell überprüfen können. Viel Spass beim Rätseln!</p>",
             "faecher": [
                 "Mathematik"
@@ -3251,6 +3354,7 @@
         {
             "quelle": "import-1490580",
             "titel": "Materialpaket: Masseinheiten  & Grössen",
+            "kurz": "Bündelt Umrechentabellen, Merkposter und Merkblatt zu Längen, Gewichten, Hohlmassen, Zeit und Geld.",
             "beschreibung": "<p>Dieses Materialpaket besteht aus folgenden Materialien:</p><ul><li><b>Umrechentabellen: </b>praktische und übersichtliche Sammlung von Tabellen zur Umrechnung von Längen, Gewichten und Hohlmassen. Es unterstützt Schüler*innen dabei, Masseinheiten umzurechnen und das Verhältnis der Masseinheiten besser zu verstehen. Die klar strukturierten Tabellen fördern das selbstständige Arbeiten und das Üben von Umrechnungen. Die Tabellen können für die Wiederverwendung laminiert, oder als Druckvorlage verwendet werden.</li><li><b>Merkposter</b>: Es deckt die wichtigsten Masseinheiten in den Bereichen Längen, Gewichte, Hohlmasse, Zeit und Geld ab. Es handelt sich um Tafel- oder Klassenzimmermaterial, das als visuelle Stütze im Klassenzimmer aufgehängt werden kann.<ul><li><b>Längen:</b> Umrechnung zwischen km, m, dm, cm und mm.</li><li><b>Gewichte:</b> Umrechnung zwischen t, kg, g und mg.</li><li><b>Hohlmasse:</b> Umrechnung zwischen hl, l, dl, cl und ml.</li><li><b>Zeit:</b> Umrechnung zwischen Tagen, Stunden, Minuten und Sekunden.</li><li><b>Geld:</b> Umrechnung zwischen Franken, Rappen (CH-Version) oder Euro und Cent (DE/AUT-Version)</li></ul></li><li><b>Merkblatt</b>: Es fördert das mathematische Verständnis und die Anwendung von Umrechnungsfaktoren in verschiedenen Kontexten. Die Schüler*innen lernen, wie sie Längen, Hohlmasse, Gewichte, Zeit und Geld umwandeln können.Zwei Versionen Enthalten (CH-Version mit Schweizer Franken und DE/AUT-Version mit Euro)<br>Einmal als Einzelblatt und einmal als Streifen dupliziert.</li></ul>",
             "faecher": [
                 "Mathematik"
@@ -3284,6 +3388,7 @@
         {
             "quelle": "import-1481281",
             "titel": "Materialpaket Wochenend-Tagebuch",
+            "kurz": "Bündelt die drei Versionen des Wochenend-Tagebuchs mit Spass-, Schreib- und Malseiten zum Festhalten von Erlebnissen.",
             "beschreibung": "<p><b>Wochenend-Tagebuch</b></p><p>Dieses Material lädt Schüler*innen ein, ihre Erlebnisse vom Wochenende festzuhalten. Es fördert die Schreibkompetenz und die Kreativität. Die Schüler*innen wählen eine Aktivität aus und berichten darüber. So lernen sie, ihre Gedanken klar und strukturiert auszudrücken.</p><p><b>Materialübersicht</b></p><ul><li><b>Spass-Seite:</b> Mit dieser Seite können die Schüler*innen locker und gemütlich in die Wochenend-Reflexion starten. Sie können ankreuzen, umkreisen, markieren und Stichworte schreiben! (Fürs selbständige Zusammenstellen des Tagebuchs)</li><li><b>Schreib-Seite:</b> Genügend Raum für ausführliche Erzählungen. Kann entweder mit grüner Mindestschreiblinie oder ohne eingegliedert werden. (Fürs selbständige Zusammenstellen des Tagebuchs)</li><li><b>Mal-Seite: </b>Hier können Schüler*innen ein passendes Bild zu ihrem Erlebnis zeichnen. (Fürs selbständige Zusammenstellen des Tagebuchs)</li><li><b>Zusätzlicher Platz zum Schreiben:</b> Sollte der Platz auf der Schreibseite nicht ausreichen, können hinten im Tagebuch zusätzliche Schreibseiten eingefügt werden. (Fürs selbständige Zusammenstellen des Tagebuchs)</li><li><b>Komplettes Tagebuch für ein Wochenende:</b> Ein PDF mit einem vorgefertigten Tagebuch für ein Wochenende.</li><li><b>Komplettes Tagebuch für 9 Wochenenden:</b> Ein PDF mit einem vorgefertigten Tagebuch für 9 Wochenenden.</li></ul><p><b>Warum dieses Material?</b></p><p>Es ist nicht nur eine tolle Möglichkeit, die Schreibfähigkeiten zu fördern, sondern auch eine Gelegenheit, die Schüler*innen ihr Wochenende bewusster erleben zu lassen. Zudem erhält man als Lehrperson jede Woche einen Einblick in die Wochenend-Aktivitäten der Schüler*innen, woraus tolle Gespräche und engere Beziehungen zu den Kindern deiner Klasse entstehen können.</p><p>Das Material ist ideal für den Einsatz im Unterricht oder für Hausaufgaben.</p>",
             "faecher": [
                 "Deutsch"
@@ -3317,6 +3422,7 @@
         {
             "quelle": "import-1481291",
             "titel": "Materialpaket Musikvideo erstellen",
+            "kurz": "Auftrag, Ideenblatt und Storyboard-Vorlage, mit denen Gruppen ihr eigenes Musikvideo planen.",
             "beschreibung": "<p><b>MUSIKVIDEO ERSTELLEN</b></p><p><b>Im Material enthalten sind:</b></p><ol><li>Auftrag zum Ausdrucken für Schüler*innen</li><li>Blatt zur Ideensammlung</li><li>Storyboard-Vorlage, um die Filmszenen zu planen</li></ol><p>Mit diesem Material können Schüler*innen kreativ werden und ihr eigenes Musikvideo planen. Sie lernen, wie man eine Geschichte erzählt und visuelle Elemente mit Musik kombiniert. Das fördert nicht nur ihre Kreativität, sondern auch Teamarbeit und Kommunikationsfähigkeiten.</p><p><b>Lernziele</b></p><ul><li>Entwicklung von kreativen Ideen für ein Musikvideo</li><li>Verbesserung der Teamarbeit durch Gruppenarbeit</li><li>Förderung der Kommunikationsfähigkeiten beim Austausch von Ideen</li><li>Erlernen der Struktur eines Musikvideos (Refrain, Strophen, Bridge)</li><li>Planung und Organisation der benötigten Materialien für die Filmproduktion</li></ul>",
             "faecher": [
                 "Musik"
@@ -3344,6 +3450,7 @@
         {
             "quelle": "import-1479764",
             "titel": "Wochenend-Tagebuch Version 2",
+            "kurz": "Vorlagen zum Festhalten von Wochenenderlebnissen mit Spass-, Schreib- und Malseiten, auch als fertiges Heft für 10 Wochenenden.",
             "beschreibung": "<p><b>Wochenend-Tagebuch</b></p><p>Dieses Material lädt Schüler*innen ein, ihre Erlebnisse vom Wochenende festzuhalten. Es fördert die Schreibkompetenz und die Kreativität. Die Schüler*innen wählen eine Aktivität aus und berichten darüber. So lernen sie, ihre Gedanken klar und strukturiert auszudrücken.</p><p><b>Materialübersicht</b></p><ul><li><b>Spass-Seite:</b> Mit dieser Seite können die Schüler*innen locker und gemütlich in die Wochenend-Reflexion starten. Sie können ankreuzen, umkreisen, markieren und Stichworte schreiben! (Fürs selbständige Zusammenstellen des Tagebuchs)</li><li><b>Schreib-Seite:</b> Genügend Raum für ausführliche Erzählungen. Kann entweder mit grüner Mindestschreiblinie oder ohne eingegliedert werden. (Fürs selbständige Zusammenstellen des Tagebuchs)</li><li><b>Mal-Seite: </b>Hier können Schüler*innen ein passendes Bild zu ihrem Erlebnis zeichnen. (Fürs selbständige Zusammenstellen des Tagebuchs)</li><li><b>Zusätzlicher Platz zum Schreiben:</b> Sollte der Platz auf der Schreibseite nicht ausreichen, können hinten im Tagebuch zusätzliche Schreibseiten eingefügt werden. (Fürs selbständige Zusammenstellen des Tagebuchs)</li><li><b>Komplettes Tagebuch für ein Wochenende:</b> Ein PDF mit einem vorgefertigten Tagebuch für ein Wochenende.</li><li><b>Komplettes Tagebuch für 9 Wochenenden:</b> Ein PDF mit einem vorgefertigten Tagebuch für 9 Wochenenden.</li></ul><p><b>Warum dieses Material?</b></p><p>Es ist nicht nur eine tolle Möglichkeit, die Schreibfähigkeiten zu fördern, sondern auch eine Gelegenheit, die Schüler*innen ihr Wochenende bewusster erleben zu lassen. Zudem erhält man als Lehrperson jede Woche einen Einblick in die Wochenend-Aktivitäten der Schüler*innen, woraus tolle Gespräche und engere Beziehungen zu den Kindern deiner Klasse entstehen können.</p><p>Das Material ist ideal für den Einsatz im Unterricht oder für Hausaufgaben.</p>",
             "faecher": [
                 "Deutsch"
@@ -3377,6 +3484,7 @@
         {
             "quelle": "import-1479717",
             "titel": "Wochenend-Tagebuch Version 1",
+            "kurz": "Vorlagen zum Festhalten von Wochenenderlebnissen mit Spass-, Schreib- und Malseiten, auch als fertiges Heft für 10 Wochenenden.",
             "beschreibung": "<p><b>Wochenend-Tagebuch</b></p><p>Dieses Material lädt Schüler*innen ein, ihre Erlebnisse vom Wochenende festzuhalten. Es fördert die Schreibkompetenz und die Kreativität. Die Schüler*innen wählen eine Aktivität aus und berichten darüber. So lernen sie, ihre Gedanken klar und strukturiert auszudrücken.</p><p><b>Materialübersicht</b></p><ul><li><b>Spass-Seite:</b> Mit dieser Seite können die Schüler*innen locker und gemütlich in die Wochenend-Reflexion starten. Sie können ankreuzen, umkreisen, markieren und Stichworte schreiben! (Fürs selbständige Zusammenstellen des Tagebuchs)</li><li><b>Schreib-Seite:</b> Genügend Raum für ausführliche Erzählungen. Kann entweder mit grüner Mindestschreiblinie oder ohne eingegliedert werden. (Fürs selbständige Zusammenstellen des Tagebuchs)</li><li><b>Mal-Seite: </b>Hier können Schüler*innen ein passendes Bild zu ihrem Erlebnis zeichnen. (Fürs selbständige Zusammenstellen des Tagebuchs)</li><li><b>Zusätzlicher Platz zum Schreiben:</b> Sollte der Platz auf der Schreibseite nicht ausreichen, können hinten im Tagebuch zusätzliche Schreibseiten eingefügt werden. (Fürs selbständige Zusammenstellen des Tagebuchs)</li><li><b>Komplettes Tagebuch für ein Wochenende:</b> Ein PDF mit einem vorgefertigten Tagebuch für ein Wochenende.</li><li><b>Komplettes Tagebuch für 9 Wochenenden:</b> Ein PDF mit einem vorgefertigten Tagebuch für 9 Wochenenden.</li></ul><p><b>Warum dieses Material?</b></p><p>Es ist nicht nur eine tolle Möglichkeit, die Schreibfähigkeiten zu fördern, sondern auch eine Gelegenheit, die Schüler*innen ihr Wochenende bewusster erleben zu lassen. Zudem erhält man als Lehrperson jede Woche einen Einblick in die Wochenend-Aktivitäten der Schüler*innen, woraus tolle Gespräche und engere Beziehungen zu den Kindern deiner Klasse entstehen können.</p><p>Das Material ist ideal für den Einsatz im Unterricht oder für Hausaufgaben.</p>",
             "faecher": [
                 "Deutsch"
@@ -3410,6 +3518,7 @@
         {
             "quelle": "import-1477087",
             "titel": "Häufige Brüche in Dezimalzahlen umwandeln",
+            "kurz": "Übersicht der häufigsten Brüche mit ihren Dezimalzahlen als Hilfsmittel zum schnellen Umwandeln.",
             "beschreibung": "<p><b><b>Brüche in Dezimalzahlen umwandeln (und umgekehrt)</b></b></p><p>Dieses Material dient den Schüler*innen als Hilfsmittel , für die Umwandlung von häufigen Brüchen in Dezimalzahlen. Es bietet eine klare Übersicht über die häufigsten Brüche und deren dezimale Entsprechungen. So lernen die Schüler*innen, diese Brüche schnell und sicher in ihre entsprechenden Dezimalzahlen umzuwandeln.</p>",
             "faecher": [
                 "Mathematik"
@@ -3438,6 +3547,7 @@
         {
             "quelle": "import-1477099",
             "titel": "Kommaregeln: Die häufigsten Kommaregeln auf einen Blick",
+            "kurz": "Merkblatt mit den wichtigsten Kommaregeln und einer Sammlung von Konjunktionen, vor denen ein Komma steht.",
             "beschreibung": "<p><b>Komma-Regeln</b></p><p>Kommas helfen uns, Sätze klarer und verständlicher zu gestalten. Auf diesem Blatt findest du die wichtigsten Komma-Regeln, auf die deine Schüler*innen beim Schreiben achten sollten.</p><p><b>Konjunktionen:</b></p><p>Auf einem weiteren Blatt ist eine Sammlung von Konjunktionen zu finden, die den Schüler*innen dabei helfen sollen, Sätze miteinander zu verbinden. Sie dienen ebenfalls als Indikator, dass ein Komma davor gesetzt wird.</p>",
             "faecher": [
                 "Deutsch"
@@ -3468,6 +3578,7 @@
         {
             "quelle": "import-1474444",
             "titel": "Elektrizität: Leitfähigkeit von Salzwasser",
+            "kurz": "Experiment mit Batterie, Lämpchen und Kabeln, ob Salz, Wasser oder Salzwasser Strom leiten, mit Lösungen.",
             "beschreibung": "<p><b><b>Elektrizität: Leitfähigkeit von Salzwasser</b></b></p><p>In diesem Material beschäftigen sich die Schüler*innen mit der Leitfähigkeit von Salz, Wasser und Salzwasser. Experimentell finden die Schüler*innen selbständig heraus, welche davon Strom leiten und welche nicht. Für die Bearbeitung des Arbeitsblattes sind folgende Materialien notwendig:</p><ul><li>4.5 Volt Batterie</li><li>1 Lämpchen</li><li>3 Kabel</li></ul><p>Das Material wird mit Lösungen zur Verfügung gestellt.</p>",
             "faecher": [
                 "Physik"
@@ -3501,6 +3612,7 @@
         {
             "quelle": "import-1474225",
             "titel": "Umrechentabellen Masseinheiten",
+            "kurz": "Tabellen zum Umrechnen von Längen, Gewichten und Hohlmassen, zum Laminieren oder als Druckvorlage.",
             "beschreibung": "<p><b>Umrechnungstabellen Masseinheiten</b></p><p><br></p><p>Dieses Material bietet eine praktische und übersichtliche Sammlung von Tabellen zur Umrechnung von Längen, Gewichten und Hohlmassen. Es unterstützt Schüler*innen dabei, Masseinheiten umzurechnen und das Verhältnis der Masseinheiten besser zu verstehen. Die klar strukturierten Tabellen fördern das selbstständige Arbeiten und das Üben von Umrechnungen.</p><p>Die Tabellen können für die Wiederverwendung laminiert, oder als Druckvorlage verwendet werden.</p>",
             "faecher": [
                 "Mathematik"
@@ -3530,6 +3642,7 @@
         {
             "quelle": "import-1474024",
             "titel": "Masseinheiten umrechnen Übersichtsblatt",
+            "kurz": "Übersicht zum Umrechnen von Längen, Hohlmassen, Gewicht, Zeit und Geld, als CH- und DE/AUT-Version.",
             "beschreibung": "<p>Beschreibung des Lehrmaterials</p><p><b>Masseinheiten Umrechnen</b></p><p>Dieses Material hilft Schüler*innen, verschiedene Masseinheiten einfach und verständlich umzurechnen. Es fördert das mathematische Verständnis und die Anwendung von Umrechnungsfaktoren in verschiedenen Kontexten. Die Schüler*innen lernen, wie sie Längen, Hohlmasse, Gewichte, Zeit und Geld umwandeln können.</p><p>Zwei Versionen Enthalten (CH-Version mit Schweizer Franken und DE/AUT-Version mit Euro)</p><p>Einmal als Einzelblatt und einmal als Streifen dupliziert.</p>",
             "faecher": [
                 "Mathematik"
@@ -3560,6 +3673,7 @@
         {
             "quelle": "import-1474350",
             "titel": "Elektrizität: Serielle und parallele Schaltung",
+            "kurz": "Serielle und parallele Schaltungen experimentell erarbeiten nach dem Prinzip Vermuten, Beobachten, Erklären, mit Lösungen.",
             "beschreibung": "<p><b>Serielle &amp; Parallele Schaltung</b></p><p>In diesem Material wird den Schüler*innen das Thema der seriellen und parallelen Schaltung näher gebracht. Das Thema wird von den Schüler*innen selbständig erarbeitet über eine experimentelle Art und Weise. &quot;Vermuten - Beobachten - Erklären&quot; stehen im Fokus dieser Unterrichtseinheit.</p><p>Für dieses Material wird zum Arbeitsblatt zusätzlich folgendes Material benötigt:</p><p><br></p><ul><li>4.5 Volt Batterie</li><li>2 Lämpchen</li><li>2 Schalter</li><li>8 Kabel</li></ul><p>Lösungen sind inklusive.</p>",
             "faecher": [
                 "Physik"
@@ -3589,6 +3703,7 @@
         {
             "quelle": "import-1474393",
             "titel": "Elektrizität: Leitfähigkeit von Stoffen",
+            "kurz": "Mit Batterie, Lämpchen und Kabeln selbst testen, welche Stoffe Strom leiten und welche nicht, mit Lösungen.",
             "beschreibung": "<p>Leitfähigkeit von Stoffen</p><p><br></p><p>In diesem Material beschäftigen sich die Schüler*innen mit der Leitfähigkeit von verschiedenen Stoffen. Experimentell finden die Schüler*innen selbständig heraus, welche Stoffe Strom leiten und welche nicht. Für die Bearbeitung des Arbeitsblattes sind folgende Materialien notwendig:</p><ul><li>4.5 Volt Batterie</li><li>1 Lämpchen</li><li>3 Kabel</li></ul><p>Das Material wird mit Lösungen zur Verfügung gestellt.</p>",
             "faecher": [
                 "Physik"
@@ -3621,6 +3736,7 @@
         {
             "quelle": "import-1474491",
             "titel": "Elektrizität: Stromkreis-Rätsel",
+            "kurz": "Beschriebene Stromkreise nachbauen und als Schaltplan zeichnen, inkl. Schalter und Kurzschluss, mit Lösungen.",
             "beschreibung": "<p><b><b>Stromkreis-Rätsel</b></b></p><p><b>In diesem Material trainieren und festigen die Schüler*innen ihr Wissen zum Thema Stromkreis (serielle/ parallele Schaltung, Schalter und Kurzschluss). Experimentell versuchen die Schüler*innen selbständig die in den Aufgaben beschriebenen Stromkreise zusammenzubauen und diese anschliessend auf Papier in einen Schaltplan zu verwandeln.</b></p><p><b>Für die Bearbeitung des Arbeitsblattes sind folgende Materialien notwendig:</b></p><ul><li>4.5 Volt Batterie</li><li>2 Lämpchen</li><li>2 Schalter</li><li>8 Kabel</li></ul><p>Das Material wird mit Lösungen zur Verfügung gestellt.</p>",
             "faecher": [
                 "Physik"
@@ -3654,6 +3770,7 @@
         {
             "quelle": "import-1476630",
             "titel": "Brüche ordnen: Merkblatt mit Tipps & Tricks",
+            "kurz": "Tipps und Beispiele, wie sich Brüche vergleichen und der Grösse nach ordnen lassen.",
             "beschreibung": "<p>Brüche ordnen leicht gemacht!</p><p><b>Brüche ordnen leicht gemacht!</b></p><p>Mit diesem Material lernen Schüler*innen, Brüche einfach und effektiv zu ordnen. Die Tipps und Beispiele helfen dabei, die Grundlagen des Vergleichens von Brüchen zu verstehen. Ideal für den Einsatz im Unterricht oder zum Üben zu Hause!</p>",
             "faecher": [
                 "Mathematik"
@@ -3678,6 +3795,7 @@
         {
             "quelle": "import-1476579",
             "titel": "HIV/AIDS: videobasiertes Aufgabendossier",
+            "kurz": "Dossier mit Video per QR-Code zu Übertragungswegen, Prävention und Fachbegriffen rund um HIV und Aids, mit Lösungen.",
             "beschreibung": "<p>HIV/Aids - Aufklärung</p><p><b>HIV/Aids - Aufklärung</b></p><p>Dieses Material bietet eine spannende und interaktive Möglichkeit, das Thema HIV und Aids im Unterricht zu behandeln. Die Schüler*innen lernen nicht nur die grundlegenden Begriffe, sondern auch wichtige Fakten über Übertragungswege und Prävention kennen. Ziel ist es, ein Bewusstsein für die Thematik zu schaffen und Vorurteile abzubauen.</p><p><b>Lernziele</b></p><ul><li>Verständnis der Begriffe HIV und Aids</li><li>Erkennen der Übertragungswege von HIV</li><li>Wissen über Präventionsmassnahmen</li><li>Klärung themenrelevanter Fachbegriffe</li></ul><p>Das Erarbeiten der thematischen Inhalte ist videobasiert. Über den QR Code gelangen die Schüler*innen zum Video, mit dessen Informationen sie das Dossier selbständig bearbeiten können. Das Video kann alternativ auch mit der ganzen Klasse angeschaut werden.</p><p>Lösungen sind inklusive.</p>",
             "faecher": [
                 "Biologie"
@@ -3709,6 +3827,7 @@
         {
             "quelle": "import-1474102",
             "titel": "Merkposter: Masseinheiten umrechnen",
+            "kurz": "Poster für das Schulzimmer zum Umrechnen von Längen, Gewichten, Hohlmassen, Zeit und Geld.",
             "beschreibung": "<p><b>Masseinheiten-Poster</b></p><p>Dieses Material hilft Schüler*innen, verschiedene Masseinheiten zu verstehen und umzurechnen. Es deckt die wichtigsten Masseinheiten in den Bereichen Längen, Gewichte, Hohlmasse, Zeit und Geld ab. Es handelt sich um Tafel- oder Klassenzimmermaterial, das als visuelle Stütze im Klassenzimmer aufgehängt werden kann.</p><p><b>Inhalte des Materials:</b></p><ul><li><b>Längen:</b> Umrechnung zwischen km, m, dm, cm und mm.</li><li><b>Gewichte:</b> Umrechnung zwischen t, kg, g und mg.</li><li><b>Hohlmasse:</b> Umrechnung zwischen hl, l, dl, cl und ml.</li><li><b>Zeit:</b> Umrechnung zwischen Tagen, Stunden, Minuten und Sekunden.</li><li><b>Geld:</b> Umrechnung zwischen Franken, Rappen (CH-Version) oder Euro und Cent (DE/AUT-Version).</li></ul>",
             "faecher": [
                 "Mathematik"
@@ -3742,6 +3861,7 @@
         {
             "quelle": "import-1476273",
             "titel": "KI im Unterricht: «Meine eigene AI-Geschichte»",
+            "kurz": "Kinder treffen Entscheidungen für eine eigene Geschichte, die mit einer KI wie ChatGPT entsteht, inkl. Unterrichtsvorschlag.",
             "beschreibung": "<p>Meine eigene AI-Geschichte</p><p><b>Meine eigene AI-Geschichte</b></p><p>Mit diesem Arbeitsblatt kreierst du schnell und einfach deine eigene Geschichte mit einer künstlichen Intelligenz! Triff kreative Entscheidungen und entdecke, was am Ende herauskommt.</p><p>Das Material beinhaltet:</p><p>- Einen Unterrichtsvorschlag zum Einsatz des Arbeitsblattes</p><p>- Das Arbeitsblatt, welches als Vorbereitung dient</p><p>- Das Grundgerüst für die Eingabe z.B. bei Chat GPT</p><p><br></p><p>Material geeignet für die 5./6. Klasse oder die Oberstufe.</p>",
             "faecher": [
                 "Deutsch",
@@ -3775,6 +3895,7 @@
         {
             "quelle": "import-1467964",
             "titel": "Elektrizität: Elektische Energie im Alltag & Wirkung",
+            "kurz": "Geräte im Alltag untersuchen: Betrieb mit Kabel, Batterie oder Akku und wozu sie Strom umwandeln, mit Lösungen.",
             "beschreibung": "<p>Elektrizität: Elektirsche Energie im Alltag &amp; Wirkung</p><p><br></p><p>In diesem Material beginnen die Schüler*innen das Thema Elektrizität mit ihrem Alltag zu verknüpfen. Sie beschäftigen sich mit Geräten, die mit elektrischer Energie betrieben werden, ob die Geräte mit Kabel, Batterie oder Akku betrieben werden und in was die Geräte den Strom umwandeln.</p><p><br></p><p>Das Material ist inklusive Lösungen.</p>",
             "faecher": [
                 "Physik"
@@ -3804,6 +3925,7 @@
         {
             "quelle": "import-1467633",
             "titel": "DIY Adventskalender-Geschenke: Eigene Ideensammlung und Bastelideen",
+            "kurz": "Planungsliste und Ideensammlung für die Türchen eines selbst gebastelten Adventskalenders.",
             "beschreibung": "<p>Adventskalender Ideen</p><p><b>Ideen für deinen Adventskalender!</b></p><p>Mit diesem Material erhältst du eine Planungsliste für deinen DIY Adventskalender. Weiter ist auch eine Liste mit Ideen für mögliche Törchen des Adventskalenders vorhanden.</p><p>Das Material ist perfekt, um die Vorweihnachtszeit zu verschönern und Freude zu verbreiten. Die Vorschläge sind einfach umzusetzen und bringen Abwechslung in den Alltag deiner Schüler*innen.</p>",
             "faecher": [
                 "Kunst"
@@ -3830,6 +3952,7 @@
         {
             "quelle": "import-1468036",
             "titel": "Elektrizität: Stromkreis und Schaltplan",
+            "kurz": "Bestandteile des Stromkreises kennenlernen, im Gedankenexperiment verbinden und als Schaltplan zeichnen, mit Lösungen.",
             "beschreibung": "<p>Elektrizität: Der Stromkreis</p><p>Mit diesem Arbeitsblatt kann der Stromkreis auf einfach Art und weise mit der Klasse eingeführt werden.</p><p>Es werden zuerst die Bestandteile des Stromkreises eingeführt. Die Schüler*innen werden in einem Gedanken-Experiment dazu aufgefordert, sich zu überlegen, wie die Bestandteile miteinander verbunden werden müssen, damit Strom fliesst.</p><p>In einem weiteren Schritt übertragen sie diese Ideen und Gedanken ins Schaltplan-Modell, wobei sie die entsprechenden Symbole für Schaltpläne kennenlernen und diese beginnen anzuwenden.</p><p>Das Material wird mit Lösungen verkauft.</p>",
             "faecher": [
                 "Physik"
@@ -3862,6 +3985,7 @@
         {
             "quelle": "import-1467938",
             "titel": "Elektrizität: Was ist elektrische Energie?",
+            "kurz": "Erklärung des Begriffs mit Alltagsbeispielen, Fragen und Aufgaben rund um elektrische Energie.",
             "beschreibung": "<p>Was ist elektrische Energie?</p><p><b>Was ist elektrische Energie?</b></p><p>In diesem Material erforschen wir den Begriff „elektrische Energie“.</p><p>Ziel ist es, ein besseres Verständnis für elektrische Energie zu entwickeln und deren Bedeutung im Alltag zu erkennen.</p><p><b>Lernziele</b></p><ul><li>Verstehen, was elektrische Energie ist und wie sie funktioniert.</li><li>Erkennen, wo elektrische Energie im Alltag vorkommt.</li><li>Die verschiedenen Arten von elektrischer Energie und deren Anwendungen kennenlernen.</li><li>Fähigkeit zur Beantwortung von Fragen zur elektrischen Energie entwickeln.</li></ul><p><b>Inhalt des Materials</b></p><p>Das Material enthält:</p><ul><li>Eine klare Erklärung des Begriffs „elektrische Energie“.</li><li>Praktische Beispiele, die den Schüler*innen helfen, den Zusammenhang zwischen elektrischer Energie und alltäglichen Geräten zu verstehen.</li><li>Fragen und Aufgaben, die das Wissen der Schüler*innen testen und vertiefen.</li><li>Visuelle Elemente, die das Lernen unterstützen und ansprechend gestalten.</li></ul>",
             "faecher": [
                 "Physik"
@@ -3893,6 +4017,7 @@
         {
             "quelle": "import-1465334",
             "titel": "Materialpaket Hör- oder Lesetexte",
+            "kurz": "Bündelt drei Texte, die sich als Hör- oder Lesetexte im Unterricht einsetzen lassen.",
             "beschreibung": "<p>In diesem Materialpaket sind 3 Texte enthalten, welche als Hör- oder Lesetexte verwendet werden können.</p>",
             "faecher": [
                 "Deutsch"
@@ -3921,6 +4046,7 @@
         {
             "quelle": "import-1465394",
             "titel": "Medienbildung - Fernsehformate",
+            "kurz": "Verschiedene Fernsehformate erkennen, zuordnen und für jede Kategorie eigene Beispiele finden.",
             "beschreibung": "<p>Fernsehformate</p><p><b>Fernsehformate</b></p><p>Mit diesem Material lernen Schüler*innen, verschiedene Fernsehformate zu erkennen und zuzuordnen. Sie üben, Beispiele für jede Kategorie zu finden und entwickeln so ein besseres Verständnis für die Vielfalt der Medienlandschaft.</p>",
             "faecher": [
                 "Medien & Medientechnologie"
@@ -3946,6 +4072,7 @@
         {
             "quelle": "import-1465400",
             "titel": "Medienbildung - Mein Medientagebuch (inkl. Auswertungsseite)",
+            "kurz": "Tagebuch zum Festhalten der eigenen Mediennutzung mit Auswertungsseite zur Reflexion des Medienkonsums.",
             "beschreibung": "<p>Mein Medientagebuch</p><p><b>Mein Medientagebuch</b></p><p>Mit diesem Medientagebuch können Schüler*innen ihre Mediennutzung ganz einfach festhalten. Es hilft dabei, ein Bewusstsein für den eigenen Medienkonsum zu entwickeln und fördert die Reflexion über die verwendeten Medien.</p><p><b>Lernziele</b></p><ul><li>Bewusstsein für die eigene Mediennutzung stärken</li><li>Reflexion über verschiedene Medien und deren Inhalte</li><li>Fähigkeit zur Selbstorganisation und Dokumentation von Medienzeiten</li><li>Förderung von Medienkompetenz und kritischem Denken</li></ul>",
             "faecher": [
                 "Digitale Bildung"
@@ -3970,6 +4097,7 @@
         {
             "quelle": "import-1465318",
             "titel": "Meerestiere - Orcas in Gefangenschaft",
+            "kurz": "Ethische und praktische Aspekte der Orca-Haltung in Zoos erarbeiten und Argumente dafür und dagegen formulieren.",
             "beschreibung": "<p>Orcas in Gefangenschaft</p><p><b>Orcas in Gefangenschaft</b></p><p>In diesem Material geht es um die Haltung von Orcas in Zoos. Die Lernziele sind klar: Die Schüler*innen sollen die ethischen und praktischen Aspekte der Orca-Haltung verstehen und kritisch hinterfragen. Sie lernen, Argumente für und gegen die Haltung zu formulieren und ihre eigenen Meinungen zu entwickeln.</p>",
             "faecher": [
                 "Ethik & Werte und Normen"
@@ -3998,6 +4126,7 @@
         {
             "quelle": "import-1465348",
             "titel": "Musikvideo erstellen - Planungsinstrument",
+            "kurz": "Planungsblatt für ein eigenes Musikvideo: Ideen entwickeln, Songstruktur verstehen und Material organisieren.",
             "beschreibung": "<p>Musikvideo Erstellen</p><p><b>MUSIKVIDEO ERSTELLEN</b></p><p>Mit diesem Material können Schüler*innen kreativ werden und ihr eigenes Musikvideo planen. Sie lernen, wie man eine Geschichte erzählt und visuelle Elemente mit Musik kombiniert. Das fördert nicht nur ihre Kreativität, sondern auch Teamarbeit und Kommunikationsfähigkeiten.</p><p><b>Lernziele</b></p><ul><li>Entwicklung von kreativen Ideen für ein Musikvideo</li><li>Verbesserung der Teamarbeit durch Gruppenarbeit</li><li>Förderung der Kommunikationsfähigkeiten beim Austausch von Ideen</li><li>Erlernen der Struktur eines Musikvideos (Refrain, Strophen, Bridge)</li><li>Planung und Organisation der benötigten Materialien für die Filmproduktion</li></ul>",
             "faecher": [
                 "Musik"
@@ -4025,6 +4154,7 @@
         {
             "quelle": "import-1465423",
             "titel": "Medienbildung - Medium oder Botschaft?",
+            "kurz": "Anhand von Beispielen und Gruppenübungen zwischen einem Medium und seiner Botschaft unterscheiden lernen.",
             "beschreibung": "<p>Medium oder Botschaft?</p><p><b>Medium oder Botschaft?</b></p><p>Mit diesem Material lernen Schüler*innen, zwischen Medien und Botschaften zu unterscheiden. Es fördert das Verständnis für verschiedene Kommunikationsformen und deren Inhalte. Ideal für den Einsatz im Unterricht!</p><p><b>Lernziele:</b></p><ul><li>Erkennen, was ein Medium ist und was eine Botschaft darstellt.</li><li>Förderung des kritischen Denkens durch die Analyse von Beispielen.</li><li>Verbesserung der Kommunikationsfähigkeiten durch praktische Übungen.</li><li>Stärkung der Teamarbeit durch Gruppenaktivitäten.</li></ul>",
             "faecher": [
                 "Digitale Bildung"
@@ -4050,6 +4180,7 @@
         {
             "quelle": "import-1465327",
             "titel": "Morgan - Ein Orca im Zoo",
+            "kurz": "Text über das Leben des Orcas Morgan in Gefangenschaft als Grundlage für eine Diskussion über Tierschutz.",
             "beschreibung": "<p><b>MORGAN – EIN ORCA IM ZOO</b></p><p>Morgan ist ein Orca, der im Jahr 2010 in der Nordsee in der Nähe von Holland gefunden wurde. Sie war zu diesem Zeitpunkt noch jung und von ihrer Familie getrennt. Deshalb haben sich Tierschutzorganisationen für sie eingesetzt. Zuerst lebte sie in einem Delfinarium in Holland und später in einem Freizeitpark auf der Insel Teneriffa in Spanien.</p><p>Aktuell lebt sie in einem kleinen Becken und führt regelmässig Kunststücke für Touristen auf. Viele Menschen haben sich um Morgans Wohlbefinden gesorgt, weil sie als wildes Tier nicht in Gefangenschaft leben sollte.</p><p>Im Jahr 2018 wurde Morgan schwanger und gebar ein Kalb, das 3 Jahre nach der Geburt starb. Viele Menschen forderten, dass Morgan und andere Orcas in Freiheit leben sollten, aber sie wurden weiterhin in Gefangenschaft gehalten.</p><p><b>Lernziele</b></p><ul><li>Verstehen der Lebensumstände von Orcas in Gefangenschaft.</li><li>Diskussion über Tierschutz und ethische Fragen im Umgang mit Wildtieren.</li><li>Entwicklung von Empathie für Tiere und deren Bedürfnisse.</li><li>Förderung kritischen Denkens über die Rolle von Zoos und Delfinarien.</li></ul>",
             "faecher": [
                 "Ethik & Werte und Normen"
@@ -4079,6 +4210,7 @@
         {
             "quelle": "import-1465362",
             "titel": "Arbeitsauftrag - \"Unser eigenes Musikvideo\"",
+            "kurz": "Schritt-für-Schritt-Leitfaden für Gruppen von der Songauswahl über Storyboard und Dreh bis zum Schnitt.",
             "beschreibung": "<p><b>UNSER EIGENES MUSIKVIDEO</b></p><p>In diesem Projekt drehen die Kinder in Gruppen ihr eigenes Musikvideo. Dabei lernen sie nicht nur, kreativ zu sein, sondern auch, den Inhalt eines Songs zu verstehen und in ein Video umzusetzen. Dieser Arbeitsauftrag dient Leitfaden durchs Projekt</p><p><b>STEP BY STEP ANLEITUNG</b></p><ol><li><b>Songauswahl</b></li><li><b>Übersetzung</b></li><li><b>Planung</b></li><li><b>Storyboard</b></li><li><b>Feedback</b></li><li><b>Drehen</b></li><li><b>Schnitt</b></li></ol>",
             "faecher": [
                 "Musik"
@@ -4105,6 +4237,7 @@
         {
             "quelle": "import-1465386",
             "titel": "Einmal im Netz, immer im Netz - Bilder posten oder nicht?",
+            "kurz": "In verschiedenen Situationen abwägen, ob Bilder bedenkenlos geteilt werden können, zu Datenschutz und Privatsphäre.",
             "beschreibung": "<p>Einmal im Netz, immer im Netz</p><p><b>Einmal im Netz, immer im Netz</b></p><p>Dieses Material regt dazu an, über die Veröffentlichung von Bildern nachzudenken. Die Schüler*innen lernen, in verschiedenen Situationen abzuwägen, ob Bilder ohne Bedenken geteilt werden können. Dabei entwickeln sie ein Bewusstsein für Datenschutz und persönliche Grenzen.</p><p><b>Lernziele</b></p><ul><li>Bewusstsein für Datenschutz und Privatsphäre stärken</li><li>Kritisches Denken über die Veröffentlichung von Bildern fördern</li><li>Diskussion über persönliche Grenzen anregen</li><li>Entwicklung von Argumentationsfähigkeiten durch Begründungen</li></ul>",
             "faecher": [
                 "Medien & Medientechnologie"
@@ -4132,6 +4265,7 @@
         {
             "quelle": "import-1465462",
             "titel": "LZK Medienwelt inkl",
+            "kurz": "Prüfung zu Medienkategorien, Medium und Botschaft, Passwortsicherheit, Konflikten und Bildveröffentlichung.",
             "beschreibung": "<p>Lernzielkontrolle Medienwelt</p><p><b>Lernzielkontrolle Medienwelt</b></p><p>Dieses Material bietet eine spannende Möglichkeit, das Wissen der Schüler*innen über deren Verständnis in der Medienwelt zu überprüfen. Die Lernzielkontrolle ist so gestaltet, dass sie die wichtigsten Aspekte der Medienwelt abdeckt und die Schüler*innen dazu anregt, kritisch über Medien nachzudenken.</p><p><b>Lernziele</b></p><ul><li>Verstehen der verschiedenen Medienkategorien (visuelle, digitale, audiovisuelle, Print- und Audiomedien).</li><li>Fähigkeit, Medien von Botschaften zu unterscheiden.</li><li>Bewertung der Sicherheit von Passwörtern und persönlichen Informationen.</li><li>Kritische Reflexion über den Umgang mit Medien und deren Auswirkungen auf das eigene Leben.</li><li>Entwicklung von Strategien zur Konfliktlösung in digitalen Räumen.</li></ul><p><b>Inhalt der Lernzielkontrolle</b></p><ol><li><b>Medienzuordnung:</b> Ordne verschiedene Medienausgabegeräte und Medienarten den richtigen Kategorien zu.</li><li><b>Medium oder Botschaft:</b> Entscheide, ob es sich um ein Medium oder eine Botschaft handelt.</li><li><b>Passwortbewertung:</b> Beurteile die Sicherheit von Passwörtern und gib in Stichworten an, wie du zu deiner Einschätzung kommst.</li><li><b>Konfliktsituationen:</b> Beschreibe, wie du in bestimmten Konfliktsituationen reagieren würdest.</li><li><b>Bildbewertung:</b> Beurteile, ob Bilder ohne Bedenken veröffentlicht werden können.</li><li><b>Persönliche Informationen:</b> Welche Informationen kannst du bedenkenlos in sozialen Medien teilen?</li></ol>",
             "faecher": [
                 "Medien & Medientechnologie"
@@ -4160,6 +4294,7 @@
         {
             "quelle": "import-1465313",
             "titel": "Materialpaket Gruselgeschichten",
+            "kurz": "Bündelt Arbeits- und Theorieblätter zum Wortschatz rund um Gespenster- und Gruselgeschichten.",
             "beschreibung": "<p>In diesem Paket findest du verschiedene Arbeits- und Theorieblätter zum Thema Gespenster-und Gruselgeschichten, welche dir und den Kindern helfen sich den nötigen Wortschatz zum Thema anzueignen.</p>",
             "faecher": [
                 "Deutsch",
@@ -4193,6 +4328,7 @@
         {
             "quelle": "import-1465376",
             "titel": "Storyboard - Eigenes Musikvideo",
+            "kurz": "Vorlage, auf der Gruppen die Handlung ihres Musikvideos zeichnend und schreibend Szene für Szene planen.",
             "beschreibung": "<p>Storyboard Musikvideo</p><p><b>Storyboard für Musikvideos</b></p><p>Mit diesem Material können Schüler*innen kreativ werden und ihre eigenen Musikvideos planen. Sie zeichnen und schreiben die Handlung auf, um eine klare Vorstellung von ihrem Projekt zu bekommen. Das Storyboard hilft dabei, Ideen zu strukturieren und die Umsetzung zu erleichtern.</p><p><b>Lernziele</b></p><ul><li>Förderung der Kreativität durch visuelle Gestaltung.</li><li>Verbesserung der schriftlichen Ausdrucksfähigkeit.</li><li>Entwicklung von Planungs- und Organisationsfähigkeiten.</li><li>Stärkung der Teamarbeit, wenn in Gruppen gearbeitet wird.</li></ul>",
             "faecher": [
                 "Musik"
@@ -4220,6 +4356,7 @@
         {
             "quelle": "import-1357671",
             "titel": "Anleitungen Weihnachts-Pop-Up-Karten",
+            "kurz": "Schritt-für-Schritt-Anleitungen, Vorlagen und Video-Anleitungen per QR-Code zum Basteln von Pop-up-Weihnachtskarten.",
             "beschreibung": "<p>Dieses Lehrmaterial zielt darauf ab, Schüler*innen kreative Fähigkeiten durch das Basteln von Pop-Up-Weihnachtskarten zu vermitteln.</p><ul><li><b>Anleitungen für Pop-Up-Weihnachtskarten:</b> Schritt-für-Schritt-Prozesse zum Erstellen verschiedener Pop-Up-Karten.</li><li><b>QR-Codes:</b> Scannen für Video-Anleitungen und Inspirationen.</li><li><b>Vorlagen:</b> Zum Ausschneiden und Zusammenfügen der Pop-Up-Elemente.</li></ul>",
             "faecher": [
                 "Kunst"
@@ -4253,6 +4390,7 @@
         {
             "quelle": "import-1301483",
             "titel": "Leseverstehen - Lesetipps",
+            "kurz": "Merkblatt mit grundlegenden Strategien, um Texte besser zu verstehen und das Gelesene zu verarbeiten.",
             "beschreibung": "<p>Mit diesem Material lernen Schüler*innen grundlegende Strategien, um ihr Leseverständnis zu verbessern und das Gelesene effektiv zu verarbeiten.</p>",
             "faecher": [
                 "Deutsch"
@@ -4280,6 +4418,7 @@
         {
             "quelle": "import-1301384",
             "titel": "Halloween Logical",
+            "kurz": "Logikrätsel mit Tabelle und Hinweisen zum Thema Halloween als Einstieg ins Lösen von Logicals, mit Lösungsblatt.",
             "beschreibung": "<p>Mit dieser Unterrichtsmaterial sammelst du erste Erfahrungen im Lösen von Logikrätseln und förderst gleichzeitig das logische Denken deiner Schüler*innen.</p><p>Dieses Material enthält:</p><ul><li>Logikrätsel-Blatt: Ein lustiges Halloween-Themenrätsel mit einer Tabelle und Hinweisen, um das Denken anzuregen.</li><li>Vordefiniertes Lösungsblatt: Eine ausgefüllte Tabelle mit der Lösung, um den Lernfortschritt zu überprüfen.</li></ul>",
             "faecher": [
                 "Deutsch"
@@ -4306,6 +4445,7 @@
         {
             "quelle": "import-1301399",
             "titel": "Halloween Portrait",
+            "kurz": "Zeichenvorlage, auf der Kinder verschiedene Halloween-Wesen kreativ als Porträt gestalten.",
             "beschreibung": "<p>Dieses Unterrichtsmaterial fördert die Kreativität der Schüler*innen, indem sie verschiedene Halloween-Wesen zeichnen</p>",
             "faecher": [
                 "Kunst"
@@ -4333,6 +4473,7 @@
         {
             "quelle": "import-1301434",
             "titel": "Arbeitsblatt: Satzanfänge Gruselgeschichten finden",
+            "kurz": "Lückentexte, in denen Kinder eigene kreative Satzanfänge für Gruselgeschichten ergänzen und anwenden.",
             "beschreibung": "<p>Dieses Unterrichtsmaterial hilft Schüler*innen, kreative Satzanfänge für Gruselgeschichten zu entwickeln und ihre Schreibfähigkeiten zu verbessern.</p><p>Dieses Material enthält:</p><ul><li> Inspiration für gruselige Erzählungen.</li><li>Arbeitsblätter mit Lückentexten: Eigene Satzanfänge ergänzen und anwenden.</li></ul>",
             "faecher": [
                 "Deutsch"
@@ -4364,6 +4505,7 @@
         {
             "quelle": "import-1301417",
             "titel": "Gruselbooklet: Wortspreicher für Gruselgeschichten",
+            "kurz": "Heft zum Sammeln von Wörtern für Gruselgeschichten, geordnet nach Orten, Figuren, Objekten, Verben, Adjektiven und Satzanfängen.",
             "beschreibung": "<p>In diesem Gruselbookelt haben Schülerinnen und Schüler die Möglichkeit ihren Wortschatz im Bereich der Gruselgeschichten nach Wortarten zu strukturieren und zu sammeln.</p><p>Gesammelt werden Wörter zu Orten, Figuren, Objekten, Verben, Adjektive und Satzanfänge.</p>",
             "faecher": [
                 "Deutsch"
@@ -4394,6 +4536,7 @@
         {
             "quelle": "import-1301408",
             "titel": "Merkblatt Gruselgeschichten",
+            "kurz": "Übersicht über die grundlegenden Merkmale von Gruselgeschichten als Merkblatt oder Poster.",
             "beschreibung": "<p>Mit diesem Unterrichtsmaterial lernen Schüler*innen die grundlegenden Merkmale von Gruselgeschichten kennen.</p>",
             "faecher": [
                 "Deutsch"
@@ -4423,6 +4566,7 @@
         {
             "quelle": "import-914829",
             "titel": "Hör- oder Lesetext \"Bär\" mit Fragen und Lösungen",
+            "kurz": "Kurztext über den Bären mit Arbeitsblatt und Lösungen, einsetzbar als Hör- oder Leseverstehen.",
             "beschreibung": "<p>Das Material besteht aus einem Kurztext, dem dazugehörigen Arbeitsblatt und den  Lösungen.</p><p><br></p><p>Die Übung kann sowohl als Hörverstehen (Vorlesen des Textes durch die Lehrperson), wie auch als Leseverstehen (selbständige Bearbeitung durch die Kinder) verwendet werden.</p>",
             "faecher": [
                 "Deutsch"
@@ -4450,6 +4594,7 @@
         {
             "quelle": "import-914833",
             "titel": "Hör- oder Lesetext \"Schwertwal\" mit Fragen und Lösungen",
+            "kurz": "Kurztext über den Schwertwal mit Arbeitsblatt und Lösungen, einsetzbar als Hör- oder Leseverstehen.",
             "beschreibung": "<p>Das Material besteht aus einem Kurztext, dem dazugehörigen Arbeitsblatt und den  Lösungen.</p><p><br></p><p>Die Übung kann sowohl als Hörverstehen (Vorlesen des Textes durch die Lehrperson), wie auch als Leseverstehen (selbständige Bearbeitung durch die Kinder) verwendet werden.</p>",
             "faecher": [
                 "Deutsch"
@@ -4478,6 +4623,7 @@
         {
             "quelle": "import-914836",
             "titel": "Hör- oder Lesetext \"Smartphone mit Fragen und Lösungen",
+            "kurz": "Kurztext zum Smartphone mit Arbeitsblatt und Lösungen, einsetzbar als Hör- oder Leseverstehen.",
             "beschreibung": "<p>Das Material besteht aus einem Kurztext, dem dazugehörigen Arbeitsblatt und den  Lösungen.</p><p><br></p><p>Die Übung kann sowohl als Hörverstehen (Vorlesen des Textes durch die Lehrperson), wie auch als Leseverstehen (selbständige Bearbeitung durch die Kinder) verwendet werden.</p>",
             "faecher": [
                 "Deutsch"
@@ -4505,6 +4651,7 @@
         {
             "quelle": "import-2042025",
             "titel": "Ozean-Suchsel dreifach differenziert",
+            "kurz": "Wörtersuchrätsel rund um Meer und Tiefsee in drei Schwierigkeitsstufen zum Training von Wortschatz und Konzentration.",
             "beschreibung": "<p>Mit diesem Suchsel zum Thema Ozean tauchen deine Schüler*innen spielerisch in die sommerliche Welt der Meere und Tiefen ein. Sie erweitern ihren Wortschatz und trainieren gleichzeitig ihre Konzentration und Lesefähigkeit. Das Material ist <b>dreifach differenziert.</b></p>",
             "faecher": [
                 "Fachübergreifendes"
@@ -4539,6 +4686,7 @@
         {
             "quelle": "import-2039812",
             "titel": "Finde die Unterschiede: Fussball WM",
+            "kurz": "Suchbild mit zehn versteckten Fehlern rund um die Fussball-WM, für Vertretungsstunden oder zwischendurch, mit Lösungen.",
             "beschreibung": "<p>Ein klassisches &quot;Finde die Fehler&quot; mit 10 versteckten Fehlern zum Thema &quot;Fussball WM&quot; inkl. Lösungen.</p><p><br></p><p>Perfekt für Vertretungsstunden oder für Zwischendurch in den heissen Sommermonaten.</p>",
             "faecher": [
                 "Fachübergreifendes"
@@ -4573,6 +4721,7 @@
         {
             "quelle": "import-2039789",
             "titel": "Finde die Unterschiede: Sommer & Strand",
+            "kurz": "Suchbild mit zehn versteckten Fehlern zum Thema Strand, für Vertretungsstunden oder zwischendurch, mit Lösungen.",
             "beschreibung": "<p>Ein klassisches &quot;Finde die Fehler&quot; mit 10 versteckten Fehlern zum Thema &quot;Strand&quot; inkl. Lösungen.</p><p><br></p><p>Perfekt für Vertretungsstunden oder für Zwischendurch in den heissen Sommermonaten.</p>",
             "faecher": [
                 "Fachübergreifendes"
@@ -4604,6 +4753,7 @@
         {
             "quelle": "import-2039803",
             "titel": "Finde die Unterschiede: Sommer& Freibad",
+            "kurz": "Suchbild mit zehn versteckten Fehlern zum Thema Freibad, für Vertretungsstunden oder zwischendurch, mit Lösungen.",
             "beschreibung": "<p>Ein klassisches &quot;Finde die Fehler&quot; mit 10 versteckten Fehlern zum Thema &quot;Freibad&quot; inkl. Lösungen.</p><p><br></p><p>Perfekt für Vertretungsstunden oder für Zwischendurch in den heissen Sommermonaten.</p>",
             "faecher": [
                 "Fachübergreifendes"
@@ -4635,6 +4785,7 @@
         {
             "quelle": "import-2040336",
             "titel": "Strand-Suchsel dreifach differenziert",
+            "kurz": "Wörtersuchrätsel zum Thema Strand in drei Schwierigkeitsstufen zum Training von Wortschatz und Konzentration.",
             "beschreibung": "<p>Mit diesem Suchsel zum Thema Strand tauchen deine Schüler*innen spielerisch in die sonnige Welt des Sommers ein. Sie erweitern ihren Wortschatz und trainieren gleichzeitig ihre Konzentration und Lesefähigkeit. Das Material ist <b>dreifach differenziert.</b></p>",
             "faecher": [
                 "Deutsch"
@@ -4668,6 +4819,7 @@
         {
             "quelle": "import-2041901",
             "titel": "Freibad-Suchsel dreifach differenziert",
+            "kurz": "Wörtersuchrätsel zum Thema Freibad in drei Schwierigkeitsstufen zum Training von Wortschatz und Konzentration.",
             "beschreibung": "<p>Mit diesem Suchsel zum Thema Freibad tauchen deine Schüler*innen spielerisch in die sommerliche Welt der Abkühlung ein. Sie erweitern ihren Wortschatz und trainieren gleichzeitig ihre Konzentration und Lesefähigkeit. Das Material ist <b>dreifach differenziert.</b></p>",
             "faecher": [
                 "Fachübergreifendes"
@@ -4702,6 +4854,7 @@
         {
             "quelle": "import-2040366",
             "titel": "Piraten-Suchsel dreifach differenziert",
+            "kurz": "Wörtersuchrätsel rund um Seeräuber in drei Schwierigkeitsstufen zum Training von Wortschatz und Konzentration.",
             "beschreibung": "<p>Mit diesem Suchsel zum Thema Piraten tauchen deine Schüler*innen spielerisch in die abenteuerlustige Welt der Seeräuber ein. Sie erweitern ihren Wortschatz und trainieren gleichzeitig ihre Konzentration und Lesefähigkeit. Das Material ist <b>dreifach differenziert.</b></p>",
             "faecher": [
                 "Deutsch"
@@ -4735,6 +4888,7 @@
         {
             "quelle": "import-2039796",
             "titel": "Finde die Unterschiede: Sommer & Ozean",
+            "kurz": "Suchbild mit zehn versteckten Fehlern zum Thema Ozean, für Vertretungsstunden oder zwischendurch, mit Lösungen.",
             "beschreibung": "<p>Ein klassisches &quot;Finde die Fehler&quot; mit 10 versteckten Fehlern zum Thema &quot;Ozean&quot; inkl. Lösungen.</p><p><br></p><p>Perfekt für Vertretungsstunden oder für Zwischendurch in den heissen Sommermonaten.</p>",
             "faecher": [
                 "Fachübergreifendes"
@@ -4764,6 +4918,7 @@
         {
             "quelle": "import-2039808",
             "titel": "Finde die Unterschiede: Sommer & Piraten",
+            "kurz": "Suchbild mit zehn versteckten Fehlern zum Thema Piraten, für Vertretungsstunden oder zwischendurch, mit Lösungen.",
             "beschreibung": "<p>Ein klassisches &quot;Finde die Fehler&quot; mit 10 versteckten Fehlern zum Thema &quot;Piraten&quot; inkl. Lösungen.</p><p><br></p><p>Perfekt für Vertretungsstunden oder für Zwischendurch in den heissen Sommermonaten.</p>",
             "faecher": [
                 "Fachübergreifendes"
@@ -4794,6 +4949,7 @@
         {
             "quelle": "import-1895115",
             "titel": "Suchsel Karneval dreifach differenziert",
+            "kurz": "Zwei Wörtersuchrätsel mit je zehn Karnevalswörtern in drei Schwierigkeitsstufen, mit Lösungen.",
             "beschreibung": "<p>Mit diesem Suchsel zum Thema Karneval tauchen deine Schüler*innen spielerisch in die bunte Welt des Faschings ein. Sie erweitern ihren Wortschatz und trainieren gleichzeitig ihre Konzentration und Lesefähigkeit. Das Material ist <b>dreifach differenziert</b> und besteht aus 2 verschiedenen Suchsel (Rastergrösse verändert und Wörter neu angeordnet).</p><p><b>Das erwartet dich und deine Schüler*innen:</b></p><ul><li>Ein spannendes Suchsel mit <b>10 versteckten Karnevalswörtern.</b></li><li><b>Drei Schwierigkeitsstufen</b>: Eine Version, bei der die Wörter nur waagrecht und senkrecht versteckt sind, eine anspruchsvollere Version mit zusätzlichen diagonalen Wörtern und eine Version ohne Wörterliste. So kannst du das Material optimal an die Bedürfnisse deiner Schüler*innen anpassen.</li><li><b>Übersichtliche Lösungen</b> für beide Suchsel-Varianten. Deine Schüler*innen können ihre Ergebnisse selbstständig überprüfen, was das selbstständige Arbeiten fördert.</li><li><b>Sofort einsetzbar</b> als praktisches PDF. Du kannst es direkt ausdrucken und im Unterricht verwenden.</li><li>Ideal für den Deutschunterricht, Vertretungsstunden, die Freiarbeit oder als motivierende Auflockerung vor den Faschingsferien.</li></ul>",
             "faecher": [
                 "Deutsch"
@@ -4823,6 +4979,7 @@
         {
             "quelle": "import-1894959",
             "titel": "Kreuzworträtsel Karneval 2 Niveaus",
+            "kurz": "Rätsel zu gängigen Karnevalsbegriffen in zwei Versionen, mit und ohne Wortbank, inklusive Lösungsseite.",
             "beschreibung": "<p>Tauche mit deinen Schüler*innen in die bunte Welt des Karnevals ein! Dieses Kreuzworträtsel hilft ihnen spielerisch, gängige Karnevalsbegriffe zu lernen und ihre Rechtschreibung zu verbessern.</p><p><b>Was dich in diesem Material erwartet:</b></p><ul><li>Ein liebevoll gestaltetes Kreuzworträtsel zum Thema Karneval.</li><li>Zwei differenzierte Versionen: Eine Version mit Wortbank für jüngere Lernende oder zur Unterstützung und eine Version ohne Wortbank für eine grössere Herausforderung.</li><li>Klare und verständliche Rätselfragen, die zum Nachdenken anregen.</li><li>Eine praktische Lösungsseite, die dir das Korrigieren erleichtert.</li><li>Sofort einsatzbereit für deinen Unterricht – ideal für Freiarbeit, Hausaufgaben oder als Auflockerung zwischendurch.</li></ul>",
             "faecher": [
                 "Deutsch"
@@ -4850,6 +5007,7 @@
         {
             "quelle": "import-1806929",
             "titel": "Rätsel: Knobel-Labyrinth",
+            "kurz": "Kopiervorlage für ein kniffliges Labyrinth-Rätsel, das logisches Denken fordert, mit Erklärung der Regeln.",
             "beschreibung": "<p>Du suchst eine spannende und knifflige Herausforderung für deine Schüler*innen? Dieses Labyrinth-Rätsel ist mehr als nur ein einfacher Weg durch ein Wirrwarr! Es fordert logisches Denken auf eine ganz besondere Art und Weise.  Was dich in diesem Material erwartet:</p><p><br></p><ul><li>Eine ansprechende Kopiervorlage für ein Labyrinth-Rätsel.</li><li>Eine klare und einfache Erklärung der Regeln</li></ul>",
             "faecher": [
                 "Deutsch",
@@ -4883,6 +5041,7 @@
         {
             "quelle": "import-1634920",
             "titel": "Tafelmaterial: Schulfächer und Zwischenzeiten Vorlage",
+            "kurz": "Tafeltitel mit Symbolen für Schulfächer und Tagesablauf wie Grosse Pause, Mittag und Schulschluss, zum Laminieren.",
             "beschreibung": "<p>Mit diesem Tafelmaterial schaffst du eine klare Struktur für deinen Unterrichtstag und hilfst deinen Schüler*innen, sich optimal im Schulalltag zu orientieren. Es unterstützt sie dabei, die Abfolge der Fächer zu verstehen und sich auf die kommenden Lerninhalte einzustellen.</p><p>Dieses umfassende Materialpaket enthält:</p><ul><li>Einen schön gestalteten Tafeltitel &quot;TAGESPROGRAMM&quot;, der sofort ins Auge fällt.</li><li>Zahlreiche liebevoll gestaltete Tafeltitel für die wichtigsten Unterrichtsfächer, die du flexibel an deine Stundenplanung anpassen kannst.</li><li>Visuell ansprechende Symbole und Illustrationen, die jedes Fach sofort erkennbar machen und die Aufmerksamkeit der Kinder wecken.</li><li>Zusätzliche Titel für den Tagesablauf, wie &quot;Grosse Pause&quot;, &quot;Mittag&quot; und &quot;Schulschluss&quot;, um den Rhythmus des Schultages zu verdeutlichen.</li><li>Zusätzliche Option &quot;Eislaufen&quot; für besondere Aktivitäten</li><li>Material, das du einfach ausdrucken, laminieren und direkt an der Tafel nutzen kannst, um Zeit zu sparen.</li></ul>",
             "faecher": [
                 "Fachübergreifendes"
@@ -4916,6 +5075,7 @@
         {
             "quelle": "import-1634906",
             "titel": "Tafelmaterial: Wochentage Tafel-Design",
+            "kurz": "Farbige Schilder für die Wochentage Montag bis Freitag und ein Titel zum Gestalten einer Hausaufgaben-Tafel.",
             "beschreibung": "<p>Schaff eine klare und motivierende Struktur für die Hausaufgaben in deiner Klasse! Dieses Material unterstützt dich dabei, eine übersichtliche Hausaufgaben-Tafel zu gestalten. </p><p>Das Material enthält:</p><ul><li>Farbige und ansprechende Schilder für die Wochentage (Montag bis Freitag), die sofort ins Auge fallen.</li><li>Einen freundlichen und gut lesbaren Titel &quot;Hausaufgaben&quot;, der die Tafel komplettiert.</li></ul>",
             "faecher": [
                 "Fachübergreifendes"
@@ -4943,6 +5103,7 @@
         {
             "quelle": "import-1583833",
             "titel": "Logical: Platztausch-Rätsel",
+            "kurz": "Knobelaufgabe zum strategischen und logischen Denken, als Vorlage in Farbe und Schwarzweiss mit Rätsel-Erklärung.",
             "beschreibung": "<p>Platztausch-Rätsel</p><p><b>Platztausch-Rätsel</b></p><p>Mit diesem Material lernen Schüler*innen auf spielerische Weise, wie sie durch logisches Denken und strategisches Handeln Probleme lösen können. Das Platztausch-Rätsel fördert das strategische Denken. Es ist ideal für den Einsatz im Unterricht oder für Gruppenaktivitäten.</p><p>Enthält Vorlage (farbig und schwarzweiss) mit Rätsel-Erklärung</p>",
             "faecher": [
                 "Mathematik"
@@ -4974,6 +5135,7 @@
         {
             "quelle": "import-1784875",
             "titel": "Weihnachtsmandalas - Schneemann",
+            "kurz": "Zehn Ausmalbilder mit Schneemann-Motiven als kreative Auszeit in der Weihnachtszeit.",
             "beschreibung": "<p>Biete deinen Schüler*innen eine kreative Auszeit in der besinnlichen Weihnachtszeit! Mit diesem Material erhältst Du 10 Schneemann-Bilder zum Ausmalen.</p>",
             "faecher": [
                 "Kunst"
@@ -5008,6 +5170,7 @@
         {
             "quelle": "import-1766722",
             "titel": "3-Gewinnt: Strategiespiel kostenlos",
+            "kurz": "Reihenwahl-Variante von Drei gewinnt mit Spielanleitung und Spielfeldern in den Grössen 4x4, 5x5 und 6x6.",
             "beschreibung": "<p>Mit der <b>„3-Gewinnt: Reihenwahl-Edition“</b> bietest Du Deinen Schüler*innen ein spannendes Spiel, das strategisches und logisches Denken auf spielerische Weise fördert. Dieses Material hilft ihnen, vorausschauend zu planen und Muster zu erkennen, während sie gleichzeitig Spass haben.</p><p>Dieses Materialpaket enthält alles, was Du für den sofortigen Einsatz im Unterricht brauchst:</p><ul><li><b>Detaillierte Spielanleitung:</b> Eine klare und einfache Erklärung des besonderen Spielprinzips.</li><li><b>Vielseitige Spielfeld-Vorlagen:</b> Du erhältst verschiedene Rastergrössen, um die Herausforderung anzupassen und für Abwechslung zu sorgen:<ul><li>Spielfelder im Format <b>4x4</b></li><li>Spielfelder im Format <b>5x5</b></li><li>Spielfelder im Format <b>6x6</b></li></ul></li><li><b>Sofort einsatzbereit:</b> Einfach ausdrucken und loslegen! Für eine längere Haltbarkeit kannst Du die Vorlagen laminieren und mit abwischbaren Stiften oder Spielsteinen nutzen.</li></ul><p>Durch das Spielen der „3-Gewinnt: Reihenwahl-Edition“ verbessern Deine Schüler*innen wichtige Kompetenzen:</p><ul><li>Sie <b>entwickeln strategisches Denken</b>, indem sie Züge vorausschauend planen und die besten Platzierungen für ihre Symbole wählen, auch wenn der Gegner den genauen Punkt bestimmt.</li><li>Sie <b>stärken ihr logisches Denken</b>, indem sie Muster erkennen und Schlussfolgerungen ziehen, um das Spiel zu gewinnen oder eine Niederlage abzuwenden.</li><li>Sie <b>verbessern ihre Problemlösungskompetenzen</b>, da jede Runde eine neue Herausforderung darstellt, die eine kreative Lösung erfordert.</li></ul>",
             "faecher": [
                 "Fachübergreifendes"
@@ -5041,6 +5204,7 @@
         {
             "quelle": "import-1668106",
             "titel": "Mathe-Spiel: Grid-Battle",
+            "kurz": "Spiel für zwischendurch: abwechselnd Linien zwischen Punkten ziehen und möglichst viele Quadrate erobern.",
             "beschreibung": "<p>Entdecke mit &quot;Grid-Battle&quot; ein fesselndes Spiel, das deine Schüler*innen begeistert und gleichzeitig wichtige Fähigkeiten fördert. Dieses Material bietet eine einfache, aber effektive Möglichkeit, logisches Denken und strategisches Planen spielerisch zu trainieren. Es ist perfekt für eine schnelle Aktivierung zwischendurch oder als spannende Ergänzung zum Unterricht.  Das erwartet dich und deine Schüler*innen:</p><ul><li><b>Einfacher Start:</b> Jede*r Spieler*in wählt eine eigene Farbe. Schon kann es losgehen!</li><li><b>Spannende Züge:</b> Ihr zieht abwechselnd Linien zwischen zwei Punkten auf dem Spielfeld.</li><li><b>Quadrate erobern:</b> Schliesst du mit deinem Strich ein Quadrat, gehört es dir! Du schreibst deine Nummer (1, 2, 3...) in deine Farbe hinein.</li><li><b>Bonus-Zug:</b> Wenn du ein Quadrat schliesst, bist du gleich noch einmal an der Reihe. So kannst du eine ganze Kette von Quadraten erobern!</li><li><b>Strategisches Denken:</b> Überlege gut, wo du deine Linien setzt, um selbst Quadrate zu schliessen und deine Gegner*innen daran zu hindern.</li><li><b>Klarer Spielabschluss:</b> Das Spiel endet, sobald alle Linien gezogen sind. Dann zählt ihr einfach, wer die meisten Quadrate für sich beanspruchen konnte.</li></ul>",
             "faecher": [
                 "Fachübergreifendes",
@@ -5073,6 +5237,7 @@
         {
             "quelle": "import-1467670",
             "titel": "Vorlage: Unser Klassen-Wochenziel",
+            "kurz": "Vorlage, auf der die Klasse ihr gemeinsames Wochenziel gut sichtbar für alle festhält.",
             "beschreibung": "<p><b>Unser Klassen-Wochenziel</b></p><p>Mit dieser Vorlage können Lehrer*innen die Wochenziele ihrer Klasse klar und ansprechend, für alle sichtbar, festhalten. Es fördert die Zusammenarbeit und das Engagement der Schüler*innen. </p>",
             "faecher": [
                 "Fachübergreifendes"
@@ -5098,6 +5263,7 @@
         {
             "quelle": "import-1467652",
             "titel": "Wichteln: Zettel für Auslosung",
+            "kurz": "Zettel zum Auslosen beim Wichteln, auf denen die Kinder ihre Wünsche und Vorlieben notieren.",
             "beschreibung": "<p><b>Wichtel-Zettel für die Weihnachtszeit</b></p><p>Mit diesen Wichtel-Zetteln bringst du festliche Stimmung in deine Klasse! Die Schüler*innen können ihre Wünsche und Vorlieben auf einfache Weise mitteilen. So wird das Wichteln zu einem tollen Erlebnis für alle.</p>",
             "faecher": [
                 "Fachübergreifendes"

@@ -67,8 +67,8 @@ require __DIR__ . '/inc/kopf.php';
         <p class="treffer" aria-live="polite"><span id="treffer-zahl"><?= count($materialien) ?></span> <?= count($materialien) === 1 ? 'Material' : 'Materialien' ?></p>
       </div>
 
-      <div class="raster" id="raster">
-        <?php foreach ($materialien as $m) { echo material_karte($m, $faecher, $zyklen); } ?>
+      <div class="mat-raster" id="raster">
+        <?php foreach ($materialien as $m) { echo material_kachel($m, $faecher); } ?>
       </div>
 
       <div class="leer" id="leer" hidden>
@@ -82,5 +82,11 @@ require __DIR__ . '/inc/kopf.php';
 
   </div>
 </section>
+
+<!-- Detailansicht eines Materials (Inhalt kommt von material.php) -->
+<dialog class="detail-fenster" id="detail-fenster" aria-label="Material">
+  <button class="detail-zu" type="button" data-detail-zu aria-label="Schliessen"><?= icon('x') ?></button>
+  <div class="detail-inhalt" data-detail-inhalt></div>
+</dialog>
 
 <?php require __DIR__ . '/inc/fuss.php'; ?>

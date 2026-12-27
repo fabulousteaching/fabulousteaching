@@ -24,6 +24,8 @@ Options -Indexes
 </IfModule>
 
 AddType font/woff2 .woff2
+# für die PDF-Vorschau in der Verwaltung (PDF.js)
+AddType application/wasm .wasm
 
 # PHP-Einstellungen nicht ausliefern
 <Files ".user.ini">

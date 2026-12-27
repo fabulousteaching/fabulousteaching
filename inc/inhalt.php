@@ -88,9 +88,9 @@ function material_normalisieren(array $m, int $i = 0): array
         'beschreibung'   => (string) ($m['beschreibung'] ?? ''),
         'faecher'        => array_values(array_map('strval', (array) $faecher)),
         'zyklen'         => array_values(array_map('intval', (array) ($m['zyklen'] ?? []))),
-        // Klassenstufen (0 = Kindergarten, 1–9); fehlt das Feld: Vorschlag (Herkunft) bzw. aus dem Zyklus abgeleitet
-        'klassen'        => array_key_exists('klassen', $m) ? klassen_normalisieren($m['klassen'])
-            : (klassen_vorschlag()[(string) ($m['quelle'] ?? '')] ?? (klassen_aus_zyklen((array) ($m['zyklen'] ?? [])) ?: klassen_aus_titel((string) ($m['titel'] ?? '')))),
+        // Klassenstufen (0 = Kindergarten, 1–9); leer: Vorschlag (Herkunft), aus dem Zyklus oder «(4. Klasse)» im Titel
+        'klassen'        => klassen_normalisieren($m['klassen'] ?? [])
+            ?: (klassen_vorschlag()[(string) ($m['quelle'] ?? '')] ?? (klassen_aus_zyklen((array) ($m['zyklen'] ?? [])) ?: klassen_aus_titel((string) ($m['titel'] ?? '')))),
         // Materialpaket: enthaltene Materialien (IDs; «q:Herkunft» wird beim Laden aufgelöst)
         'paket'          => paket_normalisieren(array_key_exists('paket', $m) ? $m['paket']
             : array_map(fn($q) => 'q:' . $q, pakete_vorschlag()[(string) ($m['quelle'] ?? '')] ?? [])),

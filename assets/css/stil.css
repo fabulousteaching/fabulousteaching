@@ -1281,3 +1281,6 @@ body:has(.detail-fenster[open]){overflow:hidden}
 .v-themen-liste li{flex-wrap:wrap}
 .v-themen-liste li.v-themen-kind{padding-left:22px}
 .v-themen-liste select{max-width:14em}
+.v-einblick-liste li[hidden]{display:none}
+.v-sammel-oben{display:flex;align-items:center;gap:.4em;margin:0 0 8px;font-size:.9rem;font-weight:700;color:#1d6b35}
+.v-sammel-oben .icon{width:1.1em;height:1.1em}

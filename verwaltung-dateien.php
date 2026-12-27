@@ -199,9 +199,12 @@ require __DIR__ . '/inc/kopf.php';
           <p class="v-sammel-unbekannt" data-sammel-unbekannt role="alert" hidden></p>
           <div class="v-einblick-balken" hidden data-sammel-balken><span></span></div>
         <?php endif; ?>
+        <?php if ($fehlen && ($oben = count($dateien) - $fehlen)): ?>
+          <p class="v-sammel-oben"><?= icon('circle-check') ?> <?= $oben === 1 ? '1 Datei ist' : $oben . ' Dateien sind' ?> schon auf dem Server und hier ausgeblendet.</p>
+        <?php endif; ?>
         <ul class="v-einblick-liste">
-          <?php foreach ($dateien as $k => $d): ?>
-            <li class="<?= $d['fehlt'] ? 'fehlt' : 'fertig' ?>" data-schluessel="<?= e((string) $k) ?>" data-name="<?= e($d['name']) ?>">
+          <?php foreach ($dateien as $k => $d): // schon hochgeladene: ausgeblendet, aber da (eine nochmals abgelegte Datei wird so erkannt) ?>
+            <li class="<?= $d['fehlt'] ? 'fehlt' : 'fertig' ?>" data-schluessel="<?= e((string) $k) ?>" data-name="<?= e($d['name']) ?>"<?= $d['fehlt'] ? '' : ' hidden' ?>>
               <span class="v-einblick-zeichen" aria-hidden="true"><?= $d['fehlt'] ? '•' : '✓' ?></span>
               <span class="v-einblick-titel"><strong><?= e($d['name']) ?></strong><small><?= e(implode(' + ', $d['titel'])) ?></small></span>
               <span class="v-einblick-status" data-status><?= $d['fehlt'] ? 'fehlt noch' : 'auf dem Server' ?></span>

@@ -196,12 +196,17 @@ function material_folien(array $m): array
 {
     $folien = [];
     foreach ($m['seiten'] as $s) {
-        if ($s['erste'] !== '') {
-            $folien[] = ['src' => $s['erste'], 'unscharf' => false, 'name' => $s['name'], 'nr' => 1, 'anzahl' => $s['anzahl']];
+        $letzteUnscharf = null;
+        foreach ($s['bilder'] as $b) {
+            $folien[] = ['src' => $b['pfad'], 'unscharf' => !$b['scharf'], 'name' => $s['name'], 'nr' => $b['nr'], 'anzahl' => $s['anzahl'], 'rest' => 0];
+            if (!$b['scharf']) {
+                $letzteUnscharf = count($folien) - 1;
+            }
         }
-        foreach ($s['weitere'] as $i => $bild) {
-            $folien[] = ['src' => $bild, 'unscharf' => true, 'name' => $s['name'], 'nr' => $i + 2, 'anzahl' => $s['anzahl'],
-                'rest' => $i === count($s['weitere']) - 1 ? max(0, $s['anzahl'] - 1 - count($s['weitere'])) : 0];
+        // nicht gezeigte Seiten: «+ N weitere Seiten» bei der letzten verschwommenen
+        $rest = max(0, $s['anzahl'] - count($s['bilder']));
+        if ($rest && $letzteUnscharf !== null) {
+            $folien[$letzteUnscharf]['rest'] = $rest;
         }
     }
     return $folien;

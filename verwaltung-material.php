@@ -135,6 +135,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && empty($_POST) && (int) ($_SERVER['C
                     $fehler[] = 'Die Dateien konnten nicht verschoben werden. Bitte noch einmal versuchen.';
                 } else {
                     $teile = $verschoben;
+                    // Im Einblick lesbare Seiten pro Datei (aus dem Browser): {"alt": {Nr: [Seiten]}, "neu": [[Seiten], …]}
+                    $scharf = json_decode((string) ($_POST['seiten_scharf'] ?? ''), true);
+                    $scharfAlt = is_array($scharf['alt'] ?? null) ? $scharf['alt'] : [];
+                    $scharfNeu = is_array($scharf['neu'] ?? null) ? array_values($scharf['neu']) : [];
+                    foreach ($teile as $k => $t) {
+                        if (isset($scharfAlt[$k]) && is_array($scharfAlt[$k])) {
+                            $teile[$k]['scharf'] = seiten_nummern($scharfAlt[$k]);
+                        }
+                    }
                     foreach ($ersetzen as $k => $u) {
                         if (!isset($teile[$k])) {
                             continue;
@@ -142,7 +151,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && empty($_POST) && (int) ($_SERVER['C
                         $r = material_datei_annehmen($u, $m['id'], $geschuetzt);
                         if ($r['ok']) {
                             eigene_datei_loeschen(teil_ort($teile[$k], $geschuetzt));
-                            $teile[$k] = ['datei' => $r['datei'], 'datei_pfad' => $r['datei_pfad'], 'datei_name' => $teile[$k]['datei_name']];
+                            $teile[$k] = ['datei' => $r['datei'], 'datei_pfad' => $r['datei_pfad'], 'datei_name' => $teile[$k]['datei_name']]
+                                + (isset($teile[$k]['scharf']) ? ['scharf' => $teile[$k]['scharf']] : []);
                             $dateienGeaendert = true;
                         } else {
                             $hinweise[] = $r['fehler'];
@@ -155,10 +165,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && empty($_POST) && (int) ($_SERVER['C
                             $dateienGeaendert = true;
                         }
                     }
-                    foreach ($neueDateien as $u) {
+                    foreach (array_values($neueDateien) as $nr => $u) {
                         $r = material_datei_annehmen($u, $m['id'], $geschuetzt);
                         if ($r['ok']) {
-                            $teile[] = ['datei' => $r['datei'], 'datei_pfad' => $r['datei_pfad'], 'datei_name' => $r['datei_name']];
+                            $teile[] = ['datei' => $r['datei'], 'datei_pfad' => $r['datei_pfad'], 'datei_name' => $r['datei_name']]
+                                + (isset($scharfNeu[$nr]) && is_array($scharfNeu[$nr]) ? ['scharf' => seiten_nummern($scharfNeu[$nr])] : []);
                             $dateienGeaendert = true;
                         } else {
                             $hinweise[] = $r['fehler'];
@@ -277,7 +288,7 @@ require __DIR__ . '/inc/kopf.php';
                   $pfad = material_teil_pfad($m, $t);
                   $da = $pfad && is_file($pfad);
                   $istPdf = strtolower(pathinfo($t['datei'], PATHINFO_EXTENSION)) === 'pdf'; ?>
-                  <div class="v-dok" data-gespeichert="<?= $nr ?>"<?= $da && $istPdf ? ' data-pdf' : '' ?> data-name="<?= e($t['datei_name']) ?>">
+                  <div class="v-dok" data-gespeichert="<?= $nr ?>"<?= $da && $istPdf ? ' data-pdf' : '' ?> data-name="<?= e($t['datei_name']) ?>" data-scharf="<?= e(implode(',', $t['scharf'] ?? [1])) ?>">
                     <div class="v-datei-kopf">
                       <?= icon('file-text') ?>
                       <span class="v-datei-name"><strong><?= e($t['datei_name']) ?></strong>
@@ -292,8 +303,9 @@ require __DIR__ . '/inc/kopf.php';
               </div>
               <p class="v-hinweis" data-dateien-leer<?= $m['dateien'] ? ' hidden' : '' ?>>Noch keine Datei. Ohne Datei erscheint das Material mit «Folgt bald».</p>
               <input type="hidden" name="einblick_info" value="">
+              <input type="hidden" name="seiten_scharf" value="">
               <input type="file" name="einblick[]" multiple hidden tabindex="-1" aria-hidden="true">
-              <label class="v-check"><input type="checkbox" name="einblick_zeigen" value="1"<?= $m['einblick_aus'] ? '' : ' checked' ?>> Einblick zeigen: Seite 1 jeder PDF mit «© fabulousteaching» darüber, die weiteren Seiten verschwommen</label>
+              <label class="v-check"><input type="checkbox" name="einblick_zeigen" value="1"<?= $m['einblick_aus'] ? '' : ' checked' ?>> Einblick zeigen: Seiten auf «Scharf» (sonst Seite 1) lesbar mit «© fabulousteaching» darüber, die übrigen verschwommen – festlegen unter «Seiten ansehen»</label>
             </div>
 
             <div class="v-quelle" data-quelle="link">

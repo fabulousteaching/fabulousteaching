@@ -682,7 +682,7 @@
 (function () {
   'use strict';
   var vendor = new URL('assets/vendor/', document.baseURI).href;
-  var MAX_UNSCHARF = 8;
+  var MAX_UNSCHARF = 8, MAX_SCHARF = 30;
   // ---------- Bibliotheken erst bei Bedarf laden ----------
   var pdfjsLaden = null, pdfLibLaden = null;
   function pdfjs() {
@@ -772,8 +772,10 @@
       c.toBlob(function (b) { b ? ok(b) : fehler(new Error('Bild')); }, 'image/jpeg', qualitaet);
     });
   }
-  function ersteSeite(doc) {
-    return rendern(doc, 1, 1000).then(function (c) {
+  function ersteSeite(doc) { return scharfeSeite(doc, 1); }
+  // lesbare Seite mit «© fabulousteaching» darüber
+  function scharfeSeite(doc, nr) {
+    return rendern(doc, nr, 1000).then(function (c) {
       if (c.height > 2000) { // sehr lange Seiten kleiner
         var k = document.createElement('canvas');
         k.height = 2000; k.width = Math.round(c.width * 2000 / c.height);
@@ -800,22 +802,30 @@
   }
 
   // Einblick einer PDF: Seite 1 mit Schriftzug, weitere Seiten winzig und verschwommen
-  function einblick(doc) {
-    var r = { anzahl: doc.numPages, erste: null, weitere: [] };
-    return ersteSeite(doc).then(function (b) {
-      r.erste = b;
-      var nrn = [];
-      for (var n = 2; n <= Math.min(doc.numPages, MAX_UNSCHARF + 1); n++) nrn.push(n);
-      return nrn.reduce(function (p, n) {
-        return p.then(function () { return unscharfeSeite(doc, n).then(function (b2) { r.weitere.push(b2); }); });
-      }, Promise.resolve());
-    }).then(function () { return r; });
+  // Einblick einer PDF: gewählte Seiten lesbar (mit Schriftzug, sonst Seite 1), die übrigen winzig und verschwommen
+  // (höchstens MAX_UNSCHARF verschwommene, MAX_SCHARF scharfe). Rückgabe: { anzahl, bilder: [{ blob, nr, scharf }] }
+  function einblick(doc, scharf) {
+    var wahl = scharf ? new Set(Array.from(scharf, Number)) : new Set([1]);
+    var r = { anzahl: doc.numPages, bilder: [] };
+    var nScharf = 0, nUnscharf = 0, kette = Promise.resolve();
+    for (var n = 1; n <= doc.numPages; n++) {
+      (function (nr) {
+        var lesbar = wahl.has(nr) && nScharf < MAX_SCHARF;
+        if (lesbar) nScharf++;
+        else if (nUnscharf < MAX_UNSCHARF) nUnscharf++;
+        else return;
+        kette = kette.then(function () {
+          return (lesbar ? scharfeSeite(doc, nr) : unscharfeSeite(doc, nr)).then(function (b) { r.bilder.push({ blob: b, nr: nr, scharf: lesbar }); });
+        });
+      })(n);
+    }
+    return kette.then(function () { return r; });
   }
   function schriftBereit() {
     return document.fonts && document.fonts.load ? document.fonts.load('900 40px "Nunito"').catch(function () {}) : Promise.resolve();
   }
   window.ftPdf = { MAX_UNSCHARF: MAX_UNSCHARF, pdfjs: pdfjs, pdfLib: pdfLib, oeffnen: oeffnen, rendern: rendern,
-    ersteSeite: ersteSeite, unscharfeSeite: unscharfeSeite, einblick: einblick, schriftBereit: schriftBereit };
+    ersteSeite: ersteSeite, scharfeSeite: scharfeSeite, unscharfeSeite: unscharfeSeite, einblick: einblick, schriftBereit: schriftBereit };
 })();
 
 // ---------- Dateien des Materials: mehrere Dateien, Seitenvorschau, Seiten entfernen, Einblick ----------
@@ -834,18 +844,22 @@
   var einblickZeigen = form.elements.einblick_zeigen;
   var materialId = liste.getAttribute('data-material');
   var hatteEinblick = liste.hasAttribute('data-einblick');
-  var MAX_UNSCHARF = window.ftPdf.MAX_UNSCHARF;
   var pdfjs = window.ftPdf.pdfjs, pdfLib = window.ftPdf.pdfLib, oeffnen = window.ftPdf.oeffnen;
-  var rendern = window.ftPdf.rendern, ersteSeite = window.ftPdf.ersteSeite, unscharfeSeite = window.ftPdf.unscharfeSeite;
+  var rendern = window.ftPdf.rendern;
+  var scharfFeld = form.elements.seiten_scharf;
+  var AUGE = '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg>';
+  var AUGE_ZU = '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.747 10.747 0 0 1-1.444 2.49"/><path d="M14.084 14.158a3 3 0 0 1-4.242-4.242"/><path d="M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143"/><path d="m2 2 20 20"/></svg>';
 
   function alle(sel, w) { return Array.prototype.slice.call((w || document).querySelectorAll(sel)); }
   function groesse(b) { return b >= 1048576 ? (b / 1048576).toFixed(1) + ' MB' : Math.max(1, Math.round(b / 1024)) + ' KB'; }
   function el(tag, klasse, text) { var e = document.createElement(tag); if (klasse) e.className = klasse; if (text != null) e.textContent = text; return e; }
   function istPdf(name) { return /\.pdf$/i.test(name); }
+  function sortiert(set) { return Array.from(set).sort(function (a, b) { return a - b; }); }
   function seitenText(n) { return n + (n === 1 ? ' Seite' : ' Seiten'); }
 
   // ---------- Einträge ----------
-  // { el, name, groesse, gespeichert (Nr. oder null), datei (File, bei neuen), bytes, doc, anzahl, weg (Set markierter Seiten) }
+  // { el, name, groesse, gespeichert (Nr. oder null), datei (File, bei neuen), bytes, doc, anzahl, weg (Set markierter Seiten),
+  //   scharf (Set: Seiten, die im Einblick lesbar sind; sonst verschwommen), scharfAnfang (zum Vergleich) }
   var eintraege = [];
   var dateienGeaendert = false;
 
@@ -888,7 +902,8 @@
 
   // gespeicherte Dateien (vom Server gerendert)
   alle('.v-dok[data-gespeichert]', liste).forEach(function (zeile) {
-    eintraege.push(eintragZeile({ el: zeile, name: zeile.getAttribute('data-name'), gespeichert: parseInt(zeile.getAttribute('data-gespeichert'), 10), pdf: zeile.hasAttribute('data-pdf'), weg: new Set() }));
+    var scharf = (zeile.getAttribute('data-scharf') || '1').split(',').filter(Boolean).map(Number);
+    eintraege.push(eintragZeile({ el: zeile, name: zeile.getAttribute('data-name'), gespeichert: parseInt(zeile.getAttribute('data-gespeichert'), 10), pdf: zeile.hasAttribute('data-pdf'), weg: new Set(), scharf: new Set(scharf), scharfAnfang: scharf.join(',') }));
   });
 
   function neueZeile(datei) {
@@ -923,7 +938,7 @@
     Array.prototype.forEach.call(dateien, function (d) {
       var doppelt = eintraege.some(function (e) { return e.datei && e.datei.name === d.name && e.datei.size === d.size && e.datei.lastModified === d.lastModified; });
       if (doppelt) return;
-      var e = eintragZeile({ el: neueZeile(d), name: d.name, datei: d, original: d, gespeichert: null, pdf: istPdf(d.name), weg: new Set() });
+      var e = eintragZeile({ el: neueZeile(d), name: d.name, datei: d, original: d, gespeichert: null, pdf: istPdf(d.name), weg: new Set(), scharf: new Set([1]), scharfAnfang: '1' });
       eintraege.push(e);
       liste.appendChild(e.el);
       if (e.pdf) seitenZaehlen(e);
@@ -992,7 +1007,9 @@
   function zahlZeigen(e) {
     if (!e.zahl || !e.anzahl) return;
     var weg = e.weg.size;
-    e.zahl.textContent = ' · ' + seitenText(e.anzahl) + (weg ? ' (' + weg + ' werden entfernt)' : '');
+    var scharf = sortiert(e.scharf).filter(function (n) { return n <= e.anzahl && !e.weg.has(n); });
+    e.zahl.textContent = ' · ' + seitenText(e.anzahl) + (weg ? ' (' + weg + ' werden entfernt)' : '')
+      + ' · im Einblick lesbar: ' + (scharf.length ? (scharf.length === 1 ? 'Seite ' : 'Seiten ') + scharf.join(', ') : 'keine');
   }
   function seitenZaehlen(e) {
     docHolen(e).then(umfangVorschlagen).catch(function () { meldung(e, 'Diese PDF lässt sich nicht lesen. Sie wird trotzdem so gespeichert.', true); });
@@ -1025,7 +1042,7 @@
       e.raster = el('div', 'v-seiten-raster');
       e.raster.setAttribute('role', 'list');
       var fuss = el('div', 'v-seiten-fuss');
-      e.info = el('p', 'v-seiten-info', 'Klicke auf eine Seite, um sie gross anzusehen. Mit dem Papierkorb markierst du Seiten, die beim Speichern entfernt werden.');
+      e.info = el('p', 'v-seiten-info', 'Klicke auf eine Seite, um sie gross anzusehen. «Scharf» / «Verschwommen» legt fest, wie die Seite im Einblick für Besucher erscheint (scharf mit «© fabulousteaching» darüber). Mit dem Papierkorb markierst du Seiten, die beim Speichern entfernt werden.');
       e.alleZurueck = el('button', 'pfeil-link', 'Markierung aufheben');
       e.alleZurueck.type = 'button';
       e.alleZurueck.hidden = true;
@@ -1081,7 +1098,11 @@
     weg.innerHTML = '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>';
     weg.addEventListener('click', function () { umschalten(e, nr); });
     leiste.appendChild(weg);
+    var blur = el('button', 'v-seite-scharf');
+    blur.type = 'button';
+    blur.addEventListener('click', function () { scharfUmschalten(e, nr); });
     s.appendChild(gross);
+    s.appendChild(blur);
     s.appendChild(leiste);
     markierungZeigen(e, s);
     return s;
@@ -1094,6 +1115,20 @@
     k.setAttribute('aria-pressed', String(weg));
     k.setAttribute('aria-label', weg ? 'Seite ' + nr + ' behalten' : 'Seite ' + nr + ' entfernen');
     k.title = weg ? 'Doch behalten' : 'Seite entfernen';
+    var scharf = e.scharf.has(nr);
+    s.classList.toggle('scharf', scharf);
+    var b = s.querySelector('.v-seite-scharf');
+    b.innerHTML = (scharf ? AUGE : AUGE_ZU) + '<span>' + (scharf ? 'Scharf' : 'Verschwommen') + '</span>';
+    b.setAttribute('aria-pressed', String(scharf));
+    b.setAttribute('aria-label', 'Seite ' + nr + ' im Einblick ' + (scharf ? 'scharf (zum Verschwommen-Zeigen klicken)' : 'verschwommen (zum Scharf-Zeigen klicken)'));
+    b.title = scharf ? 'Im Einblick lesbar – klicken zum Verschwommen-Zeigen' : 'Im Einblick verschwommen – klicken zum Scharf-Zeigen';
+  }
+  function scharfUmschalten(e, nr) {
+    if (e.scharf.has(nr)) e.scharf.delete(nr); else e.scharf.add(nr);
+    var s = e.raster && e.raster.querySelector('.v-seite[data-seite="' + nr + '"]');
+    if (s) markierungZeigen(e, s);
+    zahlZeigen(e);
+    if (grossOffen === e) grossAktualisieren();
   }
   function umschalten(e, nr) {
     if (e.weg.has(nr)) e.weg.delete(nr);
@@ -1120,13 +1155,15 @@
     dlg.innerHTML = '<div class="v-gross-kopf"><strong data-g-titel></strong><button type="button" class="v-gross-zu" data-g-zu aria-label="Schliessen">×</button></div>'
       + '<div class="v-gross-bild" data-g-bild></div>'
       + '<div class="v-gross-fuss"><button type="button" class="knopf knopf-klein knopf-hell" data-g-zurueck>‹ Vorherige</button>'
-      + '<button type="button" class="knopf knopf-klein" data-g-weg></button>'
+      + '<span class="v-gross-mitte"><button type="button" class="knopf knopf-klein knopf-hell" data-g-scharf></button>'
+      + '<button type="button" class="knopf knopf-klein" data-g-weg></button></span>'
       + '<button type="button" class="knopf knopf-klein knopf-hell" data-g-weiter>Nächste ›</button></div>';
     document.body.appendChild(dlg);
     dlg.querySelector('[data-g-zu]').addEventListener('click', function () { dlg.close(); });
     dlg.querySelector('[data-g-zurueck]').addEventListener('click', function () { blaettern(-1); });
     dlg.querySelector('[data-g-weiter]').addEventListener('click', function () { blaettern(1); });
     dlg.querySelector('[data-g-weg]').addEventListener('click', function () { umschalten(grossOffen, grossNr); });
+    dlg.querySelector('[data-g-scharf]').addEventListener('click', function () { scharfUmschalten(grossOffen, grossNr); });
     dlg.addEventListener('click', function (ev) { if (ev.target === dlg) dlg.close(); });
     dlg.addEventListener('keydown', function (ev) {
       if (ev.key === 'ArrowLeft') { ev.preventDefault(); blaettern(-1); }
@@ -1155,6 +1192,10 @@
     var k = dlg.querySelector('[data-g-weg]');
     k.textContent = weg ? 'Seite doch behalten' : 'Diese Seite entfernen';
     k.classList.toggle('knopf-hell', weg);
+    var sch = e.scharf.has(grossNr);
+    var ks = dlg.querySelector('[data-g-scharf]');
+    ks.innerHTML = (sch ? AUGE_ZU : AUGE) + ' ' + (sch ? 'Im Einblick verschwommen zeigen' : 'Im Einblick scharf zeigen');
+    dlg.querySelector('[data-g-titel]').textContent += sch ? ' · im Einblick scharf' : ' · im Einblick verschwommen';
     dlg.querySelector('[data-g-zurueck]').disabled = grossNr <= 1;
     dlg.querySelector('[data-g-weiter]').disabled = grossNr >= e.anzahl;
     var box = dlg.querySelector('[data-g-bild]');
@@ -1188,6 +1229,14 @@
     }).then(function (bytes) {
       var datei = new File([bytes], e.name, { type: 'application/pdf', lastModified: Date.now() });
       e.bytes = bytes;
+      var neu = new Set();
+      e.scharf.forEach(function (n) {
+        if (e.weg.has(n)) return;
+        var davor = 0;
+        e.weg.forEach(function (w) { if (w < n) davor++; });
+        neu.add(n - davor);
+      });
+      e.scharf = neu;
       var alt = e.doc;
       e.doc = null; // neu öffnen (für den Einblick)
       if (alt) { if (typeof alt.destroy === 'function') alt.destroy(); else if (alt.loadingTask) alt.loadingTask.destroy(); }
@@ -1214,25 +1263,18 @@
     var pdfs = eintraege.filter(function (e) { return e.pdf && !entfernt(e); });
     var dt = new DataTransfer();
     var info = [];
-    var kette = (document.fonts && document.fonts.load ? document.fonts.load('900 40px "Nunito"').catch(function () {}) : Promise.resolve());
+    var kette = window.ftPdf.schriftBereit();
     pdfs.forEach(function (e) {
       kette = kette.then(function () {
         return docHolen(e).then(function (doc) {
-          var d = { name: e.name, anzahl: doc.numPages, erste: null, weitere: [] };
-          return ersteSeite(doc).then(function (b) {
-            d.erste = dt.items.length;
-            dt.items.add(new File([b], 'seite.jpg', { type: 'image/jpeg' }));
-            var nrn = [];
-            for (var n = 2; n <= Math.min(doc.numPages, MAX_UNSCHARF + 1); n++) nrn.push(n);
-            return nrn.reduce(function (p, n) {
-              return p.then(function () {
-                return unscharfeSeite(doc, n).then(function (b2) {
-                  d.weitere.push(dt.items.length);
-                  dt.items.add(new File([b2], 'seite.jpg', { type: 'image/jpeg' }));
-                });
-              });
-            }, Promise.resolve());
-          }).then(function () { info.push(d); });
+          return window.ftPdf.einblick(doc, e.scharf).then(function (r) {
+            var d = { name: e.name, anzahl: r.anzahl, bilder: [] };
+            r.bilder.forEach(function (b) {
+              d.bilder.push({ k: dt.items.length, nr: b.nr, scharf: b.scharf });
+              dt.items.add(new File([b.blob], 'seite.jpg', { type: 'image/jpeg' }));
+            });
+            info.push(d);
+          });
         }).catch(function () { /* diese PDF ohne Einblick */ });
       });
     });
@@ -1245,8 +1287,22 @@
   function knopfText(t) { if (knopf) { knopf.disabled = !!t; if (t) knopf.textContent = t; } }
   var knopfOriginal = knopf ? knopf.innerHTML : '';
 
+  // Auswahl «scharf» pro PDF fürs Speichern: {"alt": {Nr: [Seiten]}, "neu": [[Seiten], …]}
+  function scharfEintragen() {
+    var daten = { alt: {}, neu: [] };
+    eintraege.forEach(function (e) {
+      if (e.gespeichert != null) { if (e.pdf) daten.alt[e.gespeichert] = sortiert(e.scharf); }
+      else if (e.datei) daten.neu.push(e.pdf ? sortiert(e.scharf) : [1]);
+    });
+    if (scharfFeld) scharfFeld.value = JSON.stringify(daten);
+  }
+  function scharfGeaendert() {
+    return eintraege.some(function (e) { return e.pdf && !entfernt(e) && sortiert(e.scharf).join(',') !== e.scharfAnfang; });
+  }
+
   form.addEventListener('submit', function (ev) {
     if (bereit) return;
+    scharfEintragen();
     var quelle = form.querySelector('input[name="quelle"]:checked');
     if (quelle && quelle.value === 'link') { einblickFeld.value = ''; einblickInput.files = new DataTransfer().files; return; }
     var summe = eintraege.reduce(function (s, e) { return s + (e.datei ? e.datei.size : 0); }, 0);
@@ -1257,7 +1313,7 @@
     }
     var mitWeg = eintraege.filter(function (e) { return e.weg.size && !entfernt(e); });
     var einblick = einblickZeigen && einblickZeigen.checked && eintraege.some(function (e) { return e.pdf && !entfernt(e); })
-      && (dateienGeaendert || mitWeg.length || !hatteEinblick);
+      && (dateienGeaendert || mitWeg.length || !hatteEinblick || scharfGeaendert());
     if (!mitWeg.length && !einblick) return;
 
     ev.preventDefault();
@@ -1273,6 +1329,7 @@
       knopfText('Einblick wird vorbereitet …');
       return einblickErzeugen();
     }).then(function () {
+      scharfEintragen(); // nach dem Entfernen von Seiten mit der neuen Nummerierung
       bereit = true;
       if (knopf) { knopf.disabled = false; knopf.innerHTML = knopfOriginal; }
       form.requestSubmit ? form.requestSubmit() : form.submit();
@@ -1399,10 +1456,9 @@
           .then(function (r) { if (!r.ok) throw new Error('Laden'); return r.arrayBuffer(); })
           .then(function (b) { return P.oeffnen(new Uint8Array(b)); })
           .then(function (doc) {
-            return P.einblick(doc).then(function (e) {
-              var d = { name: pdf.name, anzahl: e.anzahl, erste: nr, weitere: [] };
-              form.append('einblick[]', e.erste, 'seite.jpg'); nr++;
-              e.weitere.forEach(function (b2) { d.weitere.push(nr); form.append('einblick[]', b2, 'seite.jpg'); nr++; });
+            return P.einblick(doc, pdf.scharf).then(function (e) {
+              var d = { name: pdf.name, anzahl: e.anzahl, bilder: [] };
+              e.bilder.forEach(function (b) { d.bilder.push({ k: nr, nr: b.nr, scharf: b.scharf }); form.append('einblick[]', b.blob, 'seite.jpg'); nr++; });
               info.push(d);
               if (doc.loadingTask) doc.loadingTask.destroy();
             });

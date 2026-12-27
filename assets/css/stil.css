@@ -145,6 +145,9 @@ p{margin:0 0 1em}
 .pfeil-link{display:inline-flex;align-items:center;gap:.4em;font-family:var(--schrift-titel);font-weight:600;text-decoration:none}
 .pfeil-link .icon{transition:transform .2s}
 .pfeil-link:hover .icon{transform:translateX(4px)}
+.pfeil-link[hidden]{display:none}
+button.pfeil-link{padding:0;border:0;background:none;color:var(--orange-text);font-size:inherit;cursor:pointer}
+button.pfeil-link:hover{color:var(--tinte)}
 
 /* Über mich */
 /* Startseite oben: Foto, Einleitung und schwebendes Logo – ohne Trennlinie zum nächsten Abschnitt */
@@ -1101,3 +1104,14 @@ body:has(.detail-fenster[open]){overflow:hidden}
   .detail-admin{order:0;margin-right:46px}
   .detail-admin-hinweis{display:none}
 }
+
+/* Seitenvorschau im Formular: im Einblick scharf oder verschwommen */
+.v-seite-scharf{position:absolute;left:50%;bottom:42px;transform:translateX(-50%);display:inline-flex;align-items:center;gap:.3em;padding:.22em .6em;border-radius:999px;border:1px solid var(--linie-stark);background:rgba(255,255,255,.96);color:var(--tinte-weich);font:inherit;font-size:.72rem;font-weight:800;line-height:1.2;cursor:pointer;white-space:nowrap;box-shadow:var(--schatten)}
+.v-seite-scharf .icon{width:13px;height:13px;flex:none}
+.v-seite-scharf:hover{border-color:var(--orange);color:var(--tinte)}
+.v-seite.scharf .v-seite-scharf{background:var(--orange);border-color:var(--orange);color:#fff}
+.v-seite.scharf .v-seite-bild{outline:3px solid var(--orange);outline-offset:-3px}
+.v-seite.weg .v-seite-scharf{display:none}
+.v-seite.weg.scharf .v-seite-bild{outline-color:#9b1c1f}
+.v-gross-mitte{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.v-gross-mitte .icon{width:15px;height:15px}

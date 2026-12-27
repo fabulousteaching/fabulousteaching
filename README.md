@@ -101,9 +101,11 @@ sich wieder, `?zeige=ID`) bzw. zurück auf die Seite des Materials (`zurueck=bib
       «Veröffentlicht» oder «Entwurf», Abzeichen «Neu».
    Rechts zeigt eine Live-Vorschau, wie die Kachel aussehen wird.
 
-   **Einblick:** Beim Speichern erzeugt der Browser aus jeder PDF ein Bild der ersten Seite
-   mit grossem «© fabulousteaching» darüber und winzige, verschwommene Bildchen der weiteren
-   Seiten (`uploads/seiten/`). In der Detailansicht folgen sie als Slides nach dem Titelbild
+   **Einblick:** Beim Speichern erzeugt der Browser aus jeder PDF lesbare Bilder der Seiten auf
+   «Scharf» (Standard: nur Seite 1) mit grossem «© fabulousteaching» darüber und winzige,
+   verschwommene Bildchen der übrigen Seiten (`uploads/seiten/`). Unter «Seiten ansehen» schaltet
+   ein Klick auf «Scharf» / «Verschwommen» jede Seite um (auch in der grossen Ansicht); die Wahl
+   wird pro Datei gespeichert (`dateien[].scharf`) und gilt auch für «Einblick erstellen». In der Detailansicht folgen sie als Slides nach dem Titelbild
    (Pfeile oder wischen, Seite 1 lässt sich gross ansehen); auf der Kachel blättert das Bild
    beim Darüberfahren mit der Maus durch diese Seiten. Abschalten mit dem
    Häkchen «Einblick zeigen». Für Materialien, die schon vorher eine PDF hatten, zeigt die

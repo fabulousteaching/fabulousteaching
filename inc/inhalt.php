@@ -69,11 +69,15 @@ function material_normalisieren(array $m, int $i = 0): array
         : (($m['datei'] ?? '') !== '' ? [['datei' => $m['datei'], 'datei_pfad' => $m['datei_pfad'] ?? '', 'datei_name' => $m['datei_name'] ?? '']] : []);
     foreach ($roh as $t) {
         if (is_array($t) && (string) ($t['datei'] ?? '') !== '') {
-            $dateien[] = [
+            $eintrag = [
                 'datei'      => (string) $t['datei'],
                 'datei_pfad' => (string) ($t['datei_pfad'] ?? ''),
                 'datei_name' => (string) (($t['datei_name'] ?? '') !== '' ? $t['datei_name'] : $t['datei']),
             ];
+            if (isset($t['scharf']) && is_array($t['scharf'])) {
+                $eintrag['scharf'] = seiten_nummern($t['scharf']); // Seiten, die im Einblick lesbar sind (sonst nur Seite 1)
+            }
+            $dateien[] = $eintrag;
         }
     }
     $erste = $dateien[0] ?? ['datei' => '', 'datei_pfad' => '', 'datei_name' => ''];
@@ -117,14 +121,38 @@ function material_seiten_normalisieren($roh): array
         if (!is_array($s)) {
             continue;
         }
+        $bilder = [];
+        if (isset($s['bilder']) && is_array($s['bilder'])) {
+            foreach ($s['bilder'] as $b) {
+                if (is_array($b) && $ok($b['pfad'] ?? null)) {
+                    $bilder[] = ['pfad' => (string) $b['pfad'], 'nr' => max(1, (int) ($b['nr'] ?? 1)), 'scharf' => !empty($b['scharf'])];
+                }
+            }
+        } else { // älteres Format: Seite 1 scharf («erste»), danach verschwommen («weitere»)
+            if ($ok($s['erste'] ?? null)) {
+                $bilder[] = ['pfad' => (string) $s['erste'], 'nr' => 1, 'scharf' => true];
+            }
+            foreach (array_values((array) ($s['weitere'] ?? [])) as $i => $p) {
+                if ($ok($p)) {
+                    $bilder[] = ['pfad' => (string) $p, 'nr' => $i + 2, 'scharf' => false];
+                }
+            }
+        }
         $liste[] = [
-            'name'    => (string) ($s['name'] ?? ''),
-            'anzahl'  => max(0, (int) ($s['anzahl'] ?? 0)),
-            'erste'   => $ok($s['erste'] ?? null) ? (string) $s['erste'] : '',
-            'weitere' => array_values(array_filter(array_map('strval', (array) ($s['weitere'] ?? [])), $ok)),
+            'name'   => (string) ($s['name'] ?? ''),
+            'anzahl' => max(0, (int) ($s['anzahl'] ?? 0)),
+            'bilder' => $bilder,
         ];
     }
     return $liste;
+}
+
+/** Seitennummern bereinigen: ganze Zahlen ab 1, ohne Doppelte, aufsteigend. */
+function seiten_nummern($roh): array
+{
+    $n = array_values(array_unique(array_filter(array_map('intval', (array) $roh), fn($x) => $x >= 1 && $x <= 9999)));
+    sort($n);
+    return array_slice($n, 0, 500);
 }
 
 /**
@@ -713,11 +741,9 @@ const EINBLICK_ORDNER = __DIR__ . '/../uploads/seiten';
 function material_einblick_loeschen(array $m): void
 {
     $ordner = [];
-    foreach ($m['seiten'] as $s) {
-        foreach (array_merge([$s['erste']], $s['weitere']) as $p) {
-            if ($p !== '') {
-                $ordner[dirname($p)] = true;
-            }
+    foreach (material_seiten_normalisieren($m['seiten'] ?? []) as $s) {
+        foreach ($s['bilder'] as $b) {
+            $ordner[dirname($b['pfad'])] = true;
         }
     }
     foreach (array_keys($ordner) as $o) {
@@ -748,7 +774,7 @@ function einblick_annehmen(string $id): ?array
     if (!ordner_sicherstellen($ordner)) {
         return null;
     }
-    // Bilder prüfen und speichern: nur echte JPG/WebP/PNG, Seite 1 höchstens 1600 px, die übrigen klein
+    // Bilder prüfen und speichern: nur echte JPG/WebP/PNG, scharfe Seiten höchstens 1600 px, verschwommene klein
     $gespeichert = [];
     foreach ($bilder as $k => $b) {
         if (($b['error'] ?? 1) !== UPLOAD_ERR_OK || ($b['size'] ?? 0) > 3 * 1024 * 1024 || !is_uploaded_file((string) $b['tmp_name'])) {
@@ -770,15 +796,20 @@ function einblick_annehmen(string $id): ?array
         if (!is_array($d)) {
             continue;
         }
-        $erste = isset($d['erste']) && isset($gespeichert[(int) $d['erste']]) ? $gespeichert[(int) $d['erste']]['pfad'] : '';
-        $weitere = [];
-        foreach (array_slice((array) ($d['weitere'] ?? []), 0, 12) as $k) {
-            // verschwommene Seiten werden nur in kleiner Grösse angenommen
-            if (isset($gespeichert[(int) $k]) && $gespeichert[(int) $k]['breite'] <= 200) {
-                $weitere[] = $gespeichert[(int) $k]['pfad'];
+        $eintraege = [];
+        foreach (array_slice((array) ($d['bilder'] ?? []), 0, 80) as $x) {
+            $k = is_array($x) ? (int) ($x['k'] ?? -1) : -1;
+            if (!isset($gespeichert[$k])) {
+                continue;
             }
+            $scharf = !empty($x['scharf']);
+            // verschwommene Seiten werden nur in kleiner Grösse angenommen
+            if (!$scharf && $gespeichert[$k]['breite'] > 200) {
+                continue;
+            }
+            $eintraege[] = ['pfad' => $gespeichert[$k]['pfad'], 'nr' => max(1, (int) ($x['nr'] ?? 1)), 'scharf' => $scharf];
         }
-        $liste[] = ['name' => mb_substr((string) ($d['name'] ?? ''), 0, 160), 'anzahl' => max(0, (int) ($d['anzahl'] ?? 0)), 'erste' => $erste, 'weitere' => $weitere];
+        $liste[] = ['name' => mb_substr((string) ($d['name'] ?? ''), 0, 160), 'anzahl' => max(0, (int) ($d['anzahl'] ?? 0)), 'bilder' => $eintraege];
     }
     if (!$liste) {
         @rmdir($ordner);
@@ -794,7 +825,7 @@ function material_pdfs(array $m): array
     foreach ($m['dateien'] as $nr => $t) {
         $pfad = material_teil_pfad($m, $t);
         if ($pfad && is_file($pfad) && strtolower(pathinfo($pfad, PATHINFO_EXTENSION)) === 'pdf') {
-            $liste[] = ['nr' => $nr, 'name' => $t['datei_name']];
+            $liste[] = ['nr' => $nr, 'name' => $t['datei_name'], 'scharf' => $t['scharf'] ?? [1]];
         }
     }
     return $liste;

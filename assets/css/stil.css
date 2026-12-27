@@ -1031,3 +1031,18 @@ body:has(.detail-fenster[open]){overflow:hidden}
 .v-eintrag.v-markiert{box-shadow:0 0 0 4px color-mix(in srgb,var(--orange) 45%,transparent);transition:box-shadow .4s}
 .v-treffer .pfeil-link[hidden]{display:none}
 @media (max-width:620px){.v-fach-reiter{flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px;scrollbar-width:thin;-webkit-overflow-scrolling:touch}.v-reiter{flex:none}}
+
+/* ---------- Verwaltung: Einblick erstellen ---------- */
+.v-einblick-kopf{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center;margin-bottom:12px}
+.v-einblick-stand{margin:0;font-weight:700;color:var(--tinte-weich)}
+.v-einblick-balken{height:8px;border-radius:999px;background:var(--creme);border:1px solid var(--linie);overflow:hidden;margin-bottom:14px}
+.v-einblick-balken span{display:block;height:100%;width:0;background:var(--orange);transition:width .3s}
+.v-einblick-liste{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.v-einblick-liste li{display:grid;grid-template-columns:1.4rem minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 12px;border:1px solid var(--linie);border-radius:10px;background:var(--papier)}
+.v-einblick-zeichen{font-weight:800;text-align:center;color:var(--tinte-weich)}
+.v-einblick-titel{display:grid;min-width:0}
+.v-einblick-titel small{color:var(--tinte-weich);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.v-einblick-status{font-size:.88rem;font-weight:700;color:var(--tinte-weich);text-align:right}
+.v-einblick-liste li.arbeit{border-color:var(--orange)}
+.v-einblick-liste li.fertig .v-einblick-zeichen,.v-einblick-liste li.fertig .v-einblick-status{color:#1d6b35}
+.v-einblick-liste li.fehler .v-einblick-zeichen,.v-einblick-liste li.fehler .v-einblick-status{color:#9b1c1f}

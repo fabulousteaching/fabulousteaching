@@ -20,6 +20,7 @@ Rätsellabor, Lerntools und Verwaltung. Farben und Stil kommen aus dem Logo
 | `download.php` | Gratis-Downloads (`?material=ID`): eine Datei unter ihrem Originalnamen, mehrere als ZIP; «nur nach dem Login» erst nach der Anmeldung |
 | `verwaltung.php` | **Verwaltung** (nur Administrator): alle Materialien mit Auswahl nach Status, Fach und Titel; Reihenfolge, Entwürfe |
 | `verwaltung-material.php` | Material hochladen bzw. bearbeiten |
+| `verwaltung-einblick.php` | Einblick (Seitenbilder) für bestehende Materialien mit PDF erstellen |
 | `verwaltung-faecher.php` | Fächer anlegen, umbenennen, sortieren (= Reiter) |
 | `verwaltung-zahlung.php` | **Zahlungen einrichten** (Payrexx, Angaben zur Anbieterin, Verkauf aus/Test/an) |
 | `verwaltung-verkaeufe.php` | Alle Verkäufe, Umsatz, Download-Link nochmals schicken |
@@ -97,7 +98,10 @@ Nach dem Login unter **Mein Bereich → Verwaltung** (nur für Administratoren).
    **Einblick:** Beim Speichern erzeugt der Browser aus jeder PDF ein Bild der ersten Seite
    mit grossem «© fabulousteaching» darüber und winzige, verschwommene Bildchen der weiteren
    Seiten (`uploads/seiten/`). Diese erscheinen in der Detailansicht. Abschalten mit dem
-   Häkchen «Einblick zeigen». Bildschirmfotos lassen sich technisch nie ganz verhindern –
+   Häkchen «Einblick zeigen». Für Materialien, die schon vorher eine PDF hatten, zeigt die
+   Übersicht «Einblick erstellen» (`verwaltung-einblick.php`): ein Klick erstellt ihn für alle
+   (Seite offen lassen, bis «Fertig» erscheint); «Alle Einblicke neu erstellen» ersetzt bestehende.
+   Bildschirmfotos lassen sich technisch nie ganz verhindern –
    der Schriftzug macht sie aber unbrauchbar.
 
    **Herunterladen:** Eine Datei heisst beim Herunterladen so wie beim Hochladen. Mehrere

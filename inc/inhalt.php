@@ -786,3 +786,22 @@ function einblick_annehmen(string $id): ?array
     }
     return material_seiten_normalisieren($liste);
 }
+
+/** Vorhandene PDFs eines Materials: [['nr' => Index in «dateien», 'name' => Anzeigename], …] */
+function material_pdfs(array $m): array
+{
+    $liste = [];
+    foreach ($m['dateien'] as $nr => $t) {
+        $pfad = material_teil_pfad($m, $t);
+        if ($pfad && is_file($pfad) && strtolower(pathinfo($pfad, PATHINFO_EXTENSION)) === 'pdf') {
+            $liste[] = ['nr' => $nr, 'name' => $t['datei_name']];
+        }
+    }
+    return $liste;
+}
+
+/** Fehlt bei diesem Material der Einblick (PDF vorhanden, Einblick nicht abgeschaltet)? */
+function einblick_fehlt(array $m): bool
+{
+    return !$m['seiten'] && !$m['einblick_aus'] && $m['link'] === '' && material_pdfs($m);
+}

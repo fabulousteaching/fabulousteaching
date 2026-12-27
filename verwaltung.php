@@ -68,6 +68,7 @@ $anzahlEntwurf  = count(array_filter($materialien, fn($m) => $m['status'] === 'e
 $anzahlBeispiel = count(array_filter($materialien, fn($m) => $m['beispiel']));
 $anzahlImport   = import_offen($materialien);
 $anzahlKurz     = import_kurz_offen($materialien);
+$anzahlEinblick = count(array_filter($materialien, 'einblick_fehlt'));
 
 // Anzahl pro Fach (für die Reiter)
 $proFach = array_fill_keys(array_keys($faecher), 0);
@@ -121,6 +122,14 @@ require __DIR__ . '/inc/kopf.php';
         <?= icon('sparkles') ?>
         <span><?= $anzahlImport ?> vorbereitete Materialien warten darauf, angelegt zu werden.</span>
         <a class="knopf knopf-klein" href="verwaltung-import.php">Ansehen und anlegen</a>
+      </div>
+    <?php endif; ?>
+
+    <?php if ($anzahlEinblick): ?>
+      <div class="meldung meldung-info v-beispiele">
+        <?= icon('sparkles') ?>
+        <span><?= $anzahlEinblick === 1 ? 'Bei 1 Material mit PDF fehlt' : 'Bei ' . $anzahlEinblick . ' Materialien mit PDF fehlt' ?> noch der Einblick (Seite 1 mit Schriftzug, weitere Seiten verschwommen).</span>
+        <a class="knopf knopf-klein" href="verwaltung-einblick.php">Einblick erstellen</a>
       </div>
     <?php endif; ?>
 

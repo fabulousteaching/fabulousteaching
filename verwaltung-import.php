@@ -57,7 +57,7 @@ function import_fach_aussehen(string $name, int $nr): array
         'biologie' => ['microscope', '#3aa856'], 'kunst' => ['palette', '#e0a516'], 'fachübergreifend' => ['puzzle', '#f07a2e'],
         'musik' => ['music', '#d6457a'], 'sachunterricht' => ['earth', '#5f9e35'], 'nmg' => ['earth', '#3aa856'],
         'medien' => ['laptop', '#5b6b7f'], 'digital' => ['laptop', '#4f6fa8'], 'informatik' => ['laptop', '#5b6b7f'],
-        'ethik' => ['heart', '#c2557a'], 'pädagogik' => ['graduation-cap', '#8a63d2'], 'englisch' => ['languages', '#8a63d2'],
+        'ethik' => ['heart', '#c2557a'], 'religion' => ['heart', '#c2557a'], 'pädagogik' => ['graduation-cap', '#8a63d2'], 'englisch' => ['languages', '#8a63d2'],
         'französisch' => ['languages', '#8a63d2'], 'sport' => ['volleyball', '#e07a2e'], 'gestalten' => ['scissors', '#e0a516'],
     ];
     $klein = mb_strtolower($name, 'UTF-8');

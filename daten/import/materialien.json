@@ -3768,7 +3768,11 @@
             ],
             "preis": 150,
             "bild": "bilder/1468093.webp",
-            "bild_klein": false
+            "bild_klein": false,
+            "dateien": [
+                "4. Kurzschluss.pdf",
+                "4. Kurzschluss - Lösung.pdf"
+            ]
         },
         {
             "quelle": "import-1518428",
@@ -4250,7 +4254,12 @@
             ],
             "preis": 299,
             "bild": "bilder/1474505.webp",
-            "bild_klein": true
+            "bild_klein": true,
+            "dateien": [
+                "9. LZK Elektrizität.pdf",
+                "10. LZK Elektrizität - Lösung.pdf",
+                "11. Lernziele LZK Elektrizität.pdf"
+            ]
         },
         {
             "quelle": "import-2178126",
@@ -7371,7 +7380,11 @@
             ],
             "preis": 150,
             "bild": "bilder/1474444.webp",
-            "bild_klein": false
+            "bild_klein": false,
+            "dateien": [
+                "7. Leitfähigkeit von Salzwasser.pdf",
+                "7. Leitfähigkeit von Salzwasser - Lösung.pdf"
+            ]
         },
         {
             "quelle": "import-1474225",
@@ -7462,7 +7475,11 @@
             ],
             "preis": 199,
             "bild": "bilder/1474350.webp",
-            "bild_klein": false
+            "bild_klein": false,
+            "dateien": [
+                "5. Serielle und parallele Schaltung.pdf",
+                "5. Serielle und parallele Schaltung - Lösung.pdf"
+            ]
         },
         {
             "quelle": "import-1474393",
@@ -7495,7 +7512,11 @@
             ],
             "preis": 199,
             "bild": "bilder/1474393.webp",
-            "bild_klein": false
+            "bild_klein": false,
+            "dateien": [
+                "6. Leitfähigkeit von Stoffen.pdf",
+                "6. Leitfähigkeit von Stoffen - Lösung.pdf"
+            ]
         },
         {
             "quelle": "import-1474491",
@@ -7529,7 +7550,11 @@
             ],
             "preis": 150,
             "bild": "bilder/1474491.webp",
-            "bild_klein": false
+            "bild_klein": false,
+            "dateien": [
+                "8. Stromkreis-Rätsel.pdf",
+                "8. Stromkreis-Rätsel - Lösung.pdf"
+            ]
         },
         {
             "quelle": "import-1476630",
@@ -7684,7 +7709,11 @@
             ],
             "preis": 150,
             "bild": "bilder/1467964.webp",
-            "bild_klein": false
+            "bild_klein": false,
+            "dateien": [
+                "2. Elektrische Energie im Alltag & Wirkung.pdf",
+                "2. Elektrische Energie im Alltag & Wirkung - Lösung.pdf"
+            ]
         },
         {
             "quelle": "import-1467633",
@@ -7744,7 +7773,11 @@
             ],
             "preis": 150,
             "bild": "bilder/1468036.webp",
-            "bild_klein": false
+            "bild_klein": false,
+            "dateien": [
+                "3. Der Stromkreis.pdf",
+                "3. Der Stromkreis - Lösung.pdf"
+            ]
         },
         {
             "quelle": "import-1467938",
@@ -7776,7 +7809,11 @@
             ],
             "preis": 150,
             "bild": "bilder/1467938.webp",
-            "bild_klein": false
+            "bild_klein": false,
+            "dateien": [
+                "1. Was ist elektrische Energie.pdf",
+                "1. Was ist elektrische Energie - Lösung.pdf"
+            ]
         },
         {
             "quelle": "import-1465334",
@@ -7864,7 +7901,7 @@
             "kurz": "Ethische und praktische Aspekte der Orca-Haltung in Zoos erarbeiten und Argumente dafür und dagegen formulieren.",
             "beschreibung": "<p>Orcas in Gefangenschaft</p><p><b>Orcas in Gefangenschaft</b></p><p>In diesem Material geht es um die Haltung von Orcas in Zoos. Die Lernziele sind klar: Die Schüler*innen sollen die ethischen und praktischen Aspekte der Orca-Haltung verstehen und kritisch hinterfragen. Sie lernen, Argumente für und gegen die Haltung zu formulieren und ihre eigenen Meinungen zu entwickeln.</p>",
             "faecher": [
-                "Ethik & Werte und Normen"
+                "Religion, Kultur und Ethik"
             ],
             "typ": "Arbeitsblatt",
             "umfang": "2 Seiten",
@@ -7947,7 +7984,7 @@
             "kurz": "Text über das Leben des Orcas Morgan in Gefangenschaft als Grundlage für eine Diskussion über Tierschutz.",
             "beschreibung": "<p><b>MORGAN – EIN ORCA IM ZOO</b></p><p>Morgan ist ein Orca, der im Jahr 2010 in der Nordsee in der Nähe von Holland gefunden wurde. Sie war zu diesem Zeitpunkt noch jung und von ihrer Familie getrennt. Deshalb haben sich Tierschutzorganisationen für sie eingesetzt. Zuerst lebte sie in einem Delfinarium in Holland und später in einem Freizeitpark auf der Insel Teneriffa in Spanien.</p><p>Aktuell lebt sie in einem kleinen Becken und führt regelmässig Kunststücke für Touristen auf. Viele Menschen haben sich um Morgans Wohlbefinden gesorgt, weil sie als wildes Tier nicht in Gefangenschaft leben sollte.</p><p>Im Jahr 2018 wurde Morgan schwanger und gebar ein Kalb, das 3 Jahre nach der Geburt starb. Viele Menschen forderten, dass Morgan und andere Orcas in Freiheit leben sollten, aber sie wurden weiterhin in Gefangenschaft gehalten.</p><p><b>Lernziele</b></p><ul><li>Verstehen der Lebensumstände von Orcas in Gefangenschaft.</li><li>Diskussion über Tierschutz und ethische Fragen im Umgang mit Wildtieren.</li><li>Entwicklung von Empathie für Tiere und deren Bedürfnisse.</li><li>Förderung kritischen Denkens über die Rolle von Zoos und Delfinarien.</li></ul>",
             "faecher": [
-                "Ethik & Werte und Normen"
+                "Religion, Kultur und Ethik"
             ],
             "typ": "Arbeitsblatt",
             "umfang": "1 Seite",

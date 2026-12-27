@@ -219,7 +219,7 @@ button.pfeil-link:hover{color:var(--tinte)}
 
 /* Fächer als Reiter an der Seite: aktiver Reiter verbindet sich mit dem Inhalt */
 .materialien-layout{display:grid;grid-template-columns:15.625rem minmax(0,1fr);align-items:start;margin-top:34px}
-.fach-leiste{position:sticky;top:96px;z-index:2}
+.fach-leiste{position:relative;z-index:2} /* scrollt mit der Seite; die Materialien scrollen für sich (unten) */
 .fach-leiste-knopf{display:none}
 .reiter{display:flex;flex-direction:column;gap:6px;padding:14px 0}
 .reiter-tab{--f:var(--orange);display:flex;align-items:center;gap:10px;width:calc(100% - 10px);margin-left:10px;text-align:left;
@@ -1284,3 +1284,17 @@ body:has(.detail-fenster[open]){overflow:hidden}
 .v-einblick-liste li[hidden]{display:none}
 .v-sammel-oben{display:flex;align-items:center;gap:.4em;margin:0 0 8px;font-size:.9rem;font-weight:700;color:#1d6b35}
 .v-sammel-oben .icon{width:1.1em;height:1.1em}
+/* Grosse Ansicht: zu den anderen lesbaren Seiten blättern */
+.bild-gross .slider-pfeil{display:none;width:44px;height:44px}
+.bild-gross.mehrere .slider-pfeil{display:grid}
+.bild-gross .slider-pfeil .icon{width:22px;height:22px}
+.bild-gross .slider-pfeil.zurueck{left:12px}
+.bild-gross .slider-pfeil.weiter{right:12px}
+.bild-gross-zahl{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);max-width:calc(100% - 130px);padding:5px 12px;border-radius:999px;background:rgba(20,24,22,.74);color:#fff;font-size:.85rem;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;pointer-events:none}
+.bild-gross-zahl:empty{display:none}
+@media (max-width:640px){.bild-gross .slider-pfeil{width:36px;height:36px}.bild-gross .slider-pfeil.zurueck{left:6px}.bild-gross .slider-pfeil.weiter{right:6px}.bild-gross-zahl{bottom:8px;font-size:.78rem;max-width:calc(100% - 96px)}}
+/* Bibliothek (breit): Materialien scrollen in ihrem eigenen Bereich, links scrollt die ganze Seite */
+@media (min-width:861px){
+  .reiter-inhalt{position:sticky;top:96px;min-height:0;max-height:calc(100dvh - 112px);overflow-y:auto;overscroll-behavior:contain;
+    scrollbar-width:thin;scrollbar-color:var(--linie-stark) transparent}
+}

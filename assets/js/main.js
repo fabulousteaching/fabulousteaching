@@ -189,6 +189,7 @@
 
   var karten = Array.prototype.slice.call(raster.querySelectorAll('.mat-kachel'));
   var fachKnoepfe = Array.prototype.slice.call(document.querySelectorAll('.reiter-tab'));
+  var innen = document.querySelector('.reiter-inhalt');
   var suchfeld = document.getElementById('suchfeld');
   var zahl = document.getElementById('treffer-zahl');
   var leer = document.getElementById('leer');
@@ -230,6 +231,7 @@
   if (suchfeld) suchfeld.value = zustand.suche;
 
   function anwenden(urlAktualisieren) {
+    if (urlAktualisieren && innen) innen.scrollTop = 0; // andere Auswahl: Materialien von oben
     var begriffe = zustand.suche.toLowerCase().trim().split(/\s+/).filter(Boolean);
     var sichtbar = 0;
 
@@ -521,24 +523,61 @@ document.addEventListener('click', function (e) {
       return;
     }
     var zoom = e.target.closest && e.target.closest('[data-zoom]');
-    if (zoom) grossZeigen(zoom.getAttribute('data-zoom'), zoom.querySelector('img').alt, zoom);
+    if (zoom) grossZeigen(zoom);
   });
 
-  // Seite 1 gross ansehen (eigenes Fenster über allem, auch über dem Detailfenster)
-  var gross = null, zurueck = null;
-  function grossZeigen(src, alt, ausloeser) {
+  // Seite gross ansehen (eigenes Fenster über allem, auch über dem Detailfenster);
+  // mit Pfeilen, Pfeiltasten oder Wischen zu den anderen lesbaren Seiten desselben Materials
+  var gross = null, liste = [], nr = 0;
+  function grossZeigen(ausloeser) {
     if (!gross) {
+      var pfeil = function (r, s, l, d) { return '<button class="slider-pfeil ' + r + '" type="button" data-gross-schritt="' + s + '" aria-label="' + l + '"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' + d + '"/></svg></button>'; };
       gross = document.createElement('dialog');
       gross.className = 'bild-gross';
-      gross.innerHTML = '<button class="detail-zu" type="button" aria-label="Schliessen"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button><img alt="" draggable="false">';
-      gross.addEventListener('click', function () { gross.close(); }); // Klick irgendwo schliesst
-      gross.addEventListener('close', function () { if (zurueck) zurueck.focus({ preventScroll: true }); });
+      gross.innerHTML = '<button class="detail-zu" type="button" aria-label="Schliessen"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button><img alt="" draggable="false">'
+        + pfeil('zurueck', -1, 'Vorheriges Bild', 'm15 18-6-6 6-6') + pfeil('weiter', 1, 'Nächstes Bild', 'm9 18 6-6-6-6')
+        + '<span class="bild-gross-zahl" aria-live="polite"></span>';
+      gross.addEventListener('click', function (e) {
+        var schritt = e.target.closest('[data-gross-schritt]');
+        if (schritt) { blaettern(Number(schritt.getAttribute('data-gross-schritt'))); return; }
+        gross.close(); // Klick irgendwo sonst schliesst
+      });
+      gross.addEventListener('keydown', function (e) {
+        if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); blaettern(e.key === 'ArrowRight' ? 1 : -1); }
+      });
+      var x0 = null;
+      gross.addEventListener('touchstart', function (e) { x0 = e.touches.length === 1 ? e.touches[0].clientX : null; }, { passive: true });
+      gross.addEventListener('touchend', function (e) {
+        if (x0 === null) return;
+        var dx = e.changedTouches[0].clientX - x0;
+        x0 = null;
+        if (Math.abs(dx) > 40 && liste.length > 1) { e.preventDefault(); blaettern(dx < 0 ? 1 : -1); } // kein Klick, der schliesst
+      });
+      gross.addEventListener('close', function () { if (liste[nr]) liste[nr].focus({ preventScroll: true }); });
       document.body.appendChild(gross);
     }
-    var img = gross.querySelector('img');
-    img.src = src; img.alt = alt || '';
-    zurueck = ausloeser;
+    var slider = ausloeser.closest('[data-slider]');
+    liste = slider ? Array.prototype.slice.call(slider.querySelectorAll('[data-zoom]')) : [ausloeser];
+    nr = Math.max(0, liste.indexOf(ausloeser));
+    gross.classList.toggle('mehrere', liste.length > 1);
+    zeigen();
     gross.showModal();
+  }
+  function blaettern(schritt) {
+    if (liste.length < 2) return;
+    nr = (nr + schritt + liste.length) % liste.length;
+    zeigen();
+  }
+  function zeigen() {
+    var z = liste[nr], img = gross.querySelector('img');
+    img.src = z.getAttribute('data-zoom');
+    img.alt = (z.querySelector('img') || {}).alt || '';
+    var cap = z.closest('figure') && z.closest('figure').querySelector('figcaption');
+    gross.querySelector('.bild-gross-zahl').textContent = liste.length > 1 ? (nr + 1) + ' / ' + liste.length + (cap ? ' · ' + cap.textContent : '') : '';
+    [1, -1].forEach(function (s) { new Image().src = liste[(nr + s + liste.length) % liste.length].getAttribute('data-zoom'); }); // Nachbarn vorladen
+    // den Slider darunter mitführen: nach dem Schliessen steht er beim zuletzt gezeigten Bild
+    var spur = z.closest('[data-slider-spur]'), folie = z.closest('.folie');
+    if (spur && folie) spur.scrollTo({ left: Array.prototype.indexOf.call(spur.children, folie) * spur.clientWidth, behavior: 'instant' });
   }
 
   // Bilder nicht einfach speichern oder herausziehen
@@ -623,7 +662,7 @@ document.addEventListener('click', function (e) {
   document.addEventListener('submit', function (e) {
     var f = e.target;
     if (e.defaultPrevented || !f || String(f.getAttribute('method') || '').toLowerCase() !== 'post' || f.target) return;
-    try { sessionStorage.setItem(SCHLUESSEL, JSON.stringify({ pfad: location.pathname, y: Math.round(window.scrollY), t: Date.now() })); } catch (x) { /* privat */ }
+    try { sessionStorage.setItem(SCHLUESSEL, JSON.stringify({ pfad: location.pathname, y: Math.round(window.scrollY), innen: Math.round((document.querySelector('.reiter-inhalt') || {}).scrollTop || 0), t: Date.now() })); } catch (x) { /* privat */ }
   });
 
   var gemerkt = null;
@@ -641,5 +680,25 @@ document.addEventListener('click', function (e) {
   }
   // sofort springen, nicht sanft über die ganze Seite scrollen
   if (anker) anker.scrollIntoView({ block: 'start', behavior: 'instant' });
-  else window.scrollTo({ top: gemerkt.y, behavior: 'instant' });
+  else {
+    window.scrollTo({ top: gemerkt.y, behavior: 'instant' });
+    var innenFeld = document.querySelector('.reiter-inhalt');
+    if (innenFeld && gemerkt.innen) innenFeld.scrollTop = gemerkt.innen;
+  }
+})();
+
+// ---------- Bibliothek (breit): mit dem Mausrad auf den Materialien ----------
+// Zuerst rückt die Seite nach, bis der Materialbereich oben anliegt; danach scrollen nur noch die Materialien.
+// Ganz oben in den Materialien geht es nach oben wieder mit der Seite weiter.
+(function () {
+  var innen = document.querySelector('.reiter-inhalt');
+  if (!innen || !window.matchMedia) return;
+  var breit = matchMedia('(min-width: 861px)');
+  innen.addEventListener('wheel', function (e) {
+    if (!breit.matches || e.ctrlKey || innen.scrollHeight <= innen.clientHeight + 1) return;
+    var dy = e.deltaMode === 1 ? e.deltaY * 16 : e.deltaMode === 2 ? e.deltaY * innen.clientHeight : e.deltaY;
+    var abstand = innen.getBoundingClientRect().top - (parseFloat(getComputedStyle(innen).top) || 0);
+    if (dy > 0 && abstand > 1) { e.preventDefault(); window.scrollBy(0, Math.min(dy, abstand)); }
+    else if (dy < 0 && innen.scrollTop <= 0) { e.preventDefault(); window.scrollBy(0, dy); }
+  }, { passive: false });
 })();

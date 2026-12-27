@@ -11,6 +11,23 @@ $inhalt      = inhalt_laden();
 $faecher     = $inhalt['faecher'];
 $materialien = $inhalt['materialien'];
 
+/** Materialpakete aus dem Import im Entwurf, deren Teile alle veröffentlicht sind oder es mit $dazu (Indizes) werden. */
+function import_pakete_bereit(array $materialien, array $dazu = []): array
+{
+    $offen = [];
+    foreach ($materialien as $i => $m) {
+        $offen[$m['id']] = $m['status'] !== 'veroeffentlicht' && !in_array($i, $dazu, true);
+    }
+    $bereit = [];
+    foreach ($materialien as $i => $m) {
+        if ($m['status'] === 'entwurf' && $m['paket'] && str_starts_with($m['quelle'], 'import-')
+            && !array_filter($m['paket'], fn($id) => $offen[$id] ?? true)) {
+            $bereit[] = $i;
+        }
+    }
+    return $bereit;
+}
+
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['aktion'] ?? '') === 'veroeffentlichen') {
     // ---------- Alle vollständigen Entwürfe aus dem Paket veröffentlichen ----------
     if (!csrf_pruefen()) {
@@ -18,10 +35,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['aktion'] ?? '') === 'veroe
     } else {
         $n = 0;
         $jetzt = date('c');
+        $neu = [];
         foreach (import_dateien_stand($materialien) as $i => $s) {
-            if ($s['fehlt'] || $materialien[$i]['status'] !== 'entwurf') {
-                continue;
+            if (!$s['fehlt'] && $materialien[$i]['status'] === 'entwurf') {
+                $neu[] = $i;
             }
+        }
+        // dazu die Materialpakete, deren Teile damit alle veröffentlicht sind
+        foreach (array_merge($neu, import_pakete_bereit($materialien, $neu)) as $i) {
             $materialien[$i]['status'] = 'veroeffentlicht';
             $materialien[$i]['geaendert'] = $jetzt;
             if ($materialien[$i]['veroeffentlicht_am'] === '') {
@@ -139,6 +160,9 @@ foreach ($stand as $i => $s) {
     }
 }
 $fehlen = count(array_filter($dateien, fn($d) => $d['fehlt']));
+$bereitIdx = array_keys(array_filter($stand, fn($s, $i) => !$s['fehlt'] && $materialien[$i]['status'] === 'entwurf', ARRAY_FILTER_USE_BOTH));
+$paketeBereit = count(import_pakete_bereit($materialien, $bereitIdx));
+$knopfZahl = $bereit + $paketeBereit;
 $ohneEinblick = count(array_filter(array_intersect_key($materialien, $stand), 'einblick_fehlt'));
 $limit = upload_limit();
 
@@ -177,12 +201,12 @@ require __DIR__ . '/inc/kopf.php';
         <?php endif; ?>
       <?php endif; ?>
 
-      <?php if ($bereit): ?>
-        <form class="meldung meldung-info v-beispiele" method="post" onsubmit="return confirm('<?= $bereit === 1 ? '1 Material' : $bereit . ' Materialien' ?> jetzt für alle sichtbar machen?')">
+      <?php if ($knopfZahl): ?>
+        <form class="meldung meldung-info v-beispiele" method="post" onsubmit="return confirm('<?= $knopfZahl === 1 ? '1 Material' : $knopfZahl . ' Materialien' ?> jetzt für alle sichtbar machen?')">
           <?= icon('sparkles') ?>
-          <span><?= $bereit ?> von <?= $entwuerfe ?> Entwürfen <?= $bereit === 1 ? 'hat' : 'haben' ?> alle Dateien.</span>
+          <span><?php if ($bereit): ?><?= $bereit ?> von <?= $entwuerfe ?> Entwürfen <?= $bereit === 1 ? 'hat' : 'haben' ?> alle Dateien<?= $paketeBereit ? ', dazu ' . ($paketeBereit === 1 ? '1 Materialpaket' : $paketeBereit . ' Materialpakete') . ' mit allen Teilen' : '' ?>.<?php else: ?><?= $paketeBereit === 1 ? '1 Materialpaket hat' : $paketeBereit . ' Materialpakete haben' ?> alle Teile veröffentlicht.<?php endif; ?></span>
           <?= csrf_feld() ?><input type="hidden" name="aktion" value="veroeffentlichen">
-          <button class="knopf knopf-klein" type="submit"><?= $bereit === 1 ? 'Veröffentlichen' : 'Alle ' . $bereit . ' veröffentlichen' ?></button>
+          <button class="knopf knopf-klein" type="submit"><?= $knopfZahl === 1 ? 'Veröffentlichen' : 'Alle ' . $knopfZahl . ' veröffentlichen' ?></button>
         </form>
       <?php endif; ?>
 

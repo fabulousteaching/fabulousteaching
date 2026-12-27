@@ -1598,7 +1598,9 @@ function preise_anpassen(array $faecher, array $materialien): ?array
  * Einmalige Umbauten laut daten/import/umbau.json («umbauten»: Liste mit je einem Namen). Ein Schritt kann
  * - Materialien der Fächer in «von» nach «nach» verschieben und die leeren Fächer löschen,
  *   Unterkategorien (auch zweite Ebene) anlegen und nach Herkunft («quelle») zuordnen,
- * - Materialpaketen Teile hinzufügen («paket_dazu»: Paket-Herkunft → [Teil-Herkunft, …]).
+ * - Materialpaketen Teile hinzufügen («paket_dazu»: Paket-Herkunft → [Teil-Herkunft, …]),
+ * - Fächer umbenennen («umbenennen»: alter Name → neuer Name; Schlüssel und Zuordnungen bleiben),
+ * - leere Fächer löschen («loeschen»: [Name, …]; ein Fach mit Materialien, auch Entwürfen, bleibt).
  * Ein Schritt läuft erst, wenn seine Materialien übernommen sind, und nur einmal (Vermerk daten/umbau-erledigt.json).
  * Rückgabe: [Fächer, Materialien] oder null (nichts zu tun).
  */
@@ -1653,6 +1655,23 @@ function umbau_schritt(array $u, array &$faecher, array &$materialien): ?bool
     }
     $vorher = [$faecher, $materialien];
 
+    // Fächer umbenennen (wie «Ändern» in der Verwaltung); schon umbenannt oder nicht vorhanden: nichts zu tun
+    foreach ((array) ($u['umbenennen'] ?? []) as $alt => $neu) {
+        $k = fach_nach_name($faecher, (string) $alt);
+        $neu = trim(mb_substr((string) $neu, 0, 60));
+        if ($k !== null && $neu !== '' && fach_nach_name($faecher, $neu) === null) {
+            $faecher[$k]['name'] = $neu;
+        }
+    }
+
+    // leere Fächer löschen (wie in der Verwaltung: nur ohne Materialien)
+    foreach ((array) ($u['loeschen'] ?? []) as $name) {
+        $k = fach_nach_name($faecher, (string) $name);
+        if ($k !== null && !array_filter($materialien, fn($m) => in_array($k, $m['faecher'], true))) {
+            unset($faecher[$k]);
+        }
+    }
+
     // Materialpaketen Teile hinzufügen
     foreach ((array) ($u['paket_dazu'] ?? []) as $paketQuelle => $teile) {
         $i = $nachQuelle[(string) $paketQuelle] ?? null;
@@ -1674,7 +1693,7 @@ function umbau_schritt(array $u, array &$faecher, array &$materialien): ?bool
         $themen = array_values(array_filter((array) ($u['themen'] ?? []), fn($t) => is_array($t) && preg_match('~^[a-z0-9-]{1,60}$~', (string) ($t['schluessel'] ?? ''))));
         $quellen = array_flip(array_merge(array_map('strval', (array) ($u['nur_nach'] ?? [])), ...array_map(fn($t) => array_map('strval', (array) ($t['quellen'] ?? [])), $themen ?: [[]])));
         $nach = fach_nach_name($faecher, (string) $u['nach']);
-        if ($nach === null || !array_intersect_key($quellen, $nachQuelle)) {
+        if ($nach === null || ($quellen && !array_intersect_key($quellen, $nachQuelle))) {
             [$faecher, $materialien] = $vorher;
             return null; // Ziel-Fach fehlt oder Materialien noch nicht übernommen
         }

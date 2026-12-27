@@ -80,6 +80,40 @@
      "import-1741692"
     ]
    }
+  },
+  {
+   "name": "nmg-elektrizitaet",
+   "hinweis": "Unterkategorie «Elektrizität» in NMG mit den 9 Materialien und dem Materialpaket.",
+   "nach": "NMG",
+   "themen": [
+    {
+     "name": "Elektrizität",
+     "schluessel": "elektrizitaet",
+     "quellen": [
+      "import-1467938",
+      "import-1467964",
+      "import-1468036",
+      "import-1468093",
+      "import-1474350",
+      "import-1474393",
+      "import-1474444",
+      "import-1474491",
+      "import-1474505",
+      "import-1476133"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "faecher-aufraeumen",
+   "hinweis": "Fächer umbenennen und das leere Fach «Gestalten» löschen.",
+   "umbenennen": {
+    "Ethik & Werte und Normen": "Religion, Kultur und Ethik",
+    "Fremdsprachen": "Englisch"
+   },
+   "loeschen": [
+    "Gestalten"
+   ]
   }
  ]
 }

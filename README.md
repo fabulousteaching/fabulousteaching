@@ -101,7 +101,10 @@ und Licht». Was zu beiden passt, steht bei «Schall und Licht» am Schluss.
 «Sachunterricht» wurden zu NMG verschoben und gelöscht, «Unser Auge» und das Paket «Licht &
 Optik» stehen nur noch in NMG, dazu die Unterkategorien «Schall und Licht» (mit «Schall»,
 «Licht») und «Recycling». Ein zweiter Schritt nimmt das Zeitformenspiel ins XXL-Paket
-Zeitformen auf («paket_dazu»). Jeder Schritt läuft auf dem Server genau einmal, sobald seine
+Zeitformen auf («paket_dazu»), ein dritter legt in NMG die Unterkategorie «Elektrizität» an, ein
+vierter benennt Fächer um («umbenennen»: «Ethik & Werte und Normen» → «Religion, Kultur und
+Ethik», «Fremdsprachen» → «Englisch») und löscht «Gestalten», falls leer («loeschen»: nur Fächer
+ohne Materialien, auch ohne Entwürfe). Jeder Schritt läuft auf dem Server genau einmal, sobald seine
 Materialien da sind (vorher Sicherung, Vermerk in `daten/umbau-erledigt.json`); danach gilt nur
 noch, was in der Verwaltung eingestellt wird. Neue Schritte unten anhängen, mit neuem Namen.
 
@@ -186,8 +189,9 @@ sich wieder, `?zeige=ID`) bzw. zurück auf die Seite des Materials (`zurueck=bib
 5. **Dateien für übernommene Materialien** (`verwaltung-dateien.php`): Nennt das Paket die
    Dateinamen (Feld `dateien`), lädst du alle PDFs auf einmal hoch – einzeln oder als ZIP.
    Jede Datei wird anhand ihres Namens dem richtigen Material zugeordnet (auch mehreren, z. B.
-   Einzelmaterial und Materialpaket). Danach lassen sich alle Entwürfe, deren Dateien vollständig
-   sind, gemeinsam veröffentlichen. **Die PDFs selbst gehören nie ins Repository** (es ist
+   Einzelmaterial und Materialpaket). Schon hochgeladene Dateien blendet die Liste aus. Danach
+   lassen sich alle Entwürfe, deren Dateien vollständig sind, gemeinsam veröffentlichen – samt
+   den Materialpaketen aus dem Paket, deren Teile damit alle veröffentlicht sind. **Die PDFs selbst gehören nie ins Repository** (es ist
    öffentlich, und bezahlte Dateien wären dort gratis zu haben).
 
 Die Seitenvorschau nutzt PDF.js und pdf-lib; beide liegen in `assets/vendor/` (Lizenzen

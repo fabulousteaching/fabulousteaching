@@ -1,71 +1,85 @@
 {
- "hinweis": "Einmaliger Umbau: Alle Materialien aus «Physik» und «Sachunterricht» kommen zu «NMG», die beiden Fächer werden danach gelöscht. «Unser Auge» und das Paket «Licht & Optik» stehen nur noch in NMG (nicht mehr in Biologie). In NMG entstehen die Unterkategorien «Schall und Licht» (darunter «Schall» und «Licht») und «Recycling». Läuft einmal, sobald die Materialien übernommen sind (Vermerk daten/umbau-erledigt.json); danach gilt, was in der Verwaltung eingestellt wird.",
- "name": "nmg-physik-sachunterricht",
- "von": [
-  "Physik",
-  "Sachunterricht"
- ],
- "nach": "NMG",
- "nur_nach": [
-  "import-1634630",
-  "import-1635952"
- ],
- "themen": [
+ "hinweis": "Einmalige Umbauten auf dem Server. Jeder Schritt läuft genau einmal, sobald seine Materialien übernommen sind (Vermerk daten/umbau-erledigt.json, vorher eine Sicherung); danach gilt, was in der Verwaltung eingestellt wird. Neue Schritte unten anhängen, mit neuem Namen.",
+ "umbauten": [
   {
-   "name": "Schall und Licht",
-   "schluessel": "schall-und-licht",
-   "quellen": []
-  },
-  {
-   "name": "Schall",
-   "schluessel": "schall",
-   "eltern": "schall-und-licht",
-   "quellen": [
-    "import-1637749",
-    "import-1637643",
-    "import-1637665",
-    "import-1637682",
-    "import-1637696",
-    "import-1637711",
-    "import-1637727",
-    "import-1637633",
-    "import-1637757",
-    "import-1635943",
-    "import-1635949",
-    "import-1637741"
-   ]
-  },
-  {
-   "name": "Licht",
-   "schluessel": "licht",
-   "eltern": "schall-und-licht",
-   "quellen": [
-    "import-1635952",
+   "name": "nmg-physik-sachunterricht",
+   "von": [
+    "Physik",
+    "Sachunterricht"
+   ],
+   "nach": "NMG",
+   "nur_nach": [
     "import-1634630",
-    "import-1634652",
-    "import-1634668",
-    "import-1634699",
-    "import-1634716",
-    "import-1634729",
-    "import-1634737",
-    "import-1634742",
-    "import-1634959",
-    "import-1634972",
-    "import-1634983",
-    "import-1637757",
-    "import-1635943",
-    "import-1635949",
-    "import-1637741"
-   ]
+    "import-1635952"
+   ],
+   "themen": [
+    {
+     "name": "Schall und Licht",
+     "schluessel": "schall-und-licht",
+     "quellen": []
+    },
+    {
+     "name": "Schall",
+     "schluessel": "schall",
+     "eltern": "schall-und-licht",
+     "quellen": [
+      "import-1637749",
+      "import-1637643",
+      "import-1637665",
+      "import-1637682",
+      "import-1637696",
+      "import-1637711",
+      "import-1637727",
+      "import-1637633",
+      "import-1637757",
+      "import-1635943",
+      "import-1635949",
+      "import-1637741"
+     ]
+    },
+    {
+     "name": "Licht",
+     "schluessel": "licht",
+     "eltern": "schall-und-licht",
+     "quellen": [
+      "import-1635952",
+      "import-1634630",
+      "import-1634652",
+      "import-1634668",
+      "import-1634699",
+      "import-1634716",
+      "import-1634729",
+      "import-1634737",
+      "import-1634742",
+      "import-1634959",
+      "import-1634972",
+      "import-1634983",
+      "import-1637757",
+      "import-1635943",
+      "import-1635949",
+      "import-1637741"
+     ]
+    },
+    {
+     "name": "Recycling",
+     "schluessel": "recycling",
+     "quellen": [
+      "import-2036638",
+      "import-2036618",
+      "import-2036634"
+     ]
+    }
+   ],
+   "hinweis": "Einmaliger Umbau: Alle Materialien aus «Physik» und «Sachunterricht» kommen zu «NMG», die beiden Fächer werden danach gelöscht. «Unser Auge» und das Paket «Licht & Optik» stehen nur noch in NMG (nicht mehr in Biologie). In NMG entstehen die Unterkategorien «Schall und Licht» (darunter «Schall» und «Licht») und «Recycling»."
   },
   {
-   "name": "Recycling",
-   "schluessel": "recycling",
-   "quellen": [
-    "import-2036638",
-    "import-2036618",
-    "import-2036634"
-   ]
+   "name": "zeitformen-xxl-spiel",
+   "hinweis": "Das Zeitformenspiel kommt ins XXL-Materialpaket Zeitformen.",
+   "paket_dazu": {
+    "import-1691834": [
+     "import-1741692"
+    ]
+   }
   }
  ]
 }

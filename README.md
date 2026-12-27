@@ -97,11 +97,13 @@ passenden Unterkategorie, solange es sie noch gibt (Umbenennen schadet nicht).
 zum Anwählen (`?fach=nmg&thema=schall`); wer «Schall» hat, zählt automatisch auch zu «Schall
 und Licht». Was zu beiden passt, steht bei «Schall und Licht» am Schluss.
 
-**Einmaliger Umbau** (`daten/import/umbau.json`): «Physik» und «Sachunterricht» wurden zu NMG
-verschoben und gelöscht, «Unser Auge» und das Paket «Licht & Optik» stehen nur noch in NMG,
-dazu die Unterkategorien «Schall und Licht» (mit «Schall», «Licht») und «Recycling». Das läuft
-auf dem Server genau einmal, sobald die Materialien da sind (vorher Sicherung, Vermerk in
-`daten/umbau-erledigt.json`); danach gilt nur noch, was in der Verwaltung eingestellt wird.
+**Einmalige Umbauten** (`daten/import/umbau.json`, Liste «umbauten»): «Physik» und
+«Sachunterricht» wurden zu NMG verschoben und gelöscht, «Unser Auge» und das Paket «Licht &
+Optik» stehen nur noch in NMG, dazu die Unterkategorien «Schall und Licht» (mit «Schall»,
+«Licht») und «Recycling». Ein zweiter Schritt nimmt das Zeitformenspiel ins XXL-Paket
+Zeitformen auf («paket_dazu»). Jeder Schritt läuft auf dem Server genau einmal, sobald seine
+Materialien da sind (vorher Sicherung, Vermerk in `daten/umbau-erledigt.json`); danach gilt nur
+noch, was in der Verwaltung eingestellt wird. Neue Schritte unten anhängen, mit neuem Namen.
 
 **Reiter «Spiele» (Sammlung):** Ein Fach mit dem Häkchen «Sammlung über alle Fächer» steht bei
 den Unterrichtsmaterialien gleich unter «Alle Fächer». Innen erscheinen die Fächer als Reiter

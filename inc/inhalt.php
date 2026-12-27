@@ -1595,25 +1595,21 @@ function preise_anpassen(array $faecher, array $materialien): ?array
 }
 
 /**
- * Einmaliger Umbau laut daten/import/umbau.json: Materialien der Fächer in «von» nach «nach» verschieben,
- * die leeren Fächer löschen, Unterkategorien (auch zweite Ebene) anlegen und nach Herkunft («quelle») zuordnen.
- * Läuft erst, wenn betroffene Materialien übernommen sind, und nur einmal (Vermerk daten/umbau-erledigt.json).
+ * Einmalige Umbauten laut daten/import/umbau.json («umbauten»: Liste mit je einem Namen). Ein Schritt kann
+ * - Materialien der Fächer in «von» nach «nach» verschieben und die leeren Fächer löschen,
+ *   Unterkategorien (auch zweite Ebene) anlegen und nach Herkunft («quelle») zuordnen,
+ * - Materialpaketen Teile hinzufügen («paket_dazu»: Paket-Herkunft → [Teil-Herkunft, …]).
+ * Ein Schritt läuft erst, wenn seine Materialien übernommen sind, und nur einmal (Vermerk daten/umbau-erledigt.json).
  * Rückgabe: [Fächer, Materialien] oder null (nichts zu tun).
  */
 function umbau_anwenden(array $faecher, array $materialien): ?array
 {
-    $u = vorschlag_datei('umbau');
-    $name = (string) ($u['name'] ?? '');
     $datei = dirname(INHALT_DATEI) . '/umbau-erledigt.json';
     $erledigt = fn() => is_file($datei) ? array_map('strval', (array) json_decode((string) file_get_contents($datei), true)) : [];
-    if ($name === '' || in_array($name, $erledigt(), true)) {
+    $offen = fn() => array_values(array_filter((array) (vorschlag_datei('umbau')['umbauten'] ?? []),
+        fn($u) => is_array($u) && ($u['name'] ?? '') !== '' && !in_array((string) $u['name'], $erledigt(), true)));
+    if (!$offen()) {
         return null;
-    }
-    $themen = array_values(array_filter((array) ($u['themen'] ?? []), fn($t) => is_array($t) && preg_match('~^[a-z0-9-]{1,60}$~', (string) ($t['schluessel'] ?? ''))));
-    $quellen = array_flip(array_merge((array) ($u['nur_nach'] ?? []), ...array_map(fn($t) => array_map('strval', (array) ($t['quellen'] ?? [])), $themen ?: [[]])));
-    $nach = fach_nach_name($faecher, (string) ($u['nach'] ?? ''));
-    if ($nach === null || !array_filter($materialien, fn($m) => isset($quellen[$m['quelle']]))) {
-        return null; // Ziel-Fach fehlt oder Materialien noch nicht übernommen: später noch einmal
     }
     $lock = @fopen($datei . '.lock', 'c');
     if (!$lock || !flock($lock, LOCK_EX | LOCK_NB)) { // macht gerade eine andere Anfrage
@@ -1623,9 +1619,64 @@ function umbau_anwenden(array $faecher, array $materialien): ?array
         return null;
     }
     try {
-        $fertig = $erledigt();
-        if (in_array($name, $fertig, true)) {
+        $fertig = [];
+        $geaendert = false;
+        foreach ($offen() as $u) {
+            $r = umbau_schritt($u, $faecher, $materialien);
+            if ($r !== null) {
+                $fertig[] = (string) $u['name'];
+                $geaendert = $geaendert || $r;
+            }
+        }
+        if (!$fertig) {
             return null;
+        }
+        // zuerst als erledigt vermerken (inhalt_speichern lädt neu und kommt hier wieder vorbei)
+        if (@file_put_contents($datei, json_encode(array_values(array_unique(array_merge($erledigt(), $fertig))))) === false) {
+            return null; // ohne Vermerk lieber nichts ändern
+        }
+        return $geaendert && inhalt_speichern($faecher, $materialien) ? [$faecher, $materialien] : null;
+    } finally {
+        flock($lock, LOCK_UN);
+        fclose($lock);
+    }
+}
+
+/** Ein Umbau-Schritt. Rückgabe: null = noch nicht möglich (später wieder), true = geändert, false = nichts zu ändern. */
+function umbau_schritt(array $u, array &$faecher, array &$materialien): ?bool
+{
+    $nachQuelle = [];
+    foreach ($materialien as $i => $m) {
+        if ($m['quelle'] !== '') {
+            $nachQuelle[$m['quelle']] = $i;
+        }
+    }
+    $vorher = [$faecher, $materialien];
+
+    // Materialpaketen Teile hinzufügen
+    foreach ((array) ($u['paket_dazu'] ?? []) as $paketQuelle => $teile) {
+        $i = $nachQuelle[(string) $paketQuelle] ?? null;
+        $ids = array_values(array_filter(array_map(fn($q) => isset($nachQuelle[(string) $q]) ? $materialien[$nachQuelle[(string) $q]]['id'] : null, (array) $teile)));
+        if ($i === null || count($ids) !== count((array) $teile)) {
+            [$faecher, $materialien] = $vorher;
+            return null; // Paket oder Teil noch nicht übernommen
+        }
+        $m = $materialien[$i];
+        $m['paket'] = array_values(array_unique(array_merge($m['paket'], $ids)));
+        if (preg_match('~^\d+ Materialien$~', $m['umfang'])) {
+            $m['umfang'] = count($m['paket']) . ' Materialien';
+        }
+        $materialien[$i] = $m;
+    }
+
+    // Fächer zusammenführen, Unterkategorien
+    if (($u['nach'] ?? '') !== '') {
+        $themen = array_values(array_filter((array) ($u['themen'] ?? []), fn($t) => is_array($t) && preg_match('~^[a-z0-9-]{1,60}$~', (string) ($t['schluessel'] ?? ''))));
+        $quellen = array_flip(array_merge(array_map('strval', (array) ($u['nur_nach'] ?? [])), ...array_map(fn($t) => array_map('strval', (array) ($t['quellen'] ?? [])), $themen ?: [[]])));
+        $nach = fach_nach_name($faecher, (string) $u['nach']);
+        if ($nach === null || !array_intersect_key($quellen, $nachQuelle)) {
+            [$faecher, $materialien] = $vorher;
+            return null; // Ziel-Fach fehlt oder Materialien noch nicht übernommen
         }
         $vonListe = array_values(array_filter(array_map(fn($n) => fach_nach_name($faecher, (string) $n), (array) ($u['von'] ?? [])),
             fn($k) => $k !== null && $k !== $nach));
@@ -1670,13 +1721,6 @@ function umbau_anwenden(array $faecher, array $materialien): ?array
                 unset($faecher[$von]);
             }
         }
-        // zuerst als erledigt vermerken (inhalt_speichern lädt neu und kommt hier wieder vorbei)
-        if (@file_put_contents($datei, json_encode(array_values(array_unique(array_merge($fertig, [$name]))))) === false) {
-            return null; // ohne Vermerk lieber nichts ändern
-        }
-        return inhalt_speichern($faecher, $materialien) ? [$faecher, $materialien] : null;
-    } finally {
-        flock($lock, LOCK_UN);
-        fclose($lock);
     }
+    return [$faecher, $materialien] !== $vorher;
 }

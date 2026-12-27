@@ -104,7 +104,10 @@ Optik» stehen nur noch in NMG, dazu die Unterkategorien «Schall und Licht» (m
 Zeitformen auf («paket_dazu»), ein dritter legt in NMG die Unterkategorie «Elektrizität» an, ein
 vierter benennt Fächer um («umbenennen»: «Ethik & Werte und Normen» → «Religion, Kultur und
 Ethik», «Fremdsprachen» → «Englisch») und löscht «Gestalten», falls leer («loeschen»: nur Fächer
-ohne Materialien, auch ohne Entwürfe). Jeder Schritt läuft auf dem Server genau einmal, sobald seine
+ohne Materialien, auch ohne Entwürfe). Drei weitere legen Fächer zusammen und löschen die alten:
+«Biologie» → NMG (Unterkategorie «Sexualkunde»), «Medien & Medientechnologie» und «Informatik &
+ITG» → «Medien & Informatik», «Pädagogik (Schulfach)» → «Fachübergreifendes». Jeder Schritt läuft
+auf dem Server genau einmal, sobald seine
 Materialien da sind (vorher Sicherung, Vermerk in `daten/umbau-erledigt.json`); danach gilt nur
 noch, was in der Verwaltung eingestellt wird. Neue Schritte unten anhängen, mit neuem Namen.
 

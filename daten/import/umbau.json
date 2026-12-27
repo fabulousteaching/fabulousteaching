@@ -114,6 +114,54 @@
    "loeschen": [
     "Gestalten"
    ]
+  },
+  {
+   "name": "biologie-zu-nmg",
+   "hinweis": "Biologie (Sexualkunde, HIV/AIDS) kommt zu NMG in die Unterkategorie «Sexualkunde»; das leere Fach Biologie wird gelöscht.",
+   "von": [
+    "Biologie"
+   ],
+   "nach": "NMG",
+   "themen": [
+    {
+     "name": "Sexualkunde",
+     "schluessel": "sexualkunde",
+     "quellen": [
+      "import-2036183",
+      "import-2036100",
+      "import-2036125",
+      "import-2036136",
+      "import-2036175",
+      "import-2036201",
+      "import-2036165",
+      "import-1991221",
+      "import-1991236",
+      "import-1991212",
+      "import-1991152",
+      "import-1991176",
+      "import-1991229",
+      "import-1991194",
+      "import-1476579"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "medien-zu-medien-informatik",
+   "hinweis": "«Medien & Medientechnologie» und «Informatik & ITG» kommen zu «Medien & Informatik» und werden gelöscht.",
+   "von": [
+    "Medien & Medientechnologie",
+    "Informatik & ITG"
+   ],
+   "nach": "Medien & Informatik"
+  },
+  {
+   "name": "paedagogik-zu-fachuebergreifend",
+   "hinweis": "«Pädagogik (Schulfach)» kommt zu «Fachübergreifendes» und wird gelöscht.",
+   "von": [
+    "Pädagogik (Schulfach)"
+   ],
+   "nach": "Fachübergreifendes"
   }
  ]
 }

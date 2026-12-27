@@ -8,6 +8,8 @@ daten/dateien/*
 daten/inhalt.json
 daten/inhalt.json.tmp
 daten/inhalt.json.lock
+daten/preise-erledigt.json
+daten/preise-erledigt.json.lock
 daten/sicherung/
 uploads/*
 !uploads/.htaccess

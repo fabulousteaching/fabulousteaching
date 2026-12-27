@@ -37,8 +37,12 @@ function inhalt_laden(bool $neu = false): array
         }
     }
     $materialien = pakete_aufloesen($materialien);
+    $faecher = is_array($quelle['faecher'] ?? null) ? $quelle['faecher'] : [];
+    if (is_array($json) && ($angepasst = preise_anpassen($faecher, $materialien)) !== null) {
+        $materialien = $angepasst;
+    }
     return $cache = [
-        'faecher'     => is_array($quelle['faecher'] ?? null) ? $quelle['faecher'] : [],
+        'faecher'     => $faecher,
         'zyklen'      => $basis['zyklen'] ?? [],
         'materialien' => $materialien,
         'gespeichert' => is_array($json),
@@ -1425,4 +1429,52 @@ function paket_vorbelegen(array $m, array $ids, array $alle): array
         'umfang'  => $m['umfang'] !== '' ? $m['umfang'] : ($teile ? count($teile) . ' Materialien' : ''),
         'preis'   => $m['preis'] > 0 ? $m['preis'] : paket_preis_vorschlag($summe),
     ];
+}
+
+/**
+ * Einmalige Preisänderungen aus daten/import/preise.json (Herkunft → [alter Preis, neuer Preis]).
+ * Ein Preis wird nur geändert, wenn noch der alte gesetzt ist (eigene Änderungen bleiben).
+ * Erledigte Herkünfte stehen in daten/preise-erledigt.json, damit nichts zweimal geändert wird.
+ * Rückgabe: die geänderten (und gespeicherten) Materialien oder null.
+ */
+function preise_anpassen(array $faecher, array $materialien): ?array
+{
+    $liste = (array) (vorschlag_datei('preise')['preise'] ?? []);
+    $datei = dirname(INHALT_DATEI) . '/preise-erledigt.json';
+    $erledigt = fn() => is_file($datei) ? array_map('strval', (array) json_decode((string) file_get_contents($datei), true)) : [];
+    $vorhanden = array_flip(array_filter(array_column($materialien, 'quelle'), 'strlen'));
+    // offen: noch nicht erledigt und schon als Material da (später übernommene haben den neuen Preis schon)
+    $offen = array_intersect_key(array_diff_key($liste, array_flip($erledigt())), $vorhanden);
+    if (!$offen) {
+        return null;
+    }
+    $lock = @fopen($datei . '.lock', 'c');
+    if (!$lock || !flock($lock, LOCK_EX | LOCK_NB)) { // macht gerade eine andere Anfrage
+        if ($lock) {
+            fclose($lock);
+        }
+        return null;
+    }
+    try {
+        $fertig = $erledigt();
+        $offen = array_diff_key($offen, array_flip($fertig));
+        $n = 0;
+        foreach ($materialien as &$m) {
+            $p = $offen[$m['quelle']] ?? null;
+            if (is_array($p) && count($p) === 2 && (int) $m['preis'] === (int) $p[0] && (int) $p[1] >= PREIS_MIN) {
+                $m['preis'] = (int) $p[1];
+                $m['geaendert'] = date('c');
+                $n++;
+            }
+        }
+        unset($m);
+        // zuerst als erledigt vermerken (inhalt_speichern lädt neu und kommt hier wieder vorbei)
+        if (@file_put_contents($datei, json_encode(array_values(array_unique(array_merge($fertig, array_keys($offen)))))) === false) {
+            return null; // ohne Vermerk lieber nichts ändern
+        }
+        return $n && inhalt_speichern($faecher, $materialien) ? $materialien : null;
+    } finally {
+        flock($lock, LOCK_UN);
+        fclose($lock);
+    }
 }

@@ -1,0 +1,13 @@
+{
+    "hinweis": "Einmalige Preisänderungen (Herkunft → [alter Preis, neuer Preis] in Rappen). Gilt nur, wenn noch der alte Preis gesetzt ist. Was erledigt ist, steht auf dem Server in daten/preise-erledigt.json.",
+    "preise": {
+        "import-2036183": [499, 349],
+        "import-2036136": [599, 399],
+        "import-1991236": [699, 499],
+        "import-1836295": [399, 249],
+        "import-1490580": [499, 349],
+        "import-1513381": [799, 549],
+        "import-1465334": [599, 399],
+        "import-1465313": [699, 449]
+    }
+}

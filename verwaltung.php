@@ -74,6 +74,9 @@ $anzahlEntwurf  = count(array_filter($materialien, fn($m) => $m['status'] === 'e
 $anzahlBeispiel = count(array_filter($materialien, fn($m) => $m['beispiel']));
 $anzahlImport   = import_offen($materialien);
 $anzahlKurz     = import_kurz_offen($materialien);
+$dateienStand   = import_dateien_stand($materialien);
+$anzahlOhneDatei = count(array_filter($dateienStand, fn($s) => (bool) $s['fehlt']));
+$anzahlBereit   = count(array_filter($dateienStand, fn($s, $i) => !$s['fehlt'] && $materialien[$i]['status'] === 'entwurf', ARRAY_FILTER_USE_BOTH));
 $anzahlEinblick = count(array_filter($materialien, 'einblick_fehlt'));
 
 // Anzahl pro Fach (für die Reiter)
@@ -128,6 +131,16 @@ require __DIR__ . '/inc/kopf.php';
         <?= icon('sparkles') ?>
         <span><?= $anzahlImport ?> vorbereitete Materialien warten darauf, angelegt zu werden.</span>
         <a class="knopf knopf-klein" href="verwaltung-import.php">Ansehen und anlegen</a>
+      </div>
+    <?php endif; ?>
+
+    <?php if ($anzahlOhneDatei || $anzahlBereit): ?>
+      <div class="meldung meldung-info v-beispiele">
+        <?= icon('sparkles') ?>
+        <span><?= $anzahlOhneDatei
+            ? ($anzahlOhneDatei === 1 ? 'Bei 1 übernommenen Material fehlen' : 'Bei ' . $anzahlOhneDatei . ' übernommenen Materialien fehlen') . ' noch die Dateien. Du kannst sie alle auf einmal hochladen.'
+            : ($anzahlBereit === 1 ? '1 übernommener Entwurf hat alle Dateien und lässt sich veröffentlichen.' : $anzahlBereit . ' übernommene Entwürfe haben alle Dateien und lassen sich gemeinsam veröffentlichen.') ?></span>
+        <a class="knopf knopf-klein" href="verwaltung-dateien.php"><?= $anzahlOhneDatei ? 'Dateien hochladen' : 'Ansehen' ?></a>
       </div>
     <?php endif; ?>
 

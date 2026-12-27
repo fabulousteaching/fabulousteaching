@@ -30,7 +30,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
     material_einblick_loeschen($materialien[$i]);
     $materialien[$i]['seiten'] = $seiten;
-    if (!inhalt_speichern($faecher, $materialien)) {
+    if (!inhalt_speichern($faecher, $materialien, true)) {
         material_einblick_loeschen(['seiten' => $seiten]);
         http_response_code(500);
         exit(json_encode(['ok' => false, 'fehler' => 'Speichern hat nicht geklappt.']));

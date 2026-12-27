@@ -1,6 +1,3628 @@
 {
-    "erstellt": "2026-12-26",
+    "erstellt": "2026-12-27",
     "materialien": [
+        {
+            "quelle": "mathe-ihwh-plus-1-klasse-bis-10",
+            "gruppe": "Mathe-Spiele",
+            "titel": "«Ich habe, wer hat?» Plus bis 10 (1. Klasse)",
+            "kurz": "Kettenspiel für die Klasse oder Gruppe: Plusrechnungen bis 10 in 4 verschiedenen Sets mit je 10 Karten.",
+            "beschreibung": "<p>Plusrechnungen im Zahlenraum bis 10 fürs Kopfrechnen in der 1. Klasse.</p><p><b>So geht das Spiel:</b> Die Karten werden verteilt. Das Kind mit der Startkarte liest seine Frage vor («Wer hat …?»). Wer das passende Ergebnis auf der Karte hat, antwortet mit «Ich habe …» und stellt die nächste Frage. So entsteht eine Kette, bis alle Karten vorgelesen sind.</p><p><b>Das bekommst du:</b></p><ul><li>4 verschiedene Sets mit je 10 Karten</li><li>Innerhalb eines Sets kommt jedes Ergebnis nur einmal vor</li><li>Jedes Set beginnt auf einer neuen Seite</li><li>Einfach ausdrucken, nach Wunsch laminieren und ausschneiden</li></ul>",
+            "faecher": [
+                "Mathematik"
+            ],
+            "typ": "Spiel",
+            "umfang": "9 Seiten",
+            "zyklen": [
+                1
+            ],
+            "schlagwoerter": [
+                "ich habe wer hat",
+                "kettenspiel",
+                "1. Klasse",
+                "kopfrechnen",
+                "plus",
+                "addition",
+                "zahlenraum 10",
+                "mathe",
+                "spiel"
+            ],
+            "preis": 150,
+            "bild": "bilder/mathe-ihwh-plus-1-klasse-bis-10.webp",
+            "bild_klein": false,
+            "dateien": [
+                "Ich_habe_wer_hat_Plus_1_Klasse_bis_10.pdf"
+            ]
+        },
+        {
+            "quelle": "mathe-ihwh-minus-1-klasse-bis-10",
+            "gruppe": "Mathe-Spiele",
+            "titel": "«Ich habe, wer hat?» Minus bis 10 (1. Klasse)",
+            "kurz": "Kettenspiel für die Klasse oder Gruppe: Minusrechnungen bis 10 in 4 verschiedenen Sets mit je 10 Karten.",
+            "beschreibung": "<p>Minusrechnungen im Zahlenraum bis 10 fürs Kopfrechnen in der 1. Klasse.</p><p><b>So geht das Spiel:</b> Die Karten werden verteilt. Das Kind mit der Startkarte liest seine Frage vor («Wer hat …?»). Wer das passende Ergebnis auf der Karte hat, antwortet mit «Ich habe …» und stellt die nächste Frage. So entsteht eine Kette, bis alle Karten vorgelesen sind.</p><p><b>Das bekommst du:</b></p><ul><li>4 verschiedene Sets mit je 10 Karten</li><li>Innerhalb eines Sets kommt jedes Ergebnis nur einmal vor</li><li>Jedes Set beginnt auf einer neuen Seite</li><li>Einfach ausdrucken, nach Wunsch laminieren und ausschneiden</li></ul>",
+            "faecher": [
+                "Mathematik"
+            ],
+            "typ": "Spiel",
+            "umfang": "9 Seiten",
+            "zyklen": [
+                1
+            ],
+            "schlagwoerter": [
+                "ich habe wer hat",
+                "kettenspiel",
+                "1. Klasse",
+                "kopfrechnen",
+                "minus",
+                "subtraktion",
+                "zahlenraum 10",
+                "mathe",
+                "spiel"
+            ],
+            "preis": 150,
+            "bild": "bilder/mathe-ihwh-minus-1-klasse-bis-10.webp",
+            "bild_klein": false,
+            "dateien": [
+                "Ich_habe_wer_hat_Minus_1_Klasse_bis_10.pdf"
+            ]
+        },
+        {
+            "quelle": "mathe-ihwh-plus-minus-gemischt-1-klasse-bis-10",
+            "gruppe": "Mathe-Spiele",
+            "titel": "«Ich habe, wer hat?» Plus & Minus bis 10 (1. Klasse)",
+            "kurz": "Kettenspiel für die Klasse oder Gruppe: Plus- und Minusrechnungen bis 10 in 4 verschiedenen Sets mit je 12 Karten.",
+            "beschreibung": "<p>Gemischte Plus- und Minusrechnungen (ausgewogen verteilt) im Zahlenraum bis 10 fürs Kopfrechnen in der 1. Klasse.</p><p><b>So geht das Spiel:</b> Die Karten werden verteilt. Das Kind mit der Startkarte liest seine Frage vor («Wer hat …?»). Wer das passende Ergebnis auf der Karte hat, antwortet mit «Ich habe …» und stellt die nächste Frage. So entsteht eine Kette, bis alle Karten vorgelesen sind.</p><p><b>Das bekommst du:</b></p><ul><li>4 verschiedene Sets mit je 12 Karten</li><li>Innerhalb eines Sets kommt jedes Ergebnis nur einmal vor</li><li>Jedes Set beginnt auf einer neuen Seite</li><li>Einfach ausdrucken, nach Wunsch laminieren und ausschneiden</li></ul>",
+            "faecher": [
+                "Mathematik"
+            ],
+            "typ": "Spiel",
+            "umfang": "9 Seiten",
+            "zyklen": [
+                1
+            ],
+            "schlagwoerter": [
+                "ich habe wer hat",
+                "kettenspiel",
+                "1. Klasse",
+                "kopfrechnen",
+                "plus",
+                "minus",
+                "addition",
+                "subtraktion",
+                "zahlenraum 10",
+                "mathe",
+                "spiel"
+            ],
+            "preis": 150,
+            "bild": "bilder/mathe-ihwh-plus-minus-gemischt-1-klasse-bis-10.webp",
+            "bild_klein": false,
+            "dateien": [
+                "Ich_habe_wer_hat_Plus_Minus_gemischt_1_Klasse_bis_10.pdf"
+            ]
+        },
+        {
+            "quelle": "mathe-ihwh-plus-1-klasse-bis-20",
+            "gruppe": "Mathe-Spiele",
+            "titel": "«Ich habe, wer hat?» Plus bis 20 (1. Klasse)",
+            "kurz": "Kettenspiel für die Klasse oder Gruppe: Plusrechnungen bis 20 in 4 verschiedenen Sets mit je 20 Karten.",
+            "beschreibung": "<p>Plusrechnungen im Zahlenraum bis 20 fürs Kopfrechnen in der 1. Klasse.</p><p><b>So geht das Spiel:</b> Die Karten werden verteilt. Das Kind mit der Startkarte liest seine Frage vor («Wer hat …?»). Wer das passende Ergebnis auf der Karte hat, antwortet mit «Ich habe …» und stellt die nächste Frage. So entsteht eine Kette, bis alle Karten vorgelesen sind.</p><p><b>Das bekommst du:</b></p><ul><li>4 verschiedene Sets mit je 20 Karten</li><li>Innerhalb eines Sets kommt jedes Ergebnis nur einmal vor</li><li>Jedes Set beginnt auf einer neuen Seite</li><li>Einfach ausdrucken, nach Wunsch laminieren und ausschneiden</li></ul>",
+            "faecher": [
+                "Mathematik"
+            ],
+            "typ": "Spiel",
+            "umfang": "13 Seiten",
+            "zyklen": [
+                1
+            ],
+            "schlagwoerter": [
+                "ich habe wer hat",
+                "kettenspiel",
+                "1. Klasse",
+                "kopfrechnen",
+                "plus",
+                "addition",
+                "zahlenraum 20",
+                "mathe",
+                "spiel"
+            ],
+            "preis": 150,
+            "bild": "bilder/mathe-ihwh-plus-1-klasse-bis-20.webp",
+            "bild_klein": false,
+            "dateien": [
+                "Ich_habe_wer_hat_Plus_1_Klasse_bis_20.pdf"
+            ]
+        },
+        {
+            "quelle": "mathe-ihwh-minus-1-klasse-bis-20",
+            "gruppe": "Mathe-Spiele",
+            "titel": "«Ich habe, wer hat?» Minus bis 20 (1. Klasse)",
+            "kurz": "Kettenspiel für die Klasse oder Gruppe: Minusrechnungen bis 20 in 4 verschiedenen Sets mit je 20 Karten.",
+            "beschreibung": "<p>Minusrechnungen im Zahlenraum bis 20 fürs Kopfrechnen in der 1. Klasse.</p><p><b>So geht das Spiel:</b> Die Karten werden verteilt. Das Kind mit der Startkarte liest seine Frage vor («Wer hat …?»). Wer das passende Ergebnis auf der Karte hat, antwortet mit «Ich habe …» und stellt die nächste Frage. So entsteht eine Kette, bis alle Karten vorgelesen sind.</p><p><b>Das bekommst du:</b></p><ul><li>4 verschiedene Sets mit je 20 Karten</li><li>Innerhalb eines Sets kommt jedes Ergebnis nur einmal vor</li><li>Jedes Set beginnt auf einer neuen Seite</li><li>Einfach ausdrucken, nach Wunsch laminieren und ausschneiden</li></ul>",
+            "faecher": [
+                "Mathematik"
+            ],
+            "typ": "Spiel",
+            "umfang": "13 Seiten",
+            "zyklen": [
+                1
+            ],
+            "schlagwoerter": [
+                "ich habe wer hat",
+                "kettenspiel",
+                "1. Klasse",
+                "kopfrechnen",
+                "minus",
+                "subtraktion",
+                "zahlenraum 20",
+                "mathe",
+                "spiel"
+            ],
+            "preis": 150,
+            "bild": "bilder/mathe-ihwh-minus-1-klasse-bis-20.webp",
+            "bild_klein": false,
+            "dateien": [
+                "Ich_habe_wer_hat_Minus_1_Klasse_bis_20.pdf"
+            ]
+        },
+        {
+            "quelle": "mathe-ihwh-plus-minus-gemischt-1-klasse-bis-20",
+            "gruppe": "Mathe-Spiele",
+            "titel": "«Ich habe, wer hat?» Plus & Minus bis 20 (1. Klasse)",
+            "kurz": "Kettenspiel für die Klasse oder Gruppe: Plus- und Minusrechnungen bis 20 in 4 verschiedenen Sets mit je 20 Karten.",
+            "beschreibung": "<p>Gemischte Plus- und Minusrechnungen (ausgewogen verteilt) im Zahlenraum bis 20 fürs Kopfrechnen in der 1. Klasse.</p><p><b>So geht das Spiel:</b> Die Karten werden verteilt. Das Kind mit der Startkarte liest seine Frage vor («Wer hat …?»). Wer das passende Ergebnis auf der Karte hat, antwortet mit «Ich habe …» und stellt die nächste Frage. So entsteht eine Kette, bis alle Karten vorgelesen sind.</p><p><b>Das bekommst du:</b></p><ul><li>4 verschiedene Sets mit je 20 Karten</li><li>Innerhalb eines Sets kommt jedes Ergebnis nur einmal vor</li><li>Jedes Set beginnt auf einer neuen Seite</li><li>Einfach ausdrucken, nach Wunsch laminieren und ausschneiden</li></ul>",
+            "faecher": [
+                "Mathematik"
+            ],
+            "typ": "Spiel",
+            "umfang": "13 Seiten",
+            "zyklen": [
+                1
+            ],
+            "schlagwoerter": [
+                "ich habe wer hat",
+                "kettenspiel",
+                "1. Klasse",
+                "kopfrechnen",
+                "plus",
+                "minus",
+                "addition",
+                "subtraktion",
+                "zahlenraum 20",
+                "mathe",
+                "spiel"
+            ],
+            "preis": 150,
+            "bild": "bilder/mathe-ihwh-plus-minus-gemischt-1-klasse-bis-20.webp",
+            "bild_klein": false,
+            "dateien": [
+                "Ich_habe_wer_hat_Plus_Minus_gemischt_1_Klasse_bis_20.pdf"
+            ]
+        },
+        {
+            "quelle": "mathe-ihwh-plus-2-klasse-bis-100",
+            "gruppe": "Mathe-Spiele",
+            "titel": "«Ich habe, wer hat?» Plus bis 100 (2. Klasse)",
+            "kurz": "Kettenspiel für die Klasse oder Gruppe: Plusrechnungen bis 100 in 4 verschiedenen Sets mit je 24 Karten.",
+            "beschreibung": "<p>Plusrechnungen im Zahlenraum bis 100 fürs Kopfrechnen in der 2. Klasse.</p><p><b>So geht das Spiel:</b> Die Karten werden verteilt. Das Kind mit der Startkarte liest seine Frage vor («Wer hat …?»). Wer das passende Ergebnis auf der Karte hat, antwortet mit «Ich habe …» und stellt die nächste Frage. So entsteht eine Kette, bis alle Karten vorgelesen sind.</p><p><b>Das bekommst du:</b></p><ul><li>4 verschiedene Sets mit je 24 Karten</li><li>Innerhalb eines Sets kommt jedes Ergebnis nur einmal vor</li><li>Jedes Set beginnt auf einer neuen Seite</li><li>Einfach ausdrucken, nach Wunsch laminieren und ausschneiden</li></ul>",
+            "faecher": [
+                "Mathematik"
+            ],
+            "typ": "Spiel",
+            "umfang": "13 Seiten",
+            "zyklen": [
+                1
+            ],
+            "schlagwoerter": [
+                "ich habe wer hat",
+                "kettenspiel",
+                "2. Klasse",
+                "kopfrechnen",
+                "plus",
+                "addition",
+                "zahlenraum 100",
+                "mathe",
+                "spiel"
+            ],
+            "preis": 150,
+            "bild": "bilder/mathe-ihwh-plus-2-klasse-bis-100.webp",
+            "bild_klein": false,
+            "dateien": [
+                "Ich_habe_wer_hat_Plus_2_Klasse_bis_100.pdf"
+            ]
+        },
+        {
+            "quelle": "mathe-ihwh-minus-2-klasse-bis-100",
+            "gruppe": "Mathe-Spiele",
+            "titel": "«Ich habe, wer hat?» Minus bis 100 (2. Klasse)",
+            "kurz": "Kettenspiel für die Klasse oder Gruppe: Minusrechnungen bis 100 in 4 verschiedenen Sets mit je 24 Karten.",
+            "beschreibung": "<p>Minusrechnungen im Zahlenraum bis 100 fürs Kopfrechnen in der 2. Klasse.</p><p><b>So geht das Spiel:</b> Die Karten werden verteilt. Das Kind mit der Startkarte liest seine Frage vor («Wer hat …?»). Wer das passende Ergebnis auf der Karte hat, antwortet mit «Ich habe …» und stellt die nächste Frage. So entsteht eine Kette, bis alle Karten vorgelesen sind.</p><p><b>Das bekommst du:</b></p><ul><li>4 verschiedene Sets mit je 24 Karten</li><li>Innerhalb eines Sets kommt jedes Ergebnis nur einmal vor</li><li>Jedes Set beginnt auf einer neuen Seite</li><li>Einfach ausdrucken, nach Wunsch laminieren und ausschneiden</li></ul>",
+            "faecher": [
+                "Mathematik"
+            ],
+            "typ": "Spiel",
+            "umfang": "13 Seiten",
+            "zyklen": [
+                1
+            ],
+            "schlagwoerter": [
+                "ich habe wer hat",
+                "kettenspiel",
+                "2. Klasse",
+                "kopfrechnen",
+                "minus",
+                "subtraktion",
+                "zahlenraum 100",
+                "mathe",
+                "spiel"
+            ],
+            "preis": 150,
+            "bild": "bilder/mathe-ihwh-minus-2-klasse-bis-100.webp",
+            "bild_klein": false,
+            "dateien": [
+                "Ich_habe_wer_hat_Minus_2_Klasse_bis_100.pdf"
+            ]
+        },
+        {
+            "quelle": "mathe-ihwh-plus-minus-gemischt-2-klasse-bis-100",
+            "gruppe": "Mathe-Spiele",
+            "titel": "«Ich habe, wer hat?» Plus & Minus bis 100 (2. Klasse)",
+            "kurz": "Kettenspiel für die Klasse oder Gruppe: Plus- und Minusrechnungen bis 100 in 4 verschiedenen Sets mit je 24 Karten.",
+            "beschreibung": "<p>Gemischte Plus- und Minusrechnungen (ausgewogen verteilt) im Zahlenraum bis 100 fürs Kopfrechnen in der 2. Klasse.</p><p><b>So geht das Spiel:</b> Die Karten werden verteilt. Das Kind mit der Startkarte liest seine Frage vor («Wer hat …?»). Wer das passende Ergebnis auf der Karte hat, antwortet mit «Ich habe …» und stellt die nächste Frage. So entsteht eine Kette, bis alle Karten vorgelesen sind.</p><p><b>Das bekommst du:</b></p><ul><li>4 verschiedene Sets mit je 24 Karten</li><li>Innerhalb eines Sets kommt jedes Ergebnis nur einmal vor</li><li>Jedes Set beginnt auf einer neuen Seite</li><li>Einfach ausdrucken, nach Wunsch laminieren und ausschneiden</li></ul>",
+            "faecher": [
+                "Mathematik"
+            ],
+            "typ": "Spiel",
+            "umfang": "13 Seiten",
+            "zyklen": [
+                1
+            ],
+            "schlagwoerter": [
+                "ich habe wer hat",
+                "kettenspiel",
+                "2. Klasse",
+                "kopfrechnen",
+                "plus",
+                "minus",
+                "addition",
+                "subtraktion",
+                "zahlenraum 100",
+                "mathe",
+                "spiel"
+            ],
+            "preis": 150,
+            "bild": "bilder/mathe-ihwh-plus-minus-gemischt-2-klasse-bis-100.webp",
+            "bild_klein": false,
+            "dateien": [
+                "Ich_habe_wer_hat_Plus_Minus_gemischt_2_Klasse_bis_100.pdf"
+            ]
+        },
+        {
+            "quelle": "mathe-ihwh-plus-3-klasse-bis-1000",
+            "gruppe": "Mathe-Spiele",
+            "titel": "«Ich habe, wer hat?» Plus bis 1000 (3. Klasse)",
+            "kurz": "Kettenspiel für die Klasse oder Gruppe: Plusrechnungen bis 1000 in 4 verschiedenen Sets mit je 24 Karten.",
+            "beschreibung": "<p>Plusrechnungen im Zahlenraum bis 1000 fürs Kopfrechnen in der 3. Klasse.</p><p><b>So geht das Spiel:</b> Die Karten werden verteilt. Das Kind mit der Startkarte liest seine Frage vor («Wer hat …?»). Wer das passende Ergebnis auf der Karte hat, antwortet mit «Ich habe …» und stellt die nächste Frage. So entsteht eine Kette, bis alle Karten vorgelesen sind.</p><p><b>Das bekommst du:</b></p><ul><li>4 verschiedene Sets mit je 24 Karten</li><li>Innerhalb eines Sets kommt jedes Ergebnis nur einmal vor</li><li>Jedes Set beginnt auf einer neuen Seite</li><li>Einfach ausdrucken, nach Wunsch laminieren und ausschneiden</li></ul>",
+            "faecher": [
+                "Mathematik"
+            ],
+            "typ": "Spiel",
+            "umfang": "13 Seiten",
+            "zyklen": [
+                2
+            ],
+            "schlagwoerter": [
+                "ich habe wer hat",
+                "kettenspiel",
+                "3. Klasse",
+                "kopfrechnen",
+                "plus",
+                "addition",
+                "zahlenraum 1000",
+                "mathe",
+                "spiel"
+            ],
+            "preis": 150,
+            "bild": "bilder/mathe-ihwh-plus-3-klasse-bis-1000.webp",
+            "bild_klein": false,
+            "dateien": [
+                "Ich_habe_wer_hat_Plus_3_Klasse_bis_1000.pdf"
+            ]
+        },
+        {
+            "quelle": "mathe-ihwh-minus-3-klasse-bis-1000",
+            "gruppe": "Mathe-Spiele",
+            "titel": "«Ich habe, wer hat?» Minus bis 1000 (3. Klasse)",
+            "kurz": "Kettenspiel für die Klasse oder Gruppe: Minusrechnungen bis 1000 in 4 verschiedenen Sets mit je 24 Karten.",
+            "beschreibung": "<p>Minusrechnungen im Zahlenraum bis 1000 fürs Kopfrechnen in der 3. Klasse.</p><p><b>So geht das Spiel:</b> Die Karten werden verteilt. Das Kind mit der Startkarte liest seine Frage vor («Wer hat …?»). Wer das passende Ergebnis auf der Karte hat, antwortet mit «Ich habe …» und stellt die nächste Frage. So entsteht eine Kette, bis alle Karten vorgelesen sind.</p><p><b>Das bekommst du:</b></p><ul><li>4 verschiedene Sets mit je 24 Karten</li><li>Innerhalb eines Sets kommt jedes Ergebnis nur einmal vor</li><li>Jedes Set beginnt auf einer neuen Seite</li><li>Einfach ausdrucken, nach Wunsch laminieren und ausschneiden</li></ul>",
+            "faecher": [
+                "Mathematik"
+            ],
+            "typ": "Spiel",
+            "umfang": "13 Seiten",
+            "zyklen": [
+                2
+            ],
+            "schlagwoerter": [
+                "ich habe wer hat",
+                "kettenspiel",
+                "3. Klasse",
+                "kopfrechnen",
+                "minus",
+                "subtraktion",
+                "zahlenraum 1000",
+                "mathe",
+                "spiel"
+            ],
+            "preis": 150,
+            "bild": "bilder/mathe-ihwh-minus-3-klasse-bis-1000.webp",
+            "bild_klein": false,
+            "dateien": [
+                "Ich_habe_wer_hat_Minus_3_Klasse_bis_1000.pdf"
+            ]
+        },
+        {
+            "quelle": "mathe-ihwh-plus-minus-gemischt-3-klasse-bis-1000",
+            "gruppe": "Mathe-Spiele",
+            "titel": "«Ich habe, wer hat?» Plus & Minus bis 1000 (3. Klasse)",
+            "kurz": "Kettenspiel für die Klasse oder Gruppe: Plus- und Minusrechnungen bis 1000 in 4 verschiedenen Sets mit je 24 Karten.",
+            "beschreibung": "<p>Gemischte Plus- und Minusrechnungen (ausgewogen verteilt) im Zahlenraum bis 1000 fürs Kopfrechnen in der 3. Klasse.</p><p><b>So geht das Spiel:</b> Die Karten werden verteilt. Das Kind mit der Startkarte liest seine Frage vor («Wer hat …?»). Wer das passende Ergebnis auf der Karte hat, antwortet mit «Ich habe …» und stellt die nächste Frage. So entsteht eine Kette, bis alle Karten vorgelesen sind.</p><p><b>Das bekommst du:</b></p><ul><li>4 verschiedene Sets mit je 24 Karten</li><li>Innerhalb eines Sets kommt jedes Ergebnis nur einmal vor</li><li>Jedes Set beginnt auf einer neuen Seite</li><li>Einfach ausdrucken, nach Wunsch laminieren und ausschneiden</li></ul>",
+            "faecher": [
+                "Mathematik"
+            ],
+            "typ": "Spiel",
+            "umfang": "13 Seiten",
+            "zyklen": [
+                2
+            ],
+            "schlagwoerter": [
+                "ich habe wer hat",
+                "kettenspiel",
+                "3. Klasse",
+                "kopfrechnen",
+                "plus",
+                "minus",
+                "addition",
+                "subtraktion",
+                "zahlenraum 1000",
+                "mathe",
+                "spiel"
+            ],
+            "preis": 150,
+            "bild": "bilder/mathe-ihwh-plus-minus-gemischt-3-klasse-bis-1000.webp",
+            "bild_klein": false,
+            "dateien": [
+                "Ich_habe_wer_hat_Plus_Minus_gemischt_3_Klasse_bis_1000.pdf"
+            ]
+        },
+        {
+            "quelle": "mathe-ihwh-plus-4-klasse-bis-10000",
+            "gruppe": "Mathe-Spiele",
+            "titel": "«Ich habe, wer hat?» Plus bis 10'000 (4. Klasse)",
+            "kurz": "Kettenspiel für die Klasse oder Gruppe: Plusrechnungen bis 10'000 in 4 verschiedenen Sets mit je 24 Karten.",
+            "beschreibung": "<p>Plusrechnungen im Zahlenraum bis 10'000 fürs Kopfrechnen in der 4. Klasse.</p><p><b>So geht das Spiel:</b> Die Karten werden verteilt. Das Kind mit der Startkarte liest seine Frage vor («Wer hat …?»). Wer das passende Ergebnis auf der Karte hat, antwortet mit «Ich habe …» und stellt die nächste Frage. So entsteht eine Kette, bis alle Karten vorgelesen sind.</p><p><b>Das bekommst du:</b></p><ul><li>4 verschiedene Sets mit je 24 Karten</li><li>Innerhalb eines Sets kommt jedes Ergebnis nur einmal vor</li><li>Jedes Set beginnt auf einer neuen Seite</li><li>Einfach ausdrucken, nach Wunsch laminieren und ausschneiden</li></ul>",
+            "faecher": [
+                "Mathematik"
+            ],
+            "typ": "Spiel",
+            "umfang": "13 Seiten",
+            "zyklen": [
+                2
+            ],
+            "schlagwoerter": [
+                "ich habe wer hat",
+                "kettenspiel",
+                "4. Klasse",
+                "kopfrechnen",
+                "plus",
+                "addition",
+                "zahlenraum 10'000",
+                "mathe",
+                "spiel"
+            ],
+            "preis": 150,
+            "bild": "bilder/mathe-ihwh-plus-4-klasse-bis-10000.webp",
+            "bild_klein": false,
+            "dateien": [
+                "Ich_habe_wer_hat_Plus_4_Klasse_bis_10000.pdf"
+            ]
+        },
+        {
+            "quelle": "mathe-ihwh-minus-4-klasse-bis-10000",
+            "gruppe": "Mathe-Spiele",
+            "titel": "«Ich habe, wer hat?» Minus bis 10'000 (4. Klasse)",
+            "kurz": "Kettenspiel für die Klasse oder Gruppe: Minusrechnungen bis 10'000 in 4 verschiedenen Sets mit je 24 Karten.",
+            "beschreibung": "<p>Minusrechnungen im Zahlenraum bis 10'000 fürs Kopfrechnen in der 4. Klasse.</p><p><b>So geht das Spiel:</b> Die Karten werden verteilt. Das Kind mit der Startkarte liest seine Frage vor («Wer hat …?»). Wer das passende Ergebnis auf der Karte hat, antwortet mit «Ich habe …» und stellt die nächste Frage. So entsteht eine Kette, bis alle Karten vorgelesen sind.</p><p><b>Das bekommst du:</b></p><ul><li>4 verschiedene Sets mit je 24 Karten</li><li>Innerhalb eines Sets kommt jedes Ergebnis nur einmal vor</li><li>Jedes Set beginnt auf einer neuen Seite</li><li>Einfach ausdrucken, nach Wunsch laminieren und ausschneiden</li></ul>",
+            "faecher": [
+                "Mathematik"
+            ],
+            "typ": "Spiel",
+            "umfang": "13 Seiten",
+            "zyklen": [
+                2
+            ],
+            "schlagwoerter": [
+                "ich habe wer hat",
+                "kettenspiel",
+                "4. Klasse",
+                "kopfrechnen",
+                "minus",
+                "subtraktion",
+                "zahlenraum 10'000",
+                "mathe",
+                "spiel"
+            ],
+            "preis": 150,
+            "bild": "bilder/mathe-ihwh-minus-4-klasse-bis-10000.webp",
+            "bild_klein": false,
+            "dateien": [
+                "Ich_habe_wer_hat_Minus_4_Klasse_bis_10000.pdf"
+            ]
+        },
+        {
+            "quelle": "mathe-ihwh-plus-minus-gemischt-4-klasse-bis-10000",
+            "gruppe": "Mathe-Spiele",
+            "titel": "«Ich habe, wer hat?» Plus & Minus bis 10'000 (4. Klasse)",
+            "kurz": "Kettenspiel für die Klasse oder Gruppe: Plus- und Minusrechnungen bis 10'000 in 4 verschiedenen Sets mit je 24 Karten.",
+            "beschreibung": "<p>Gemischte Plus- und Minusrechnungen (ausgewogen verteilt) im Zahlenraum bis 10'000 fürs Kopfrechnen in der 4. Klasse.</p><p><b>So geht das Spiel:</b> Die Karten werden verteilt. Das Kind mit der Startkarte liest seine Frage vor («Wer hat …?»). Wer das passende Ergebnis auf der Karte hat, antwortet mit «Ich habe …» und stellt die nächste Frage. So entsteht eine Kette, bis alle Karten vorgelesen sind.</p><p><b>Das bekommst du:</b></p><ul><li>4 verschiedene Sets mit je 24 Karten</li><li>Innerhalb eines Sets kommt jedes Ergebnis nur einmal vor</li><li>Jedes Set beginnt auf einer neuen Seite</li><li>Einfach ausdrucken, nach Wunsch laminieren und ausschneiden</li></ul>",
+            "faecher": [
+                "Mathematik"
+            ],
+            "typ": "Spiel",
+            "umfang": "13 Seiten",
+            "zyklen": [
+                2
+            ],
+            "schlagwoerter": [
+                "ich habe wer hat",
+                "kettenspiel",
+                "4. Klasse",
+                "kopfrechnen",
+                "plus",
+                "minus",
+                "addition",
+                "subtraktion",
+                "zahlenraum 10'000",
+                "mathe",
+                "spiel"
+            ],
+            "preis": 150,
+            "bild": "bilder/mathe-ihwh-plus-minus-gemischt-4-klasse-bis-10000.webp",
+            "bild_klein": false,
+            "dateien": [
+                "Ich_habe_wer_hat_Plus_Minus_gemischt_4_Klasse_bis_10000.pdf"
+            ]
+        },
+        {
+            "quelle": "mathe-ihwh-plus-4-klasse-bis-100000",
+            "gruppe": "Mathe-Spiele",
+            "titel": "«Ich habe, wer hat?» Plus bis 100'000 (4. Klasse)",
+            "kurz": "Kettenspiel für die Klasse oder Gruppe: Plusrechnungen bis 100'000 in 4 verschiedenen Sets mit je 24 Karten.",
+            "beschreibung": "<p>Plusrechnungen im Zahlenraum bis 100'000 fürs Kopfrechnen in der 4. Klasse.</p><p><b>So geht das Spiel:</b> Die Karten werden verteilt. Das Kind mit der Startkarte liest seine Frage vor («Wer hat …?»). Wer das passende Ergebnis auf der Karte hat, antwortet mit «Ich habe …» und stellt die nächste Frage. So entsteht eine Kette, bis alle Karten vorgelesen sind.</p><p><b>Das bekommst du:</b></p><ul><li>4 verschiedene Sets mit je 24 Karten</li><li>Innerhalb eines Sets kommt jedes Ergebnis nur einmal vor</li><li>Jedes Set beginnt auf einer neuen Seite</li><li>Einfach ausdrucken, nach Wunsch laminieren und ausschneiden</li></ul>",
+            "faecher": [
+                "Mathematik"
+            ],
+            "typ": "Spiel",
+            "umfang": "13 Seiten",
+            "zyklen": [
+                2
+            ],
+            "schlagwoerter": [
+                "ich habe wer hat",
+                "kettenspiel",
+                "4. Klasse",
+                "kopfrechnen",
+                "plus",
+                "addition",
+                "zahlenraum 100'000",
+                "mathe",
+                "spiel"
+            ],
+            "preis": 150,
+            "bild": "bilder/mathe-ihwh-plus-4-klasse-bis-100000.webp",
+            "bild_klein": false,
+            "dateien": [
+                "Ich_habe_wer_hat_Plus_4_Klasse_bis_100000.pdf"
+            ]
+        },
+        {
+            "quelle": "mathe-ihwh-minus-4-klasse-bis-100000",
+            "gruppe": "Mathe-Spiele",
+            "titel": "«Ich habe, wer hat?» Minus bis 100'000 (4. Klasse)",
+            "kurz": "Kettenspiel für die Klasse oder Gruppe: Minusrechnungen bis 100'000 in 4 verschiedenen Sets mit je 24 Karten.",
+            "beschreibung": "<p>Minusrechnungen im Zahlenraum bis 100'000 fürs Kopfrechnen in der 4. Klasse.</p><p><b>So geht das Spiel:</b> Die Karten werden verteilt. Das Kind mit der Startkarte liest seine Frage vor («Wer hat …?»). Wer das passende Ergebnis auf der Karte hat, antwortet mit «Ich habe …» und stellt die nächste Frage. So entsteht eine Kette, bis alle Karten vorgelesen sind.</p><p><b>Das bekommst du:</b></p><ul><li>4 verschiedene Sets mit je 24 Karten</li><li>Innerhalb eines Sets kommt jedes Ergebnis nur einmal vor</li><li>Jedes Set beginnt auf einer neuen Seite</li><li>Einfach ausdrucken, nach Wunsch laminieren und ausschneiden</li></ul>",
+            "faecher": [
+                "Mathematik"
+            ],
+            "typ": "Spiel",
+            "umfang": "13 Seiten",
+            "zyklen": [
+                2
+            ],
+            "schlagwoerter": [
+                "ich habe wer hat",
+                "kettenspiel",
+                "4. Klasse",
+                "kopfrechnen",
+                "minus",
+                "subtraktion",
+                "zahlenraum 100'000",
+                "mathe",
+                "spiel"
+            ],
+            "preis": 150,
+            "bild": "bilder/mathe-ihwh-minus-4-klasse-bis-100000.webp",
+            "bild_klein": false,
+            "dateien": [
+                "Ich_habe_wer_hat_Minus_4_Klasse_bis_100000.pdf"
+            ]
+        },
+        {
+            "quelle": "mathe-ihwh-plus-minus-gemischt-4-klasse-bis-100000",
+            "gruppe": "Mathe-Spiele",
+            "titel": "«Ich habe, wer hat?» Plus & Minus bis 100'000 (4. Klasse)",
+            "kurz": "Kettenspiel für die Klasse oder Gruppe: Plus- und Minusrechnungen bis 100'000 in 4 verschiedenen Sets mit je 24 Karten.",
+            "beschreibung": "<p>Gemischte Plus- und Minusrechnungen (ausgewogen verteilt) im Zahlenraum bis 100'000 fürs Kopfrechnen in der 4. Klasse.</p><p><b>So geht das Spiel:</b> Die Karten werden verteilt. Das Kind mit der Startkarte liest seine Frage vor («Wer hat …?»). Wer das passende Ergebnis auf der Karte hat, antwortet mit «Ich habe …» und stellt die nächste Frage. So entsteht eine Kette, bis alle Karten vorgelesen sind.</p><p><b>Das bekommst du:</b></p><ul><li>4 verschiedene Sets mit je 24 Karten</li><li>Innerhalb eines Sets kommt jedes Ergebnis nur einmal vor</li><li>Jedes Set beginnt auf einer neuen Seite</li><li>Einfach ausdrucken, nach Wunsch laminieren und ausschneiden</li></ul>",
+            "faecher": [
+                "Mathematik"
+            ],
+            "typ": "Spiel",
+            "umfang": "13 Seiten",
+            "zyklen": [
+                2
+            ],
+            "schlagwoerter": [
+                "ich habe wer hat",
+                "kettenspiel",
+                "4. Klasse",
+                "kopfrechnen",
+                "plus",
+                "minus",
+                "addition",
+                "subtraktion",
+                "zahlenraum 100'000",
+                "mathe",
+                "spiel"
+            ],
+            "preis": 150,
+            "bild": "bilder/mathe-ihwh-plus-minus-gemischt-4-klasse-bis-100000.webp",
+            "bild_klein": false,
+            "dateien": [
+                "Ich_habe_wer_hat_Plus_Minus_gemischt_4_Klasse_bis_100000.pdf"
+            ]
+        },
+        {
+            "quelle": "mathe-ihwh-plus-4-klasse-bis-1-million",
+            "gruppe": "Mathe-Spiele",
+            "titel": "«Ich habe, wer hat?» Plus bis 1 Million (4. Klasse)",
+            "kurz": "Kettenspiel für die Klasse oder Gruppe: Plusrechnungen bis 1 Million in 4 verschiedenen Sets mit je 24 Karten.",
+            "beschreibung": "<p>Plusrechnungen im Zahlenraum bis 1 Million fürs Kopfrechnen in der 4. Klasse.</p><p><b>So geht das Spiel:</b> Die Karten werden verteilt. Das Kind mit der Startkarte liest seine Frage vor («Wer hat …?»). Wer das passende Ergebnis auf der Karte hat, antwortet mit «Ich habe …» und stellt die nächste Frage. So entsteht eine Kette, bis alle Karten vorgelesen sind.</p><p><b>Das bekommst du:</b></p><ul><li>4 verschiedene Sets mit je 24 Karten</li><li>Innerhalb eines Sets kommt jedes Ergebnis nur einmal vor</li><li>Jedes Set beginnt auf einer neuen Seite</li><li>Einfach ausdrucken, nach Wunsch laminieren und ausschneiden</li></ul>",
+            "faecher": [
+                "Mathematik"
+            ],
+            "typ": "Spiel",
+            "umfang": "13 Seiten",
+            "zyklen": [
+                2
+            ],
+            "schlagwoerter": [
+                "ich habe wer hat",
+                "kettenspiel",
+                "4. Klasse",
+                "kopfrechnen",
+                "plus",
+                "addition",
+                "zahlenraum 1 Million",
+                "mathe",
+                "spiel"
+            ],
+            "preis": 150,
+            "bild": "bilder/mathe-ihwh-plus-4-klasse-bis-1-million.webp",
+            "bild_klein": false,
+            "dateien": [
+                "Ich_habe_wer_hat_Plus_4_Klasse_bis_1_Million.pdf"
+            ]
+        },
+        {
+            "quelle": "mathe-ihwh-minus-4-klasse-bis-1-million",
+            "gruppe": "Mathe-Spiele",
+            "titel": "«Ich habe, wer hat?» Minus bis 1 Million (4. Klasse)",
+            "kurz": "Kettenspiel für die Klasse oder Gruppe: Minusrechnungen bis 1 Million in 4 verschiedenen Sets mit je 24 Karten.",
+            "beschreibung": "<p>Minusrechnungen im Zahlenraum bis 1 Million fürs Kopfrechnen in der 4. Klasse.</p><p><b>So geht das Spiel:</b> Die Karten werden verteilt. Das Kind mit der Startkarte liest seine Frage vor («Wer hat …?»). Wer das passende Ergebnis auf der Karte hat, antwortet mit «Ich habe …» und stellt die nächste Frage. So entsteht eine Kette, bis alle Karten vorgelesen sind.</p><p><b>Das bekommst du:</b></p><ul><li>4 verschiedene Sets mit je 24 Karten</li><li>Innerhalb eines Sets kommt jedes Ergebnis nur einmal vor</li><li>Jedes Set beginnt auf einer neuen Seite</li><li>Einfach ausdrucken, nach Wunsch laminieren und ausschneiden</li></ul>",
+            "faecher": [
+                "Mathematik"
+            ],
+            "typ": "Spiel",
+            "umfang": "13 Seiten",
+            "zyklen": [
+                2
+            ],
+            "schlagwoerter": [
+                "ich habe wer hat",
+                "kettenspiel",
+                "4. Klasse",
+                "kopfrechnen",
+                "minus",
+                "subtraktion",
+                "zahlenraum 1 Million",
+                "mathe",
+                "spiel"
+            ],
+            "preis": 150,
+            "bild": "bilder/mathe-ihwh-minus-4-klasse-bis-1-million.webp",
+            "bild_klein": false,
+            "dateien": [
+                "Ich_habe_wer_hat_Minus_4_Klasse_bis_1_Million.pdf"
+            ]
+        },
+        {
+            "quelle": "mathe-ihwh-plus-minus-gemischt-4-klasse-bis-1-million",
+            "gruppe": "Mathe-Spiele",
+            "titel": "«Ich habe, wer hat?» Plus & Minus bis 1 Million (4. Klasse)",
+            "kurz": "Kettenspiel für die Klasse oder Gruppe: Plus- und Minusrechnungen bis 1 Million in 4 verschiedenen Sets mit je 24 Karten.",
+            "beschreibung": "<p>Gemischte Plus- und Minusrechnungen (ausgewogen verteilt) im Zahlenraum bis 1 Million fürs Kopfrechnen in der 4. Klasse.</p><p><b>So geht das Spiel:</b> Die Karten werden verteilt. Das Kind mit der Startkarte liest seine Frage vor («Wer hat …?»). Wer das passende Ergebnis auf der Karte hat, antwortet mit «Ich habe …» und stellt die nächste Frage. So entsteht eine Kette, bis alle Karten vorgelesen sind.</p><p><b>Das bekommst du:</b></p><ul><li>4 verschiedene Sets mit je 24 Karten</li><li>Innerhalb eines Sets kommt jedes Ergebnis nur einmal vor</li><li>Jedes Set beginnt auf einer neuen Seite</li><li>Einfach ausdrucken, nach Wunsch laminieren und ausschneiden</li></ul>",
+            "faecher": [
+                "Mathematik"
+            ],
+            "typ": "Spiel",
+            "umfang": "13 Seiten",
+            "zyklen": [
+                2
+            ],
+            "schlagwoerter": [
+                "ich habe wer hat",
+                "kettenspiel",
+                "4. Klasse",
+                "kopfrechnen",
+                "plus",
+                "minus",
+                "addition",
+                "subtraktion",
+                "zahlenraum 1 Million",
+                "mathe",
+                "spiel"
+            ],
+            "preis": 150,
+            "bild": "bilder/mathe-ihwh-plus-minus-gemischt-4-klasse-bis-1-million.webp",
+            "bild_klein": false,
+            "dateien": [
+                "Ich_habe_wer_hat_Plus_Minus_gemischt_4_Klasse_bis_1_Million.pdf"
+            ]
+        },
+        {
+            "quelle": "mathe-ihwh-plus-5-klasse-dezimalzahlen",
+            "gruppe": "Mathe-Spiele",
+            "titel": "«Ich habe, wer hat?» Plus mit Dezimalzahlen (5. Klasse)",
+            "kurz": "Kettenspiel für die Klasse oder Gruppe: Plusrechnungen mit Dezimalzahlen in 4 verschiedenen Sets mit je 24 Karten.",
+            "beschreibung": "<p>Plusrechnungen mit Dezimalzahlen (einfach, ohne Übergang) fürs Kopfrechnen in der 5. Klasse. Dazugezählt wird immer nur eine einzelne Stelle, damit die Rechnungen im Kopf lösbar bleiben.</p><p><b>So geht das Spiel:</b> Die Karten werden verteilt. Das Kind mit der Startkarte liest seine Frage vor («Wer hat …?»). Wer das passende Ergebnis auf der Karte hat, antwortet mit «Ich habe …» und stellt die nächste Frage. So entsteht eine Kette, bis alle Karten vorgelesen sind.</p><p><b>Das bekommst du:</b></p><ul><li>4 verschiedene Sets mit je 24 Karten</li><li>Innerhalb eines Sets kommt jedes Ergebnis nur einmal vor</li><li>Jedes Set beginnt auf einer neuen Seite</li><li>Einfach ausdrucken, nach Wunsch laminieren und ausschneiden</li></ul>",
+            "faecher": [
+                "Mathematik"
+            ],
+            "typ": "Spiel",
+            "umfang": "13 Seiten",
+            "zyklen": [
+                2
+            ],
+            "schlagwoerter": [
+                "ich habe wer hat",
+                "kettenspiel",
+                "5. Klasse",
+                "kopfrechnen",
+                "plus",
+                "addition",
+                "dezimalzahlen",
+                "mathe",
+                "spiel"
+            ],
+            "preis": 150,
+            "bild": "bilder/mathe-ihwh-plus-5-klasse-dezimalzahlen.webp",
+            "bild_klein": false,
+            "dateien": [
+                "Ich_habe_wer_hat_Plus_5_Klasse_Dezimalzahlen.pdf"
+            ]
+        },
+        {
+            "quelle": "mathe-ihwh-minus-5-klasse-dezimalzahlen",
+            "gruppe": "Mathe-Spiele",
+            "titel": "«Ich habe, wer hat?» Minus mit Dezimalzahlen (5. Klasse)",
+            "kurz": "Kettenspiel für die Klasse oder Gruppe: Minusrechnungen mit Dezimalzahlen in 4 verschiedenen Sets mit je 24 Karten.",
+            "beschreibung": "<p>Minusrechnungen mit Dezimalzahlen (einfach, ohne Übergang) fürs Kopfrechnen in der 5. Klasse. Abgezogen wird immer nur eine einzelne Stelle, damit die Rechnungen im Kopf lösbar bleiben.</p><p><b>So geht das Spiel:</b> Die Karten werden verteilt. Das Kind mit der Startkarte liest seine Frage vor («Wer hat …?»). Wer das passende Ergebnis auf der Karte hat, antwortet mit «Ich habe …» und stellt die nächste Frage. So entsteht eine Kette, bis alle Karten vorgelesen sind.</p><p><b>Das bekommst du:</b></p><ul><li>4 verschiedene Sets mit je 24 Karten</li><li>Innerhalb eines Sets kommt jedes Ergebnis nur einmal vor</li><li>Jedes Set beginnt auf einer neuen Seite</li><li>Einfach ausdrucken, nach Wunsch laminieren und ausschneiden</li></ul>",
+            "faecher": [
+                "Mathematik"
+            ],
+            "typ": "Spiel",
+            "umfang": "13 Seiten",
+            "zyklen": [
+                2
+            ],
+            "schlagwoerter": [
+                "ich habe wer hat",
+                "kettenspiel",
+                "5. Klasse",
+                "kopfrechnen",
+                "minus",
+                "subtraktion",
+                "dezimalzahlen",
+                "mathe",
+                "spiel"
+            ],
+            "preis": 150,
+            "bild": "bilder/mathe-ihwh-minus-5-klasse-dezimalzahlen.webp",
+            "bild_klein": false,
+            "dateien": [
+                "Ich_habe_wer_hat_Minus_5_Klasse_Dezimalzahlen.pdf"
+            ]
+        },
+        {
+            "quelle": "mathe-ihwh-plus-minus-gemischt-5-klasse-dezimalzahlen",
+            "gruppe": "Mathe-Spiele",
+            "titel": "«Ich habe, wer hat?» Plus & Minus mit Dezimalzahlen (5. Klasse)",
+            "kurz": "Kettenspiel für die Klasse oder Gruppe: Plus- und Minusrechnungen mit Dezimalzahlen in 4 verschiedenen Sets mit je 24 Karten.",
+            "beschreibung": "<p>Gemischte Plus- und Minusrechnungen (ausgewogen verteilt) mit Dezimalzahlen (einfach, ohne Übergang) fürs Kopfrechnen in der 5. Klasse. Dazugezählt oder abgezogen wird immer nur eine einzelne Stelle, damit die Rechnungen im Kopf lösbar bleiben.</p><p><b>So geht das Spiel:</b> Die Karten werden verteilt. Das Kind mit der Startkarte liest seine Frage vor («Wer hat …?»). Wer das passende Ergebnis auf der Karte hat, antwortet mit «Ich habe …» und stellt die nächste Frage. So entsteht eine Kette, bis alle Karten vorgelesen sind.</p><p><b>Das bekommst du:</b></p><ul><li>4 verschiedene Sets mit je 24 Karten</li><li>Innerhalb eines Sets kommt jedes Ergebnis nur einmal vor</li><li>Jedes Set beginnt auf einer neuen Seite</li><li>Einfach ausdrucken, nach Wunsch laminieren und ausschneiden</li></ul>",
+            "faecher": [
+                "Mathematik"
+            ],
+            "typ": "Spiel",
+            "umfang": "13 Seiten",
+            "zyklen": [
+                2
+            ],
+            "schlagwoerter": [
+                "ich habe wer hat",
+                "kettenspiel",
+                "5. Klasse",
+                "kopfrechnen",
+                "plus",
+                "minus",
+                "addition",
+                "subtraktion",
+                "dezimalzahlen",
+                "mathe",
+                "spiel"
+            ],
+            "preis": 150,
+            "bild": "bilder/mathe-ihwh-plus-minus-gemischt-5-klasse-dezimalzahlen.webp",
+            "bild_klein": false,
+            "dateien": [
+                "Ich_habe_wer_hat_Plus_Minus_gemischt_5_Klasse_Dezimalzahlen.pdf"
+            ]
+        },
+        {
+            "quelle": "mathe-ihwh-plus-6-klasse-dezimalzahlen",
+            "gruppe": "Mathe-Spiele",
+            "titel": "«Ich habe, wer hat?» Plus mit Dezimalzahlen (6. Klasse)",
+            "kurz": "Kettenspiel für die Klasse oder Gruppe: Plusrechnungen mit Dezimalzahlen in 4 verschiedenen Sets mit je 24 Karten.",
+            "beschreibung": "<p>Plusrechnungen mit Dezimalzahlen (auch mit Übergang) fürs Kopfrechnen in der 6. Klasse. Dazugezählt wird immer nur eine einzelne Stelle, damit die Rechnungen im Kopf lösbar bleiben.</p><p><b>So geht das Spiel:</b> Die Karten werden verteilt. Das Kind mit der Startkarte liest seine Frage vor («Wer hat …?»). Wer das passende Ergebnis auf der Karte hat, antwortet mit «Ich habe …» und stellt die nächste Frage. So entsteht eine Kette, bis alle Karten vorgelesen sind.</p><p><b>Das bekommst du:</b></p><ul><li>4 verschiedene Sets mit je 24 Karten</li><li>Innerhalb eines Sets kommt jedes Ergebnis nur einmal vor</li><li>Jedes Set beginnt auf einer neuen Seite</li><li>Einfach ausdrucken, nach Wunsch laminieren und ausschneiden</li></ul>",
+            "faecher": [
+                "Mathematik"
+            ],
+            "typ": "Spiel",
+            "umfang": "13 Seiten",
+            "zyklen": [
+                2
+            ],
+            "schlagwoerter": [
+                "ich habe wer hat",
+                "kettenspiel",
+                "6. Klasse",
+                "kopfrechnen",
+                "plus",
+                "addition",
+                "dezimalzahlen",
+                "mathe",
+                "spiel"
+            ],
+            "preis": 150,
+            "bild": "bilder/mathe-ihwh-plus-6-klasse-dezimalzahlen.webp",
+            "bild_klein": false,
+            "dateien": [
+                "Ich_habe_wer_hat_Plus_6_Klasse_Dezimalzahlen.pdf"
+            ]
+        },
+        {
+            "quelle": "mathe-ihwh-minus-6-klasse-dezimalzahlen",
+            "gruppe": "Mathe-Spiele",
+            "titel": "«Ich habe, wer hat?» Minus mit Dezimalzahlen (6. Klasse)",
+            "kurz": "Kettenspiel für die Klasse oder Gruppe: Minusrechnungen mit Dezimalzahlen in 4 verschiedenen Sets mit je 24 Karten.",
+            "beschreibung": "<p>Minusrechnungen mit Dezimalzahlen (auch mit Übergang) fürs Kopfrechnen in der 6. Klasse. Abgezogen wird immer nur eine einzelne Stelle, damit die Rechnungen im Kopf lösbar bleiben.</p><p><b>So geht das Spiel:</b> Die Karten werden verteilt. Das Kind mit der Startkarte liest seine Frage vor («Wer hat …?»). Wer das passende Ergebnis auf der Karte hat, antwortet mit «Ich habe …» und stellt die nächste Frage. So entsteht eine Kette, bis alle Karten vorgelesen sind.</p><p><b>Das bekommst du:</b></p><ul><li>4 verschiedene Sets mit je 24 Karten</li><li>Innerhalb eines Sets kommt jedes Ergebnis nur einmal vor</li><li>Jedes Set beginnt auf einer neuen Seite</li><li>Einfach ausdrucken, nach Wunsch laminieren und ausschneiden</li></ul>",
+            "faecher": [
+                "Mathematik"
+            ],
+            "typ": "Spiel",
+            "umfang": "13 Seiten",
+            "zyklen": [
+                2
+            ],
+            "schlagwoerter": [
+                "ich habe wer hat",
+                "kettenspiel",
+                "6. Klasse",
+                "kopfrechnen",
+                "minus",
+                "subtraktion",
+                "dezimalzahlen",
+                "mathe",
+                "spiel"
+            ],
+            "preis": 150,
+            "bild": "bilder/mathe-ihwh-minus-6-klasse-dezimalzahlen.webp",
+            "bild_klein": false,
+            "dateien": [
+                "Ich_habe_wer_hat_Minus_6_Klasse_Dezimalzahlen.pdf"
+            ]
+        },
+        {
+            "quelle": "mathe-ihwh-plus-minus-gemischt-6-klasse-dezimalzahlen",
+            "gruppe": "Mathe-Spiele",
+            "titel": "«Ich habe, wer hat?» Plus & Minus mit Dezimalzahlen (6. Klasse)",
+            "kurz": "Kettenspiel für die Klasse oder Gruppe: Plus- und Minusrechnungen mit Dezimalzahlen in 4 verschiedenen Sets mit je 24 Karten.",
+            "beschreibung": "<p>Gemischte Plus- und Minusrechnungen (ausgewogen verteilt) mit Dezimalzahlen (auch mit Übergang) fürs Kopfrechnen in der 6. Klasse. Dazugezählt oder abgezogen wird immer nur eine einzelne Stelle, damit die Rechnungen im Kopf lösbar bleiben.</p><p><b>So geht das Spiel:</b> Die Karten werden verteilt. Das Kind mit der Startkarte liest seine Frage vor («Wer hat …?»). Wer das passende Ergebnis auf der Karte hat, antwortet mit «Ich habe …» und stellt die nächste Frage. So entsteht eine Kette, bis alle Karten vorgelesen sind.</p><p><b>Das bekommst du:</b></p><ul><li>4 verschiedene Sets mit je 24 Karten</li><li>Innerhalb eines Sets kommt jedes Ergebnis nur einmal vor</li><li>Jedes Set beginnt auf einer neuen Seite</li><li>Einfach ausdrucken, nach Wunsch laminieren und ausschneiden</li></ul>",
+            "faecher": [
+                "Mathematik"
+            ],
+            "typ": "Spiel",
+            "umfang": "13 Seiten",
+            "zyklen": [
+                2
+            ],
+            "schlagwoerter": [
+                "ich habe wer hat",
+                "kettenspiel",
+                "6. Klasse",
+                "kopfrechnen",
+                "plus",
+                "minus",
+                "addition",
+                "subtraktion",
+                "dezimalzahlen",
+                "mathe",
+                "spiel"
+            ],
+            "preis": 150,
+            "bild": "bilder/mathe-ihwh-plus-minus-gemischt-6-klasse-dezimalzahlen.webp",
+            "bild_klein": false,
+            "dateien": [
+                "Ich_habe_wer_hat_Plus_Minus_gemischt_6_Klasse_Dezimalzahlen.pdf"
+            ]
+        },
+        {
+            "quelle": "mathe-ihwh-einsdurcheins",
+            "gruppe": "Mathe-Spiele",
+            "titel": "«Ich habe, wer hat?» 1:1 bis 12er-Reihe",
+            "kurz": "Kettenspiel für die Klasse oder Gruppe: Einsdurcheins bis zur 12er-Reihe in 4 verschiedenen Sets mit je 12 Karten.",
+            "beschreibung": "<p>Einsdurcheins-Rechnungen bis zur 12er-Reihe fürs Kopfrechnen.</p><p><b>So geht das Spiel:</b> Die Karten werden verteilt. Das Kind mit der Startkarte liest seine Frage vor («Wer hat …?»). Wer das passende Ergebnis auf der Karte hat, antwortet mit «Ich habe …» und stellt die nächste Frage. So entsteht eine Kette, bis alle Karten vorgelesen sind.</p><p><b>Das bekommst du:</b></p><ul><li>4 verschiedene Sets mit je 12 Karten</li><li>Innerhalb eines Sets kommt jedes Ergebnis nur einmal vor</li><li>Jedes Set beginnt auf einer neuen Seite</li><li>Einfach ausdrucken, nach Wunsch laminieren und ausschneiden</li></ul>",
+            "faecher": [
+                "Mathematik"
+            ],
+            "typ": "Spiel",
+            "umfang": "9 Seiten",
+            "zyklen": [
+                2
+            ],
+            "schlagwoerter": [
+                "ich habe wer hat",
+                "kettenspiel",
+                "kopfrechnen",
+                "1:1",
+                "einsdurcheins",
+                "division",
+                "geteilt",
+                "mathe",
+                "spiel"
+            ],
+            "preis": 150,
+            "bild": "bilder/mathe-ihwh-einsdurcheins.webp",
+            "bild_klein": false,
+            "dateien": [
+                "Ich_habe_wer_hat_Einsdurcheins.pdf"
+            ]
+        },
+        {
+            "quelle": "mathe-ihwh-mal-und-geteilt-gemischt",
+            "gruppe": "Mathe-Spiele",
+            "titel": "«Ich habe, wer hat?» 1x1 & 1:1 bis 12er-Reihe",
+            "kurz": "Kettenspiel für die Klasse oder Gruppe: Einmaleins und Einsdurcheins gemischt bis zur 12er-Reihe in 4 verschiedenen Sets mit je 24 Karten.",
+            "beschreibung": "<p>Gemischte Mal- und Geteiltrechnungen bis zur 12er-Reihe (ausgewogen verteilt) fürs Kopfrechnen.</p><p><b>So geht das Spiel:</b> Die Karten werden verteilt. Das Kind mit der Startkarte liest seine Frage vor («Wer hat …?»). Wer das passende Ergebnis auf der Karte hat, antwortet mit «Ich habe …» und stellt die nächste Frage. So entsteht eine Kette, bis alle Karten vorgelesen sind.</p><p><b>Das bekommst du:</b></p><ul><li>4 verschiedene Sets mit je 24 Karten</li><li>Innerhalb eines Sets kommt jedes Ergebnis nur einmal vor</li><li>Jedes Set beginnt auf einer neuen Seite</li><li>Einfach ausdrucken, nach Wunsch laminieren und ausschneiden</li></ul>",
+            "faecher": [
+                "Mathematik"
+            ],
+            "typ": "Spiel",
+            "umfang": "13 Seiten",
+            "zyklen": [
+                2
+            ],
+            "schlagwoerter": [
+                "ich habe wer hat",
+                "kettenspiel",
+                "kopfrechnen",
+                "1x1",
+                "einmaleins",
+                "multiplikation",
+                "1:1",
+                "einsdurcheins",
+                "division",
+                "geteilt",
+                "mathe",
+                "spiel"
+            ],
+            "preis": 150,
+            "bild": "bilder/mathe-ihwh-mal-und-geteilt-gemischt.webp",
+            "bild_klein": false,
+            "dateien": [
+                "Ich_habe_wer_hat_Mal_und_Geteilt_gemischt.pdf"
+            ]
+        },
+        {
+            "quelle": "mathe-ihwh-grosses-einmaleins",
+            "gruppe": "Mathe-Spiele",
+            "titel": "«Ich habe, wer hat?» Grosses 1x1 bis 20er-Reihe",
+            "kurz": "Kettenspiel für die Klasse oder Gruppe: Grosses Einmaleins bis zur 20er-Reihe in 4 verschiedenen Sets mit je 32 Karten.",
+            "beschreibung": "<p>Rechnungen aus dem grossen Einmaleins bis zur 20er-Reihe fürs Kopfrechnen.</p><p><b>So geht das Spiel:</b> Die Karten werden verteilt. Das Kind mit der Startkarte liest seine Frage vor («Wer hat …?»). Wer das passende Ergebnis auf der Karte hat, antwortet mit «Ich habe …» und stellt die nächste Frage. So entsteht eine Kette, bis alle Karten vorgelesen sind.</p><p><b>Das bekommst du:</b></p><ul><li>4 verschiedene Sets mit je 32 Karten</li><li>Innerhalb eines Sets kommt jedes Ergebnis nur einmal vor</li><li>Jedes Set beginnt auf einer neuen Seite</li><li>Einfach ausdrucken, nach Wunsch laminieren und ausschneiden</li></ul>",
+            "faecher": [
+                "Mathematik"
+            ],
+            "typ": "Spiel",
+            "umfang": "17 Seiten",
+            "zyklen": [
+                2
+            ],
+            "schlagwoerter": [
+                "ich habe wer hat",
+                "kettenspiel",
+                "kopfrechnen",
+                "1x1",
+                "einmaleins",
+                "multiplikation",
+                "grosses einmaleins",
+                "mathe",
+                "spiel"
+            ],
+            "preis": 150,
+            "bild": "bilder/mathe-ihwh-grosses-einmaleins.webp",
+            "bild_klein": false,
+            "dateien": [
+                "Ich_habe_wer_hat_Grosses_Einmaleins.pdf"
+            ]
+        },
+        {
+            "quelle": "mathe-ihwh-grosses-einsdurcheins",
+            "gruppe": "Mathe-Spiele",
+            "titel": "«Ich habe, wer hat?» Grosses 1:1 bis 20er-Reihe",
+            "kurz": "Kettenspiel für die Klasse oder Gruppe: Grosses Einsdurcheins bis zur 20er-Reihe in 4 verschiedenen Sets mit je 20 Karten.",
+            "beschreibung": "<p>Rechnungen aus dem grossen Einsdurcheins bis zur 20er-Reihe fürs Kopfrechnen.</p><p><b>So geht das Spiel:</b> Die Karten werden verteilt. Das Kind mit der Startkarte liest seine Frage vor («Wer hat …?»). Wer das passende Ergebnis auf der Karte hat, antwortet mit «Ich habe …» und stellt die nächste Frage. So entsteht eine Kette, bis alle Karten vorgelesen sind.</p><p><b>Das bekommst du:</b></p><ul><li>4 verschiedene Sets mit je 20 Karten</li><li>Innerhalb eines Sets kommt jedes Ergebnis nur einmal vor</li><li>Jedes Set beginnt auf einer neuen Seite</li><li>Einfach ausdrucken, nach Wunsch laminieren und ausschneiden</li></ul>",
+            "faecher": [
+                "Mathematik"
+            ],
+            "typ": "Spiel",
+            "umfang": "13 Seiten",
+            "zyklen": [
+                2
+            ],
+            "schlagwoerter": [
+                "ich habe wer hat",
+                "kettenspiel",
+                "kopfrechnen",
+                "1:1",
+                "einsdurcheins",
+                "division",
+                "geteilt",
+                "grosses einmaleins",
+                "mathe",
+                "spiel"
+            ],
+            "preis": 150,
+            "bild": "bilder/mathe-ihwh-grosses-einsdurcheins.webp",
+            "bild_klein": false,
+            "dateien": [
+                "Ich_habe_wer_hat_Grosses_Einsdurcheins.pdf"
+            ]
+        },
+        {
+            "quelle": "mathe-ihwh-grosses-gemischt",
+            "gruppe": "Mathe-Spiele",
+            "titel": "«Ich habe, wer hat?» Grosses 1x1 & 1:1 bis 20er-Reihe",
+            "kurz": "Kettenspiel für die Klasse oder Gruppe: Grosses Einmaleins und Einsdurcheins gemischt bis zur 20er-Reihe in 4 verschiedenen Sets mit je 32 Karten.",
+            "beschreibung": "<p>Gemischte Rechnungen aus dem grossen Einmaleins und Einsdurcheins (ausgewogen verteilt) fürs Kopfrechnen.</p><p><b>So geht das Spiel:</b> Die Karten werden verteilt. Das Kind mit der Startkarte liest seine Frage vor («Wer hat …?»). Wer das passende Ergebnis auf der Karte hat, antwortet mit «Ich habe …» und stellt die nächste Frage. So entsteht eine Kette, bis alle Karten vorgelesen sind.</p><p><b>Das bekommst du:</b></p><ul><li>4 verschiedene Sets mit je 32 Karten</li><li>Innerhalb eines Sets kommt jedes Ergebnis nur einmal vor</li><li>Jedes Set beginnt auf einer neuen Seite</li><li>Einfach ausdrucken, nach Wunsch laminieren und ausschneiden</li></ul>",
+            "faecher": [
+                "Mathematik"
+            ],
+            "typ": "Spiel",
+            "umfang": "17 Seiten",
+            "zyklen": [
+                2
+            ],
+            "schlagwoerter": [
+                "ich habe wer hat",
+                "kettenspiel",
+                "kopfrechnen",
+                "1x1",
+                "einmaleins",
+                "multiplikation",
+                "1:1",
+                "einsdurcheins",
+                "division",
+                "geteilt",
+                "grosses einmaleins",
+                "mathe",
+                "spiel"
+            ],
+            "preis": 150,
+            "bild": "bilder/mathe-ihwh-grosses-gemischt.webp",
+            "bild_klein": false,
+            "dateien": [
+                "Ich_habe_wer_hat_Grosses_gemischt.pdf"
+            ]
+        },
+        {
+            "quelle": "mathe-domino-plus-1-klasse-bis-10",
+            "gruppe": "Mathe-Spiele",
+            "titel": "Domino: Plus bis 10 (1. Klasse)",
+            "kurz": "Legespiel mit Start und Ziel: Plusrechnungen bis 10 in 4 verschiedenen Sets mit je 10 Karten.",
+            "beschreibung": "<p>Plusrechnungen im Zahlenraum bis 10 fürs Kopfrechnen in der 1. Klasse.</p><p><b>So geht das Spiel:</b> Die Domino-Karten werden so aneinandergelegt, dass neben jeder Rechnung das passende Ergebnis liegt. Los geht es bei «Start», fertig ist die Reihe bei «Ziel».</p><p><b>Das bekommst du:</b></p><ul><li>4 verschiedene Sets mit je 10 Domino-Karten</li><li>Mit Start und Ziel: Die Kinder merken selbst, ob die Reihe aufgeht</li><li>Jedes Set beginnt auf einer neuen Seite</li><li>Einfach ausdrucken, nach Wunsch laminieren und ausschneiden</li></ul>",
+            "faecher": [
+                "Mathematik"
+            ],
+            "typ": "Spiel",
+            "umfang": "5 Seiten",
+            "zyklen": [
+                1
+            ],
+            "schlagwoerter": [
+                "domino",
+                "legespiel",
+                "1. Klasse",
+                "kopfrechnen",
+                "plus",
+                "addition",
+                "zahlenraum 10",
+                "mathe",
+                "spiel"
+            ],
+            "preis": 150,
+            "bild": "bilder/mathe-domino-plus-1-klasse-bis-10.webp",
+            "bild_klein": false,
+            "dateien": [
+                "Domino_Plus_1_Klasse_bis_10.pdf"
+            ]
+        },
+        {
+            "quelle": "mathe-domino-minus-1-klasse-bis-10",
+            "gruppe": "Mathe-Spiele",
+            "titel": "Domino: Minus bis 10 (1. Klasse)",
+            "kurz": "Legespiel mit Start und Ziel: Minusrechnungen bis 10 in 4 verschiedenen Sets mit je 10 Karten.",
+            "beschreibung": "<p>Minusrechnungen im Zahlenraum bis 10 fürs Kopfrechnen in der 1. Klasse.</p><p><b>So geht das Spiel:</b> Die Domino-Karten werden so aneinandergelegt, dass neben jeder Rechnung das passende Ergebnis liegt. Los geht es bei «Start», fertig ist die Reihe bei «Ziel».</p><p><b>Das bekommst du:</b></p><ul><li>4 verschiedene Sets mit je 10 Domino-Karten</li><li>Mit Start und Ziel: Die Kinder merken selbst, ob die Reihe aufgeht</li><li>Jedes Set beginnt auf einer neuen Seite</li><li>Einfach ausdrucken, nach Wunsch laminieren und ausschneiden</li></ul>",
+            "faecher": [
+                "Mathematik"
+            ],
+            "typ": "Spiel",
+            "umfang": "5 Seiten",
+            "zyklen": [
+                1
+            ],
+            "schlagwoerter": [
+                "domino",
+                "legespiel",
+                "1. Klasse",
+                "kopfrechnen",
+                "minus",
+                "subtraktion",
+                "zahlenraum 10",
+                "mathe",
+                "spiel"
+            ],
+            "preis": 150,
+            "bild": "bilder/mathe-domino-minus-1-klasse-bis-10.webp",
+            "bild_klein": false,
+            "dateien": [
+                "Domino_Minus_1_Klasse_bis_10.pdf"
+            ]
+        },
+        {
+            "quelle": "mathe-domino-plus-minus-gemischt-1-klasse-bis-10",
+            "gruppe": "Mathe-Spiele",
+            "titel": "Domino: Plus & Minus bis 10 (1. Klasse)",
+            "kurz": "Legespiel mit Start und Ziel: Plus- und Minusrechnungen bis 10 in 4 verschiedenen Sets mit je 12 Karten.",
+            "beschreibung": "<p>Gemischte Plus- und Minusrechnungen (ausgewogen verteilt) im Zahlenraum bis 10 fürs Kopfrechnen in der 1. Klasse.</p><p><b>So geht das Spiel:</b> Die Domino-Karten werden so aneinandergelegt, dass neben jeder Rechnung das passende Ergebnis liegt. Los geht es bei «Start», fertig ist die Reihe bei «Ziel».</p><p><b>Das bekommst du:</b></p><ul><li>4 verschiedene Sets mit je 12 Domino-Karten</li><li>Mit Start und Ziel: Die Kinder merken selbst, ob die Reihe aufgeht</li><li>Jedes Set beginnt auf einer neuen Seite</li><li>Einfach ausdrucken, nach Wunsch laminieren und ausschneiden</li></ul>",
+            "faecher": [
+                "Mathematik"
+            ],
+            "typ": "Spiel",
+            "umfang": "5 Seiten",
+            "zyklen": [
+                1
+            ],
+            "schlagwoerter": [
+                "domino",
+                "legespiel",
+                "1. Klasse",
+                "kopfrechnen",
+                "plus",
+                "minus",
+                "addition",
+                "subtraktion",
+                "zahlenraum 10",
+                "mathe",
+                "spiel"
+            ],
+            "preis": 150,
+            "bild": "bilder/mathe-domino-plus-minus-gemischt-1-klasse-bis-10.webp",
+            "bild_klein": false,
+            "dateien": [
+                "Domino_Plus_Minus_gemischt_1_Klasse_bis_10.pdf"
+            ]
+        },
+        {
+            "quelle": "mathe-domino-plus-1-klasse-bis-20",
+            "gruppe": "Mathe-Spiele",
+            "titel": "Domino: Plus bis 20 (1. Klasse)",
+            "kurz": "Legespiel mit Start und Ziel: Plusrechnungen bis 20 in 4 verschiedenen Sets mit je 20 Karten.",
+            "beschreibung": "<p>Plusrechnungen im Zahlenraum bis 20 fürs Kopfrechnen in der 1. Klasse.</p><p><b>So geht das Spiel:</b> Die Domino-Karten werden so aneinandergelegt, dass neben jeder Rechnung das passende Ergebnis liegt. Los geht es bei «Start», fertig ist die Reihe bei «Ziel».</p><p><b>Das bekommst du:</b></p><ul><li>4 verschiedene Sets mit je 20 Domino-Karten</li><li>Mit Start und Ziel: Die Kinder merken selbst, ob die Reihe aufgeht</li><li>Jedes Set beginnt auf einer neuen Seite</li><li>Einfach ausdrucken, nach Wunsch laminieren und ausschneiden</li></ul>",
+            "faecher": [
+                "Mathematik"
+            ],
+            "typ": "Spiel",
+            "umfang": "9 Seiten",
+            "zyklen": [
+                1
+            ],
+            "schlagwoerter": [
+                "domino",
+                "legespiel",
+                "1. Klasse",
+                "kopfrechnen",
+                "plus",
+                "addition",
+                "zahlenraum 20",
+                "mathe",
+                "spiel"
+            ],
+            "preis": 150,
+            "bild": "bilder/mathe-domino-plus-1-klasse-bis-20.webp",
+            "bild_klein": false,
+            "dateien": [
+                "Domino_Plus_1_Klasse_bis_20.pdf"
+            ]
+        },
+        {
+            "quelle": "mathe-domino-minus-1-klasse-bis-20",
+            "gruppe": "Mathe-Spiele",
+            "titel": "Domino: Minus bis 20 (1. Klasse)",
+            "kurz": "Legespiel mit Start und Ziel: Minusrechnungen bis 20 in 4 verschiedenen Sets mit je 20 Karten.",
+            "beschreibung": "<p>Minusrechnungen im Zahlenraum bis 20 fürs Kopfrechnen in der 1. Klasse.</p><p><b>So geht das Spiel:</b> Die Domino-Karten werden so aneinandergelegt, dass neben jeder Rechnung das passende Ergebnis liegt. Los geht es bei «Start», fertig ist die Reihe bei «Ziel».</p><p><b>Das bekommst du:</b></p><ul><li>4 verschiedene Sets mit je 20 Domino-Karten</li><li>Mit Start und Ziel: Die Kinder merken selbst, ob die Reihe aufgeht</li><li>Jedes Set beginnt auf einer neuen Seite</li><li>Einfach ausdrucken, nach Wunsch laminieren und ausschneiden</li></ul>",
+            "faecher": [
+                "Mathematik"
+            ],
+            "typ": "Spiel",
+            "umfang": "9 Seiten",
+            "zyklen": [
+                1
+            ],
+            "schlagwoerter": [
+                "domino",
+                "legespiel",
+                "1. Klasse",
+                "kopfrechnen",
+                "minus",
+                "subtraktion",
+                "zahlenraum 20",
+                "mathe",
+                "spiel"
+            ],
+            "preis": 150,
+            "bild": "bilder/mathe-domino-minus-1-klasse-bis-20.webp",
+            "bild_klein": false,
+            "dateien": [
+                "Domino_Minus_1_Klasse_bis_20.pdf"
+            ]
+        },
+        {
+            "quelle": "mathe-domino-plus-minus-gemischt-1-klasse-bis-20",
+            "gruppe": "Mathe-Spiele",
+            "titel": "Domino: Plus & Minus bis 20 (1. Klasse)",
+            "kurz": "Legespiel mit Start und Ziel: Plus- und Minusrechnungen bis 20 in 4 verschiedenen Sets mit je 20 Karten.",
+            "beschreibung": "<p>Gemischte Plus- und Minusrechnungen (ausgewogen verteilt) im Zahlenraum bis 20 fürs Kopfrechnen in der 1. Klasse.</p><p><b>So geht das Spiel:</b> Die Domino-Karten werden so aneinandergelegt, dass neben jeder Rechnung das passende Ergebnis liegt. Los geht es bei «Start», fertig ist die Reihe bei «Ziel».</p><p><b>Das bekommst du:</b></p><ul><li>4 verschiedene Sets mit je 20 Domino-Karten</li><li>Mit Start und Ziel: Die Kinder merken selbst, ob die Reihe aufgeht</li><li>Jedes Set beginnt auf einer neuen Seite</li><li>Einfach ausdrucken, nach Wunsch laminieren und ausschneiden</li></ul>",
+            "faecher": [
+                "Mathematik"
+            ],
+            "typ": "Spiel",
+            "umfang": "9 Seiten",
+            "zyklen": [
+                1
+            ],
+            "schlagwoerter": [
+                "domino",
+                "legespiel",
+                "1. Klasse",
+                "kopfrechnen",
+                "plus",
+                "minus",
+                "addition",
+                "subtraktion",
+                "zahlenraum 20",
+                "mathe",
+                "spiel"
+            ],
+            "preis": 150,
+            "bild": "bilder/mathe-domino-plus-minus-gemischt-1-klasse-bis-20.webp",
+            "bild_klein": false,
+            "dateien": [
+                "Domino_Plus_Minus_gemischt_1_Klasse_bis_20.pdf"
+            ]
+        },
+        {
+            "quelle": "mathe-domino-plus-2-klasse-bis-100",
+            "gruppe": "Mathe-Spiele",
+            "titel": "Domino: Plus bis 100 (2. Klasse)",
+            "kurz": "Legespiel mit Start und Ziel: Plusrechnungen bis 100 in 4 verschiedenen Sets mit je 24 Karten.",
+            "beschreibung": "<p>Plusrechnungen im Zahlenraum bis 100 fürs Kopfrechnen in der 2. Klasse.</p><p><b>So geht das Spiel:</b> Die Domino-Karten werden so aneinandergelegt, dass neben jeder Rechnung das passende Ergebnis liegt. Los geht es bei «Start», fertig ist die Reihe bei «Ziel».</p><p><b>Das bekommst du:</b></p><ul><li>4 verschiedene Sets mit je 24 Domino-Karten</li><li>Mit Start und Ziel: Die Kinder merken selbst, ob die Reihe aufgeht</li><li>Jedes Set beginnt auf einer neuen Seite</li><li>Einfach ausdrucken, nach Wunsch laminieren und ausschneiden</li></ul>",
+            "faecher": [
+                "Mathematik"
+            ],
+            "typ": "Spiel",
+            "umfang": "9 Seiten",
+            "zyklen": [
+                1
+            ],
+            "schlagwoerter": [
+                "domino",
+                "legespiel",
+                "2. Klasse",
+                "kopfrechnen",
+                "plus",
+                "addition",
+                "zahlenraum 100",
+                "mathe",
+                "spiel"
+            ],
+            "preis": 150,
+            "bild": "bilder/mathe-domino-plus-2-klasse-bis-100.webp",
+            "bild_klein": false,
+            "dateien": [
+                "Domino_Plus_2_Klasse_bis_100.pdf"
+            ]
+        },
+        {
+            "quelle": "mathe-domino-minus-2-klasse-bis-100",
+            "gruppe": "Mathe-Spiele",
+            "titel": "Domino: Minus bis 100 (2. Klasse)",
+            "kurz": "Legespiel mit Start und Ziel: Minusrechnungen bis 100 in 4 verschiedenen Sets mit je 24 Karten.",
+            "beschreibung": "<p>Minusrechnungen im Zahlenraum bis 100 fürs Kopfrechnen in der 2. Klasse.</p><p><b>So geht das Spiel:</b> Die Domino-Karten werden so aneinandergelegt, dass neben jeder Rechnung das passende Ergebnis liegt. Los geht es bei «Start», fertig ist die Reihe bei «Ziel».</p><p><b>Das bekommst du:</b></p><ul><li>4 verschiedene Sets mit je 24 Domino-Karten</li><li>Mit Start und Ziel: Die Kinder merken selbst, ob die Reihe aufgeht</li><li>Jedes Set beginnt auf einer neuen Seite</li><li>Einfach ausdrucken, nach Wunsch laminieren und ausschneiden</li></ul>",
+            "faecher": [
+                "Mathematik"
+            ],
+            "typ": "Spiel",
+            "umfang": "9 Seiten",
+            "zyklen": [
+                1
+            ],
+            "schlagwoerter": [
+                "domino",
+                "legespiel",
+                "2. Klasse",
+                "kopfrechnen",
+                "minus",
+                "subtraktion",
+                "zahlenraum 100",
+                "mathe",
+                "spiel"
+            ],
+            "preis": 150,
+            "bild": "bilder/mathe-domino-minus-2-klasse-bis-100.webp",
+            "bild_klein": false,
+            "dateien": [
+                "Domino_Minus_2_Klasse_bis_100.pdf"
+            ]
+        },
+        {
+            "quelle": "mathe-domino-plus-minus-gemischt-2-klasse-bis-100",
+            "gruppe": "Mathe-Spiele",
+            "titel": "Domino: Plus & Minus bis 100 (2. Klasse)",
+            "kurz": "Legespiel mit Start und Ziel: Plus- und Minusrechnungen bis 100 in 4 verschiedenen Sets mit je 24 Karten.",
+            "beschreibung": "<p>Gemischte Plus- und Minusrechnungen (ausgewogen verteilt) im Zahlenraum bis 100 fürs Kopfrechnen in der 2. Klasse.</p><p><b>So geht das Spiel:</b> Die Domino-Karten werden so aneinandergelegt, dass neben jeder Rechnung das passende Ergebnis liegt. Los geht es bei «Start», fertig ist die Reihe bei «Ziel».</p><p><b>Das bekommst du:</b></p><ul><li>4 verschiedene Sets mit je 24 Domino-Karten</li><li>Mit Start und Ziel: Die Kinder merken selbst, ob die Reihe aufgeht</li><li>Jedes Set beginnt auf einer neuen Seite</li><li>Einfach ausdrucken, nach Wunsch laminieren und ausschneiden</li></ul>",
+            "faecher": [
+                "Mathematik"
+            ],
+            "typ": "Spiel",
+            "umfang": "9 Seiten",
+            "zyklen": [
+                1
+            ],
+            "schlagwoerter": [
+                "domino",
+                "legespiel",
+                "2. Klasse",
+                "kopfrechnen",
+                "plus",
+                "minus",
+                "addition",
+                "subtraktion",
+                "zahlenraum 100",
+                "mathe",
+                "spiel"
+            ],
+            "preis": 150,
+            "bild": "bilder/mathe-domino-plus-minus-gemischt-2-klasse-bis-100.webp",
+            "bild_klein": false,
+            "dateien": [
+                "Domino_Plus_Minus_gemischt_2_Klasse_bis_100.pdf"
+            ]
+        },
+        {
+            "quelle": "mathe-domino-plus-3-klasse-bis-1000",
+            "gruppe": "Mathe-Spiele",
+            "titel": "Domino: Plus bis 1000 (3. Klasse)",
+            "kurz": "Legespiel mit Start und Ziel: Plusrechnungen bis 1000 in 4 verschiedenen Sets mit je 24 Karten.",
+            "beschreibung": "<p>Plusrechnungen im Zahlenraum bis 1000 fürs Kopfrechnen in der 3. Klasse.</p><p><b>So geht das Spiel:</b> Die Domino-Karten werden so aneinandergelegt, dass neben jeder Rechnung das passende Ergebnis liegt. Los geht es bei «Start», fertig ist die Reihe bei «Ziel».</p><p><b>Das bekommst du:</b></p><ul><li>4 verschiedene Sets mit je 24 Domino-Karten</li><li>Mit Start und Ziel: Die Kinder merken selbst, ob die Reihe aufgeht</li><li>Jedes Set beginnt auf einer neuen Seite</li><li>Einfach ausdrucken, nach Wunsch laminieren und ausschneiden</li></ul>",
+            "faecher": [
+                "Mathematik"
+            ],
+            "typ": "Spiel",
+            "umfang": "9 Seiten",
+            "zyklen": [
+                2
+            ],
+            "schlagwoerter": [
+                "domino",
+                "legespiel",
+                "3. Klasse",
+                "kopfrechnen",
+                "plus",
+                "addition",
+                "zahlenraum 1000",
+                "mathe",
+                "spiel"
+            ],
+            "preis": 150,
+            "bild": "bilder/mathe-domino-plus-3-klasse-bis-1000.webp",
+            "bild_klein": false,
+            "dateien": [
+                "Domino_Plus_3_Klasse_bis_1000.pdf"
+            ]
+        },
+        {
+            "quelle": "mathe-domino-minus-3-klasse-bis-1000",
+            "gruppe": "Mathe-Spiele",
+            "titel": "Domino: Minus bis 1000 (3. Klasse)",
+            "kurz": "Legespiel mit Start und Ziel: Minusrechnungen bis 1000 in 4 verschiedenen Sets mit je 24 Karten.",
+            "beschreibung": "<p>Minusrechnungen im Zahlenraum bis 1000 fürs Kopfrechnen in der 3. Klasse.</p><p><b>So geht das Spiel:</b> Die Domino-Karten werden so aneinandergelegt, dass neben jeder Rechnung das passende Ergebnis liegt. Los geht es bei «Start», fertig ist die Reihe bei «Ziel».</p><p><b>Das bekommst du:</b></p><ul><li>4 verschiedene Sets mit je 24 Domino-Karten</li><li>Mit Start und Ziel: Die Kinder merken selbst, ob die Reihe aufgeht</li><li>Jedes Set beginnt auf einer neuen Seite</li><li>Einfach ausdrucken, nach Wunsch laminieren und ausschneiden</li></ul>",
+            "faecher": [
+                "Mathematik"
+            ],
+            "typ": "Spiel",
+            "umfang": "9 Seiten",
+            "zyklen": [
+                2
+            ],
+            "schlagwoerter": [
+                "domino",
+                "legespiel",
+                "3. Klasse",
+                "kopfrechnen",
+                "minus",
+                "subtraktion",
+                "zahlenraum 1000",
+                "mathe",
+                "spiel"
+            ],
+            "preis": 150,
+            "bild": "bilder/mathe-domino-minus-3-klasse-bis-1000.webp",
+            "bild_klein": false,
+            "dateien": [
+                "Domino_Minus_3_Klasse_bis_1000.pdf"
+            ]
+        },
+        {
+            "quelle": "mathe-domino-plus-minus-gemischt-3-klasse-bis-1000",
+            "gruppe": "Mathe-Spiele",
+            "titel": "Domino: Plus & Minus bis 1000 (3. Klasse)",
+            "kurz": "Legespiel mit Start und Ziel: Plus- und Minusrechnungen bis 1000 in 4 verschiedenen Sets mit je 24 Karten.",
+            "beschreibung": "<p>Gemischte Plus- und Minusrechnungen (ausgewogen verteilt) im Zahlenraum bis 1000 fürs Kopfrechnen in der 3. Klasse.</p><p><b>So geht das Spiel:</b> Die Domino-Karten werden so aneinandergelegt, dass neben jeder Rechnung das passende Ergebnis liegt. Los geht es bei «Start», fertig ist die Reihe bei «Ziel».</p><p><b>Das bekommst du:</b></p><ul><li>4 verschiedene Sets mit je 24 Domino-Karten</li><li>Mit Start und Ziel: Die Kinder merken selbst, ob die Reihe aufgeht</li><li>Jedes Set beginnt auf einer neuen Seite</li><li>Einfach ausdrucken, nach Wunsch laminieren und ausschneiden</li></ul>",
+            "faecher": [
+                "Mathematik"
+            ],
+            "typ": "Spiel",
+            "umfang": "9 Seiten",
+            "zyklen": [
+                2
+            ],
+            "schlagwoerter": [
+                "domino",
+                "legespiel",
+                "3. Klasse",
+                "kopfrechnen",
+                "plus",
+                "minus",
+                "addition",
+                "subtraktion",
+                "zahlenraum 1000",
+                "mathe",
+                "spiel"
+            ],
+            "preis": 150,
+            "bild": "bilder/mathe-domino-plus-minus-gemischt-3-klasse-bis-1000.webp",
+            "bild_klein": false,
+            "dateien": [
+                "Domino_Plus_Minus_gemischt_3_Klasse_bis_1000.pdf"
+            ]
+        },
+        {
+            "quelle": "mathe-domino-plus-4-klasse-bis-10000",
+            "gruppe": "Mathe-Spiele",
+            "titel": "Domino: Plus bis 10'000 (4. Klasse)",
+            "kurz": "Legespiel mit Start und Ziel: Plusrechnungen bis 10'000 in 4 verschiedenen Sets mit je 24 Karten.",
+            "beschreibung": "<p>Plusrechnungen im Zahlenraum bis 10'000 fürs Kopfrechnen in der 4. Klasse.</p><p><b>So geht das Spiel:</b> Die Domino-Karten werden so aneinandergelegt, dass neben jeder Rechnung das passende Ergebnis liegt. Los geht es bei «Start», fertig ist die Reihe bei «Ziel».</p><p><b>Das bekommst du:</b></p><ul><li>4 verschiedene Sets mit je 24 Domino-Karten</li><li>Mit Start und Ziel: Die Kinder merken selbst, ob die Reihe aufgeht</li><li>Jedes Set beginnt auf einer neuen Seite</li><li>Einfach ausdrucken, nach Wunsch laminieren und ausschneiden</li></ul>",
+            "faecher": [
+                "Mathematik"
+            ],
+            "typ": "Spiel",
+            "umfang": "9 Seiten",
+            "zyklen": [
+                2
+            ],
+            "schlagwoerter": [
+                "domino",
+                "legespiel",
+                "4. Klasse",
+                "kopfrechnen",
+                "plus",
+                "addition",
+                "zahlenraum 10'000",
+                "mathe",
+                "spiel"
+            ],
+            "preis": 150,
+            "bild": "bilder/mathe-domino-plus-4-klasse-bis-10000.webp",
+            "bild_klein": false,
+            "dateien": [
+                "Domino_Plus_4_Klasse_bis_10000.pdf"
+            ]
+        },
+        {
+            "quelle": "mathe-domino-minus-4-klasse-bis-10000",
+            "gruppe": "Mathe-Spiele",
+            "titel": "Domino: Minus bis 10'000 (4. Klasse)",
+            "kurz": "Legespiel mit Start und Ziel: Minusrechnungen bis 10'000 in 4 verschiedenen Sets mit je 24 Karten.",
+            "beschreibung": "<p>Minusrechnungen im Zahlenraum bis 10'000 fürs Kopfrechnen in der 4. Klasse.</p><p><b>So geht das Spiel:</b> Die Domino-Karten werden so aneinandergelegt, dass neben jeder Rechnung das passende Ergebnis liegt. Los geht es bei «Start», fertig ist die Reihe bei «Ziel».</p><p><b>Das bekommst du:</b></p><ul><li>4 verschiedene Sets mit je 24 Domino-Karten</li><li>Mit Start und Ziel: Die Kinder merken selbst, ob die Reihe aufgeht</li><li>Jedes Set beginnt auf einer neuen Seite</li><li>Einfach ausdrucken, nach Wunsch laminieren und ausschneiden</li></ul>",
+            "faecher": [
+                "Mathematik"
+            ],
+            "typ": "Spiel",
+            "umfang": "9 Seiten",
+            "zyklen": [
+                2
+            ],
+            "schlagwoerter": [
+                "domino",
+                "legespiel",
+                "4. Klasse",
+                "kopfrechnen",
+                "minus",
+                "subtraktion",
+                "zahlenraum 10'000",
+                "mathe",
+                "spiel"
+            ],
+            "preis": 150,
+            "bild": "bilder/mathe-domino-minus-4-klasse-bis-10000.webp",
+            "bild_klein": false,
+            "dateien": [
+                "Domino_Minus_4_Klasse_bis_10000.pdf"
+            ]
+        },
+        {
+            "quelle": "mathe-domino-plus-minus-gemischt-4-klasse-bis-10000",
+            "gruppe": "Mathe-Spiele",
+            "titel": "Domino: Plus & Minus bis 10'000 (4. Klasse)",
+            "kurz": "Legespiel mit Start und Ziel: Plus- und Minusrechnungen bis 10'000 in 4 verschiedenen Sets mit je 24 Karten.",
+            "beschreibung": "<p>Gemischte Plus- und Minusrechnungen (ausgewogen verteilt) im Zahlenraum bis 10'000 fürs Kopfrechnen in der 4. Klasse.</p><p><b>So geht das Spiel:</b> Die Domino-Karten werden so aneinandergelegt, dass neben jeder Rechnung das passende Ergebnis liegt. Los geht es bei «Start», fertig ist die Reihe bei «Ziel».</p><p><b>Das bekommst du:</b></p><ul><li>4 verschiedene Sets mit je 24 Domino-Karten</li><li>Mit Start und Ziel: Die Kinder merken selbst, ob die Reihe aufgeht</li><li>Jedes Set beginnt auf einer neuen Seite</li><li>Einfach ausdrucken, nach Wunsch laminieren und ausschneiden</li></ul>",
+            "faecher": [
+                "Mathematik"
+            ],
+            "typ": "Spiel",
+            "umfang": "9 Seiten",
+            "zyklen": [
+                2
+            ],
+            "schlagwoerter": [
+                "domino",
+                "legespiel",
+                "4. Klasse",
+                "kopfrechnen",
+                "plus",
+                "minus",
+                "addition",
+                "subtraktion",
+                "zahlenraum 10'000",
+                "mathe",
+                "spiel"
+            ],
+            "preis": 150,
+            "bild": "bilder/mathe-domino-plus-minus-gemischt-4-klasse-bis-10000.webp",
+            "bild_klein": false,
+            "dateien": [
+                "Domino_Plus_Minus_gemischt_4_Klasse_bis_10000.pdf"
+            ]
+        },
+        {
+            "quelle": "mathe-domino-plus-4-klasse-bis-100000",
+            "gruppe": "Mathe-Spiele",
+            "titel": "Domino: Plus bis 100'000 (4. Klasse)",
+            "kurz": "Legespiel mit Start und Ziel: Plusrechnungen bis 100'000 in 4 verschiedenen Sets mit je 24 Karten.",
+            "beschreibung": "<p>Plusrechnungen im Zahlenraum bis 100'000 fürs Kopfrechnen in der 4. Klasse.</p><p><b>So geht das Spiel:</b> Die Domino-Karten werden so aneinandergelegt, dass neben jeder Rechnung das passende Ergebnis liegt. Los geht es bei «Start», fertig ist die Reihe bei «Ziel».</p><p><b>Das bekommst du:</b></p><ul><li>4 verschiedene Sets mit je 24 Domino-Karten</li><li>Mit Start und Ziel: Die Kinder merken selbst, ob die Reihe aufgeht</li><li>Jedes Set beginnt auf einer neuen Seite</li><li>Einfach ausdrucken, nach Wunsch laminieren und ausschneiden</li></ul>",
+            "faecher": [
+                "Mathematik"
+            ],
+            "typ": "Spiel",
+            "umfang": "9 Seiten",
+            "zyklen": [
+                2
+            ],
+            "schlagwoerter": [
+                "domino",
+                "legespiel",
+                "4. Klasse",
+                "kopfrechnen",
+                "plus",
+                "addition",
+                "zahlenraum 100'000",
+                "mathe",
+                "spiel"
+            ],
+            "preis": 150,
+            "bild": "bilder/mathe-domino-plus-4-klasse-bis-100000.webp",
+            "bild_klein": false,
+            "dateien": [
+                "Domino_Plus_4_Klasse_bis_100000.pdf"
+            ]
+        },
+        {
+            "quelle": "mathe-domino-minus-4-klasse-bis-100000",
+            "gruppe": "Mathe-Spiele",
+            "titel": "Domino: Minus bis 100'000 (4. Klasse)",
+            "kurz": "Legespiel mit Start und Ziel: Minusrechnungen bis 100'000 in 4 verschiedenen Sets mit je 24 Karten.",
+            "beschreibung": "<p>Minusrechnungen im Zahlenraum bis 100'000 fürs Kopfrechnen in der 4. Klasse.</p><p><b>So geht das Spiel:</b> Die Domino-Karten werden so aneinandergelegt, dass neben jeder Rechnung das passende Ergebnis liegt. Los geht es bei «Start», fertig ist die Reihe bei «Ziel».</p><p><b>Das bekommst du:</b></p><ul><li>4 verschiedene Sets mit je 24 Domino-Karten</li><li>Mit Start und Ziel: Die Kinder merken selbst, ob die Reihe aufgeht</li><li>Jedes Set beginnt auf einer neuen Seite</li><li>Einfach ausdrucken, nach Wunsch laminieren und ausschneiden</li></ul>",
+            "faecher": [
+                "Mathematik"
+            ],
+            "typ": "Spiel",
+            "umfang": "9 Seiten",
+            "zyklen": [
+                2
+            ],
+            "schlagwoerter": [
+                "domino",
+                "legespiel",
+                "4. Klasse",
+                "kopfrechnen",
+                "minus",
+                "subtraktion",
+                "zahlenraum 100'000",
+                "mathe",
+                "spiel"
+            ],
+            "preis": 150,
+            "bild": "bilder/mathe-domino-minus-4-klasse-bis-100000.webp",
+            "bild_klein": false,
+            "dateien": [
+                "Domino_Minus_4_Klasse_bis_100000.pdf"
+            ]
+        },
+        {
+            "quelle": "mathe-domino-plus-minus-gemischt-4-klasse-bis-100000",
+            "gruppe": "Mathe-Spiele",
+            "titel": "Domino: Plus & Minus bis 100'000 (4. Klasse)",
+            "kurz": "Legespiel mit Start und Ziel: Plus- und Minusrechnungen bis 100'000 in 4 verschiedenen Sets mit je 24 Karten.",
+            "beschreibung": "<p>Gemischte Plus- und Minusrechnungen (ausgewogen verteilt) im Zahlenraum bis 100'000 fürs Kopfrechnen in der 4. Klasse.</p><p><b>So geht das Spiel:</b> Die Domino-Karten werden so aneinandergelegt, dass neben jeder Rechnung das passende Ergebnis liegt. Los geht es bei «Start», fertig ist die Reihe bei «Ziel».</p><p><b>Das bekommst du:</b></p><ul><li>4 verschiedene Sets mit je 24 Domino-Karten</li><li>Mit Start und Ziel: Die Kinder merken selbst, ob die Reihe aufgeht</li><li>Jedes Set beginnt auf einer neuen Seite</li><li>Einfach ausdrucken, nach Wunsch laminieren und ausschneiden</li></ul>",
+            "faecher": [
+                "Mathematik"
+            ],
+            "typ": "Spiel",
+            "umfang": "9 Seiten",
+            "zyklen": [
+                2
+            ],
+            "schlagwoerter": [
+                "domino",
+                "legespiel",
+                "4. Klasse",
+                "kopfrechnen",
+                "plus",
+                "minus",
+                "addition",
+                "subtraktion",
+                "zahlenraum 100'000",
+                "mathe",
+                "spiel"
+            ],
+            "preis": 150,
+            "bild": "bilder/mathe-domino-plus-minus-gemischt-4-klasse-bis-100000.webp",
+            "bild_klein": false,
+            "dateien": [
+                "Domino_Plus_Minus_gemischt_4_Klasse_bis_100000.pdf"
+            ]
+        },
+        {
+            "quelle": "mathe-domino-plus-4-klasse-bis-1-million",
+            "gruppe": "Mathe-Spiele",
+            "titel": "Domino: Plus bis 1 Million (4. Klasse)",
+            "kurz": "Legespiel mit Start und Ziel: Plusrechnungen bis 1 Million in 4 verschiedenen Sets mit je 24 Karten.",
+            "beschreibung": "<p>Plusrechnungen im Zahlenraum bis 1 Million fürs Kopfrechnen in der 4. Klasse.</p><p><b>So geht das Spiel:</b> Die Domino-Karten werden so aneinandergelegt, dass neben jeder Rechnung das passende Ergebnis liegt. Los geht es bei «Start», fertig ist die Reihe bei «Ziel».</p><p><b>Das bekommst du:</b></p><ul><li>4 verschiedene Sets mit je 24 Domino-Karten</li><li>Mit Start und Ziel: Die Kinder merken selbst, ob die Reihe aufgeht</li><li>Jedes Set beginnt auf einer neuen Seite</li><li>Einfach ausdrucken, nach Wunsch laminieren und ausschneiden</li></ul>",
+            "faecher": [
+                "Mathematik"
+            ],
+            "typ": "Spiel",
+            "umfang": "9 Seiten",
+            "zyklen": [
+                2
+            ],
+            "schlagwoerter": [
+                "domino",
+                "legespiel",
+                "4. Klasse",
+                "kopfrechnen",
+                "plus",
+                "addition",
+                "zahlenraum 1 Million",
+                "mathe",
+                "spiel"
+            ],
+            "preis": 150,
+            "bild": "bilder/mathe-domino-plus-4-klasse-bis-1-million.webp",
+            "bild_klein": false,
+            "dateien": [
+                "Domino_Plus_4_Klasse_bis_1_Million.pdf"
+            ]
+        },
+        {
+            "quelle": "mathe-domino-minus-4-klasse-bis-1-million",
+            "gruppe": "Mathe-Spiele",
+            "titel": "Domino: Minus bis 1 Million (4. Klasse)",
+            "kurz": "Legespiel mit Start und Ziel: Minusrechnungen bis 1 Million in 4 verschiedenen Sets mit je 24 Karten.",
+            "beschreibung": "<p>Minusrechnungen im Zahlenraum bis 1 Million fürs Kopfrechnen in der 4. Klasse.</p><p><b>So geht das Spiel:</b> Die Domino-Karten werden so aneinandergelegt, dass neben jeder Rechnung das passende Ergebnis liegt. Los geht es bei «Start», fertig ist die Reihe bei «Ziel».</p><p><b>Das bekommst du:</b></p><ul><li>4 verschiedene Sets mit je 24 Domino-Karten</li><li>Mit Start und Ziel: Die Kinder merken selbst, ob die Reihe aufgeht</li><li>Jedes Set beginnt auf einer neuen Seite</li><li>Einfach ausdrucken, nach Wunsch laminieren und ausschneiden</li></ul>",
+            "faecher": [
+                "Mathematik"
+            ],
+            "typ": "Spiel",
+            "umfang": "9 Seiten",
+            "zyklen": [
+                2
+            ],
+            "schlagwoerter": [
+                "domino",
+                "legespiel",
+                "4. Klasse",
+                "kopfrechnen",
+                "minus",
+                "subtraktion",
+                "zahlenraum 1 Million",
+                "mathe",
+                "spiel"
+            ],
+            "preis": 150,
+            "bild": "bilder/mathe-domino-minus-4-klasse-bis-1-million.webp",
+            "bild_klein": false,
+            "dateien": [
+                "Domino_Minus_4_Klasse_bis_1_Million.pdf"
+            ]
+        },
+        {
+            "quelle": "mathe-domino-plus-minus-gemischt-4-klasse-bis-1-million",
+            "gruppe": "Mathe-Spiele",
+            "titel": "Domino: Plus & Minus bis 1 Million (4. Klasse)",
+            "kurz": "Legespiel mit Start und Ziel: Plus- und Minusrechnungen bis 1 Million in 4 verschiedenen Sets mit je 24 Karten.",
+            "beschreibung": "<p>Gemischte Plus- und Minusrechnungen (ausgewogen verteilt) im Zahlenraum bis 1 Million fürs Kopfrechnen in der 4. Klasse.</p><p><b>So geht das Spiel:</b> Die Domino-Karten werden so aneinandergelegt, dass neben jeder Rechnung das passende Ergebnis liegt. Los geht es bei «Start», fertig ist die Reihe bei «Ziel».</p><p><b>Das bekommst du:</b></p><ul><li>4 verschiedene Sets mit je 24 Domino-Karten</li><li>Mit Start und Ziel: Die Kinder merken selbst, ob die Reihe aufgeht</li><li>Jedes Set beginnt auf einer neuen Seite</li><li>Einfach ausdrucken, nach Wunsch laminieren und ausschneiden</li></ul>",
+            "faecher": [
+                "Mathematik"
+            ],
+            "typ": "Spiel",
+            "umfang": "9 Seiten",
+            "zyklen": [
+                2
+            ],
+            "schlagwoerter": [
+                "domino",
+                "legespiel",
+                "4. Klasse",
+                "kopfrechnen",
+                "plus",
+                "minus",
+                "addition",
+                "subtraktion",
+                "zahlenraum 1 Million",
+                "mathe",
+                "spiel"
+            ],
+            "preis": 150,
+            "bild": "bilder/mathe-domino-plus-minus-gemischt-4-klasse-bis-1-million.webp",
+            "bild_klein": false,
+            "dateien": [
+                "Domino_Plus_Minus_gemischt_4_Klasse_bis_1_Million.pdf"
+            ]
+        },
+        {
+            "quelle": "mathe-domino-plus-5-klasse-dezimalzahlen",
+            "gruppe": "Mathe-Spiele",
+            "titel": "Domino: Plus mit Dezimalzahlen (5. Klasse)",
+            "kurz": "Legespiel mit Start und Ziel: Plusrechnungen mit Dezimalzahlen in 4 verschiedenen Sets mit je 24 Karten.",
+            "beschreibung": "<p>Plusrechnungen mit Dezimalzahlen (einfach, ohne Übergang) fürs Kopfrechnen in der 5. Klasse. Dazugezählt wird immer nur eine einzelne Stelle, damit die Rechnungen im Kopf lösbar bleiben.</p><p><b>So geht das Spiel:</b> Die Domino-Karten werden so aneinandergelegt, dass neben jeder Rechnung das passende Ergebnis liegt. Los geht es bei «Start», fertig ist die Reihe bei «Ziel».</p><p><b>Das bekommst du:</b></p><ul><li>4 verschiedene Sets mit je 24 Domino-Karten</li><li>Mit Start und Ziel: Die Kinder merken selbst, ob die Reihe aufgeht</li><li>Jedes Set beginnt auf einer neuen Seite</li><li>Einfach ausdrucken, nach Wunsch laminieren und ausschneiden</li></ul>",
+            "faecher": [
+                "Mathematik"
+            ],
+            "typ": "Spiel",
+            "umfang": "9 Seiten",
+            "zyklen": [
+                2
+            ],
+            "schlagwoerter": [
+                "domino",
+                "legespiel",
+                "5. Klasse",
+                "kopfrechnen",
+                "plus",
+                "addition",
+                "dezimalzahlen",
+                "mathe",
+                "spiel"
+            ],
+            "preis": 150,
+            "bild": "bilder/mathe-domino-plus-5-klasse-dezimalzahlen.webp",
+            "bild_klein": false,
+            "dateien": [
+                "Domino_Plus_5_Klasse_Dezimalzahlen.pdf"
+            ]
+        },
+        {
+            "quelle": "mathe-domino-minus-5-klasse-dezimalzahlen",
+            "gruppe": "Mathe-Spiele",
+            "titel": "Domino: Minus mit Dezimalzahlen (5. Klasse)",
+            "kurz": "Legespiel mit Start und Ziel: Minusrechnungen mit Dezimalzahlen in 4 verschiedenen Sets mit je 24 Karten.",
+            "beschreibung": "<p>Minusrechnungen mit Dezimalzahlen (einfach, ohne Übergang) fürs Kopfrechnen in der 5. Klasse. Abgezogen wird immer nur eine einzelne Stelle, damit die Rechnungen im Kopf lösbar bleiben.</p><p><b>So geht das Spiel:</b> Die Domino-Karten werden so aneinandergelegt, dass neben jeder Rechnung das passende Ergebnis liegt. Los geht es bei «Start», fertig ist die Reihe bei «Ziel».</p><p><b>Das bekommst du:</b></p><ul><li>4 verschiedene Sets mit je 24 Domino-Karten</li><li>Mit Start und Ziel: Die Kinder merken selbst, ob die Reihe aufgeht</li><li>Jedes Set beginnt auf einer neuen Seite</li><li>Einfach ausdrucken, nach Wunsch laminieren und ausschneiden</li></ul>",
+            "faecher": [
+                "Mathematik"
+            ],
+            "typ": "Spiel",
+            "umfang": "9 Seiten",
+            "zyklen": [
+                2
+            ],
+            "schlagwoerter": [
+                "domino",
+                "legespiel",
+                "5. Klasse",
+                "kopfrechnen",
+                "minus",
+                "subtraktion",
+                "dezimalzahlen",
+                "mathe",
+                "spiel"
+            ],
+            "preis": 150,
+            "bild": "bilder/mathe-domino-minus-5-klasse-dezimalzahlen.webp",
+            "bild_klein": false,
+            "dateien": [
+                "Domino_Minus_5_Klasse_Dezimalzahlen.pdf"
+            ]
+        },
+        {
+            "quelle": "mathe-domino-plus-minus-gemischt-5-klasse-dezimalzahlen",
+            "gruppe": "Mathe-Spiele",
+            "titel": "Domino: Plus & Minus mit Dezimalzahlen (5. Klasse)",
+            "kurz": "Legespiel mit Start und Ziel: Plus- und Minusrechnungen mit Dezimalzahlen in 4 verschiedenen Sets mit je 24 Karten.",
+            "beschreibung": "<p>Gemischte Plus- und Minusrechnungen (ausgewogen verteilt) mit Dezimalzahlen (einfach, ohne Übergang) fürs Kopfrechnen in der 5. Klasse. Dazugezählt oder abgezogen wird immer nur eine einzelne Stelle, damit die Rechnungen im Kopf lösbar bleiben.</p><p><b>So geht das Spiel:</b> Die Domino-Karten werden so aneinandergelegt, dass neben jeder Rechnung das passende Ergebnis liegt. Los geht es bei «Start», fertig ist die Reihe bei «Ziel».</p><p><b>Das bekommst du:</b></p><ul><li>4 verschiedene Sets mit je 24 Domino-Karten</li><li>Mit Start und Ziel: Die Kinder merken selbst, ob die Reihe aufgeht</li><li>Jedes Set beginnt auf einer neuen Seite</li><li>Einfach ausdrucken, nach Wunsch laminieren und ausschneiden</li></ul>",
+            "faecher": [
+                "Mathematik"
+            ],
+            "typ": "Spiel",
+            "umfang": "9 Seiten",
+            "zyklen": [
+                2
+            ],
+            "schlagwoerter": [
+                "domino",
+                "legespiel",
+                "5. Klasse",
+                "kopfrechnen",
+                "plus",
+                "minus",
+                "addition",
+                "subtraktion",
+                "dezimalzahlen",
+                "mathe",
+                "spiel"
+            ],
+            "preis": 150,
+            "bild": "bilder/mathe-domino-plus-minus-gemischt-5-klasse-dezimalzahlen.webp",
+            "bild_klein": false,
+            "dateien": [
+                "Domino_Plus_Minus_gemischt_5_Klasse_Dezimalzahlen.pdf"
+            ]
+        },
+        {
+            "quelle": "mathe-domino-plus-6-klasse-dezimalzahlen",
+            "gruppe": "Mathe-Spiele",
+            "titel": "Domino: Plus mit Dezimalzahlen (6. Klasse)",
+            "kurz": "Legespiel mit Start und Ziel: Plusrechnungen mit Dezimalzahlen in 4 verschiedenen Sets mit je 24 Karten.",
+            "beschreibung": "<p>Plusrechnungen mit Dezimalzahlen (auch mit Übergang) fürs Kopfrechnen in der 6. Klasse. Dazugezählt wird immer nur eine einzelne Stelle, damit die Rechnungen im Kopf lösbar bleiben.</p><p><b>So geht das Spiel:</b> Die Domino-Karten werden so aneinandergelegt, dass neben jeder Rechnung das passende Ergebnis liegt. Los geht es bei «Start», fertig ist die Reihe bei «Ziel».</p><p><b>Das bekommst du:</b></p><ul><li>4 verschiedene Sets mit je 24 Domino-Karten</li><li>Mit Start und Ziel: Die Kinder merken selbst, ob die Reihe aufgeht</li><li>Jedes Set beginnt auf einer neuen Seite</li><li>Einfach ausdrucken, nach Wunsch laminieren und ausschneiden</li></ul>",
+            "faecher": [
+                "Mathematik"
+            ],
+            "typ": "Spiel",
+            "umfang": "9 Seiten",
+            "zyklen": [
+                2
+            ],
+            "schlagwoerter": [
+                "domino",
+                "legespiel",
+                "6. Klasse",
+                "kopfrechnen",
+                "plus",
+                "addition",
+                "dezimalzahlen",
+                "mathe",
+                "spiel"
+            ],
+            "preis": 150,
+            "bild": "bilder/mathe-domino-plus-6-klasse-dezimalzahlen.webp",
+            "bild_klein": false,
+            "dateien": [
+                "Domino_Plus_6_Klasse_Dezimalzahlen.pdf"
+            ]
+        },
+        {
+            "quelle": "mathe-domino-minus-6-klasse-dezimalzahlen",
+            "gruppe": "Mathe-Spiele",
+            "titel": "Domino: Minus mit Dezimalzahlen (6. Klasse)",
+            "kurz": "Legespiel mit Start und Ziel: Minusrechnungen mit Dezimalzahlen in 4 verschiedenen Sets mit je 24 Karten.",
+            "beschreibung": "<p>Minusrechnungen mit Dezimalzahlen (auch mit Übergang) fürs Kopfrechnen in der 6. Klasse. Abgezogen wird immer nur eine einzelne Stelle, damit die Rechnungen im Kopf lösbar bleiben.</p><p><b>So geht das Spiel:</b> Die Domino-Karten werden so aneinandergelegt, dass neben jeder Rechnung das passende Ergebnis liegt. Los geht es bei «Start», fertig ist die Reihe bei «Ziel».</p><p><b>Das bekommst du:</b></p><ul><li>4 verschiedene Sets mit je 24 Domino-Karten</li><li>Mit Start und Ziel: Die Kinder merken selbst, ob die Reihe aufgeht</li><li>Jedes Set beginnt auf einer neuen Seite</li><li>Einfach ausdrucken, nach Wunsch laminieren und ausschneiden</li></ul>",
+            "faecher": [
+                "Mathematik"
+            ],
+            "typ": "Spiel",
+            "umfang": "9 Seiten",
+            "zyklen": [
+                2
+            ],
+            "schlagwoerter": [
+                "domino",
+                "legespiel",
+                "6. Klasse",
+                "kopfrechnen",
+                "minus",
+                "subtraktion",
+                "dezimalzahlen",
+                "mathe",
+                "spiel"
+            ],
+            "preis": 150,
+            "bild": "bilder/mathe-domino-minus-6-klasse-dezimalzahlen.webp",
+            "bild_klein": false,
+            "dateien": [
+                "Domino_Minus_6_Klasse_Dezimalzahlen.pdf"
+            ]
+        },
+        {
+            "quelle": "mathe-domino-plus-minus-gemischt-6-klasse-dezimalzahlen",
+            "gruppe": "Mathe-Spiele",
+            "titel": "Domino: Plus & Minus mit Dezimalzahlen (6. Klasse)",
+            "kurz": "Legespiel mit Start und Ziel: Plus- und Minusrechnungen mit Dezimalzahlen in 4 verschiedenen Sets mit je 24 Karten.",
+            "beschreibung": "<p>Gemischte Plus- und Minusrechnungen (ausgewogen verteilt) mit Dezimalzahlen (auch mit Übergang) fürs Kopfrechnen in der 6. Klasse. Dazugezählt oder abgezogen wird immer nur eine einzelne Stelle, damit die Rechnungen im Kopf lösbar bleiben.</p><p><b>So geht das Spiel:</b> Die Domino-Karten werden so aneinandergelegt, dass neben jeder Rechnung das passende Ergebnis liegt. Los geht es bei «Start», fertig ist die Reihe bei «Ziel».</p><p><b>Das bekommst du:</b></p><ul><li>4 verschiedene Sets mit je 24 Domino-Karten</li><li>Mit Start und Ziel: Die Kinder merken selbst, ob die Reihe aufgeht</li><li>Jedes Set beginnt auf einer neuen Seite</li><li>Einfach ausdrucken, nach Wunsch laminieren und ausschneiden</li></ul>",
+            "faecher": [
+                "Mathematik"
+            ],
+            "typ": "Spiel",
+            "umfang": "9 Seiten",
+            "zyklen": [
+                2
+            ],
+            "schlagwoerter": [
+                "domino",
+                "legespiel",
+                "6. Klasse",
+                "kopfrechnen",
+                "plus",
+                "minus",
+                "addition",
+                "subtraktion",
+                "dezimalzahlen",
+                "mathe",
+                "spiel"
+            ],
+            "preis": 150,
+            "bild": "bilder/mathe-domino-plus-minus-gemischt-6-klasse-dezimalzahlen.webp",
+            "bild_klein": false,
+            "dateien": [
+                "Domino_Plus_Minus_gemischt_6_Klasse_Dezimalzahlen.pdf"
+            ]
+        },
+        {
+            "quelle": "mathe-domino-einsdurcheins",
+            "gruppe": "Mathe-Spiele",
+            "titel": "Domino: 1:1 bis 12er-Reihe",
+            "kurz": "Legespiel mit Start und Ziel: Einsdurcheins bis zur 12er-Reihe in 4 verschiedenen Sets mit je 12 Karten.",
+            "beschreibung": "<p>Einsdurcheins-Rechnungen bis zur 12er-Reihe fürs Kopfrechnen.</p><p><b>So geht das Spiel:</b> Die Domino-Karten werden so aneinandergelegt, dass neben jeder Rechnung das passende Ergebnis liegt. Los geht es bei «Start», fertig ist die Reihe bei «Ziel».</p><p><b>Das bekommst du:</b></p><ul><li>4 verschiedene Sets mit je 12 Domino-Karten</li><li>Mit Start und Ziel: Die Kinder merken selbst, ob die Reihe aufgeht</li><li>Jedes Set beginnt auf einer neuen Seite</li><li>Einfach ausdrucken, nach Wunsch laminieren und ausschneiden</li></ul>",
+            "faecher": [
+                "Mathematik"
+            ],
+            "typ": "Spiel",
+            "umfang": "5 Seiten",
+            "zyklen": [
+                2
+            ],
+            "schlagwoerter": [
+                "domino",
+                "legespiel",
+                "kopfrechnen",
+                "1:1",
+                "einsdurcheins",
+                "division",
+                "geteilt",
+                "mathe",
+                "spiel"
+            ],
+            "preis": 150,
+            "bild": "bilder/mathe-domino-einsdurcheins.webp",
+            "bild_klein": false,
+            "dateien": [
+                "Domino_Einsdurcheins.pdf"
+            ]
+        },
+        {
+            "quelle": "mathe-domino-mal-und-geteilt-gemischt",
+            "gruppe": "Mathe-Spiele",
+            "titel": "Domino: 1x1 & 1:1 bis 12er-Reihe",
+            "kurz": "Legespiel mit Start und Ziel: Einmaleins und Einsdurcheins gemischt bis zur 12er-Reihe in 4 verschiedenen Sets mit je 24 Karten.",
+            "beschreibung": "<p>Gemischte Mal- und Geteiltrechnungen bis zur 12er-Reihe (ausgewogen verteilt) fürs Kopfrechnen.</p><p><b>So geht das Spiel:</b> Die Domino-Karten werden so aneinandergelegt, dass neben jeder Rechnung das passende Ergebnis liegt. Los geht es bei «Start», fertig ist die Reihe bei «Ziel».</p><p><b>Das bekommst du:</b></p><ul><li>4 verschiedene Sets mit je 24 Domino-Karten</li><li>Mit Start und Ziel: Die Kinder merken selbst, ob die Reihe aufgeht</li><li>Jedes Set beginnt auf einer neuen Seite</li><li>Einfach ausdrucken, nach Wunsch laminieren und ausschneiden</li></ul>",
+            "faecher": [
+                "Mathematik"
+            ],
+            "typ": "Spiel",
+            "umfang": "9 Seiten",
+            "zyklen": [
+                2
+            ],
+            "schlagwoerter": [
+                "domino",
+                "legespiel",
+                "kopfrechnen",
+                "1x1",
+                "einmaleins",
+                "multiplikation",
+                "1:1",
+                "einsdurcheins",
+                "division",
+                "geteilt",
+                "mathe",
+                "spiel"
+            ],
+            "preis": 150,
+            "bild": "bilder/mathe-domino-mal-und-geteilt-gemischt.webp",
+            "bild_klein": false,
+            "dateien": [
+                "Domino_Mal_und_Geteilt_gemischt.pdf"
+            ]
+        },
+        {
+            "quelle": "mathe-domino-grosses-einmaleins",
+            "gruppe": "Mathe-Spiele",
+            "titel": "Domino: Grosses 1x1 bis 20er-Reihe",
+            "kurz": "Legespiel mit Start und Ziel: Grosses Einmaleins bis zur 20er-Reihe in 4 verschiedenen Sets mit je 36 Karten.",
+            "beschreibung": "<p>Rechnungen aus dem grossen Einmaleins bis zur 20er-Reihe fürs Kopfrechnen.</p><p><b>So geht das Spiel:</b> Die Domino-Karten werden so aneinandergelegt, dass neben jeder Rechnung das passende Ergebnis liegt. Los geht es bei «Start», fertig ist die Reihe bei «Ziel».</p><p><b>Das bekommst du:</b></p><ul><li>4 verschiedene Sets mit je 36 Domino-Karten</li><li>Mit Start und Ziel: Die Kinder merken selbst, ob die Reihe aufgeht</li><li>Jedes Set beginnt auf einer neuen Seite</li><li>Einfach ausdrucken, nach Wunsch laminieren und ausschneiden</li></ul>",
+            "faecher": [
+                "Mathematik"
+            ],
+            "typ": "Spiel",
+            "umfang": "13 Seiten",
+            "zyklen": [
+                2
+            ],
+            "schlagwoerter": [
+                "domino",
+                "legespiel",
+                "kopfrechnen",
+                "1x1",
+                "einmaleins",
+                "multiplikation",
+                "grosses einmaleins",
+                "mathe",
+                "spiel"
+            ],
+            "preis": 150,
+            "bild": "bilder/mathe-domino-grosses-einmaleins.webp",
+            "bild_klein": false,
+            "dateien": [
+                "Domino_Grosses_Einmaleins.pdf"
+            ]
+        },
+        {
+            "quelle": "mathe-domino-grosses-einsdurcheins",
+            "gruppe": "Mathe-Spiele",
+            "titel": "Domino: Grosses 1:1 bis 20er-Reihe",
+            "kurz": "Legespiel mit Start und Ziel: Grosses Einsdurcheins bis zur 20er-Reihe in 4 verschiedenen Sets mit je 20 Karten.",
+            "beschreibung": "<p>Rechnungen aus dem grossen Einsdurcheins bis zur 20er-Reihe fürs Kopfrechnen.</p><p><b>So geht das Spiel:</b> Die Domino-Karten werden so aneinandergelegt, dass neben jeder Rechnung das passende Ergebnis liegt. Los geht es bei «Start», fertig ist die Reihe bei «Ziel».</p><p><b>Das bekommst du:</b></p><ul><li>4 verschiedene Sets mit je 20 Domino-Karten</li><li>Mit Start und Ziel: Die Kinder merken selbst, ob die Reihe aufgeht</li><li>Jedes Set beginnt auf einer neuen Seite</li><li>Einfach ausdrucken, nach Wunsch laminieren und ausschneiden</li></ul>",
+            "faecher": [
+                "Mathematik"
+            ],
+            "typ": "Spiel",
+            "umfang": "9 Seiten",
+            "zyklen": [
+                2
+            ],
+            "schlagwoerter": [
+                "domino",
+                "legespiel",
+                "kopfrechnen",
+                "1:1",
+                "einsdurcheins",
+                "division",
+                "geteilt",
+                "grosses einmaleins",
+                "mathe",
+                "spiel"
+            ],
+            "preis": 150,
+            "bild": "bilder/mathe-domino-grosses-einsdurcheins.webp",
+            "bild_klein": false,
+            "dateien": [
+                "Domino_Grosses_Einsdurcheins.pdf"
+            ]
+        },
+        {
+            "quelle": "mathe-domino-grosses-gemischt",
+            "gruppe": "Mathe-Spiele",
+            "titel": "Domino: Grosses 1x1 & 1:1 bis 20er-Reihe",
+            "kurz": "Legespiel mit Start und Ziel: Grosses Einmaleins und Einsdurcheins gemischt bis zur 20er-Reihe in 4 verschiedenen Sets mit je 36 Karten.",
+            "beschreibung": "<p>Gemischte Rechnungen aus dem grossen Einmaleins und Einsdurcheins (ausgewogen verteilt) fürs Kopfrechnen.</p><p><b>So geht das Spiel:</b> Die Domino-Karten werden so aneinandergelegt, dass neben jeder Rechnung das passende Ergebnis liegt. Los geht es bei «Start», fertig ist die Reihe bei «Ziel».</p><p><b>Das bekommst du:</b></p><ul><li>4 verschiedene Sets mit je 36 Domino-Karten</li><li>Mit Start und Ziel: Die Kinder merken selbst, ob die Reihe aufgeht</li><li>Jedes Set beginnt auf einer neuen Seite</li><li>Einfach ausdrucken, nach Wunsch laminieren und ausschneiden</li></ul>",
+            "faecher": [
+                "Mathematik"
+            ],
+            "typ": "Spiel",
+            "umfang": "13 Seiten",
+            "zyklen": [
+                2
+            ],
+            "schlagwoerter": [
+                "domino",
+                "legespiel",
+                "kopfrechnen",
+                "1x1",
+                "einmaleins",
+                "multiplikation",
+                "1:1",
+                "einsdurcheins",
+                "division",
+                "geteilt",
+                "grosses einmaleins",
+                "mathe",
+                "spiel"
+            ],
+            "preis": 150,
+            "bild": "bilder/mathe-domino-grosses-gemischt.webp",
+            "bild_klein": false,
+            "dateien": [
+                "Domino_Grosses_gemischt.pdf"
+            ]
+        },
+        {
+            "quelle": "mathe-leiter-plus-1-klasse-bis-10",
+            "gruppe": "Mathe-Spiele",
+            "titel": "Leiterspiel: Plus bis 10 (1. Klasse)",
+            "kurz": "Würfelspiel mit Leitern und Schlangen: Plusrechnungen bis 10 auf 4 verschiedenen Spielfeldern, mit Spielregeln.",
+            "beschreibung": "<p>Plusrechnungen im Zahlenraum bis 10 fürs Kopfrechnen in der 1. Klasse.</p><p><b>So geht das Spiel:</b> Würfeln, ziehen und die Rechnung auf dem Feld lösen. Die Leitern bringen dich nach oben, die Schlangen wieder nach unten. Wer als Erstes im Ziel ist, gewinnt. Spielbar ab 2 Personen, empfohlen bis 4.</p><p><b>Das bekommst du:</b></p><ul><li>4 verschiedene Spielfelder</li><li>Spielregeln für die Lehrperson oder zum Abgeben an die Kinder</li><li>Einfach ausdrucken, nach Wunsch laminieren und losspielen</li></ul>",
+            "faecher": [
+                "Mathematik"
+            ],
+            "typ": "Spiel",
+            "umfang": "6 Seiten",
+            "zyklen": [
+                1
+            ],
+            "schlagwoerter": [
+                "leiterspiel",
+                "würfelspiel",
+                "1. Klasse",
+                "kopfrechnen",
+                "plus",
+                "addition",
+                "zahlenraum 10",
+                "mathe",
+                "spiel"
+            ],
+            "preis": 150,
+            "bild": "bilder/mathe-leiter-plus-1-klasse-bis-10.webp",
+            "bild_klein": false,
+            "dateien": [
+                "Leiterspiel_Plus_1_Klasse_bis_10.pdf"
+            ]
+        },
+        {
+            "quelle": "mathe-leiter-minus-1-klasse-bis-10",
+            "gruppe": "Mathe-Spiele",
+            "titel": "Leiterspiel: Minus bis 10 (1. Klasse)",
+            "kurz": "Würfelspiel mit Leitern und Schlangen: Minusrechnungen bis 10 auf 4 verschiedenen Spielfeldern, mit Spielregeln.",
+            "beschreibung": "<p>Minusrechnungen im Zahlenraum bis 10 fürs Kopfrechnen in der 1. Klasse.</p><p><b>So geht das Spiel:</b> Würfeln, ziehen und die Rechnung auf dem Feld lösen. Die Leitern bringen dich nach oben, die Schlangen wieder nach unten. Wer als Erstes im Ziel ist, gewinnt. Spielbar ab 2 Personen, empfohlen bis 4.</p><p><b>Das bekommst du:</b></p><ul><li>4 verschiedene Spielfelder</li><li>Spielregeln für die Lehrperson oder zum Abgeben an die Kinder</li><li>Einfach ausdrucken, nach Wunsch laminieren und losspielen</li></ul>",
+            "faecher": [
+                "Mathematik"
+            ],
+            "typ": "Spiel",
+            "umfang": "6 Seiten",
+            "zyklen": [
+                1
+            ],
+            "schlagwoerter": [
+                "leiterspiel",
+                "würfelspiel",
+                "1. Klasse",
+                "kopfrechnen",
+                "minus",
+                "subtraktion",
+                "zahlenraum 10",
+                "mathe",
+                "spiel"
+            ],
+            "preis": 150,
+            "bild": "bilder/mathe-leiter-minus-1-klasse-bis-10.webp",
+            "bild_klein": false,
+            "dateien": [
+                "Leiterspiel_Minus_1_Klasse_bis_10.pdf"
+            ]
+        },
+        {
+            "quelle": "mathe-leiter-plus-minus-gemischt-1-klasse-bis-10",
+            "gruppe": "Mathe-Spiele",
+            "titel": "Leiterspiel: Plus & Minus bis 10 (1. Klasse)",
+            "kurz": "Würfelspiel mit Leitern und Schlangen: Plus- und Minusrechnungen bis 10 auf 4 verschiedenen Spielfeldern, mit Spielregeln.",
+            "beschreibung": "<p>Gemischte Plus- und Minusrechnungen (ausgewogen verteilt) im Zahlenraum bis 10 fürs Kopfrechnen in der 1. Klasse.</p><p><b>So geht das Spiel:</b> Würfeln, ziehen und die Rechnung auf dem Feld lösen. Die Leitern bringen dich nach oben, die Schlangen wieder nach unten. Wer als Erstes im Ziel ist, gewinnt. Spielbar ab 2 Personen, empfohlen bis 4.</p><p><b>Das bekommst du:</b></p><ul><li>4 verschiedene Spielfelder</li><li>Spielregeln für die Lehrperson oder zum Abgeben an die Kinder</li><li>Einfach ausdrucken, nach Wunsch laminieren und losspielen</li></ul>",
+            "faecher": [
+                "Mathematik"
+            ],
+            "typ": "Spiel",
+            "umfang": "6 Seiten",
+            "zyklen": [
+                1
+            ],
+            "schlagwoerter": [
+                "leiterspiel",
+                "würfelspiel",
+                "1. Klasse",
+                "kopfrechnen",
+                "plus",
+                "minus",
+                "addition",
+                "subtraktion",
+                "zahlenraum 10",
+                "mathe",
+                "spiel"
+            ],
+            "preis": 150,
+            "bild": "bilder/mathe-leiter-plus-minus-gemischt-1-klasse-bis-10.webp",
+            "bild_klein": false,
+            "dateien": [
+                "Leiterspiel_Plus_Minus_gemischt_1_Klasse_bis_10.pdf"
+            ]
+        },
+        {
+            "quelle": "mathe-leiter-plus-1-klasse-bis-20",
+            "gruppe": "Mathe-Spiele",
+            "titel": "Leiterspiel: Plus bis 20 (1. Klasse)",
+            "kurz": "Würfelspiel mit Leitern und Schlangen: Plusrechnungen bis 20 auf 4 verschiedenen Spielfeldern, mit Spielregeln.",
+            "beschreibung": "<p>Plusrechnungen im Zahlenraum bis 20 fürs Kopfrechnen in der 1. Klasse.</p><p><b>So geht das Spiel:</b> Würfeln, ziehen und die Rechnung auf dem Feld lösen. Die Leitern bringen dich nach oben, die Schlangen wieder nach unten. Wer als Erstes im Ziel ist, gewinnt. Spielbar ab 2 Personen, empfohlen bis 4.</p><p><b>Das bekommst du:</b></p><ul><li>4 verschiedene Spielfelder</li><li>Spielregeln für die Lehrperson oder zum Abgeben an die Kinder</li><li>Einfach ausdrucken, nach Wunsch laminieren und losspielen</li></ul>",
+            "faecher": [
+                "Mathematik"
+            ],
+            "typ": "Spiel",
+            "umfang": "6 Seiten",
+            "zyklen": [
+                1
+            ],
+            "schlagwoerter": [
+                "leiterspiel",
+                "würfelspiel",
+                "1. Klasse",
+                "kopfrechnen",
+                "plus",
+                "addition",
+                "zahlenraum 20",
+                "mathe",
+                "spiel"
+            ],
+            "preis": 150,
+            "bild": "bilder/mathe-leiter-plus-1-klasse-bis-20.webp",
+            "bild_klein": false,
+            "dateien": [
+                "Leiterspiel_Plus_1_Klasse_bis_20.pdf"
+            ]
+        },
+        {
+            "quelle": "mathe-leiter-minus-1-klasse-bis-20",
+            "gruppe": "Mathe-Spiele",
+            "titel": "Leiterspiel: Minus bis 20 (1. Klasse)",
+            "kurz": "Würfelspiel mit Leitern und Schlangen: Minusrechnungen bis 20 auf 4 verschiedenen Spielfeldern, mit Spielregeln.",
+            "beschreibung": "<p>Minusrechnungen im Zahlenraum bis 20 fürs Kopfrechnen in der 1. Klasse.</p><p><b>So geht das Spiel:</b> Würfeln, ziehen und die Rechnung auf dem Feld lösen. Die Leitern bringen dich nach oben, die Schlangen wieder nach unten. Wer als Erstes im Ziel ist, gewinnt. Spielbar ab 2 Personen, empfohlen bis 4.</p><p><b>Das bekommst du:</b></p><ul><li>4 verschiedene Spielfelder</li><li>Spielregeln für die Lehrperson oder zum Abgeben an die Kinder</li><li>Einfach ausdrucken, nach Wunsch laminieren und losspielen</li></ul>",
+            "faecher": [
+                "Mathematik"
+            ],
+            "typ": "Spiel",
+            "umfang": "6 Seiten",
+            "zyklen": [
+                1
+            ],
+            "schlagwoerter": [
+                "leiterspiel",
+                "würfelspiel",
+                "1. Klasse",
+                "kopfrechnen",
+                "minus",
+                "subtraktion",
+                "zahlenraum 20",
+                "mathe",
+                "spiel"
+            ],
+            "preis": 150,
+            "bild": "bilder/mathe-leiter-minus-1-klasse-bis-20.webp",
+            "bild_klein": false,
+            "dateien": [
+                "Leiterspiel_Minus_1_Klasse_bis_20.pdf"
+            ]
+        },
+        {
+            "quelle": "mathe-leiter-plus-minus-gemischt-1-klasse-bis-20",
+            "gruppe": "Mathe-Spiele",
+            "titel": "Leiterspiel: Plus & Minus bis 20 (1. Klasse)",
+            "kurz": "Würfelspiel mit Leitern und Schlangen: Plus- und Minusrechnungen bis 20 auf 4 verschiedenen Spielfeldern, mit Spielregeln.",
+            "beschreibung": "<p>Gemischte Plus- und Minusrechnungen (ausgewogen verteilt) im Zahlenraum bis 20 fürs Kopfrechnen in der 1. Klasse.</p><p><b>So geht das Spiel:</b> Würfeln, ziehen und die Rechnung auf dem Feld lösen. Die Leitern bringen dich nach oben, die Schlangen wieder nach unten. Wer als Erstes im Ziel ist, gewinnt. Spielbar ab 2 Personen, empfohlen bis 4.</p><p><b>Das bekommst du:</b></p><ul><li>4 verschiedene Spielfelder</li><li>Spielregeln für die Lehrperson oder zum Abgeben an die Kinder</li><li>Einfach ausdrucken, nach Wunsch laminieren und losspielen</li></ul>",
+            "faecher": [
+                "Mathematik"
+            ],
+            "typ": "Spiel",
+            "umfang": "6 Seiten",
+            "zyklen": [
+                1
+            ],
+            "schlagwoerter": [
+                "leiterspiel",
+                "würfelspiel",
+                "1. Klasse",
+                "kopfrechnen",
+                "plus",
+                "minus",
+                "addition",
+                "subtraktion",
+                "zahlenraum 20",
+                "mathe",
+                "spiel"
+            ],
+            "preis": 150,
+            "bild": "bilder/mathe-leiter-plus-minus-gemischt-1-klasse-bis-20.webp",
+            "bild_klein": false,
+            "dateien": [
+                "Leiterspiel_Plus_Minus_gemischt_1_Klasse_bis_20.pdf"
+            ]
+        },
+        {
+            "quelle": "mathe-leiter-plus-2-klasse-bis-100",
+            "gruppe": "Mathe-Spiele",
+            "titel": "Leiterspiel: Plus bis 100 (2. Klasse)",
+            "kurz": "Würfelspiel mit Leitern und Schlangen: Plusrechnungen bis 100 auf 4 verschiedenen Spielfeldern, mit Spielregeln.",
+            "beschreibung": "<p>Plusrechnungen im Zahlenraum bis 100 fürs Kopfrechnen in der 2. Klasse.</p><p><b>So geht das Spiel:</b> Würfeln, ziehen und die Rechnung auf dem Feld lösen. Die Leitern bringen dich nach oben, die Schlangen wieder nach unten. Wer als Erstes im Ziel ist, gewinnt. Spielbar ab 2 Personen, empfohlen bis 4.</p><p><b>Das bekommst du:</b></p><ul><li>4 verschiedene Spielfelder</li><li>Spielregeln für die Lehrperson oder zum Abgeben an die Kinder</li><li>Einfach ausdrucken, nach Wunsch laminieren und losspielen</li></ul>",
+            "faecher": [
+                "Mathematik"
+            ],
+            "typ": "Spiel",
+            "umfang": "6 Seiten",
+            "zyklen": [
+                1
+            ],
+            "schlagwoerter": [
+                "leiterspiel",
+                "würfelspiel",
+                "2. Klasse",
+                "kopfrechnen",
+                "plus",
+                "addition",
+                "zahlenraum 100",
+                "mathe",
+                "spiel"
+            ],
+            "preis": 150,
+            "bild": "bilder/mathe-leiter-plus-2-klasse-bis-100.webp",
+            "bild_klein": false,
+            "dateien": [
+                "Leiterspiel_Plus_2_Klasse_bis_100.pdf"
+            ]
+        },
+        {
+            "quelle": "mathe-leiter-minus-2-klasse-bis-100",
+            "gruppe": "Mathe-Spiele",
+            "titel": "Leiterspiel: Minus bis 100 (2. Klasse)",
+            "kurz": "Würfelspiel mit Leitern und Schlangen: Minusrechnungen bis 100 auf 4 verschiedenen Spielfeldern, mit Spielregeln.",
+            "beschreibung": "<p>Minusrechnungen im Zahlenraum bis 100 fürs Kopfrechnen in der 2. Klasse.</p><p><b>So geht das Spiel:</b> Würfeln, ziehen und die Rechnung auf dem Feld lösen. Die Leitern bringen dich nach oben, die Schlangen wieder nach unten. Wer als Erstes im Ziel ist, gewinnt. Spielbar ab 2 Personen, empfohlen bis 4.</p><p><b>Das bekommst du:</b></p><ul><li>4 verschiedene Spielfelder</li><li>Spielregeln für die Lehrperson oder zum Abgeben an die Kinder</li><li>Einfach ausdrucken, nach Wunsch laminieren und losspielen</li></ul>",
+            "faecher": [
+                "Mathematik"
+            ],
+            "typ": "Spiel",
+            "umfang": "6 Seiten",
+            "zyklen": [
+                1
+            ],
+            "schlagwoerter": [
+                "leiterspiel",
+                "würfelspiel",
+                "2. Klasse",
+                "kopfrechnen",
+                "minus",
+                "subtraktion",
+                "zahlenraum 100",
+                "mathe",
+                "spiel"
+            ],
+            "preis": 150,
+            "bild": "bilder/mathe-leiter-minus-2-klasse-bis-100.webp",
+            "bild_klein": false,
+            "dateien": [
+                "Leiterspiel_Minus_2_Klasse_bis_100.pdf"
+            ]
+        },
+        {
+            "quelle": "mathe-leiter-plus-minus-gemischt-2-klasse-bis-100",
+            "gruppe": "Mathe-Spiele",
+            "titel": "Leiterspiel: Plus & Minus bis 100 (2. Klasse)",
+            "kurz": "Würfelspiel mit Leitern und Schlangen: Plus- und Minusrechnungen bis 100 auf 4 verschiedenen Spielfeldern, mit Spielregeln.",
+            "beschreibung": "<p>Gemischte Plus- und Minusrechnungen (ausgewogen verteilt) im Zahlenraum bis 100 fürs Kopfrechnen in der 2. Klasse.</p><p><b>So geht das Spiel:</b> Würfeln, ziehen und die Rechnung auf dem Feld lösen. Die Leitern bringen dich nach oben, die Schlangen wieder nach unten. Wer als Erstes im Ziel ist, gewinnt. Spielbar ab 2 Personen, empfohlen bis 4.</p><p><b>Das bekommst du:</b></p><ul><li>4 verschiedene Spielfelder</li><li>Spielregeln für die Lehrperson oder zum Abgeben an die Kinder</li><li>Einfach ausdrucken, nach Wunsch laminieren und losspielen</li></ul>",
+            "faecher": [
+                "Mathematik"
+            ],
+            "typ": "Spiel",
+            "umfang": "6 Seiten",
+            "zyklen": [
+                1
+            ],
+            "schlagwoerter": [
+                "leiterspiel",
+                "würfelspiel",
+                "2. Klasse",
+                "kopfrechnen",
+                "plus",
+                "minus",
+                "addition",
+                "subtraktion",
+                "zahlenraum 100",
+                "mathe",
+                "spiel"
+            ],
+            "preis": 150,
+            "bild": "bilder/mathe-leiter-plus-minus-gemischt-2-klasse-bis-100.webp",
+            "bild_klein": false,
+            "dateien": [
+                "Leiterspiel_Plus_Minus_gemischt_2_Klasse_bis_100.pdf"
+            ]
+        },
+        {
+            "quelle": "mathe-leiter-plus-3-klasse-bis-1000",
+            "gruppe": "Mathe-Spiele",
+            "titel": "Leiterspiel: Plus bis 1000 (3. Klasse)",
+            "kurz": "Würfelspiel mit Leitern und Schlangen: Plusrechnungen bis 1000 auf 4 verschiedenen Spielfeldern, mit Spielregeln.",
+            "beschreibung": "<p>Plusrechnungen im Zahlenraum bis 1000 fürs Kopfrechnen in der 3. Klasse.</p><p><b>So geht das Spiel:</b> Würfeln, ziehen und die Rechnung auf dem Feld lösen. Die Leitern bringen dich nach oben, die Schlangen wieder nach unten. Wer als Erstes im Ziel ist, gewinnt. Spielbar ab 2 Personen, empfohlen bis 4.</p><p><b>Das bekommst du:</b></p><ul><li>4 verschiedene Spielfelder</li><li>Spielregeln für die Lehrperson oder zum Abgeben an die Kinder</li><li>Einfach ausdrucken, nach Wunsch laminieren und losspielen</li></ul>",
+            "faecher": [
+                "Mathematik"
+            ],
+            "typ": "Spiel",
+            "umfang": "6 Seiten",
+            "zyklen": [
+                2
+            ],
+            "schlagwoerter": [
+                "leiterspiel",
+                "würfelspiel",
+                "3. Klasse",
+                "kopfrechnen",
+                "plus",
+                "addition",
+                "zahlenraum 1000",
+                "mathe",
+                "spiel"
+            ],
+            "preis": 150,
+            "bild": "bilder/mathe-leiter-plus-3-klasse-bis-1000.webp",
+            "bild_klein": false,
+            "dateien": [
+                "Leiterspiel_Plus_3_Klasse_bis_1000.pdf"
+            ]
+        },
+        {
+            "quelle": "mathe-leiter-minus-3-klasse-bis-1000",
+            "gruppe": "Mathe-Spiele",
+            "titel": "Leiterspiel: Minus bis 1000 (3. Klasse)",
+            "kurz": "Würfelspiel mit Leitern und Schlangen: Minusrechnungen bis 1000 auf 4 verschiedenen Spielfeldern, mit Spielregeln.",
+            "beschreibung": "<p>Minusrechnungen im Zahlenraum bis 1000 fürs Kopfrechnen in der 3. Klasse.</p><p><b>So geht das Spiel:</b> Würfeln, ziehen und die Rechnung auf dem Feld lösen. Die Leitern bringen dich nach oben, die Schlangen wieder nach unten. Wer als Erstes im Ziel ist, gewinnt. Spielbar ab 2 Personen, empfohlen bis 4.</p><p><b>Das bekommst du:</b></p><ul><li>4 verschiedene Spielfelder</li><li>Spielregeln für die Lehrperson oder zum Abgeben an die Kinder</li><li>Einfach ausdrucken, nach Wunsch laminieren und losspielen</li></ul>",
+            "faecher": [
+                "Mathematik"
+            ],
+            "typ": "Spiel",
+            "umfang": "6 Seiten",
+            "zyklen": [
+                2
+            ],
+            "schlagwoerter": [
+                "leiterspiel",
+                "würfelspiel",
+                "3. Klasse",
+                "kopfrechnen",
+                "minus",
+                "subtraktion",
+                "zahlenraum 1000",
+                "mathe",
+                "spiel"
+            ],
+            "preis": 150,
+            "bild": "bilder/mathe-leiter-minus-3-klasse-bis-1000.webp",
+            "bild_klein": false,
+            "dateien": [
+                "Leiterspiel_Minus_3_Klasse_bis_1000.pdf"
+            ]
+        },
+        {
+            "quelle": "mathe-leiter-plus-minus-gemischt-3-klasse-bis-1000",
+            "gruppe": "Mathe-Spiele",
+            "titel": "Leiterspiel: Plus & Minus bis 1000 (3. Klasse)",
+            "kurz": "Würfelspiel mit Leitern und Schlangen: Plus- und Minusrechnungen bis 1000 auf 4 verschiedenen Spielfeldern, mit Spielregeln.",
+            "beschreibung": "<p>Gemischte Plus- und Minusrechnungen (ausgewogen verteilt) im Zahlenraum bis 1000 fürs Kopfrechnen in der 3. Klasse.</p><p><b>So geht das Spiel:</b> Würfeln, ziehen und die Rechnung auf dem Feld lösen. Die Leitern bringen dich nach oben, die Schlangen wieder nach unten. Wer als Erstes im Ziel ist, gewinnt. Spielbar ab 2 Personen, empfohlen bis 4.</p><p><b>Das bekommst du:</b></p><ul><li>4 verschiedene Spielfelder</li><li>Spielregeln für die Lehrperson oder zum Abgeben an die Kinder</li><li>Einfach ausdrucken, nach Wunsch laminieren und losspielen</li></ul>",
+            "faecher": [
+                "Mathematik"
+            ],
+            "typ": "Spiel",
+            "umfang": "6 Seiten",
+            "zyklen": [
+                2
+            ],
+            "schlagwoerter": [
+                "leiterspiel",
+                "würfelspiel",
+                "3. Klasse",
+                "kopfrechnen",
+                "plus",
+                "minus",
+                "addition",
+                "subtraktion",
+                "zahlenraum 1000",
+                "mathe",
+                "spiel"
+            ],
+            "preis": 150,
+            "bild": "bilder/mathe-leiter-plus-minus-gemischt-3-klasse-bis-1000.webp",
+            "bild_klein": false,
+            "dateien": [
+                "Leiterspiel_Plus_Minus_gemischt_3_Klasse_bis_1000.pdf"
+            ]
+        },
+        {
+            "quelle": "mathe-leiter-plus-4-klasse-bis-10000",
+            "gruppe": "Mathe-Spiele",
+            "titel": "Leiterspiel: Plus bis 10'000 (4. Klasse)",
+            "kurz": "Würfelspiel mit Leitern und Schlangen: Plusrechnungen bis 10'000 auf 4 verschiedenen Spielfeldern, mit Spielregeln.",
+            "beschreibung": "<p>Plusrechnungen im Zahlenraum bis 10'000 fürs Kopfrechnen in der 4. Klasse.</p><p><b>So geht das Spiel:</b> Würfeln, ziehen und die Rechnung auf dem Feld lösen. Die Leitern bringen dich nach oben, die Schlangen wieder nach unten. Wer als Erstes im Ziel ist, gewinnt. Spielbar ab 2 Personen, empfohlen bis 4.</p><p><b>Das bekommst du:</b></p><ul><li>4 verschiedene Spielfelder</li><li>Spielregeln für die Lehrperson oder zum Abgeben an die Kinder</li><li>Einfach ausdrucken, nach Wunsch laminieren und losspielen</li></ul>",
+            "faecher": [
+                "Mathematik"
+            ],
+            "typ": "Spiel",
+            "umfang": "6 Seiten",
+            "zyklen": [
+                2
+            ],
+            "schlagwoerter": [
+                "leiterspiel",
+                "würfelspiel",
+                "4. Klasse",
+                "kopfrechnen",
+                "plus",
+                "addition",
+                "zahlenraum 10'000",
+                "mathe",
+                "spiel"
+            ],
+            "preis": 150,
+            "bild": "bilder/mathe-leiter-plus-4-klasse-bis-10000.webp",
+            "bild_klein": false,
+            "dateien": [
+                "Leiterspiel_Plus_4_Klasse_bis_10000.pdf"
+            ]
+        },
+        {
+            "quelle": "mathe-leiter-minus-4-klasse-bis-10000",
+            "gruppe": "Mathe-Spiele",
+            "titel": "Leiterspiel: Minus bis 10'000 (4. Klasse)",
+            "kurz": "Würfelspiel mit Leitern und Schlangen: Minusrechnungen bis 10'000 auf 4 verschiedenen Spielfeldern, mit Spielregeln.",
+            "beschreibung": "<p>Minusrechnungen im Zahlenraum bis 10'000 fürs Kopfrechnen in der 4. Klasse.</p><p><b>So geht das Spiel:</b> Würfeln, ziehen und die Rechnung auf dem Feld lösen. Die Leitern bringen dich nach oben, die Schlangen wieder nach unten. Wer als Erstes im Ziel ist, gewinnt. Spielbar ab 2 Personen, empfohlen bis 4.</p><p><b>Das bekommst du:</b></p><ul><li>4 verschiedene Spielfelder</li><li>Spielregeln für die Lehrperson oder zum Abgeben an die Kinder</li><li>Einfach ausdrucken, nach Wunsch laminieren und losspielen</li></ul>",
+            "faecher": [
+                "Mathematik"
+            ],
+            "typ": "Spiel",
+            "umfang": "6 Seiten",
+            "zyklen": [
+                2
+            ],
+            "schlagwoerter": [
+                "leiterspiel",
+                "würfelspiel",
+                "4. Klasse",
+                "kopfrechnen",
+                "minus",
+                "subtraktion",
+                "zahlenraum 10'000",
+                "mathe",
+                "spiel"
+            ],
+            "preis": 150,
+            "bild": "bilder/mathe-leiter-minus-4-klasse-bis-10000.webp",
+            "bild_klein": false,
+            "dateien": [
+                "Leiterspiel_Minus_4_Klasse_bis_10000.pdf"
+            ]
+        },
+        {
+            "quelle": "mathe-leiter-plus-minus-gemischt-4-klasse-bis-10000",
+            "gruppe": "Mathe-Spiele",
+            "titel": "Leiterspiel: Plus & Minus bis 10'000 (4. Klasse)",
+            "kurz": "Würfelspiel mit Leitern und Schlangen: Plus- und Minusrechnungen bis 10'000 auf 4 verschiedenen Spielfeldern, mit Spielregeln.",
+            "beschreibung": "<p>Gemischte Plus- und Minusrechnungen (ausgewogen verteilt) im Zahlenraum bis 10'000 fürs Kopfrechnen in der 4. Klasse.</p><p><b>So geht das Spiel:</b> Würfeln, ziehen und die Rechnung auf dem Feld lösen. Die Leitern bringen dich nach oben, die Schlangen wieder nach unten. Wer als Erstes im Ziel ist, gewinnt. Spielbar ab 2 Personen, empfohlen bis 4.</p><p><b>Das bekommst du:</b></p><ul><li>4 verschiedene Spielfelder</li><li>Spielregeln für die Lehrperson oder zum Abgeben an die Kinder</li><li>Einfach ausdrucken, nach Wunsch laminieren und losspielen</li></ul>",
+            "faecher": [
+                "Mathematik"
+            ],
+            "typ": "Spiel",
+            "umfang": "6 Seiten",
+            "zyklen": [
+                2
+            ],
+            "schlagwoerter": [
+                "leiterspiel",
+                "würfelspiel",
+                "4. Klasse",
+                "kopfrechnen",
+                "plus",
+                "minus",
+                "addition",
+                "subtraktion",
+                "zahlenraum 10'000",
+                "mathe",
+                "spiel"
+            ],
+            "preis": 150,
+            "bild": "bilder/mathe-leiter-plus-minus-gemischt-4-klasse-bis-10000.webp",
+            "bild_klein": false,
+            "dateien": [
+                "Leiterspiel_Plus_Minus_gemischt_4_Klasse_bis_10000.pdf"
+            ]
+        },
+        {
+            "quelle": "mathe-leiter-plus-4-klasse-bis-100000",
+            "gruppe": "Mathe-Spiele",
+            "titel": "Leiterspiel: Plus bis 100'000 (4. Klasse)",
+            "kurz": "Würfelspiel mit Leitern und Schlangen: Plusrechnungen bis 100'000 auf 4 verschiedenen Spielfeldern, mit Spielregeln.",
+            "beschreibung": "<p>Plusrechnungen im Zahlenraum bis 100'000 fürs Kopfrechnen in der 4. Klasse.</p><p><b>So geht das Spiel:</b> Würfeln, ziehen und die Rechnung auf dem Feld lösen. Die Leitern bringen dich nach oben, die Schlangen wieder nach unten. Wer als Erstes im Ziel ist, gewinnt. Spielbar ab 2 Personen, empfohlen bis 4.</p><p><b>Das bekommst du:</b></p><ul><li>4 verschiedene Spielfelder</li><li>Spielregeln für die Lehrperson oder zum Abgeben an die Kinder</li><li>Einfach ausdrucken, nach Wunsch laminieren und losspielen</li></ul>",
+            "faecher": [
+                "Mathematik"
+            ],
+            "typ": "Spiel",
+            "umfang": "6 Seiten",
+            "zyklen": [
+                2
+            ],
+            "schlagwoerter": [
+                "leiterspiel",
+                "würfelspiel",
+                "4. Klasse",
+                "kopfrechnen",
+                "plus",
+                "addition",
+                "zahlenraum 100'000",
+                "mathe",
+                "spiel"
+            ],
+            "preis": 150,
+            "bild": "bilder/mathe-leiter-plus-4-klasse-bis-100000.webp",
+            "bild_klein": false,
+            "dateien": [
+                "Leiterspiel_Plus_4_Klasse_bis_100000.pdf"
+            ]
+        },
+        {
+            "quelle": "mathe-leiter-minus-4-klasse-bis-100000",
+            "gruppe": "Mathe-Spiele",
+            "titel": "Leiterspiel: Minus bis 100'000 (4. Klasse)",
+            "kurz": "Würfelspiel mit Leitern und Schlangen: Minusrechnungen bis 100'000 auf 4 verschiedenen Spielfeldern, mit Spielregeln.",
+            "beschreibung": "<p>Minusrechnungen im Zahlenraum bis 100'000 fürs Kopfrechnen in der 4. Klasse.</p><p><b>So geht das Spiel:</b> Würfeln, ziehen und die Rechnung auf dem Feld lösen. Die Leitern bringen dich nach oben, die Schlangen wieder nach unten. Wer als Erstes im Ziel ist, gewinnt. Spielbar ab 2 Personen, empfohlen bis 4.</p><p><b>Das bekommst du:</b></p><ul><li>4 verschiedene Spielfelder</li><li>Spielregeln für die Lehrperson oder zum Abgeben an die Kinder</li><li>Einfach ausdrucken, nach Wunsch laminieren und losspielen</li></ul>",
+            "faecher": [
+                "Mathematik"
+            ],
+            "typ": "Spiel",
+            "umfang": "6 Seiten",
+            "zyklen": [
+                2
+            ],
+            "schlagwoerter": [
+                "leiterspiel",
+                "würfelspiel",
+                "4. Klasse",
+                "kopfrechnen",
+                "minus",
+                "subtraktion",
+                "zahlenraum 100'000",
+                "mathe",
+                "spiel"
+            ],
+            "preis": 150,
+            "bild": "bilder/mathe-leiter-minus-4-klasse-bis-100000.webp",
+            "bild_klein": false,
+            "dateien": [
+                "Leiterspiel_Minus_4_Klasse_bis_100000.pdf"
+            ]
+        },
+        {
+            "quelle": "mathe-leiter-plus-minus-gemischt-4-klasse-bis-100000",
+            "gruppe": "Mathe-Spiele",
+            "titel": "Leiterspiel: Plus & Minus bis 100'000 (4. Klasse)",
+            "kurz": "Würfelspiel mit Leitern und Schlangen: Plus- und Minusrechnungen bis 100'000 auf 4 verschiedenen Spielfeldern, mit Spielregeln.",
+            "beschreibung": "<p>Gemischte Plus- und Minusrechnungen (ausgewogen verteilt) im Zahlenraum bis 100'000 fürs Kopfrechnen in der 4. Klasse.</p><p><b>So geht das Spiel:</b> Würfeln, ziehen und die Rechnung auf dem Feld lösen. Die Leitern bringen dich nach oben, die Schlangen wieder nach unten. Wer als Erstes im Ziel ist, gewinnt. Spielbar ab 2 Personen, empfohlen bis 4.</p><p><b>Das bekommst du:</b></p><ul><li>4 verschiedene Spielfelder</li><li>Spielregeln für die Lehrperson oder zum Abgeben an die Kinder</li><li>Einfach ausdrucken, nach Wunsch laminieren und losspielen</li></ul>",
+            "faecher": [
+                "Mathematik"
+            ],
+            "typ": "Spiel",
+            "umfang": "6 Seiten",
+            "zyklen": [
+                2
+            ],
+            "schlagwoerter": [
+                "leiterspiel",
+                "würfelspiel",
+                "4. Klasse",
+                "kopfrechnen",
+                "plus",
+                "minus",
+                "addition",
+                "subtraktion",
+                "zahlenraum 100'000",
+                "mathe",
+                "spiel"
+            ],
+            "preis": 150,
+            "bild": "bilder/mathe-leiter-plus-minus-gemischt-4-klasse-bis-100000.webp",
+            "bild_klein": false,
+            "dateien": [
+                "Leiterspiel_Plus_Minus_gemischt_4_Klasse_bis_100000.pdf"
+            ]
+        },
+        {
+            "quelle": "mathe-leiter-plus-4-klasse-bis-1-million",
+            "gruppe": "Mathe-Spiele",
+            "titel": "Leiterspiel: Plus bis 1 Million (4. Klasse)",
+            "kurz": "Würfelspiel mit Leitern und Schlangen: Plusrechnungen bis 1 Million auf 4 verschiedenen Spielfeldern, mit Spielregeln.",
+            "beschreibung": "<p>Plusrechnungen im Zahlenraum bis 1 Million fürs Kopfrechnen in der 4. Klasse.</p><p><b>So geht das Spiel:</b> Würfeln, ziehen und die Rechnung auf dem Feld lösen. Die Leitern bringen dich nach oben, die Schlangen wieder nach unten. Wer als Erstes im Ziel ist, gewinnt. Spielbar ab 2 Personen, empfohlen bis 4.</p><p><b>Das bekommst du:</b></p><ul><li>4 verschiedene Spielfelder</li><li>Spielregeln für die Lehrperson oder zum Abgeben an die Kinder</li><li>Einfach ausdrucken, nach Wunsch laminieren und losspielen</li></ul>",
+            "faecher": [
+                "Mathematik"
+            ],
+            "typ": "Spiel",
+            "umfang": "6 Seiten",
+            "zyklen": [
+                2
+            ],
+            "schlagwoerter": [
+                "leiterspiel",
+                "würfelspiel",
+                "4. Klasse",
+                "kopfrechnen",
+                "plus",
+                "addition",
+                "zahlenraum 1 Million",
+                "mathe",
+                "spiel"
+            ],
+            "preis": 150,
+            "bild": "bilder/mathe-leiter-plus-4-klasse-bis-1-million.webp",
+            "bild_klein": false,
+            "dateien": [
+                "Leiterspiel_Plus_4_Klasse_bis_1_Million.pdf"
+            ]
+        },
+        {
+            "quelle": "mathe-leiter-minus-4-klasse-bis-1-million",
+            "gruppe": "Mathe-Spiele",
+            "titel": "Leiterspiel: Minus bis 1 Million (4. Klasse)",
+            "kurz": "Würfelspiel mit Leitern und Schlangen: Minusrechnungen bis 1 Million auf 4 verschiedenen Spielfeldern, mit Spielregeln.",
+            "beschreibung": "<p>Minusrechnungen im Zahlenraum bis 1 Million fürs Kopfrechnen in der 4. Klasse.</p><p><b>So geht das Spiel:</b> Würfeln, ziehen und die Rechnung auf dem Feld lösen. Die Leitern bringen dich nach oben, die Schlangen wieder nach unten. Wer als Erstes im Ziel ist, gewinnt. Spielbar ab 2 Personen, empfohlen bis 4.</p><p><b>Das bekommst du:</b></p><ul><li>4 verschiedene Spielfelder</li><li>Spielregeln für die Lehrperson oder zum Abgeben an die Kinder</li><li>Einfach ausdrucken, nach Wunsch laminieren und losspielen</li></ul>",
+            "faecher": [
+                "Mathematik"
+            ],
+            "typ": "Spiel",
+            "umfang": "6 Seiten",
+            "zyklen": [
+                2
+            ],
+            "schlagwoerter": [
+                "leiterspiel",
+                "würfelspiel",
+                "4. Klasse",
+                "kopfrechnen",
+                "minus",
+                "subtraktion",
+                "zahlenraum 1 Million",
+                "mathe",
+                "spiel"
+            ],
+            "preis": 150,
+            "bild": "bilder/mathe-leiter-minus-4-klasse-bis-1-million.webp",
+            "bild_klein": false,
+            "dateien": [
+                "Leiterspiel_Minus_4_Klasse_bis_1_Million.pdf"
+            ]
+        },
+        {
+            "quelle": "mathe-leiter-plus-minus-gemischt-4-klasse-bis-1-million",
+            "gruppe": "Mathe-Spiele",
+            "titel": "Leiterspiel: Plus & Minus bis 1 Million (4. Klasse)",
+            "kurz": "Würfelspiel mit Leitern und Schlangen: Plus- und Minusrechnungen bis 1 Million auf 4 verschiedenen Spielfeldern, mit Spielregeln.",
+            "beschreibung": "<p>Gemischte Plus- und Minusrechnungen (ausgewogen verteilt) im Zahlenraum bis 1 Million fürs Kopfrechnen in der 4. Klasse.</p><p><b>So geht das Spiel:</b> Würfeln, ziehen und die Rechnung auf dem Feld lösen. Die Leitern bringen dich nach oben, die Schlangen wieder nach unten. Wer als Erstes im Ziel ist, gewinnt. Spielbar ab 2 Personen, empfohlen bis 4.</p><p><b>Das bekommst du:</b></p><ul><li>4 verschiedene Spielfelder</li><li>Spielregeln für die Lehrperson oder zum Abgeben an die Kinder</li><li>Einfach ausdrucken, nach Wunsch laminieren und losspielen</li></ul>",
+            "faecher": [
+                "Mathematik"
+            ],
+            "typ": "Spiel",
+            "umfang": "6 Seiten",
+            "zyklen": [
+                2
+            ],
+            "schlagwoerter": [
+                "leiterspiel",
+                "würfelspiel",
+                "4. Klasse",
+                "kopfrechnen",
+                "plus",
+                "minus",
+                "addition",
+                "subtraktion",
+                "zahlenraum 1 Million",
+                "mathe",
+                "spiel"
+            ],
+            "preis": 150,
+            "bild": "bilder/mathe-leiter-plus-minus-gemischt-4-klasse-bis-1-million.webp",
+            "bild_klein": false,
+            "dateien": [
+                "Leiterspiel_Plus_Minus_gemischt_4_Klasse_bis_1_Million.pdf"
+            ]
+        },
+        {
+            "quelle": "mathe-leiter-plus-5-klasse-dezimalzahlen",
+            "gruppe": "Mathe-Spiele",
+            "titel": "Leiterspiel: Plus mit Dezimalzahlen (5. Klasse)",
+            "kurz": "Würfelspiel mit Leitern und Schlangen: Plusrechnungen mit Dezimalzahlen auf 4 verschiedenen Spielfeldern, mit Spielregeln.",
+            "beschreibung": "<p>Plusrechnungen mit Dezimalzahlen (einfach, ohne Übergang) fürs Kopfrechnen in der 5. Klasse. Dazugezählt wird immer nur eine einzelne Stelle, damit die Rechnungen im Kopf lösbar bleiben.</p><p><b>So geht das Spiel:</b> Würfeln, ziehen und die Rechnung auf dem Feld lösen. Die Leitern bringen dich nach oben, die Schlangen wieder nach unten. Wer als Erstes im Ziel ist, gewinnt. Spielbar ab 2 Personen, empfohlen bis 4.</p><p><b>Das bekommst du:</b></p><ul><li>4 verschiedene Spielfelder</li><li>Spielregeln für die Lehrperson oder zum Abgeben an die Kinder</li><li>Einfach ausdrucken, nach Wunsch laminieren und losspielen</li></ul>",
+            "faecher": [
+                "Mathematik"
+            ],
+            "typ": "Spiel",
+            "umfang": "6 Seiten",
+            "zyklen": [
+                2
+            ],
+            "schlagwoerter": [
+                "leiterspiel",
+                "würfelspiel",
+                "5. Klasse",
+                "kopfrechnen",
+                "plus",
+                "addition",
+                "dezimalzahlen",
+                "mathe",
+                "spiel"
+            ],
+            "preis": 150,
+            "bild": "bilder/mathe-leiter-plus-5-klasse-dezimalzahlen.webp",
+            "bild_klein": false,
+            "dateien": [
+                "Leiterspiel_Plus_5_Klasse_Dezimalzahlen.pdf"
+            ]
+        },
+        {
+            "quelle": "mathe-leiter-minus-5-klasse-dezimalzahlen",
+            "gruppe": "Mathe-Spiele",
+            "titel": "Leiterspiel: Minus mit Dezimalzahlen (5. Klasse)",
+            "kurz": "Würfelspiel mit Leitern und Schlangen: Minusrechnungen mit Dezimalzahlen auf 4 verschiedenen Spielfeldern, mit Spielregeln.",
+            "beschreibung": "<p>Minusrechnungen mit Dezimalzahlen (einfach, ohne Übergang) fürs Kopfrechnen in der 5. Klasse. Abgezogen wird immer nur eine einzelne Stelle, damit die Rechnungen im Kopf lösbar bleiben.</p><p><b>So geht das Spiel:</b> Würfeln, ziehen und die Rechnung auf dem Feld lösen. Die Leitern bringen dich nach oben, die Schlangen wieder nach unten. Wer als Erstes im Ziel ist, gewinnt. Spielbar ab 2 Personen, empfohlen bis 4.</p><p><b>Das bekommst du:</b></p><ul><li>4 verschiedene Spielfelder</li><li>Spielregeln für die Lehrperson oder zum Abgeben an die Kinder</li><li>Einfach ausdrucken, nach Wunsch laminieren und losspielen</li></ul>",
+            "faecher": [
+                "Mathematik"
+            ],
+            "typ": "Spiel",
+            "umfang": "6 Seiten",
+            "zyklen": [
+                2
+            ],
+            "schlagwoerter": [
+                "leiterspiel",
+                "würfelspiel",
+                "5. Klasse",
+                "kopfrechnen",
+                "minus",
+                "subtraktion",
+                "dezimalzahlen",
+                "mathe",
+                "spiel"
+            ],
+            "preis": 150,
+            "bild": "bilder/mathe-leiter-minus-5-klasse-dezimalzahlen.webp",
+            "bild_klein": false,
+            "dateien": [
+                "Leiterspiel_Minus_5_Klasse_Dezimalzahlen.pdf"
+            ]
+        },
+        {
+            "quelle": "mathe-leiter-plus-minus-gemischt-5-klasse-dezimalzahlen",
+            "gruppe": "Mathe-Spiele",
+            "titel": "Leiterspiel: Plus & Minus mit Dezimalzahlen (5. Klasse)",
+            "kurz": "Würfelspiel mit Leitern und Schlangen: Plus- und Minusrechnungen mit Dezimalzahlen auf 4 verschiedenen Spielfeldern, mit Spielregeln.",
+            "beschreibung": "<p>Gemischte Plus- und Minusrechnungen (ausgewogen verteilt) mit Dezimalzahlen (einfach, ohne Übergang) fürs Kopfrechnen in der 5. Klasse. Dazugezählt oder abgezogen wird immer nur eine einzelne Stelle, damit die Rechnungen im Kopf lösbar bleiben.</p><p><b>So geht das Spiel:</b> Würfeln, ziehen und die Rechnung auf dem Feld lösen. Die Leitern bringen dich nach oben, die Schlangen wieder nach unten. Wer als Erstes im Ziel ist, gewinnt. Spielbar ab 2 Personen, empfohlen bis 4.</p><p><b>Das bekommst du:</b></p><ul><li>4 verschiedene Spielfelder</li><li>Spielregeln für die Lehrperson oder zum Abgeben an die Kinder</li><li>Einfach ausdrucken, nach Wunsch laminieren und losspielen</li></ul>",
+            "faecher": [
+                "Mathematik"
+            ],
+            "typ": "Spiel",
+            "umfang": "6 Seiten",
+            "zyklen": [
+                2
+            ],
+            "schlagwoerter": [
+                "leiterspiel",
+                "würfelspiel",
+                "5. Klasse",
+                "kopfrechnen",
+                "plus",
+                "minus",
+                "addition",
+                "subtraktion",
+                "dezimalzahlen",
+                "mathe",
+                "spiel"
+            ],
+            "preis": 150,
+            "bild": "bilder/mathe-leiter-plus-minus-gemischt-5-klasse-dezimalzahlen.webp",
+            "bild_klein": false,
+            "dateien": [
+                "Leiterspiel_Plus_Minus_gemischt_5_Klasse_Dezimalzahlen.pdf"
+            ]
+        },
+        {
+            "quelle": "mathe-leiter-plus-6-klasse-dezimalzahlen",
+            "gruppe": "Mathe-Spiele",
+            "titel": "Leiterspiel: Plus mit Dezimalzahlen (6. Klasse)",
+            "kurz": "Würfelspiel mit Leitern und Schlangen: Plusrechnungen mit Dezimalzahlen auf 4 verschiedenen Spielfeldern, mit Spielregeln.",
+            "beschreibung": "<p>Plusrechnungen mit Dezimalzahlen (auch mit Übergang) fürs Kopfrechnen in der 6. Klasse. Dazugezählt wird immer nur eine einzelne Stelle, damit die Rechnungen im Kopf lösbar bleiben.</p><p><b>So geht das Spiel:</b> Würfeln, ziehen und die Rechnung auf dem Feld lösen. Die Leitern bringen dich nach oben, die Schlangen wieder nach unten. Wer als Erstes im Ziel ist, gewinnt. Spielbar ab 2 Personen, empfohlen bis 4.</p><p><b>Das bekommst du:</b></p><ul><li>4 verschiedene Spielfelder</li><li>Spielregeln für die Lehrperson oder zum Abgeben an die Kinder</li><li>Einfach ausdrucken, nach Wunsch laminieren und losspielen</li></ul>",
+            "faecher": [
+                "Mathematik"
+            ],
+            "typ": "Spiel",
+            "umfang": "6 Seiten",
+            "zyklen": [
+                2
+            ],
+            "schlagwoerter": [
+                "leiterspiel",
+                "würfelspiel",
+                "6. Klasse",
+                "kopfrechnen",
+                "plus",
+                "addition",
+                "dezimalzahlen",
+                "mathe",
+                "spiel"
+            ],
+            "preis": 150,
+            "bild": "bilder/mathe-leiter-plus-6-klasse-dezimalzahlen.webp",
+            "bild_klein": false,
+            "dateien": [
+                "Leiterspiel_Plus_6_Klasse_Dezimalzahlen.pdf"
+            ]
+        },
+        {
+            "quelle": "mathe-leiter-minus-6-klasse-dezimalzahlen",
+            "gruppe": "Mathe-Spiele",
+            "titel": "Leiterspiel: Minus mit Dezimalzahlen (6. Klasse)",
+            "kurz": "Würfelspiel mit Leitern und Schlangen: Minusrechnungen mit Dezimalzahlen auf 4 verschiedenen Spielfeldern, mit Spielregeln.",
+            "beschreibung": "<p>Minusrechnungen mit Dezimalzahlen (auch mit Übergang) fürs Kopfrechnen in der 6. Klasse. Abgezogen wird immer nur eine einzelne Stelle, damit die Rechnungen im Kopf lösbar bleiben.</p><p><b>So geht das Spiel:</b> Würfeln, ziehen und die Rechnung auf dem Feld lösen. Die Leitern bringen dich nach oben, die Schlangen wieder nach unten. Wer als Erstes im Ziel ist, gewinnt. Spielbar ab 2 Personen, empfohlen bis 4.</p><p><b>Das bekommst du:</b></p><ul><li>4 verschiedene Spielfelder</li><li>Spielregeln für die Lehrperson oder zum Abgeben an die Kinder</li><li>Einfach ausdrucken, nach Wunsch laminieren und losspielen</li></ul>",
+            "faecher": [
+                "Mathematik"
+            ],
+            "typ": "Spiel",
+            "umfang": "6 Seiten",
+            "zyklen": [
+                2
+            ],
+            "schlagwoerter": [
+                "leiterspiel",
+                "würfelspiel",
+                "6. Klasse",
+                "kopfrechnen",
+                "minus",
+                "subtraktion",
+                "dezimalzahlen",
+                "mathe",
+                "spiel"
+            ],
+            "preis": 150,
+            "bild": "bilder/mathe-leiter-minus-6-klasse-dezimalzahlen.webp",
+            "bild_klein": false,
+            "dateien": [
+                "Leiterspiel_Minus_6_Klasse_Dezimalzahlen.pdf"
+            ]
+        },
+        {
+            "quelle": "mathe-leiter-plus-minus-gemischt-6-klasse-dezimalzahlen",
+            "gruppe": "Mathe-Spiele",
+            "titel": "Leiterspiel: Plus & Minus mit Dezimalzahlen (6. Klasse)",
+            "kurz": "Würfelspiel mit Leitern und Schlangen: Plus- und Minusrechnungen mit Dezimalzahlen auf 4 verschiedenen Spielfeldern, mit Spielregeln.",
+            "beschreibung": "<p>Gemischte Plus- und Minusrechnungen (ausgewogen verteilt) mit Dezimalzahlen (auch mit Übergang) fürs Kopfrechnen in der 6. Klasse. Dazugezählt oder abgezogen wird immer nur eine einzelne Stelle, damit die Rechnungen im Kopf lösbar bleiben.</p><p><b>So geht das Spiel:</b> Würfeln, ziehen und die Rechnung auf dem Feld lösen. Die Leitern bringen dich nach oben, die Schlangen wieder nach unten. Wer als Erstes im Ziel ist, gewinnt. Spielbar ab 2 Personen, empfohlen bis 4.</p><p><b>Das bekommst du:</b></p><ul><li>4 verschiedene Spielfelder</li><li>Spielregeln für die Lehrperson oder zum Abgeben an die Kinder</li><li>Einfach ausdrucken, nach Wunsch laminieren und losspielen</li></ul>",
+            "faecher": [
+                "Mathematik"
+            ],
+            "typ": "Spiel",
+            "umfang": "6 Seiten",
+            "zyklen": [
+                2
+            ],
+            "schlagwoerter": [
+                "leiterspiel",
+                "würfelspiel",
+                "6. Klasse",
+                "kopfrechnen",
+                "plus",
+                "minus",
+                "addition",
+                "subtraktion",
+                "dezimalzahlen",
+                "mathe",
+                "spiel"
+            ],
+            "preis": 150,
+            "bild": "bilder/mathe-leiter-plus-minus-gemischt-6-klasse-dezimalzahlen.webp",
+            "bild_klein": false,
+            "dateien": [
+                "Leiterspiel_Plus_Minus_gemischt_6_Klasse_Dezimalzahlen.pdf"
+            ]
+        },
+        {
+            "quelle": "mathe-leiter-einsdurcheins",
+            "gruppe": "Mathe-Spiele",
+            "titel": "Leiterspiel: 1:1 bis 12er-Reihe",
+            "kurz": "Würfelspiel mit Leitern und Schlangen: Einsdurcheins bis zur 12er-Reihe auf 4 verschiedenen Spielfeldern, mit Spielregeln.",
+            "beschreibung": "<p>Einsdurcheins-Rechnungen bis zur 12er-Reihe fürs Kopfrechnen.</p><p><b>So geht das Spiel:</b> Würfeln, ziehen und die Rechnung auf dem Feld lösen. Die Leitern bringen dich nach oben, die Schlangen wieder nach unten. Wer als Erstes im Ziel ist, gewinnt. Spielbar ab 2 Personen, empfohlen bis 4.</p><p><b>Das bekommst du:</b></p><ul><li>4 verschiedene Spielfelder</li><li>Spielregeln für die Lehrperson oder zum Abgeben an die Kinder</li><li>Einfach ausdrucken, nach Wunsch laminieren und losspielen</li></ul>",
+            "faecher": [
+                "Mathematik"
+            ],
+            "typ": "Spiel",
+            "umfang": "6 Seiten",
+            "zyklen": [
+                2
+            ],
+            "schlagwoerter": [
+                "leiterspiel",
+                "würfelspiel",
+                "kopfrechnen",
+                "1:1",
+                "einsdurcheins",
+                "division",
+                "geteilt",
+                "mathe",
+                "spiel"
+            ],
+            "preis": 150,
+            "bild": "bilder/mathe-leiter-einsdurcheins.webp",
+            "bild_klein": false,
+            "dateien": [
+                "Leiterspiel_Einsdurcheins.pdf"
+            ]
+        },
+        {
+            "quelle": "mathe-leiter-mal-und-geteilt-gemischt",
+            "gruppe": "Mathe-Spiele",
+            "titel": "Leiterspiel: 1x1 & 1:1 bis 12er-Reihe",
+            "kurz": "Würfelspiel mit Leitern und Schlangen: Einmaleins und Einsdurcheins gemischt bis zur 12er-Reihe auf 4 verschiedenen Spielfeldern, mit Spielregeln.",
+            "beschreibung": "<p>Gemischte Mal- und Geteiltrechnungen bis zur 12er-Reihe (ausgewogen verteilt) fürs Kopfrechnen.</p><p><b>So geht das Spiel:</b> Würfeln, ziehen und die Rechnung auf dem Feld lösen. Die Leitern bringen dich nach oben, die Schlangen wieder nach unten. Wer als Erstes im Ziel ist, gewinnt. Spielbar ab 2 Personen, empfohlen bis 4.</p><p><b>Das bekommst du:</b></p><ul><li>4 verschiedene Spielfelder</li><li>Spielregeln für die Lehrperson oder zum Abgeben an die Kinder</li><li>Einfach ausdrucken, nach Wunsch laminieren und losspielen</li></ul>",
+            "faecher": [
+                "Mathematik"
+            ],
+            "typ": "Spiel",
+            "umfang": "6 Seiten",
+            "zyklen": [
+                2
+            ],
+            "schlagwoerter": [
+                "leiterspiel",
+                "würfelspiel",
+                "kopfrechnen",
+                "1x1",
+                "einmaleins",
+                "multiplikation",
+                "1:1",
+                "einsdurcheins",
+                "division",
+                "geteilt",
+                "mathe",
+                "spiel"
+            ],
+            "preis": 150,
+            "bild": "bilder/mathe-leiter-mal-und-geteilt-gemischt.webp",
+            "bild_klein": false,
+            "dateien": [
+                "Leiterspiel_Mal_und_Geteilt_gemischt.pdf"
+            ]
+        },
+        {
+            "quelle": "mathe-leiter-grosses-einmaleins",
+            "gruppe": "Mathe-Spiele",
+            "titel": "Leiterspiel: Grosses 1x1 bis 20er-Reihe",
+            "kurz": "Würfelspiel mit Leitern und Schlangen: Grosses Einmaleins bis zur 20er-Reihe auf 4 verschiedenen Spielfeldern, mit Spielregeln.",
+            "beschreibung": "<p>Rechnungen aus dem grossen Einmaleins bis zur 20er-Reihe fürs Kopfrechnen.</p><p><b>So geht das Spiel:</b> Würfeln, ziehen und die Rechnung auf dem Feld lösen. Die Leitern bringen dich nach oben, die Schlangen wieder nach unten. Wer als Erstes im Ziel ist, gewinnt. Spielbar ab 2 Personen, empfohlen bis 4.</p><p><b>Das bekommst du:</b></p><ul><li>4 verschiedene Spielfelder</li><li>Spielregeln für die Lehrperson oder zum Abgeben an die Kinder</li><li>Einfach ausdrucken, nach Wunsch laminieren und losspielen</li></ul>",
+            "faecher": [
+                "Mathematik"
+            ],
+            "typ": "Spiel",
+            "umfang": "6 Seiten",
+            "zyklen": [
+                2
+            ],
+            "schlagwoerter": [
+                "leiterspiel",
+                "würfelspiel",
+                "kopfrechnen",
+                "1x1",
+                "einmaleins",
+                "multiplikation",
+                "grosses einmaleins",
+                "mathe",
+                "spiel"
+            ],
+            "preis": 150,
+            "bild": "bilder/mathe-leiter-grosses-einmaleins.webp",
+            "bild_klein": false,
+            "dateien": [
+                "Leiterspiel_Grosses_Einmaleins.pdf"
+            ]
+        },
+        {
+            "quelle": "mathe-leiter-grosses-einsdurcheins",
+            "gruppe": "Mathe-Spiele",
+            "titel": "Leiterspiel: Grosses 1:1 bis 20er-Reihe",
+            "kurz": "Würfelspiel mit Leitern und Schlangen: Grosses Einsdurcheins bis zur 20er-Reihe auf 4 verschiedenen Spielfeldern, mit Spielregeln.",
+            "beschreibung": "<p>Rechnungen aus dem grossen Einsdurcheins bis zur 20er-Reihe fürs Kopfrechnen.</p><p><b>So geht das Spiel:</b> Würfeln, ziehen und die Rechnung auf dem Feld lösen. Die Leitern bringen dich nach oben, die Schlangen wieder nach unten. Wer als Erstes im Ziel ist, gewinnt. Spielbar ab 2 Personen, empfohlen bis 4.</p><p><b>Das bekommst du:</b></p><ul><li>4 verschiedene Spielfelder</li><li>Spielregeln für die Lehrperson oder zum Abgeben an die Kinder</li><li>Einfach ausdrucken, nach Wunsch laminieren und losspielen</li></ul>",
+            "faecher": [
+                "Mathematik"
+            ],
+            "typ": "Spiel",
+            "umfang": "6 Seiten",
+            "zyklen": [
+                2
+            ],
+            "schlagwoerter": [
+                "leiterspiel",
+                "würfelspiel",
+                "kopfrechnen",
+                "1:1",
+                "einsdurcheins",
+                "division",
+                "geteilt",
+                "grosses einmaleins",
+                "mathe",
+                "spiel"
+            ],
+            "preis": 150,
+            "bild": "bilder/mathe-leiter-grosses-einsdurcheins.webp",
+            "bild_klein": false,
+            "dateien": [
+                "Leiterspiel_Grosses_Einsdurcheins.pdf"
+            ]
+        },
+        {
+            "quelle": "mathe-leiter-grosses-gemischt",
+            "gruppe": "Mathe-Spiele",
+            "titel": "Leiterspiel: Grosses 1x1 & 1:1 bis 20er-Reihe",
+            "kurz": "Würfelspiel mit Leitern und Schlangen: Grosses Einmaleins und Einsdurcheins gemischt bis zur 20er-Reihe auf 4 verschiedenen Spielfeldern, mit Spielregeln.",
+            "beschreibung": "<p>Gemischte Rechnungen aus dem grossen Einmaleins und Einsdurcheins (ausgewogen verteilt) fürs Kopfrechnen.</p><p><b>So geht das Spiel:</b> Würfeln, ziehen und die Rechnung auf dem Feld lösen. Die Leitern bringen dich nach oben, die Schlangen wieder nach unten. Wer als Erstes im Ziel ist, gewinnt. Spielbar ab 2 Personen, empfohlen bis 4.</p><p><b>Das bekommst du:</b></p><ul><li>4 verschiedene Spielfelder</li><li>Spielregeln für die Lehrperson oder zum Abgeben an die Kinder</li><li>Einfach ausdrucken, nach Wunsch laminieren und losspielen</li></ul>",
+            "faecher": [
+                "Mathematik"
+            ],
+            "typ": "Spiel",
+            "umfang": "6 Seiten",
+            "zyklen": [
+                2
+            ],
+            "schlagwoerter": [
+                "leiterspiel",
+                "würfelspiel",
+                "kopfrechnen",
+                "1x1",
+                "einmaleins",
+                "multiplikation",
+                "1:1",
+                "einsdurcheins",
+                "division",
+                "geteilt",
+                "grosses einmaleins",
+                "mathe",
+                "spiel"
+            ],
+            "preis": 150,
+            "bild": "bilder/mathe-leiter-grosses-gemischt.webp",
+            "bild_klein": false,
+            "dateien": [
+                "Leiterspiel_Grosses_gemischt.pdf"
+            ]
+        },
+        {
+            "quelle": "mathe-paket-1-klasse-bis-10",
+            "gruppe": "Mathe-Spiele",
+            "titel": "Materialpaket: Plus & Minus bis 10 (1. Klasse)",
+            "kurz": "Alle drei Spiele zu Plus und Minus bis 10: «Ich habe, wer hat?», Domino und Leiterspiel, je mit Plus, Minus und gemischt.",
+            "beschreibung": "<p>Drei Spiele, ein Zahlenraum: Mit diesem Paket üben deine Schüler*innen Plus und Minus bis 10 in der 1. Klasse immer wieder auf andere Art.</p><p><b>Das bekommst du:</b></p><ul><li><b>«Ich habe, wer hat?»:</b> Plus, Minus und gemischt</li><li><b>Domino:</b> Plus, Minus und gemischt</li><li><b>Leiterspiel:</b> Plus, Minus und gemischt</li></ul><p>Zusammen 9 Spiele mit je 4 verschiedenen Sets oder Spielfeldern, beim Leiterspiel inklusive Spielregeln. Im Paket günstiger als einzeln.</p>",
+            "faecher": [
+                "Mathematik"
+            ],
+            "typ": "Materialpaket",
+            "umfang": "60 Seiten",
+            "zyklen": [
+                1
+            ],
+            "schlagwoerter": [
+                "materialpaket",
+                "ich habe wer hat",
+                "domino",
+                "leiterspiel",
+                "kopfrechnen",
+                "1. Klasse",
+                "plus",
+                "minus",
+                "addition",
+                "subtraktion",
+                "mathe",
+                "spiel"
+            ],
+            "preis": 899,
+            "bild": "bilder/mathe-paket-1-klasse-bis-10.webp",
+            "bild_klein": false,
+            "dateien": [
+                "Ich_habe_wer_hat_Plus_1_Klasse_bis_10.pdf",
+                "Ich_habe_wer_hat_Minus_1_Klasse_bis_10.pdf",
+                "Ich_habe_wer_hat_Plus_Minus_gemischt_1_Klasse_bis_10.pdf",
+                "Domino_Plus_1_Klasse_bis_10.pdf",
+                "Domino_Minus_1_Klasse_bis_10.pdf",
+                "Domino_Plus_Minus_gemischt_1_Klasse_bis_10.pdf",
+                "Leiterspiel_Plus_1_Klasse_bis_10.pdf",
+                "Leiterspiel_Minus_1_Klasse_bis_10.pdf",
+                "Leiterspiel_Plus_Minus_gemischt_1_Klasse_bis_10.pdf"
+            ]
+        },
+        {
+            "quelle": "mathe-paket-1-klasse-bis-20",
+            "gruppe": "Mathe-Spiele",
+            "titel": "Materialpaket: Plus & Minus bis 20 (1. Klasse)",
+            "kurz": "Alle drei Spiele zu Plus und Minus bis 20: «Ich habe, wer hat?», Domino und Leiterspiel, je mit Plus, Minus und gemischt.",
+            "beschreibung": "<p>Drei Spiele, ein Zahlenraum: Mit diesem Paket üben deine Schüler*innen Plus und Minus bis 20 in der 1. Klasse immer wieder auf andere Art.</p><p><b>Das bekommst du:</b></p><ul><li><b>«Ich habe, wer hat?»:</b> Plus, Minus und gemischt</li><li><b>Domino:</b> Plus, Minus und gemischt</li><li><b>Leiterspiel:</b> Plus, Minus und gemischt</li></ul><p>Zusammen 9 Spiele mit je 4 verschiedenen Sets oder Spielfeldern, beim Leiterspiel inklusive Spielregeln. Im Paket günstiger als einzeln.</p>",
+            "faecher": [
+                "Mathematik"
+            ],
+            "typ": "Materialpaket",
+            "umfang": "84 Seiten",
+            "zyklen": [
+                1
+            ],
+            "schlagwoerter": [
+                "materialpaket",
+                "ich habe wer hat",
+                "domino",
+                "leiterspiel",
+                "kopfrechnen",
+                "1. Klasse",
+                "plus",
+                "minus",
+                "addition",
+                "subtraktion",
+                "mathe",
+                "spiel"
+            ],
+            "preis": 899,
+            "bild": "bilder/mathe-paket-1-klasse-bis-20.webp",
+            "bild_klein": false,
+            "dateien": [
+                "Ich_habe_wer_hat_Plus_1_Klasse_bis_20.pdf",
+                "Ich_habe_wer_hat_Minus_1_Klasse_bis_20.pdf",
+                "Ich_habe_wer_hat_Plus_Minus_gemischt_1_Klasse_bis_20.pdf",
+                "Domino_Plus_1_Klasse_bis_20.pdf",
+                "Domino_Minus_1_Klasse_bis_20.pdf",
+                "Domino_Plus_Minus_gemischt_1_Klasse_bis_20.pdf",
+                "Leiterspiel_Plus_1_Klasse_bis_20.pdf",
+                "Leiterspiel_Minus_1_Klasse_bis_20.pdf",
+                "Leiterspiel_Plus_Minus_gemischt_1_Klasse_bis_20.pdf"
+            ]
+        },
+        {
+            "quelle": "mathe-paket-2-klasse-bis-100",
+            "gruppe": "Mathe-Spiele",
+            "titel": "Materialpaket: Plus & Minus bis 100 (2. Klasse)",
+            "kurz": "Alle drei Spiele zu Plus und Minus bis 100: «Ich habe, wer hat?», Domino und Leiterspiel, je mit Plus, Minus und gemischt.",
+            "beschreibung": "<p>Drei Spiele, ein Zahlenraum: Mit diesem Paket üben deine Schüler*innen Plus und Minus bis 100 in der 2. Klasse immer wieder auf andere Art.</p><p><b>Das bekommst du:</b></p><ul><li><b>«Ich habe, wer hat?»:</b> Plus, Minus und gemischt</li><li><b>Domino:</b> Plus, Minus und gemischt</li><li><b>Leiterspiel:</b> Plus, Minus und gemischt</li></ul><p>Zusammen 9 Spiele mit je 4 verschiedenen Sets oder Spielfeldern, beim Leiterspiel inklusive Spielregeln. Im Paket günstiger als einzeln.</p>",
+            "faecher": [
+                "Mathematik"
+            ],
+            "typ": "Materialpaket",
+            "umfang": "84 Seiten",
+            "zyklen": [
+                1
+            ],
+            "schlagwoerter": [
+                "materialpaket",
+                "ich habe wer hat",
+                "domino",
+                "leiterspiel",
+                "kopfrechnen",
+                "2. Klasse",
+                "plus",
+                "minus",
+                "addition",
+                "subtraktion",
+                "mathe",
+                "spiel"
+            ],
+            "preis": 899,
+            "bild": "bilder/mathe-paket-2-klasse-bis-100.webp",
+            "bild_klein": false,
+            "dateien": [
+                "Ich_habe_wer_hat_Plus_2_Klasse_bis_100.pdf",
+                "Ich_habe_wer_hat_Minus_2_Klasse_bis_100.pdf",
+                "Ich_habe_wer_hat_Plus_Minus_gemischt_2_Klasse_bis_100.pdf",
+                "Domino_Plus_2_Klasse_bis_100.pdf",
+                "Domino_Minus_2_Klasse_bis_100.pdf",
+                "Domino_Plus_Minus_gemischt_2_Klasse_bis_100.pdf",
+                "Leiterspiel_Plus_2_Klasse_bis_100.pdf",
+                "Leiterspiel_Minus_2_Klasse_bis_100.pdf",
+                "Leiterspiel_Plus_Minus_gemischt_2_Klasse_bis_100.pdf"
+            ]
+        },
+        {
+            "quelle": "mathe-paket-3-klasse-bis-1000",
+            "gruppe": "Mathe-Spiele",
+            "titel": "Materialpaket: Plus & Minus bis 1000 (3. Klasse)",
+            "kurz": "Alle drei Spiele zu Plus und Minus bis 1000: «Ich habe, wer hat?», Domino und Leiterspiel, je mit Plus, Minus und gemischt.",
+            "beschreibung": "<p>Drei Spiele, ein Zahlenraum: Mit diesem Paket üben deine Schüler*innen Plus und Minus bis 1000 in der 3. Klasse immer wieder auf andere Art.</p><p><b>Das bekommst du:</b></p><ul><li><b>«Ich habe, wer hat?»:</b> Plus, Minus und gemischt</li><li><b>Domino:</b> Plus, Minus und gemischt</li><li><b>Leiterspiel:</b> Plus, Minus und gemischt</li></ul><p>Zusammen 9 Spiele mit je 4 verschiedenen Sets oder Spielfeldern, beim Leiterspiel inklusive Spielregeln. Im Paket günstiger als einzeln.</p>",
+            "faecher": [
+                "Mathematik"
+            ],
+            "typ": "Materialpaket",
+            "umfang": "84 Seiten",
+            "zyklen": [
+                2
+            ],
+            "schlagwoerter": [
+                "materialpaket",
+                "ich habe wer hat",
+                "domino",
+                "leiterspiel",
+                "kopfrechnen",
+                "3. Klasse",
+                "plus",
+                "minus",
+                "addition",
+                "subtraktion",
+                "mathe",
+                "spiel"
+            ],
+            "preis": 899,
+            "bild": "bilder/mathe-paket-3-klasse-bis-1000.webp",
+            "bild_klein": false,
+            "dateien": [
+                "Ich_habe_wer_hat_Plus_3_Klasse_bis_1000.pdf",
+                "Ich_habe_wer_hat_Minus_3_Klasse_bis_1000.pdf",
+                "Ich_habe_wer_hat_Plus_Minus_gemischt_3_Klasse_bis_1000.pdf",
+                "Domino_Plus_3_Klasse_bis_1000.pdf",
+                "Domino_Minus_3_Klasse_bis_1000.pdf",
+                "Domino_Plus_Minus_gemischt_3_Klasse_bis_1000.pdf",
+                "Leiterspiel_Plus_3_Klasse_bis_1000.pdf",
+                "Leiterspiel_Minus_3_Klasse_bis_1000.pdf",
+                "Leiterspiel_Plus_Minus_gemischt_3_Klasse_bis_1000.pdf"
+            ]
+        },
+        {
+            "quelle": "mathe-paket-4-klasse-bis-10000",
+            "gruppe": "Mathe-Spiele",
+            "titel": "Materialpaket: Plus & Minus bis 10'000 (4. Klasse)",
+            "kurz": "Alle drei Spiele zu Plus und Minus bis 10'000: «Ich habe, wer hat?», Domino und Leiterspiel, je mit Plus, Minus und gemischt.",
+            "beschreibung": "<p>Drei Spiele, ein Zahlenraum: Mit diesem Paket üben deine Schüler*innen Plus und Minus bis 10'000 in der 4. Klasse immer wieder auf andere Art.</p><p><b>Das bekommst du:</b></p><ul><li><b>«Ich habe, wer hat?»:</b> Plus, Minus und gemischt</li><li><b>Domino:</b> Plus, Minus und gemischt</li><li><b>Leiterspiel:</b> Plus, Minus und gemischt</li></ul><p>Zusammen 9 Spiele mit je 4 verschiedenen Sets oder Spielfeldern, beim Leiterspiel inklusive Spielregeln. Im Paket günstiger als einzeln.</p>",
+            "faecher": [
+                "Mathematik"
+            ],
+            "typ": "Materialpaket",
+            "umfang": "84 Seiten",
+            "zyklen": [
+                2
+            ],
+            "schlagwoerter": [
+                "materialpaket",
+                "ich habe wer hat",
+                "domino",
+                "leiterspiel",
+                "kopfrechnen",
+                "4. Klasse",
+                "plus",
+                "minus",
+                "addition",
+                "subtraktion",
+                "mathe",
+                "spiel"
+            ],
+            "preis": 899,
+            "bild": "bilder/mathe-paket-4-klasse-bis-10000.webp",
+            "bild_klein": false,
+            "dateien": [
+                "Ich_habe_wer_hat_Plus_4_Klasse_bis_10000.pdf",
+                "Ich_habe_wer_hat_Minus_4_Klasse_bis_10000.pdf",
+                "Ich_habe_wer_hat_Plus_Minus_gemischt_4_Klasse_bis_10000.pdf",
+                "Domino_Plus_4_Klasse_bis_10000.pdf",
+                "Domino_Minus_4_Klasse_bis_10000.pdf",
+                "Domino_Plus_Minus_gemischt_4_Klasse_bis_10000.pdf",
+                "Leiterspiel_Plus_4_Klasse_bis_10000.pdf",
+                "Leiterspiel_Minus_4_Klasse_bis_10000.pdf",
+                "Leiterspiel_Plus_Minus_gemischt_4_Klasse_bis_10000.pdf"
+            ]
+        },
+        {
+            "quelle": "mathe-paket-4-klasse-bis-100000",
+            "gruppe": "Mathe-Spiele",
+            "titel": "Materialpaket: Plus & Minus bis 100'000 (4. Klasse)",
+            "kurz": "Alle drei Spiele zu Plus und Minus bis 100'000: «Ich habe, wer hat?», Domino und Leiterspiel, je mit Plus, Minus und gemischt.",
+            "beschreibung": "<p>Drei Spiele, ein Zahlenraum: Mit diesem Paket üben deine Schüler*innen Plus und Minus bis 100'000 in der 4. Klasse immer wieder auf andere Art.</p><p><b>Das bekommst du:</b></p><ul><li><b>«Ich habe, wer hat?»:</b> Plus, Minus und gemischt</li><li><b>Domino:</b> Plus, Minus und gemischt</li><li><b>Leiterspiel:</b> Plus, Minus und gemischt</li></ul><p>Zusammen 9 Spiele mit je 4 verschiedenen Sets oder Spielfeldern, beim Leiterspiel inklusive Spielregeln. Im Paket günstiger als einzeln.</p>",
+            "faecher": [
+                "Mathematik"
+            ],
+            "typ": "Materialpaket",
+            "umfang": "84 Seiten",
+            "zyklen": [
+                2
+            ],
+            "schlagwoerter": [
+                "materialpaket",
+                "ich habe wer hat",
+                "domino",
+                "leiterspiel",
+                "kopfrechnen",
+                "4. Klasse",
+                "plus",
+                "minus",
+                "addition",
+                "subtraktion",
+                "mathe",
+                "spiel"
+            ],
+            "preis": 899,
+            "bild": "bilder/mathe-paket-4-klasse-bis-100000.webp",
+            "bild_klein": false,
+            "dateien": [
+                "Ich_habe_wer_hat_Plus_4_Klasse_bis_100000.pdf",
+                "Ich_habe_wer_hat_Minus_4_Klasse_bis_100000.pdf",
+                "Ich_habe_wer_hat_Plus_Minus_gemischt_4_Klasse_bis_100000.pdf",
+                "Domino_Plus_4_Klasse_bis_100000.pdf",
+                "Domino_Minus_4_Klasse_bis_100000.pdf",
+                "Domino_Plus_Minus_gemischt_4_Klasse_bis_100000.pdf",
+                "Leiterspiel_Plus_4_Klasse_bis_100000.pdf",
+                "Leiterspiel_Minus_4_Klasse_bis_100000.pdf",
+                "Leiterspiel_Plus_Minus_gemischt_4_Klasse_bis_100000.pdf"
+            ]
+        },
+        {
+            "quelle": "mathe-paket-4-klasse-bis-1-million",
+            "gruppe": "Mathe-Spiele",
+            "titel": "Materialpaket: Plus & Minus bis 1 Million (4. Klasse)",
+            "kurz": "Alle drei Spiele zu Plus und Minus bis 1 Million: «Ich habe, wer hat?», Domino und Leiterspiel, je mit Plus, Minus und gemischt.",
+            "beschreibung": "<p>Drei Spiele, ein Zahlenraum: Mit diesem Paket üben deine Schüler*innen Plus und Minus bis 1 Million in der 4. Klasse immer wieder auf andere Art.</p><p><b>Das bekommst du:</b></p><ul><li><b>«Ich habe, wer hat?»:</b> Plus, Minus und gemischt</li><li><b>Domino:</b> Plus, Minus und gemischt</li><li><b>Leiterspiel:</b> Plus, Minus und gemischt</li></ul><p>Zusammen 9 Spiele mit je 4 verschiedenen Sets oder Spielfeldern, beim Leiterspiel inklusive Spielregeln. Im Paket günstiger als einzeln.</p>",
+            "faecher": [
+                "Mathematik"
+            ],
+            "typ": "Materialpaket",
+            "umfang": "84 Seiten",
+            "zyklen": [
+                2
+            ],
+            "schlagwoerter": [
+                "materialpaket",
+                "ich habe wer hat",
+                "domino",
+                "leiterspiel",
+                "kopfrechnen",
+                "4. Klasse",
+                "plus",
+                "minus",
+                "addition",
+                "subtraktion",
+                "mathe",
+                "spiel"
+            ],
+            "preis": 899,
+            "bild": "bilder/mathe-paket-4-klasse-bis-1-million.webp",
+            "bild_klein": false,
+            "dateien": [
+                "Ich_habe_wer_hat_Plus_4_Klasse_bis_1_Million.pdf",
+                "Ich_habe_wer_hat_Minus_4_Klasse_bis_1_Million.pdf",
+                "Ich_habe_wer_hat_Plus_Minus_gemischt_4_Klasse_bis_1_Million.pdf",
+                "Domino_Plus_4_Klasse_bis_1_Million.pdf",
+                "Domino_Minus_4_Klasse_bis_1_Million.pdf",
+                "Domino_Plus_Minus_gemischt_4_Klasse_bis_1_Million.pdf",
+                "Leiterspiel_Plus_4_Klasse_bis_1_Million.pdf",
+                "Leiterspiel_Minus_4_Klasse_bis_1_Million.pdf",
+                "Leiterspiel_Plus_Minus_gemischt_4_Klasse_bis_1_Million.pdf"
+            ]
+        },
+        {
+            "quelle": "mathe-paket-5-klasse-dezimalzahlen",
+            "gruppe": "Mathe-Spiele",
+            "titel": "Materialpaket: Plus & Minus mit Dezimalzahlen (5. Klasse)",
+            "kurz": "Alle drei Spiele zu Plus und Minus mit Dezimalzahlen: «Ich habe, wer hat?», Domino und Leiterspiel, je mit Plus, Minus und gemischt.",
+            "beschreibung": "<p>Drei Spiele, ein Zahlenraum: Mit diesem Paket üben deine Schüler*innen Plus und Minus mit Dezimalzahlen in der 5. Klasse immer wieder auf andere Art.</p><p><b>Das bekommst du:</b></p><ul><li><b>«Ich habe, wer hat?»:</b> Plus, Minus und gemischt</li><li><b>Domino:</b> Plus, Minus und gemischt</li><li><b>Leiterspiel:</b> Plus, Minus und gemischt</li></ul><p>Zusammen 9 Spiele mit je 4 verschiedenen Sets oder Spielfeldern, beim Leiterspiel inklusive Spielregeln. Im Paket günstiger als einzeln.</p>",
+            "faecher": [
+                "Mathematik"
+            ],
+            "typ": "Materialpaket",
+            "umfang": "84 Seiten",
+            "zyklen": [
+                2
+            ],
+            "schlagwoerter": [
+                "materialpaket",
+                "ich habe wer hat",
+                "domino",
+                "leiterspiel",
+                "kopfrechnen",
+                "5. Klasse",
+                "plus",
+                "minus",
+                "addition",
+                "subtraktion",
+                "mathe",
+                "spiel"
+            ],
+            "preis": 899,
+            "bild": "bilder/mathe-paket-5-klasse-dezimalzahlen.webp",
+            "bild_klein": false,
+            "dateien": [
+                "Ich_habe_wer_hat_Plus_5_Klasse_Dezimalzahlen.pdf",
+                "Ich_habe_wer_hat_Minus_5_Klasse_Dezimalzahlen.pdf",
+                "Ich_habe_wer_hat_Plus_Minus_gemischt_5_Klasse_Dezimalzahlen.pdf",
+                "Domino_Plus_5_Klasse_Dezimalzahlen.pdf",
+                "Domino_Minus_5_Klasse_Dezimalzahlen.pdf",
+                "Domino_Plus_Minus_gemischt_5_Klasse_Dezimalzahlen.pdf",
+                "Leiterspiel_Plus_5_Klasse_Dezimalzahlen.pdf",
+                "Leiterspiel_Minus_5_Klasse_Dezimalzahlen.pdf",
+                "Leiterspiel_Plus_Minus_gemischt_5_Klasse_Dezimalzahlen.pdf"
+            ]
+        },
+        {
+            "quelle": "mathe-paket-6-klasse-dezimalzahlen",
+            "gruppe": "Mathe-Spiele",
+            "titel": "Materialpaket: Plus & Minus mit Dezimalzahlen (6. Klasse)",
+            "kurz": "Alle drei Spiele zu Plus und Minus mit Dezimalzahlen: «Ich habe, wer hat?», Domino und Leiterspiel, je mit Plus, Minus und gemischt.",
+            "beschreibung": "<p>Drei Spiele, ein Zahlenraum: Mit diesem Paket üben deine Schüler*innen Plus und Minus mit Dezimalzahlen in der 6. Klasse immer wieder auf andere Art.</p><p><b>Das bekommst du:</b></p><ul><li><b>«Ich habe, wer hat?»:</b> Plus, Minus und gemischt</li><li><b>Domino:</b> Plus, Minus und gemischt</li><li><b>Leiterspiel:</b> Plus, Minus und gemischt</li></ul><p>Zusammen 9 Spiele mit je 4 verschiedenen Sets oder Spielfeldern, beim Leiterspiel inklusive Spielregeln. Im Paket günstiger als einzeln.</p>",
+            "faecher": [
+                "Mathematik"
+            ],
+            "typ": "Materialpaket",
+            "umfang": "84 Seiten",
+            "zyklen": [
+                2
+            ],
+            "schlagwoerter": [
+                "materialpaket",
+                "ich habe wer hat",
+                "domino",
+                "leiterspiel",
+                "kopfrechnen",
+                "6. Klasse",
+                "plus",
+                "minus",
+                "addition",
+                "subtraktion",
+                "mathe",
+                "spiel"
+            ],
+            "preis": 899,
+            "bild": "bilder/mathe-paket-6-klasse-dezimalzahlen.webp",
+            "bild_klein": false,
+            "dateien": [
+                "Ich_habe_wer_hat_Plus_6_Klasse_Dezimalzahlen.pdf",
+                "Ich_habe_wer_hat_Minus_6_Klasse_Dezimalzahlen.pdf",
+                "Ich_habe_wer_hat_Plus_Minus_gemischt_6_Klasse_Dezimalzahlen.pdf",
+                "Domino_Plus_6_Klasse_Dezimalzahlen.pdf",
+                "Domino_Minus_6_Klasse_Dezimalzahlen.pdf",
+                "Domino_Plus_Minus_gemischt_6_Klasse_Dezimalzahlen.pdf",
+                "Leiterspiel_Plus_6_Klasse_Dezimalzahlen.pdf",
+                "Leiterspiel_Minus_6_Klasse_Dezimalzahlen.pdf",
+                "Leiterspiel_Plus_Minus_gemischt_6_Klasse_Dezimalzahlen.pdf"
+            ]
+        },
+        {
+            "quelle": "mathe-paket-einmaleins-einsdurcheins",
+            "gruppe": "Mathe-Spiele",
+            "titel": "Materialpaket: Einsdurcheins & gemischt bis 12er-Reihe",
+            "kurz": "Drei Spiele bis zur 12er-Reihe: «Ich habe, wer hat?», Domino und Leiterspiel, je mit Einsdurcheins und mit 1x1 und 1:1 gemischt.",
+            "beschreibung": "<p>Drei Spiele zum Einsdurcheins bis zur 12er-Reihe: einmal nur mit Geteiltrechnungen und einmal mit Mal und Geteilt gemischt.</p><p><b>Das bekommst du:</b></p><ul><li><b>«Ich habe, wer hat?»:</b> Einsdurcheins sowie 1x1 und 1:1 gemischt</li><li><b>Domino:</b> Einsdurcheins sowie 1x1 und 1:1 gemischt</li><li><b>Leiterspiel:</b> Einsdurcheins sowie 1x1 und 1:1 gemischt</li></ul><p>Zusammen 6 Spiele mit je 4 verschiedenen Sets oder Spielfeldern, beim Leiterspiel inklusive Spielregeln. Im Paket günstiger als einzeln.</p>",
+            "faecher": [
+                "Mathematik"
+            ],
+            "typ": "Materialpaket",
+            "umfang": "48 Seiten",
+            "zyklen": [
+                2
+            ],
+            "schlagwoerter": [
+                "materialpaket",
+                "ich habe wer hat",
+                "domino",
+                "leiterspiel",
+                "kopfrechnen",
+                "1x1",
+                "1:1",
+                "einmaleins",
+                "einsdurcheins",
+                "division",
+                "multiplikation",
+                "mathe",
+                "spiel"
+            ],
+            "preis": 599,
+            "bild": "bilder/mathe-paket-einmaleins-einsdurcheins.webp",
+            "bild_klein": false,
+            "dateien": [
+                "Ich_habe_wer_hat_Einsdurcheins.pdf",
+                "Ich_habe_wer_hat_Mal_und_Geteilt_gemischt.pdf",
+                "Domino_Einsdurcheins.pdf",
+                "Domino_Mal_und_Geteilt_gemischt.pdf",
+                "Leiterspiel_Einsdurcheins.pdf",
+                "Leiterspiel_Mal_und_Geteilt_gemischt.pdf"
+            ]
+        },
+        {
+            "quelle": "mathe-paket-grosses-einmaleins-einsdurcheins",
+            "gruppe": "Mathe-Spiele",
+            "titel": "Materialpaket: Grosses 1x1 & 1:1 bis 20er-Reihe",
+            "kurz": "Drei Spiele bis zur 20er-Reihe: «Ich habe, wer hat?», Domino und Leiterspiel, je mit grossem 1x1, grossem 1:1 und gemischt.",
+            "beschreibung": "<p>Drei Spiele zum grossen Einmaleins und Einsdurcheins bis zur 20er-Reihe.</p><p><b>Das bekommst du:</b></p><ul><li><b>«Ich habe, wer hat?»:</b> grosses 1x1, grosses 1:1 und gemischt</li><li><b>Domino:</b> grosses 1x1, grosses 1:1 und gemischt</li><li><b>Leiterspiel:</b> grosses 1x1, grosses 1:1 und gemischt</li></ul><p>Zusammen 9 Spiele mit je 4 verschiedenen Sets oder Spielfeldern, beim Leiterspiel inklusive Spielregeln. Im Paket günstiger als einzeln.</p>",
+            "faecher": [
+                "Mathematik"
+            ],
+            "typ": "Materialpaket",
+            "umfang": "100 Seiten",
+            "zyklen": [
+                2
+            ],
+            "schlagwoerter": [
+                "materialpaket",
+                "ich habe wer hat",
+                "domino",
+                "leiterspiel",
+                "kopfrechnen",
+                "grosses einmaleins",
+                "1x1",
+                "1:1",
+                "einsdurcheins",
+                "division",
+                "multiplikation",
+                "mathe",
+                "spiel"
+            ],
+            "preis": 899,
+            "bild": "bilder/mathe-paket-grosses-einmaleins-einsdurcheins.webp",
+            "bild_klein": false,
+            "dateien": [
+                "Ich_habe_wer_hat_Grosses_Einmaleins.pdf",
+                "Ich_habe_wer_hat_Grosses_Einsdurcheins.pdf",
+                "Ich_habe_wer_hat_Grosses_gemischt.pdf",
+                "Domino_Grosses_Einmaleins.pdf",
+                "Domino_Grosses_Einsdurcheins.pdf",
+                "Domino_Grosses_gemischt.pdf",
+                "Leiterspiel_Grosses_Einmaleins.pdf",
+                "Leiterspiel_Grosses_Einsdurcheins.pdf",
+                "Leiterspiel_Grosses_gemischt.pdf"
+            ]
+        },
         {
             "quelle": "import-2630599",
             "titel": "Materialpaket Einmaleins-Spiele",

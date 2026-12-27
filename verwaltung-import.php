@@ -209,12 +209,26 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if ($neueFaecher) {
         $text .= ' Neue Fächer: ' . implode(', ', $neueFaecher) . '.';
     }
-    meldung_setzen($text . ' Die Dateien lädst du jeweils mit «Bearbeiten» hoch.');
-    header('Location: verwaltung.php');
+    // Kennt das Paket die Dateinamen, geht es gleich zum Hochladen aller Dateien
+    $sammeln = (bool) array_filter(import_dateien_stand(inhalt_laden()['materialien']), fn($s) => (bool) $s['fehlt']);
+    meldung_setzen($text . ($sammeln ? ' Jetzt fehlen nur noch die Dateien.' : ' Die Dateien lädst du jeweils mit «Bearbeiten» hoch.'));
+    header('Location: ' . ($sammeln ? 'verwaltung-dateien.php' : 'verwaltung.php'));
     exit;
 }
 
 $offen = array_values(array_filter($eintraege, fn($p) => !isset($da[(string) ($p['quelle'] ?? '')])));
+
+// Gruppen im Paket (Feld «gruppe»): jede lässt sich für sich ansehen und anlegen
+$gruppeVon = fn($p) => (string) ($p['gruppe'] ?? '');
+$gruppen = array_count_values(array_map($gruppeVon, $offen));
+$gruppe = isset($_GET['gruppe']) ? (string) $_GET['gruppe'] : (string) ($offen ? $gruppeVon($offen[0]) : '');
+if (count($gruppen) < 2 || !isset($gruppen[$gruppe])) {
+    $gruppe = null; // alles zeigen
+}
+$zeigen = $gruppe === null ? $eintraege : array_values(array_filter($eintraege, fn($p) => $gruppeVon($p) === $gruppe));
+$offenZeigen = array_values(array_filter($zeigen, fn($p) => !isset($da[(string) ($p['quelle'] ?? '')])));
+$fachZahl = array_count_values(array_merge([], ...array_map(fn($p) => array_map('strval', (array) ($p['faecher'] ?? [])), $zeigen)));
+$mitDateinamen = $zeigen && count(array_filter($zeigen, fn($p) => !empty($p['dateien']))) === count($zeigen);
 
 $seite = 'login';
 $titel = 'Materialien übernehmen';
@@ -240,10 +254,17 @@ require __DIR__ . '/inc/kopf.php';
       <a class="knopf" href="verwaltung.php">Zu meinen Materialien</a>
     <?php else: ?>
       <p class="v-einleitung">
-        Hier liegen <?= count($eintraege) ?> vorbereitete Materialien mit Titel, Beschreibung, Fach, Preis und Titelbild.
-        <?= count($eintraege) - count($offen) ? (count($eintraege) - count($offen)) . ' davon sind schon angelegt. ' : '' ?>
-        Die Dateien fehlen noch: Die lädst du danach bei jedem Material mit «Bearbeiten» hoch.
+        Hier liegen <?= count($zeigen) ?> vorbereitete Materialien mit Titel, Beschreibung, Fach, Preis und Titelbild.
+        <?= count($zeigen) - count($offenZeigen) ? (count($zeigen) - count($offenZeigen)) . ' davon sind schon angelegt. ' : '' ?>
+        Die Dateien fehlen noch: <?= $mitDateinamen ? 'Die lädst du im nächsten Schritt alle auf einmal hoch.' : 'Die lädst du danach bei jedem Material mit «Bearbeiten» hoch.' ?>
       </p>
+      <?php if (count($gruppen) > 1): ?>
+        <div class="v-fach-reiter v-gruppen" role="group" aria-label="Gruppe wählen">
+          <?php foreach ($gruppen as $g => $n): $g = (string) $g; ?>
+            <a class="v-reiter" style="--f:#f7a15c" href="verwaltung-import.php?gruppe=<?= e(rawurlencode($g)) ?>"<?= $g === $gruppe ? ' aria-current="page"' : '' ?>><?= e($g !== '' ? $g : 'Frühere Materialien') ?> <span><?= $n ?></span></a>
+          <?php endforeach; ?>
+        </div>
+      <?php endif; ?>
 
       <form class="v-import" method="post" action="verwaltung-import.php" data-import>
         <?= csrf_feld() ?>
@@ -252,9 +273,9 @@ require __DIR__ . '/inc/kopf.php';
           <legend><span class="v-nr">1</span> Fächer zuordnen</legend>
           <p class="v-aktuell">Links steht das Fach aus dem Paket, rechts das Fach auf deiner Website. Fehlt ein Fach, wird es neu angelegt.</p>
           <div class="v-zuordnung">
-            <?php foreach ($quellFaecher as $i => $name): $v = $vorschlag($name); ?>
+            <?php foreach ($quellFaecher as $i => $name): if (!isset($fachZahl[$name])) { continue; } $v = $vorschlag((string) $name); ?>
               <label class="v-zuordnung-zeile">
-                <span class="v-zuordnung-name"><?= e($name) ?> <small><?= $zaehler[$name] ?></small></span>
+                <span class="v-zuordnung-name"><?= e($name) ?> <small><?= $fachZahl[$name] ?></small></span>
                 <?= icon('chevron-right') ?>
                 <select name="zuordnung[<?= $i ?>]">
                   <option value="+neu"<?= $v === '+neu' ? ' selected' : '' ?>>Neues Fach «<?= e($name) ?>»</option>
@@ -281,7 +302,7 @@ require __DIR__ . '/inc/kopf.php';
           <legend><span class="v-nr">3</span> Materialien auswählen</legend>
           <label class="v-check v-alle"><input type="checkbox" data-alle checked> Alle auswählen</label>
           <ul class="v-liste v-import-liste">
-            <?php foreach ($eintraege as $p):
+            <?php foreach ($zeigen as $p):
               $q = (string) ($p['quelle'] ?? '');
               $schon = isset($da[$q]); ?>
               <li class="v-eintrag v-import-eintrag<?= $schon ? ' ist-da' : '' ?>">
@@ -311,7 +332,7 @@ require __DIR__ . '/inc/kopf.php';
         </fieldset>
 
         <div class="v-import-fuss">
-          <button class="knopf" type="submit"><?= icon('download', 'icon-hoch') ?> <span data-anzahl><?= count($offen) ?></span>&nbsp;Materialien anlegen</button>
+          <button class="knopf" type="submit"><?= icon('download', 'icon-hoch') ?> <span data-anzahl><?= count($offenZeigen) ?></span>&nbsp;Materialien anlegen</button>
           <span class="v-aktuell">Bereits angelegte Materialien werden nicht doppelt erstellt.</span>
         </div>
       </form>

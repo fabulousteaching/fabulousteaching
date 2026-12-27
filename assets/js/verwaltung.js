@@ -25,6 +25,7 @@
 
   // ---------- Ablagefeld (Drag & Drop) ----------
   alle('.dropzone').forEach(function (zone) {
+    if (zone.hasAttribute('data-sammel-zone')) return; // Sammel-Upload: eigener Ablauf (ganz unten)
     if (zone.closest('[data-quelle="datei"]') && document.querySelector('[data-dateien]')) return; // Materialdateien: eigene Liste (unten)
     var input = zone.querySelector('input[type="file"]');
     var anzeige = zone.querySelector('.dropzone-datei');
@@ -804,7 +805,9 @@
   // Einblick einer PDF: Seite 1 mit Schriftzug, weitere Seiten winzig und verschwommen
   // Einblick einer PDF: gewählte Seiten lesbar (mit Schriftzug, sonst Seite 1), die übrigen winzig und verschwommen
   // (höchstens MAX_UNSCHARF verschwommene, MAX_SCHARF scharfe). Rückgabe: { anzahl, bilder: [{ blob, nr, scharf }] }
-  function einblick(doc, scharf) {
+  // hoechstens: wie viele verschwommene Seiten (für Materialien mit vielen PDFs, siehe unscharfProPdf)
+  function einblick(doc, scharf, hoechstens) {
+    var maxUnscharf = hoechstens === undefined ? MAX_UNSCHARF : hoechstens;
     var wahl = scharf ? new Set(Array.from(scharf, Number)) : new Set([1]);
     var r = { anzahl: doc.numPages, bilder: [] };
     var nScharf = 0, nUnscharf = 0, kette = Promise.resolve();
@@ -812,7 +815,7 @@
       (function (nr) {
         var lesbar = wahl.has(nr) && nScharf < MAX_SCHARF;
         if (lesbar) nScharf++;
-        else if (nUnscharf < MAX_UNSCHARF) nUnscharf++;
+        else if (nUnscharf < maxUnscharf) nUnscharf++;
         else return;
         kette = kette.then(function () {
           return (lesbar ? scharfeSeite(doc, nr) : unscharfeSeite(doc, nr)).then(function (b) { r.bilder.push({ blob: b, nr: nr, scharf: lesbar }); });
@@ -821,11 +824,13 @@
     }
     return kette.then(function () { return r; });
   }
+  // PHP nimmt oft nur 20 Dateien pro Anfrage an: bei vielen PDFs weniger verschwommene Seiten pro PDF
+  function unscharfProPdf(pdfs) { return Math.max(0, Math.min(MAX_UNSCHARF, Math.floor((20 - pdfs) / Math.max(1, pdfs)))); }
   function schriftBereit() {
     return document.fonts && document.fonts.load ? document.fonts.load('900 40px "Nunito"').catch(function () {}) : Promise.resolve();
   }
   window.ftPdf = { MAX_UNSCHARF: MAX_UNSCHARF, pdfjs: pdfjs, pdfLib: pdfLib, oeffnen: oeffnen, rendern: rendern,
-    ersteSeite: ersteSeite, scharfeSeite: scharfeSeite, unscharfeSeite: unscharfeSeite, einblick: einblick, schriftBereit: schriftBereit };
+    ersteSeite: ersteSeite, scharfeSeite: scharfeSeite, unscharfeSeite: unscharfeSeite, einblick: einblick, unscharfProPdf: unscharfProPdf, schriftBereit: schriftBereit };
 })();
 
 // ---------- Dateien des Materials: mehrere Dateien, Seitenvorschau, Seiten entfernen, Einblick ----------
@@ -1267,7 +1272,7 @@
     pdfs.forEach(function (e) {
       kette = kette.then(function () {
         return docHolen(e).then(function (doc) {
-          return window.ftPdf.einblick(doc, e.scharf).then(function (r) {
+          return window.ftPdf.einblick(doc, e.scharf, window.ftPdf.unscharfProPdf(pdfs.length)).then(function (r) {
             var d = { name: e.name, anzahl: r.anzahl, bilder: [] };
             r.bilder.forEach(function (b) {
               d.bilder.push({ k: dt.items.length, nr: b.nr, scharf: b.scharf });
@@ -1456,7 +1461,7 @@
           .then(function (r) { if (!r.ok) throw new Error('Laden'); return r.arrayBuffer(); })
           .then(function (b) { return P.oeffnen(new Uint8Array(b)); })
           .then(function (doc) {
-            return P.einblick(doc, pdf.scharf).then(function (e) {
+            return P.einblick(doc, pdf.scharf, P.unscharfProPdf(pdfs.length)).then(function (e) {
               var d = { name: pdf.name, anzahl: e.anzahl, bilder: [] };
               e.bilder.forEach(function (b) { d.bilder.push({ k: nr, nr: b.nr, scharf: b.scharf }); form.append('einblick[]', b.blob, 'seite.jpg'); nr++; });
               info.push(d);
@@ -1508,4 +1513,147 @@
     });
   });
   function warnen(e) { e.preventDefault(); e.returnValue = ''; }
+})();
+
+// ---------- Alle Dateien übernommener Materialien auf einmal hochladen (verwaltung-dateien.php) ----------
+(function () {
+  'use strict';
+  var bereich = document.querySelector('[data-sammel]');
+  if (!bereich || !bereich.querySelector('[data-sammel-zone]')) return;
+  var zone = bereich.querySelector('[data-sammel-zone]');
+  var input = zone.querySelector('input[type=file]');
+  var stand = bereich.querySelector('[data-sammel-stand]');
+  var balken = bereich.querySelector('[data-sammel-balken]');
+  var unbekanntFeld = bereich.querySelector('[data-sammel-unbekannt]');
+  var csrf = bereich.querySelector('input[name="csrf"]').value;
+  var limit = parseInt(zone.getAttribute('data-limit'), 10) || 0;
+  var zeilen = {}; // vergleichbarer Dateiname → Zeile der Liste
+  Array.prototype.forEach.call(bereich.querySelectorAll('li[data-schluessel]'), function (li) { zeilen[li.getAttribute('data-schluessel')] = li; });
+  var laeuft = false;
+
+  // gleich wie import_dateiname() in inc/inhalt.php
+  function schluessel(name) {
+    return name.replace(/\\/g, '/').split('/').pop().normalize('NFC').toLowerCase()
+      .replace(/\s*\(\d+\)(?=\.[a-z0-9]+$)/, '').trim().replace(/[\s_]+/g, '_');
+  }
+  function status(li, text, art) {
+    li.querySelector('[data-status]').textContent = text;
+    li.className = art || '';
+    li.querySelector('.v-einblick-zeichen').textContent = art === 'fertig' ? '✓' : art === 'fehler' ? '!' : art === 'arbeit' ? '…' : '•';
+  }
+
+  // Inhalt einer ZIP-Datei: [{ name, holen() → Promise<Blob> }] (liest nur, was gebraucht wird)
+  function zipLesen(datei) {
+    var fehler = function () { return new Error('«' + datei.name + '» lässt sich nicht öffnen. Bitte entpacken und die PDFs hierher ziehen.'); };
+    var ab = Math.max(0, datei.size - 66000);
+    return datei.slice(ab).arrayBuffer().then(function (b) {
+      var v = new DataView(b), p = b.byteLength - 22;
+      while (p >= 0 && v.getUint32(p, true) !== 0x06054b50) p--;
+      if (p < 0) throw fehler();
+      var n = v.getUint16(p + 10, true), laenge = v.getUint32(p + 12, true), start = v.getUint32(p + 16, true);
+      if (n === 0xffff || start === 0xffffffff) throw fehler();
+      return datei.slice(start, start + laenge).arrayBuffer().then(function (z) {
+        var d = new DataView(z), q = 0, liste = [];
+        for (var i = 0; i < n; i++) {
+          if (d.getUint32(q, true) !== 0x02014b50) throw fehler();
+          var nl = d.getUint16(q + 28, true);
+          liste.push(eintrag(d.getUint16(q + 10, true), d.getUint32(q + 20, true), d.getUint32(q + 42, true),
+            new TextDecoder().decode(new Uint8Array(z, q + 46, nl))));
+          q += 46 + nl + d.getUint16(q + 30, true) + d.getUint16(q + 32, true);
+        }
+        return liste;
+      });
+    });
+    function eintrag(art, groesse, ort, name) {
+      return { name: name, holen: function () {
+        return datei.slice(ort, ort + 30).arrayBuffer().then(function (k) {
+          var h = new DataView(k), von = ort + 30 + h.getUint16(26, true) + h.getUint16(28, true);
+          var roh = datei.slice(von, von + groesse);
+          if (art === 0) return roh;
+          if (art !== 8 || !window.DecompressionStream) throw fehler();
+          return new Response(roh.stream().pipeThrough(new DecompressionStream('deflate-raw'))).blob();
+        });
+      } };
+    }
+  }
+
+  function hochladen(li, blob) {
+    var name = li.getAttribute('data-name');
+    if (limit && blob.size > limit) return Promise.reject(new Error('zu gross für den Server'));
+    var form = new FormData();
+    form.append('csrf', csrf);
+    form.append('aktion', 'datei');
+    form.append('datei', new File([blob], name, { type: 'application/pdf' }));
+    return fetch('verwaltung-dateien.php', { method: 'POST', body: form, credentials: 'same-origin' })
+      .then(function (r) { return r.json().catch(function () { return { ok: false, fehler: 'Antwort des Servers unklar' }; }); })
+      .then(function (j) { if (!j.ok) throw new Error(j.fehler || 'Fehler'); return j; });
+  }
+
+  function starten(dateien) {
+    if (laeuft || !dateien.length) return;
+    laeuft = true;
+    zone.setAttribute('aria-disabled', 'true');
+    unbekanntFeld.hidden = true;
+    stand.textContent = 'Dateien werden gelesen …';
+    var probleme = [];
+    Promise.all(dateien.map(function (d) {
+      if (!/\.zip$/i.test(d.name)) return [{ name: d.name, holen: function () { return Promise.resolve(d); } }];
+      return zipLesen(d).catch(function (f) { probleme.push(f.message); return []; });
+    })).then(function (listen) {
+      var arbeit = [], gesehen = {}, unbekannt = [], schonDa = 0;
+      [].concat.apply([], listen).forEach(function (e) {
+        if (!/\.pdf$/i.test(e.name) || /(^|\/)(__MACOSX\/|\._)/.test(e.name)) return;
+        var s = schluessel(e.name), li = zeilen[s];
+        if (gesehen[s]) return;
+        gesehen[s] = true;
+        if (!li) { unbekannt.push(e.name.split('/').pop()); return; }
+        if (li.classList.contains('fertig')) { schonDa++; return; }
+        arbeit.push({ li: li, holen: e.holen });
+      });
+      if (unbekannt.length) probleme.push((unbekannt.length === 1 ? 'Diese Datei gehört' : unbekannt.length + ' Dateien gehören') + ' zu keinem Material in der Liste: ' + unbekannt.slice(0, 5).join(', ') + (unbekannt.length > 5 ? ' …' : ''));
+      if (probleme.length) { unbekanntFeld.textContent = probleme.join(' '); unbekanntFeld.hidden = false; }
+      if (!arbeit.length) {
+        stand.textContent = schonDa ? 'Diese Dateien sind schon auf dem Server.' : 'Keine passende PDF gefunden.';
+        return;
+      }
+      window.addEventListener('beforeunload', warnen);
+      balken.hidden = false;
+      balken.firstElementChild.style.width = '0';
+      var gut = 0, schlecht = 0;
+      return arbeit.reduce(function (kette, a, i) {
+        return kette.then(function () {
+          stand.textContent = 'Datei ' + (i + 1) + ' von ' + arbeit.length + ' wird hochgeladen …';
+          status(a.li, 'wird hochgeladen …', 'arbeit');
+          return a.holen().then(function (b) { return hochladen(a.li, b); }).then(function () {
+            gut++;
+            status(a.li, 'hochgeladen', 'fertig');
+          }, function (f) {
+            schlecht++;
+            status(a.li, f.message, 'fehler');
+          }).then(function () { balken.firstElementChild.style.width = Math.round((i + 1) / arbeit.length * 100) + '%'; });
+        });
+      }, Promise.resolve()).then(function () {
+        window.removeEventListener('beforeunload', warnen);
+        if (!schlecht && !probleme.length) { location.href = 'verwaltung-dateien.php'; return; } // zeigt den nächsten Schritt
+        stand.textContent = gut + (gut === 1 ? ' Datei' : ' Dateien') + ' hochgeladen' + (schlecht ? ', ' + schlecht + ' mit Problem (siehe Liste). Lege dieselben Dateien noch einmal ab: Es fehlen nur noch diese.' : '.');
+      });
+    }).then(function () {
+      laeuft = false;
+      zone.removeAttribute('aria-disabled');
+      input.value = '';
+    });
+  }
+  function warnen(e) { e.preventDefault(); e.returnValue = ''; }
+
+  input.addEventListener('change', function () { starten(Array.prototype.slice.call(input.files)); });
+  ['dragenter', 'dragover'].forEach(function (t) {
+    zone.addEventListener(t, function (e) { e.preventDefault(); zone.classList.add('drueber'); });
+  });
+  ['dragleave', 'drop'].forEach(function (t) {
+    zone.addEventListener(t, function () { zone.classList.remove('drueber'); });
+  });
+  zone.addEventListener('drop', function (e) {
+    e.preventDefault();
+    starten(Array.prototype.slice.call(e.dataTransfer.files));
+  });
 })();

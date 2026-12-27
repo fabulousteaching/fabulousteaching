@@ -130,7 +130,13 @@ sich wieder, `?zeige=ID`) bzw. zurück auf die Seite des Materials (`zurueck=bib
    Die Dateien lädst du danach pro Material mit «Bearbeiten» hoch. Enthält das Paket
    Kurzbeschreibungen (Feld `kurz`), bekommen neue Materialien sie gleich mit; für schon
    angelegte bietet die Übersicht «Kurzbeschreibungen ergänzen» an (überschreibt keine
-   eigenen).
+   eigenen). Mit dem Feld `gruppe` lassen sich Teile des Pakets für sich ansehen und anlegen.
+5. **Dateien für übernommene Materialien** (`verwaltung-dateien.php`): Nennt das Paket die
+   Dateinamen (Feld `dateien`), lädst du alle PDFs auf einmal hoch – einzeln oder als ZIP.
+   Jede Datei wird anhand ihres Namens dem richtigen Material zugeordnet (auch mehreren, z. B.
+   Einzelmaterial und Materialpaket). Danach lassen sich alle Entwürfe, deren Dateien vollständig
+   sind, gemeinsam veröffentlichen. **Die PDFs selbst gehören nie ins Repository** (es ist
+   öffentlich, und bezahlte Dateien wären dort gratis zu haben).
 
 Die Seitenvorschau nutzt PDF.js und pdf-lib; beide liegen in `assets/vendor/` (Lizenzen
 und Versionen in `assets/vendor/LIESMICH.txt`) und werden nur in der Verwaltung geladen.

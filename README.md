@@ -21,6 +21,7 @@ Rätsellabor, Lerntools und Verwaltung. Farben und Stil kommen aus dem Logo
 | `verwaltung.php` | **Verwaltung** (nur Administrator): alle Materialien mit Auswahl nach Status, Fach und Titel; Reihenfolge, Entwürfe |
 | `verwaltung-material.php` | Material hochladen bzw. bearbeiten |
 | `verwaltung-einblick.php` | Einblick (Seitenbilder) für bestehende Materialien mit PDF erstellen |
+| `verwaltung-ansehen.php` | «Original ansehen»: alle Seiten der hochgeladenen Dateien scharf und ohne Schriftzug (zum Prüfen; bei Paketen die Dateien aller Teile) |
 | `verwaltung-faecher.php` | Fächer anlegen, umbenennen, sortieren (= Reiter) |
 | `verwaltung-zahlung.php` | **Zahlungen einrichten** (Payrexx, Angaben zur Anbieterin, Verkauf aus/Test/an) |
 | `verwaltung-verkaeufe.php` | Alle Verkäufe, Umsatz, Download-Link nochmals schicken |
@@ -106,7 +107,12 @@ vierter benennt Fächer um («umbenennen»: «Ethik & Werte und Normen» → «R
 Ethik», «Fremdsprachen» → «Englisch») und löscht «Gestalten», falls leer («loeschen»: nur Fächer
 ohne Materialien, auch ohne Entwürfe). Drei weitere legen Fächer zusammen und löschen die alten:
 «Biologie» → NMG (Unterkategorie «Sexualkunde»), «Medien & Medientechnologie» und «Informatik &
-ITG» → «Medien & Informatik», «Pädagogik (Schulfach)» → «Fachübergreifendes».
+ITG» → «Medien & Informatik», «Pädagogik (Schulfach)» → «Fachübergreifendes», später auch
+«Digitale Bildung» → «Medien & Informatik», «Natur & Technik» → NMG und «Rätsel & Knobeleien» →
+«Fachübergreifendes» mit
+den Unterkategorien «Rätsel & Knobeleien», «Spiele für zwischendurch», «Klassenalltag &
+Organisation» und «Sport & Bewegung». Eine Unterkategorie mit `"von_fach": true` bekommen
+zusätzlich alle Materialien, die aus einem «von»-Fach kommen (auch eigene ohne Herkunft).
 Weitere Schritte legen neue Materialien aus dem Import-Paket als Entwurf an («anlegen»: Liste von
 Herkünften, nur was noch fehlt; ein neues Materialpaket bekommt seine Teile aus `pakete.json`),
 warten mit «wenn_da» (Liste von Herkünften), bis diese Materialien übernommen sind, und tragen
@@ -178,6 +184,13 @@ sich wieder, `?zeige=ID`) bzw. zurück auf die Seite des Materials (`zurueck=bib
    (Seite offen lassen, bis «Fertig» erscheint); «Alle Einblicke neu erstellen» ersetzt bestehende.
    Bildschirmfotos lassen sich technisch nie ganz verhindern –
    der Schriftzug macht sie aber unbrauchbar.
+
+   **Original ansehen:** Zum Prüfen zeigt «Ansehen» (Übersicht), «Original ansehen» (Bibliothek,
+   Seite des Materials, Formular) bzw. `verwaltung-ansehen.php?id=…` alle Seiten so, wie sie nach
+   dem Kauf ankommen: scharf, ohne Schriftzug, nur für Administratoren. Der Browser zeichnet die
+   Seiten mit PDF.js erst beim Hinscrollen (Grösse Klein/Mittel/Gross, ein Klick öffnet die Seite
+   gross, Pfeiltasten blättern). Ein Paket ohne eigene Dateien zeigt die Dateien seiner Teile, je
+   als Abschnitt. Seiten, die im Einblick lesbar sind, tragen die Marke «Einblick».
 
    **Herunterladen:** Eine Datei heisst beim Herunterladen so wie beim Hochladen. Mehrere
    Dateien kommen als ZIP-Datei mit dem Titel des Materials (auch nach dem Kauf).

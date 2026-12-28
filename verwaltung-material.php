@@ -302,7 +302,10 @@ require __DIR__ . '/inc/kopf.php';
 <section class="abschnitt verwaltung">
   <div class="huelle">
     <a class="pfeil-link v-zurueck" href="<?= e($zurueckUrl) ?>"><?= icon('chevron-left') ?> <?= e($zurueckText) ?></a>
-    <h1><?= e($titel) ?></h1>
+    <div class="v-titel-reihe">
+      <h1><?= e($titel) ?></h1>
+      <?php if ($alt !== null && material_hat_dateien($alt)): ?><a class="knopf knopf-klein knopf-hell" href="verwaltung-ansehen.php?id=<?= e(rawurlencode($alt['id'])) ?>"><?= icon('eye') ?> Original ansehen</a><?php endif; ?>
+    </div>
 
     <?php if ($fehler): ?>
       <div class="meldung meldung-fehler" role="alert"><?= icon('x') ?><span><?= implode('<br>', array_map('e', $fehler)) ?></span></div>

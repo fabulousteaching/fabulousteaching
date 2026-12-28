@@ -272,6 +272,7 @@ require __DIR__ . '/inc/kopf.php';
             </div>
             <div class="v-knoepfe">
               <a class="knopf knopf-klein" href="verwaltung-material.php?id=<?= e($m['id']) ?>"><?= icon('pencil') ?> Bearbeiten</a>
+              <?php if (material_hat_dateien($m)): ?><a class="knopf knopf-klein knopf-hell" href="verwaltung-ansehen.php?id=<?= e(rawurlencode($m['id'])) ?>" title="Alle Seiten scharf ansehen"><?= icon('eye') ?> Ansehen</a><?php endif; ?>
               <form method="post"><?= csrf_feld() ?><input type="hidden" name="id" value="<?= e($m['id']) ?>"><input type="hidden" name="aktion" value="status">
                 <button class="knopf knopf-klein knopf-hell" type="submit"><?= $m['status'] === 'entwurf' ? icon('sparkles') . ' Veröffentlichen' : icon('lock') . ' Zurückziehen' ?></button>
               </form>

@@ -1090,6 +1090,47 @@ body:has(.detail-fenster[open]){overflow:hidden}
 .v-einblick-liste li.fertig .v-einblick-zeichen,.v-einblick-liste li.fertig .v-einblick-status{color:#1d6b35}
 .v-einblick-liste li.fehler .v-einblick-zeichen,.v-einblick-liste li.fehler .v-einblick-status{color:#9b1c1f}
 
+/* ---------- Original ansehen (Verwaltung): alle Seiten scharf ---------- */
+.v-titel-reihe{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px}
+.v-titel-reihe h1{margin-right:auto}
+.v-original-kopf{display:flex;flex-wrap:wrap;align-items:center;gap:14px 18px;margin:0 0 18px;padding:14px;border:1px solid var(--linie);border-radius:var(--radius);background:var(--papier)}
+.v-original-titel{flex:1 1 16rem;display:grid;gap:6px;min-width:0}
+.v-original-titel strong{font-size:1.1rem;overflow-wrap:anywhere}
+.v-original-badges{display:flex;flex-wrap:wrap;gap:6px}
+.v-original-kopf .knopf-reihe{gap:8px}
+.v-fehlt{color:#9b1c1f}
+.v-original-leiste{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:0 0 16px;font-size:.9rem;font-weight:700;color:var(--tinte-weich)}
+.v-original-groessen{display:inline-flex;gap:4px}
+.v-original-groessen .v-mini{width:auto;padding:0 .8em;font:inherit;font-size:.85rem}
+.v-original-groessen .v-mini[aria-pressed="true"]{background:var(--orange);border-color:var(--orange);color:#fff}
+.v-original-sprung select{max-width:min(28rem,90vw);padding:.45em .6em;border:1px solid var(--linie-stark);border-radius:10px;background:var(--papier);font:inherit;font-weight:600}
+.v-original-gruppe{margin:0 0 26px}
+.v-original-gruppe h2{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;font-size:1.15rem;margin:0 0 10px;padding-top:6px;border-top:2px solid var(--linie)}
+.v-original-gruppe h2 .pfeil-link{font-size:.85rem}
+.v-original-datei{margin:0 0 12px;border:1px solid var(--linie);border-radius:var(--radius-klein);background:var(--papier)}
+.v-original-datei>summary{display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px;padding:10px 14px;cursor:pointer;list-style-position:inside}
+.v-original-name{display:inline-flex;align-items:center;gap:.4em;min-width:0;overflow-wrap:anywhere}
+.v-original-name .icon{flex:none;width:18px;height:18px}
+.v-original-info{flex:1 1 14rem;font-size:.88rem;color:var(--tinte-weich)}
+.v-original-datei>summary .pfeil-link{font-size:.88rem}
+.v-original-seiten{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,var(--seite-breite)),1fr));gap:14px;padding:12px 14px 16px;border-top:1px solid var(--linie);background:#efece7;border-radius:0 0 var(--radius-klein) var(--radius-klein)}
+.v-original{--seite-breite:260px}
+.v-original-seiten>.v-hinweis{grid-column:1/-1;margin:0}
+.v-original-seite{margin:0;display:grid;gap:6px}
+.v-original-bild{display:block;width:100%;padding:0;border:0;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.14);cursor:zoom-in;overflow:hidden}
+.v-original-bild:hover{outline:3px solid var(--orange)}
+.v-original-bild img{display:block;width:100%;height:100%;object-fit:contain}
+.v-original-bild img:not([src]){visibility:hidden}
+.v-original-seite.laedt .v-original-bild{background:linear-gradient(100deg,#fff 40%,#f3efe9 50%,#fff 60%) 0 0/300% 100%;animation:v-original-laedt 1.4s linear infinite}
+.v-original-seite.fehler .v-original-bild{outline:2px dashed #9b1c1f}
+@keyframes v-original-laedt{to{background-position:-150% 0}}
+.v-original-seite figcaption{display:flex;justify-content:space-between;align-items:center;gap:6px;font-size:.8rem;font-weight:700;color:var(--tinte-weich)}
+.v-original-einblick{display:inline-flex;align-items:center;gap:.25em;padding:.15em .5em;border-radius:999px;background:var(--orange);color:#fff;font-size:.72rem}
+.v-original-einblick .icon{width:12px;height:12px}
+.v-original-gross{width:min(1200px,calc(100vw - 20px))}
+.v-original-gross .v-gross-bild.laedt{opacity:.55}
+.v-original-gross .v-gross-mitte{align-items:center;font-size:.88rem;font-weight:700;color:var(--tinte-weich)}
+
 /* ---------- Für Administratoren in der Bibliothek ---------- */
 .admin-leiste{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin:0 0 16px;padding:10px 14px;border:1px dashed var(--linie-stark);border-radius:var(--radius-klein);background:var(--creme);font-size:.9rem;color:var(--tinte-weich)}
 .admin-leiste>span{flex:1 1 18rem;display:flex;gap:.45em;align-items:flex-start}

@@ -1845,3 +1845,235 @@
   });
   aktualisieren(); // z. B. nach «Zurück» im Browser
 })();
+
+// ---------- Original ansehen: alle Seiten scharf, ohne Schriftzug (nur für die Verwaltung) ----------
+// Jede PDF wird erst geladen, wenn man zu ihr scrollt; die Seiten werden nacheinander gezeichnet.
+(function () {
+  var bereich = document.querySelector('[data-original]');
+  if (!bereich || !window.ftPdf) return;
+  var P = window.ftPdf;
+  var GROESSEN = { klein: 170, mittel: 260, gross: 560 };
+  var AUGE = '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg>';
+  var dpr = Math.min(2, window.devicePixelRatio || 1);
+
+  function el(tag, klasse, text) {
+    var x = document.createElement(tag);
+    if (klasse) x.className = klasse;
+    if (text !== undefined) x.textContent = text;
+    return x;
+  }
+  function seitenText(n) { return n === 1 ? '1 Seite' : n + ' Seiten'; }
+
+  // ---------- Seitengrösse (bleibt gespeichert) ----------
+  var groesse = 'mittel';
+  try { groesse = localStorage.getItem('ft-original-groesse') || groesse; } catch (e) {}
+  if (!GROESSEN[groesse]) groesse = 'mittel';
+  function groesseSetzen(g) {
+    groesse = g;
+    bereich.style.setProperty('--seite-breite', GROESSEN[g] + 'px');
+    document.querySelectorAll('[data-groesse]').forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-groesse') === g ? 'true' : 'false'); });
+    try { localStorage.setItem('ft-original-groesse', g); } catch (e) {}
+    // grösser als gezeichnet? Diese Seiten noch einmal schärfer zeichnen, sobald sie sichtbar sind
+    dateien.forEach(function (d) { d.seiten.forEach(function (s) { if (s.breite && s.breite < breiteFuer(s.fig) * 0.85) { s.breite = 0; seitenBeobachter.observe(s.fig); } }); });
+  }
+  document.querySelectorAll('[data-groesse]').forEach(function (b) {
+    b.addEventListener('click', function () { groesseSetzen(b.getAttribute('data-groesse')); });
+  });
+  var sprung = document.querySelector('[data-original-sprung]');
+  if (sprung) sprung.addEventListener('change', function () {
+    var ziel = sprung.value && document.getElementById(sprung.value);
+    if (ziel) ziel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    sprung.value = '';
+  });
+
+  // ---------- PDFs laden (höchstens 4 gleichzeitig offen; fertig gezeichnete werden wieder geschlossen) ----------
+  var dateien = Array.prototype.slice.call(bereich.querySelectorAll('[data-original-pdf]')).map(function (box) {
+    return { box: box, url: box.getAttribute('data-original-pdf'), name: box.getAttribute('data-name') || '',
+      scharf: new Set(JSON.parse(box.getAttribute('data-scharf') || '[]')), doc: null, laden: null, anzahl: 0, seiten: [], aufgebaut: false };
+  });
+  var offen = [];
+  function oeffnen(d) {
+    if (d.doc) return Promise.resolve(d.doc);
+    if (!d.laden) {
+      d.laden = fetch(d.url, { credentials: 'same-origin' })
+        .then(function (r) { if (!r.ok) throw new Error('Laden'); return r.arrayBuffer(); })
+        .then(function (b) { return P.oeffnen(new Uint8Array(b)); })
+        .then(function (doc) { d.doc = doc; offen.push(d); aufraeumen(d); return doc; });
+      d.laden.catch(function () { d.laden = null; });
+    }
+    return d.laden;
+  }
+  function fertig(d) { return d.seiten.length && d.seiten.every(function (s) { return s.breite > 0; }); }
+  function aufraeumen(behalten) {
+    while (offen.length > 4) {
+      var i = -1;
+      for (var k = 0; k < offen.length; k++) {
+        if (offen[k] !== behalten && offen[k] !== gross.d && !offen[k].arbeit && fertig(offen[k])) { i = k; break; }
+      }
+      if (i < 0) return;
+      var x = offen.splice(i, 1)[0];
+      try { x.doc.destroy(); } catch (e) {}
+      x.doc = null; x.laden = null;
+    }
+  }
+
+  // ---------- Zeichnen: eine Seite nach der anderen ----------
+  var schlange = Promise.resolve();
+  function einreihen(f) { var p = schlange.then(f); schlange = p.catch(function () {}); return p; }
+  function breiteFuer(fig) { return Math.max(300, Math.min(1400, Math.round((fig.clientWidth || GROESSEN[groesse]) * dpr))); }
+  function alsBild(c) {
+    return new Promise(function (ok) { c.toBlob(function (b) { ok(b); }, 'image/jpeg', 0.92); });
+  }
+  function seiteZeichnen(s) {
+    if (s.breite || s.wartet) return;
+    s.wartet = true;
+    var d = s.d;
+    einreihen(function () {
+      var breite = breiteFuer(s.fig);
+      d.arbeit = (d.arbeit || 0) + 1;
+      return oeffnen(d).then(function (doc) { return P.rendern(doc, s.nr, breite); })
+        .then(function (c) {
+          s.knopf.style.aspectRatio = c.width + ' / ' + c.height;
+          return alsBild(c);
+        })
+        .then(function (blob) {
+          if (!blob) throw new Error('Bild');
+          if (s.url) URL.revokeObjectURL(s.url);
+          s.url = URL.createObjectURL(blob);
+          s.img.src = s.url;
+          s.breite = breite;
+          s.fig.classList.remove('laedt', 'fehler');
+        })
+        .catch(function () { s.fig.classList.add('fehler'); s.fig.classList.remove('laedt'); })
+        .then(function () { s.wartet = false; d.arbeit--; if (fertig(d)) aufraeumen(null); });
+    });
+  }
+  var seitenBeobachter = new IntersectionObserver(function (eintraege) {
+    eintraege.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      seitenBeobachter.unobserve(e.target);
+      seiteZeichnen(e.target._seite);
+    });
+  }, { rootMargin: '900px 0px' });
+
+  // ---------- Eine PDF aufbauen: Platzhalter für jede Seite ----------
+  function aufbauen(d) {
+    if (d.aufgebaut) return;
+    d.aufgebaut = true;
+    var ziel = d.box.querySelector('[data-seiten]');
+    var zahl = d.box.querySelector('[data-seitenzahl]');
+    ziel.innerHTML = '<p class="v-hinweis">PDF wird geladen …</p>';
+    oeffnen(d).then(function (doc) {
+      d.anzahl = doc.numPages;
+      if (zahl) zahl.textContent = seitenText(d.anzahl) + ' · ' + zahl.textContent;
+      return doc.getPage(1).then(function (p) { var v = p.getViewport({ scale: 1 }); return v.width / v.height; });
+    }).then(function (verhaeltnis) {
+      ziel.innerHTML = '';
+      for (var nr = 1; nr <= d.anzahl; nr++) {
+        var fig = el('figure', 'v-original-seite laedt');
+        var knopf = el('button', 'v-original-bild');
+        knopf.type = 'button';
+        knopf.style.aspectRatio = String(verhaeltnis);
+        knopf.setAttribute('aria-label', 'Seite ' + nr + ' gross ansehen');
+        var img = el('img');
+        img.alt = 'Seite ' + nr;
+        img.decoding = 'async';
+        knopf.appendChild(img);
+        fig.appendChild(knopf);
+        var cap = el('figcaption', '', 'Seite ' + nr);
+        if (d.scharf.has(nr)) {
+          var b = el('span', 'v-original-einblick');
+          b.title = 'Im Einblick für Besucher lesbar (mit Schriftzug)';
+          b.innerHTML = AUGE + '<span>Einblick</span>';
+          cap.appendChild(b);
+        }
+        fig.appendChild(cap);
+        ziel.appendChild(fig);
+        var s = { d: d, nr: nr, fig: fig, knopf: knopf, img: img, breite: 0 };
+        fig._seite = s;
+        d.seiten.push(s);
+        knopf.addEventListener('click', (function (s) { return function () { grossZeigen(s.d, s.nr); }; })(s));
+        seitenBeobachter.observe(fig);
+      }
+    }).catch(function () {
+      d.aufgebaut = false;
+      ziel.innerHTML = '';
+      ziel.appendChild(el('p', 'v-hinweis v-fehlt', 'Diese PDF lässt sich hier nicht anzeigen (vielleicht geschützt). Öffne sie in einem neuen Tab.'));
+    });
+  }
+  var dateiBeobachter = new IntersectionObserver(function (eintraege) {
+    eintraege.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      var d = e.target._datei;
+      if (!d.box.open) return;
+      dateiBeobachter.unobserve(e.target);
+      aufbauen(d);
+    });
+  }, { rootMargin: '600px 0px' });
+  dateien.forEach(function (d) {
+    d.box._datei = d;
+    dateiBeobachter.observe(d.box);
+    d.box.addEventListener('toggle', function () { if (d.box.open && !d.aufgebaut) aufbauen(d); });
+  });
+
+  // ---------- Grosse Ansicht mit Blättern ----------
+  var gross = { dlg: null, d: null, nr: 1, auftrag: 0 };
+  function grossBauen() {
+    var dlg = el('dialog', 'v-seite-gross v-original-gross');
+    dlg.innerHTML = '<div class="v-gross-kopf"><strong data-g-titel></strong><button type="button" class="v-gross-zu" data-g-zu aria-label="Schliessen">×</button></div>'
+      + '<div class="v-gross-bild" data-g-bild></div>'
+      + '<div class="v-gross-fuss"><button type="button" class="knopf knopf-klein knopf-hell" data-g-zurueck>‹ Vorherige</button>'
+      + '<span class="v-gross-mitte" data-g-info></span>'
+      + '<button type="button" class="knopf knopf-klein knopf-hell" data-g-weiter>Nächste ›</button></div>';
+    document.body.appendChild(dlg);
+    dlg.querySelector('[data-g-zu]').addEventListener('click', function () { dlg.close(); });
+    dlg.querySelector('[data-g-zurueck]').addEventListener('click', function () { blaettern(-1); });
+    dlg.querySelector('[data-g-weiter]').addEventListener('click', function () { blaettern(1); });
+    dlg.addEventListener('click', function (ev) { if (ev.target === dlg) dlg.close(); });
+    dlg.addEventListener('keydown', function (ev) {
+      if (ev.key === 'ArrowLeft') { ev.preventDefault(); blaettern(-1); }
+      if (ev.key === 'ArrowRight') { ev.preventDefault(); blaettern(1); }
+    });
+    dlg.addEventListener('close', function () { gross.d = null; });
+    gross.dlg = dlg;
+  }
+  function grossZeigen(d, nr) {
+    if (!gross.dlg) grossBauen();
+    gross.d = d;
+    gross.nr = nr;
+    if (!gross.dlg.open) gross.dlg.showModal();
+    grossZeichnen();
+  }
+  function blaettern(r) {
+    if (!gross.d) return;
+    var n = gross.nr + r;
+    if (n < 1 || n > gross.d.anzahl) return;
+    gross.nr = n;
+    grossZeichnen();
+  }
+  function grossZeichnen() {
+    var d = gross.d, nr = gross.nr, dlg = gross.dlg;
+    dlg.querySelector('[data-g-titel]').textContent = d.name + ' · Seite ' + nr + ' von ' + d.anzahl;
+    dlg.querySelector('[data-g-info]').textContent = d.scharf.has(nr) ? 'Im Einblick lesbar (mit Schriftzug)' : 'Im Einblick verschwommen';
+    dlg.querySelector('[data-g-zurueck]').disabled = nr <= 1;
+    dlg.querySelector('[data-g-weiter]').disabled = nr >= d.anzahl;
+    var box = dlg.querySelector('[data-g-bild]');
+    var auftrag = ++gross.auftrag;
+    var breite = Math.min(1400, Math.max(500, (box.clientWidth || 900) - 28)) * dpr;
+    box.classList.add('laedt');
+    oeffnen(d).then(function (doc) { return P.rendern(doc, nr, breite); }).then(function (c) {
+      if (auftrag !== gross.auftrag) return;
+      box.classList.remove('laedt');
+      box.innerHTML = '';
+      c.style.width = Math.round(c.width / dpr) + 'px';
+      box.appendChild(c);
+      box.scrollTop = 0;
+    }).catch(function () {
+      if (auftrag !== gross.auftrag) return;
+      box.classList.remove('laedt');
+      box.textContent = 'Diese Seite lässt sich nicht anzeigen.';
+    });
+  }
+
+  groesseSetzen(groesse);
+})();

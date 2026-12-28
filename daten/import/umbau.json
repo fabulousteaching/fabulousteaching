@@ -273,6 +273,72 @@
      "umfang": "f4887c78efcae9c5febe8ef4b317c539"
     }
    }
+  },
+  {
+   "name": "digitale-bildung-entfernen",
+   "hinweis": "«Digitale Bildung» wird gelöscht; seine Materialien (Medienbildung) kommen zu «Medien & Informatik».",
+   "von": [
+    "Digitale Bildung"
+   ],
+   "nach": "Medien & Informatik"
+  },
+  {
+   "name": "fachuebergreifendes-unterkategorien",
+   "hinweis": "Das Fach «Rätsel & Knobeleien» wird Unterkategorie von «Fachübergreifendes» (seine Materialien kommen dorthin, das Fach wird gelöscht); die übrigen Materialien in «Fachübergreifendes» bekommen Unterkategorien.",
+   "von": [
+    "Rätsel & Knobeleien"
+   ],
+   "nach": "Fachübergreifendes",
+   "themen": [
+    {
+     "name": "Rätsel & Knobeleien",
+     "schluessel": "raetsel-knobeleien",
+     "von_fach": true,
+     "quellen": [
+      "import-2039812",
+      "import-2039789",
+      "import-2039803",
+      "import-2039796",
+      "import-2039808",
+      "import-2042025",
+      "import-2041901",
+      "import-1806929"
+     ]
+    },
+    {
+     "name": "Spiele für zwischendurch",
+     "schluessel": "spiele-zwischendurch",
+     "quellen": [
+      "import-1766722",
+      "import-1668106"
+     ]
+    },
+    {
+     "name": "Klassenalltag & Organisation",
+     "schluessel": "klassenalltag",
+     "quellen": [
+      "import-1634920",
+      "import-1634906",
+      "import-1467670",
+      "import-1467652"
+     ]
+    },
+    {
+     "name": "Sport & Bewegung",
+     "schluessel": "sport-bewegung",
+     "quellen": [
+      "import-2036241"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "natur-technik-zu-nmg",
+   "hinweis": "Der Reiter «Natur & Technik» wird gelöscht; sein Material ist bei NMG (was nur dort liegt, kommt zu NMG).",
+   "von": [
+    "Natur & Technik"
+   ],
+   "nach": "NMG"
   }
  ]
 }

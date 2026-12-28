@@ -1838,10 +1838,12 @@ function umbau_schritt(array $u, array &$faecher, array &$materialien): ?bool
         $vonListe = array_values(array_filter(array_map(fn($n) => fach_nach_name($faecher, (string) $n), (array) ($u['von'] ?? [])),
             fn($k) => $k !== null && $k !== $nach));
         $nurNach = array_flip(array_map('strval', (array) ($u['nur_nach'] ?? [])));
+        $ausVon = []; // IDs der Materialien, die aus einem «von»-Fach kommen (für Unterkategorien mit «von_fach»)
         foreach ($materialien as &$m) {
             $f = $m['faecher'];
             foreach ($vonListe as $von) {
                 if (in_array($von, $f, true)) {
+                    $ausVon[$m['id']] = true;
                     $f = array_map(fn($k) => $k === $von ? $nach : $k, $f);
                     $m['themen'] = array_values(array_filter($m['themen'], fn($t) => !str_starts_with($t, $von . '/')));
                 }
@@ -1866,7 +1868,8 @@ function umbau_schritt(array $u, array &$faecher, array &$materialien): ?bool
                 continue;
             }
             foreach ($themen as $t) {
-                if (in_array($m['quelle'], array_map('strval', (array) ($t['quellen'] ?? [])), true)) {
+                if (in_array($m['quelle'], array_map('strval', (array) ($t['quellen'] ?? [])), true)
+                    || (!empty($t['von_fach']) && isset($ausVon[$m['id']]))) {
                     $m['themen'][] = $nach . '/' . $t['schluessel'];
                 }
             }

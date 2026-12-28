@@ -279,6 +279,7 @@ function material_admin_leiste(array $m, string $zurueck): string
     return '<div class="detail-admin" aria-label="Verwaltung">'
         . '<span class="detail-admin-status ' . ($entwurf ? 'entwurf' : 'aktiv') . '">' . ($entwurf ? 'Entwurf – nicht sichtbar' : 'Veröffentlicht') . '</span>'
         . '<a class="knopf knopf-klein" href="' . e(material_bearbeiten_url($m['id'], $zurueck)) . '">' . icon('pencil') . ' Bearbeiten</a>'
+        . (material_hat_dateien($m) ? '<a class="knopf knopf-klein knopf-hell" href="verwaltung-ansehen.php?id=' . e(rawurlencode($m['id'])) . '">' . icon('eye') . ' Original ansehen</a>' : '')
         . '<form method="post" action="verwaltung.php">' . csrf_feld()
         . '<input type="hidden" name="aktion" value="status"><input type="hidden" name="id" value="' . e($m['id']) . '">'
         . '<input type="hidden" name="zurueck" value="' . e($zurueck) . '">'

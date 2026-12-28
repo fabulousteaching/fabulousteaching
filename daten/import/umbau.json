@@ -458,6 +458,23 @@
    "anlegen": [
     "schriftlich-rechnen-paket"
    ]
+  },
+  {
+   "name": "schriftlich-rechnen-serie-2",
+   "hinweis": "Serie 2 zu allen vier schriftlichen Rechenarten (neue Aufgaben, gleicher Aufbau) und die drei Pakete dazu als Entwürfe anlegen.",
+   "wenn_da": [
+    "import-1753785",
+    "import-1836283"
+   ],
+   "anlegen": [
+    "schriftliche-addition-serie-2",
+    "schriftliche-subtraktion-serie-2",
+    "schriftliche-multiplikation-serie-2",
+    "schriftliche-division-serie-2",
+    "schriftlich-add-sub-paket-serie-2",
+    "schriftlich-mul-div-paket-serie-2",
+    "schriftlich-rechnen-paket-serie-2"
+   ]
   }
  ]
 }

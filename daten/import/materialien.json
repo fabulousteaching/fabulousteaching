@@ -5353,6 +5353,268 @@
             "bild_klein": false
         },
         {
+            "quelle": "schriftliche-addition-serie-2",
+            "titel": "Arbeitsblätter Schriftliche Addition dreifach differenziert – Serie 2",
+            "kurz": "Neue Aufgaben im gleichen Aufbau wie die erste Serie: je 18 Aufgaben auf drei Niveaus von drei- bis sechsstelligen Zahlen, mit Lösungen.",
+            "beschreibung": "<p>Du setzt die Arbeitsblätter zur schriftlichen Addition schon ein und brauchst mehr Übungsmaterial? Serie 2 bietet Dir ganz neue Aufgaben, im gleichen Aufbau und mit den gleichen Niveaus wie die erste Serie. So können Deine Schüler*innen weiter üben, ohne die Aufgaben schon zu kennen.</p><p><b>Was Dich erwartet:</b></p><ul><li><b>Drei Differenzierungsstufen:</b> Von der Addition dreistelliger Zahlen bis hin zu komplexeren Aufgaben mit sechsstelligen Zahlen – Du findest für fast jede*n Lernende*n die passende Herausforderung.</li><li><b>18 neue Aufgaben pro Stufe:</b> Jedes Arbeitsblatt enthält 18 neue Aufgaben zur schriftlichen Addition. Überträge und Nullen kommen an denselben Stellen vor wie in der ersten Serie, der Schwierigkeitsgrad bleibt also genau gleich.</li><li><b>Mit und ohne Stellenwerttafel:</b> Wähle zwischen Versionen mit farbiger Stellenwert-Kennzeichnung zur Unterstützung oder blanko Vorlagen für fortgeschrittene Schüler*innen.</li><li><b>Inklusive Lösungen:</b> Zu jeder Aufgabenreihe gibt es ein passendes Lösungsblatt mit Überträgen. Das spart Dir Zeit beim Korrigieren und ermöglicht den Schüler*innen eine schnelle Selbstkontrolle.</li><li><b>Sofort einsatzbereit:</b> Einfach ausdrucken und loslegen! Das Material ist ideal für den Unterricht, die Hausaufgaben oder als zusätzliche Übung.</li></ul>",
+            "faecher": [
+                "Mathematik"
+            ],
+            "typ": "Arbeitsblatt",
+            "umfang": "10 Seiten",
+            "zyklen": [
+                2
+            ],
+            "schlagwoerter": [
+                "rechnen",
+                "differenziert",
+                "schriftlich",
+                "mathematik",
+                "grundschule",
+                "mathe",
+                "4. klasse",
+                "addition",
+                "5. klasse",
+                "6. klasse",
+                "zahlenraum 1000",
+                "schriftliches rechnen",
+                "zahlenraum 100000",
+                "niveaus",
+                "serie 2",
+                "neue aufgaben"
+            ],
+            "preis": 199,
+            "bild": "bilder/schriftliche-addition-serie-2.webp",
+            "bild_klein": false,
+            "dateien": [
+                "Schriftliche Addition Serie 2.pdf"
+            ]
+        },
+        {
+            "quelle": "schriftliche-subtraktion-serie-2",
+            "titel": "Arbeitsblätter Schriftliche Subtraktion dreifach differenziert – Serie 2",
+            "kurz": "Neue Aufgaben im gleichen Aufbau wie die erste Serie: je 18 Aufgaben auf drei Niveaus von drei- bis sechsstelligen Zahlen, mit Lösungen.",
+            "beschreibung": "<p>Du setzt die Arbeitsblätter zur schriftlichen Subtraktion schon ein und brauchst mehr Übungsmaterial? Serie 2 bietet Dir ganz neue Aufgaben, im gleichen Aufbau und mit den gleichen Niveaus wie die erste Serie. So können Deine Schüler*innen weiter üben, ohne die Aufgaben schon zu kennen.</p><p><b>Was Dich erwartet:</b></p><ul><li><b>Drei Differenzierungsstufen:</b> Von der Subtraktion dreistelliger Zahlen bis hin zu komplexeren Aufgaben mit sechsstelligen Zahlen – Du findest für fast jede*n Lernende*n die passende Herausforderung.</li><li><b>18 neue Aufgaben pro Stufe:</b> Jedes Arbeitsblatt enthält 18 neue Aufgaben zur schriftlichen Subtraktion. Überträge und Nullen kommen an denselben Stellen vor wie in der ersten Serie, der Schwierigkeitsgrad bleibt also genau gleich.</li><li><b>Mit und ohne Stellenwerttafel:</b> Wähle zwischen Versionen mit farbiger Stellenwert-Kennzeichnung zur Unterstützung oder blanko Vorlagen für fortgeschrittene Schüler*innen.</li><li><b>Inklusive Lösungen:</b> Zu jeder Aufgabenreihe gibt es ein passendes Lösungsblatt mit Überträgen. Das spart Dir Zeit beim Korrigieren und ermöglicht den Schüler*innen eine schnelle Selbstkontrolle.</li><li><b>Sofort einsatzbereit:</b> Einfach ausdrucken und loslegen! Das Material ist ideal für den Unterricht, die Hausaufgaben oder als zusätzliche Übung.</li></ul>",
+            "faecher": [
+                "Mathematik"
+            ],
+            "typ": "Arbeitsblatt",
+            "umfang": "10 Seiten",
+            "zyklen": [
+                2
+            ],
+            "schlagwoerter": [
+                "rechnen",
+                "differenziert",
+                "mathematik",
+                "grundschule",
+                "mathe",
+                "arbeitsblatt",
+                "subtraktion",
+                "4. klasse",
+                "5. klasse",
+                "6. klasse",
+                "zahlenraum 1000",
+                "schriftliches rechnen",
+                "zahlenraum 100000",
+                "niveaus",
+                "serie 2",
+                "neue aufgaben"
+            ],
+            "preis": 199,
+            "bild": "bilder/schriftliche-subtraktion-serie-2.webp",
+            "bild_klein": false,
+            "dateien": [
+                "Schriftliche Subtraktion Serie 2.pdf"
+            ]
+        },
+        {
+            "quelle": "schriftliche-multiplikation-serie-2",
+            "titel": "Arbeitsblätter Schriftliche Multiplikation dreifach differenziert – Serie 2",
+            "kurz": "Neue Aufgaben im gleichen Aufbau wie die erste Serie: drei Niveaus von dreistellig mal einstellig bis vierstellig mal dreistellig, mit Lösungen.",
+            "beschreibung": "<p>Du setzt die Arbeitsblätter zur schriftlichen Multiplikation schon ein und brauchst mehr Übungsmaterial? Serie 2 bietet Dir ganz neue Aufgaben, im gleichen Aufbau und mit den gleichen Niveaus wie die erste Serie. So können Deine Schüler*innen weiter üben, ohne die Aufgaben schon zu kennen.</p><p><b>Was Dich erwartet:</b></p><ul><li><b>Drei Differenzierungsstufen:</b> Niveau 1 mit dreistelligen Zahlen mal einstellige Zahlen (18 Aufgaben), Niveau 2 mit dreistelligen mal zweistelligen Zahlen (15 Aufgaben) und Niveau 3 mit vierstelligen mal dreistelligen Zahlen (15 Aufgaben).</li><li><b>Wie im Heft:</b> Jede Aufgabe steht in einem Häuschenfeld, mit Strichen für die Teilprodukte und das Ergebnis.</li><li><b>Inklusive Lösungen:</b> Zu jedem Niveau gibt es ein Lösungsblatt mit allen Teilprodukten und Behalteziffern. Das spart Dir Zeit beim Korrigieren und ermöglicht den Schüler*innen eine schnelle Selbstkontrolle.</li><li><b>Sofort einsatzbereit:</b> Einfach ausdrucken und loslegen! Das Material ist ideal für den Unterricht, die Hausaufgaben oder als zusätzliche Übung.</li></ul>",
+            "faecher": [
+                "Mathematik"
+            ],
+            "typ": "Arbeitsblatt",
+            "umfang": "7 Seiten",
+            "zyklen": [
+                2
+            ],
+            "schlagwoerter": [
+                "rechnen",
+                "differenziert",
+                "schriftlich",
+                "mathematik",
+                "grundschule",
+                "mathe",
+                "4. klasse",
+                "5. klasse",
+                "6. klasse",
+                "schriftliches rechnen",
+                "niveaus",
+                "multiplikation",
+                "malrechnen",
+                "teilprodukte",
+                "serie 2",
+                "neue aufgaben"
+            ],
+            "preis": 199,
+            "bild": "bilder/schriftliche-multiplikation-serie-2.webp",
+            "bild_klein": false,
+            "dateien": [
+                "Schriftliche Multiplikation Serie 2.pdf"
+            ]
+        },
+        {
+            "quelle": "schriftliche-division-serie-2",
+            "titel": "Arbeitsblätter Schriftliche Division dreifach differenziert – Serie 2",
+            "kurz": "Neue Aufgaben im gleichen Aufbau wie die erste Serie: drei Niveaus von dreistellig durch einstellig bis fünfstellig durch zweistellig, mit Lösungen.",
+            "beschreibung": "<p>Du setzt die Arbeitsblätter zur schriftlichen Division schon ein und brauchst mehr Übungsmaterial? Serie 2 bietet Dir ganz neue Aufgaben, im gleichen Aufbau und mit den gleichen Niveaus wie die erste Serie. So können Deine Schüler*innen weiter üben, ohne die Aufgaben schon zu kennen.</p><p><b>Was Dich erwartet:</b></p><ul><li><b>Drei Differenzierungsstufen:</b> Niveau 1 mit dreistelligen Zahlen durch einstellige Zahlen ohne Rest und vorgezeichneter Treppe (10 Aufgaben), Niveau 2 mit vierstelligen Zahlen durch einstellige Zahlen, teils mit Rest (8 Aufgaben), und Niveau 3 mit fünfstelligen Zahlen durch zweistellige Zahlen, teils mit Rest (8 Aufgaben).</li><li><b>Wie im Heft:</b> Jede Aufgabe steht in einem Häuschenfeld mit genug Platz für die Treppe. Auf Niveau 1 sind Striche und Minuszeichen schon vorgezeichnet, die Kinder tragen nur noch die Zahlen ein.</li><li><b>Inklusive Lösungen:</b> Zu jedem Niveau gibt es ein Lösungsblatt mit der vollständigen Treppe und dem Rest. Das spart Dir Zeit beim Korrigieren und ermöglicht den Schüler*innen eine schnelle Selbstkontrolle.</li><li><b>Sofort einsatzbereit:</b> Einfach ausdrucken und loslegen! Das Material ist ideal für den Unterricht, die Hausaufgaben oder als zusätzliche Übung.</li></ul>",
+            "faecher": [
+                "Mathematik"
+            ],
+            "typ": "Arbeitsblatt",
+            "umfang": "7 Seiten",
+            "zyklen": [
+                2
+            ],
+            "schlagwoerter": [
+                "rechnen",
+                "differenziert",
+                "schriftlich",
+                "mathematik",
+                "grundschule",
+                "mathe",
+                "4. klasse",
+                "5. klasse",
+                "6. klasse",
+                "schriftliches rechnen",
+                "niveaus",
+                "division",
+                "teilen",
+                "rest",
+                "treppe",
+                "serie 2",
+                "neue aufgaben"
+            ],
+            "preis": 199,
+            "bild": "bilder/schriftliche-division-serie-2.webp",
+            "bild_klein": false,
+            "dateien": [
+                "Schriftliche Division Serie 2.pdf"
+            ]
+        },
+        {
+            "quelle": "schriftlich-add-sub-paket-serie-2",
+            "titel": "Materialpaket schriftliche Addition + Subtraktion – Serie 2",
+            "kurz": "Bündelt die neuen Arbeitsblätter der Serie 2 zur schriftlichen Addition und Subtraktion, je drei Niveaus mit Lösungen.",
+            "beschreibung": "<p>Du möchtest die schriftliche Addition und Subtraktion mit neuen Aufgaben weiter üben? Dieses Paket vereint die Arbeitsblätter der Serie 2: gleicher Aufbau und gleiche Niveaus wie die erste Serie, aber lauter neue Rechnungen.</p><p><b>Im Paket enthalten</b></p><ul><li>Arbeitsblätter Schriftliche Addition dreifach differenziert – Serie 2</li><li>Arbeitsblätter Schriftliche Subtraktion dreifach differenziert – Serie 2</li></ul><p><b>Was Dich erwartet:</b></p><ul><li><b>Drei Differenzierungsstufen pro Rechenart:</b> von dreistelligen bis zu sechsstelligen Zahlen, je 18 Aufgaben pro Stufe, mit und ohne Stellenwerttafel.</li><li><b>Inklusive Lösungen:</b> Zu jedem Niveau gibt es ein Lösungsblatt mit dem vollständigen Rechenweg. Das spart Dir Zeit beim Korrigieren und ermöglicht den Schüler*innen eine schnelle Selbstkontrolle.</li><li><b>Sofort einsatzbereit:</b> Einfach ausdrucken und loslegen! Das Material ist ideal für den Unterricht, die Hausaufgaben oder als zusätzliche Übung.</li></ul>",
+            "faecher": [
+                "Mathematik"
+            ],
+            "typ": "Materialpaket",
+            "umfang": "2 Materialien",
+            "zyklen": [
+                2
+            ],
+            "schlagwoerter": [
+                "differenziert",
+                "schriftlich",
+                "mathematik",
+                "grundschule",
+                "mathe",
+                "arbeitsblatt",
+                "subtraktion",
+                "4. klasse",
+                "addition",
+                "materialpaket",
+                "zahlenraum bis 1000",
+                "5. klasse",
+                "6. klasse",
+                "zahlenraum bis 100000",
+                "losungen",
+                "serie 2",
+                "neue aufgaben"
+            ],
+            "preis": 249,
+            "bild": "bilder/schriftlich-add-sub-paket-serie-2.webp",
+            "bild_klein": false
+        },
+        {
+            "quelle": "schriftlich-mul-div-paket-serie-2",
+            "titel": "Materialpaket schriftliche Multiplikation + Division – Serie 2",
+            "kurz": "Bündelt die neuen Arbeitsblätter der Serie 2 zur schriftlichen Multiplikation und Division, je drei Niveaus mit Lösungen.",
+            "beschreibung": "<p>Du möchtest die schriftliche Multiplikation und Division mit neuen Aufgaben weiter üben? Dieses Paket vereint die Arbeitsblätter der Serie 2: gleicher Aufbau und gleiche Niveaus wie die erste Serie, aber lauter neue Rechnungen.</p><p><b>Im Paket enthalten</b></p><ul><li>Arbeitsblätter Schriftliche Multiplikation dreifach differenziert – Serie 2</li><li>Arbeitsblätter Schriftliche Division dreifach differenziert – Serie 2</li></ul><p><b>Was Dich erwartet:</b></p><ul><li><b>Drei Differenzierungsstufen pro Rechenart:</b> von dreistellig mal einstellig bis vierstellig mal dreistellig und von dreistellig durch einstellig bis fünfstellig durch zweistellig.</li><li><b>Inklusive Lösungen:</b> Zu jedem Niveau gibt es ein Lösungsblatt mit dem vollständigen Rechenweg. Das spart Dir Zeit beim Korrigieren und ermöglicht den Schüler*innen eine schnelle Selbstkontrolle.</li><li><b>Sofort einsatzbereit:</b> Einfach ausdrucken und loslegen! Das Material ist ideal für den Unterricht, die Hausaufgaben oder als zusätzliche Übung.</li></ul>",
+            "faecher": [
+                "Mathematik"
+            ],
+            "typ": "Materialpaket",
+            "umfang": "2 Materialien",
+            "zyklen": [
+                2
+            ],
+            "schlagwoerter": [
+                "rechnen",
+                "differenziert",
+                "schriftlich",
+                "mathematik",
+                "grundschule",
+                "mathe",
+                "4. klasse",
+                "5. klasse",
+                "6. klasse",
+                "schriftliches rechnen",
+                "niveaus",
+                "multiplikation",
+                "division",
+                "materialpaket",
+                "serie 2",
+                "neue aufgaben"
+            ],
+            "preis": 249,
+            "bild": "bilder/schriftlich-mul-div-paket-serie-2.webp",
+            "bild_klein": false
+        },
+        {
+            "quelle": "schriftlich-rechnen-paket-serie-2",
+            "titel": "Materialpaket schriftlich rechnen: Addition, Subtraktion, Multiplikation und Division – Serie 2",
+            "kurz": "Alle vier schriftlichen Rechenarten mit neuen Aufgaben: Serie 2 zu Addition, Subtraktion, Multiplikation und Division, je drei Niveaus mit Lösungen.",
+            "beschreibung": "<p>Du möchtest die schriftliche Addition, Subtraktion, Multiplikation und Division mit neuen Aufgaben weiter üben? Dieses Paket vereint die Arbeitsblätter der Serie 2: gleicher Aufbau und gleiche Niveaus wie die erste Serie, aber lauter neue Rechnungen.</p><p><b>Im Paket enthalten</b></p><ul><li>Arbeitsblätter Schriftliche Addition dreifach differenziert – Serie 2</li><li>Arbeitsblätter Schriftliche Subtraktion dreifach differenziert – Serie 2</li><li>Arbeitsblätter Schriftliche Multiplikation dreifach differenziert – Serie 2</li><li>Arbeitsblätter Schriftliche Division dreifach differenziert – Serie 2</li></ul><p><b>Was Dich erwartet:</b></p><ul><li><b>Drei Differenzierungsstufen pro Rechenart:</b> Addition und Subtraktion von drei- bis sechsstelligen Zahlen, Multiplikation von dreistellig mal einstellig bis vierstellig mal dreistellig, Division von dreistellig durch einstellig bis fünfstellig durch zweistellig.</li><li><b>Alles aus einem Guss:</b> Alle Blätter sind im gleichen Stil gestaltet, die Aufgaben stehen in Häuschenfeldern wie im Heft.</li><li><b>Inklusive Lösungen:</b> Zu jedem Niveau gibt es ein Lösungsblatt mit dem vollständigen Rechenweg. Das spart Dir Zeit beim Korrigieren und ermöglicht den Schüler*innen eine schnelle Selbstkontrolle.</li><li><b>Sofort einsatzbereit:</b> Einfach ausdrucken und loslegen! Das Material ist ideal für den Unterricht, die Hausaufgaben oder als zusätzliche Übung.</li></ul>",
+            "faecher": [
+                "Mathematik"
+            ],
+            "typ": "Materialpaket",
+            "umfang": "4 Materialien",
+            "zyklen": [
+                2
+            ],
+            "schlagwoerter": [
+                "rechnen",
+                "differenziert",
+                "schriftlich",
+                "mathematik",
+                "grundschule",
+                "mathe",
+                "4. klasse",
+                "5. klasse",
+                "6. klasse",
+                "schriftliches rechnen",
+                "niveaus",
+                "multiplikation",
+                "division",
+                "addition",
+                "subtraktion",
+                "grundrechenarten",
+                "materialpaket",
+                "serie 2",
+                "neue aufgaben"
+            ],
+            "preis": 399,
+            "bild": "bilder/schriftlich-rechnen-paket-serie-2.webp",
+            "bild_klein": false
+        },
+        {
             "quelle": "import-1817817",
             "titel": "Umrechentabellen: Längen, Flächen & Volumen",
             "kurz": "Tabellen zum Umrechnen von Längen-, Flächen- und Volumeneinheiten, zum Laminieren oder als Druckvorlage.",

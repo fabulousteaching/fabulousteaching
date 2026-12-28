@@ -1302,6 +1302,41 @@
    4,
    5,
    6
+  ],
+  "schriftliche-addition-serie-2": [
+   4,
+   5,
+   6
+  ],
+  "schriftliche-subtraktion-serie-2": [
+   4,
+   5,
+   6
+  ],
+  "schriftliche-multiplikation-serie-2": [
+   4,
+   5,
+   6
+  ],
+  "schriftliche-division-serie-2": [
+   4,
+   5,
+   6
+  ],
+  "schriftlich-add-sub-paket-serie-2": [
+   4,
+   5,
+   6
+  ],
+  "schriftlich-mul-div-paket-serie-2": [
+   4,
+   5,
+   6
+  ],
+  "schriftlich-rechnen-paket-serie-2": [
+   4,
+   5,
+   6
   ]
  }
 }

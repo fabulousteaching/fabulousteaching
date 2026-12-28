@@ -122,7 +122,14 @@
      "schriftliche-multiplikation",
      "schriftliche-division",
      "schriftlich-mul-div-paket",
-     "schriftlich-rechnen-paket"
+     "schriftlich-rechnen-paket",
+     "schriftliche-addition-serie-2",
+     "schriftliche-subtraktion-serie-2",
+     "schriftliche-multiplikation-serie-2",
+     "schriftliche-division-serie-2",
+     "schriftlich-add-sub-paket-serie-2",
+     "schriftlich-mul-div-paket-serie-2",
+     "schriftlich-rechnen-paket-serie-2"
     ]
    },
    {

@@ -346,6 +346,20 @@
    "import-1836283",
    "schriftliche-multiplikation",
    "schriftliche-division"
+  ],
+  "schriftlich-add-sub-paket-serie-2": [
+   "schriftliche-addition-serie-2",
+   "schriftliche-subtraktion-serie-2"
+  ],
+  "schriftlich-mul-div-paket-serie-2": [
+   "schriftliche-multiplikation-serie-2",
+   "schriftliche-division-serie-2"
+  ],
+  "schriftlich-rechnen-paket-serie-2": [
+   "schriftliche-addition-serie-2",
+   "schriftliche-subtraktion-serie-2",
+   "schriftliche-multiplikation-serie-2",
+   "schriftliche-division-serie-2"
   ]
  }
 }

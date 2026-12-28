@@ -445,6 +445,19 @@
      "beschreibung": "c42bc3d0a30e583798e3f53f6f885582"
     }
    }
+  },
+  {
+   "name": "schriftlich-rechnen-alle-vier",
+   "hinweis": "Materialpaket mit allen vier schriftlichen Rechenarten (Addition, Subtraktion, Multiplikation, Division) als Entwurf anlegen, CHF 3.99.",
+   "wenn_da": [
+    "import-1753785",
+    "import-1836283",
+    "schriftliche-multiplikation",
+    "schriftliche-division"
+   ],
+   "anlegen": [
+    "schriftlich-rechnen-paket"
+   ]
   }
  ]
 }

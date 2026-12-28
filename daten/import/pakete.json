@@ -340,6 +340,12 @@
   "schriftlich-mul-div-paket": [
    "schriftliche-multiplikation",
    "schriftliche-division"
+  ],
+  "schriftlich-rechnen-paket": [
+   "import-1753785",
+   "import-1836283",
+   "schriftliche-multiplikation",
+   "schriftliche-division"
   ]
  }
 }

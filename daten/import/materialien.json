@@ -5317,6 +5317,42 @@
             "bild_klein": false
         },
         {
+            "quelle": "schriftlich-rechnen-paket",
+            "titel": "Materialpaket schriftlich rechnen: Addition, Subtraktion, Multiplikation und Division",
+            "kurz": "Alle vier schriftlichen Rechenarten in einem Paket: Addition, Subtraktion, Multiplikation und Division, je drei Niveaus mit Lösungen.",
+            "beschreibung": "<p>Du möchtest alle vier schriftlichen Rechenarten mit Deinen Schüler*innen üben und festigen? Dieses Paket vereint die dreifach differenzierten Arbeitsblätter zur schriftlichen Addition, Subtraktion, Multiplikation und Division.</p><p><b>Im Paket enthalten</b></p><ul><li>Arbeitsblätter Schriftliche Addition dreifach differenziert</li><li>Arbeitsblätter Schriftliche Subtraktion 3 Niveaus</li><li>Arbeitsblätter Schriftliche Multiplikation dreifach differenziert</li><li>Arbeitsblätter Schriftliche Division dreifach differenziert</li></ul><p><b>Was Dich erwartet:</b></p><ul><li><b>Drei Differenzierungsstufen pro Rechenart:</b> Addition und Subtraktion von drei- bis sechsstelligen Zahlen, Multiplikation von dreistellig mal einstellig bis vierstellig mal dreistellig, Division von dreistellig durch einstellig bis fünfstellig durch zweistellig.</li><li><b>Alles aus einem Guss:</b> Alle Blätter sind im gleichen Stil gestaltet, die Aufgaben stehen in Häuschenfeldern wie im Heft.</li><li><b>Inklusive Lösungen:</b> Zu jedem Niveau gibt es ein Lösungsblatt mit dem vollständigen Rechenweg. Das spart Dir Zeit beim Korrigieren und ermöglicht den Schüler*innen eine schnelle Selbstkontrolle.</li><li><b>Sofort einsatzbereit:</b> Einfach ausdrucken und loslegen! Das Material ist ideal für den Unterricht, die Hausaufgaben oder als zusätzliche Übung.</li></ul>",
+            "faecher": [
+                "Mathematik"
+            ],
+            "typ": "Materialpaket",
+            "umfang": "4 Materialien",
+            "zyklen": [
+                2
+            ],
+            "schlagwoerter": [
+                "rechnen",
+                "differenziert",
+                "schriftlich",
+                "mathematik",
+                "grundschule",
+                "mathe",
+                "4. klasse",
+                "5. klasse",
+                "6. klasse",
+                "schriftliches rechnen",
+                "niveaus",
+                "multiplikation",
+                "division",
+                "addition",
+                "subtraktion",
+                "grundrechenarten",
+                "materialpaket"
+            ],
+            "preis": 399,
+            "bild": "bilder/schriftlich-rechnen-paket.webp",
+            "bild_klein": false
+        },
+        {
             "quelle": "import-1817817",
             "titel": "Umrechentabellen: Längen, Flächen & Volumen",
             "kurz": "Tabellen zum Umrechnen von Längen-, Flächen- und Volumeneinheiten, zum Laminieren oder als Druckvorlage.",

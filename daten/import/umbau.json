@@ -435,6 +435,16 @@
      "beschreibung": "fccef180b44252f980c85d966b5dbe9e"
     }
    }
+  },
+  {
+   "name": "schriftliche-division-treppe",
+   "hinweis": "Division Niveau 1 mit vorgezeichneter Treppe: Kurzbeschreibung und Beschreibung nachführen (nur wo noch der Stand ohne Treppe gilt).",
+   "aus_import": {
+    "schriftliche-division": {
+     "kurz": "cdf87009e3a06cade76e0448f63d8486",
+     "beschreibung": "c42bc3d0a30e583798e3f53f6f885582"
+    }
+   }
   }
  ]
 }

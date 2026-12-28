@@ -126,7 +126,9 @@ nur, wenn das Feld noch genau den alten Import-Stand hat, von Hand Geändertes b
 zählt die MD5-Prüfsumme der Datei). So kamen Wochenend-Tagebuch Version 4, die Ferien-Rückblicke
 Sommer/Herbst/Sportferien, «Diagrammarten zuordnen», die Arbeitsblätter zur schriftlichen
 Multiplikation und Division, die Serie 2 aller vier Rechenarten und deren Pakete live dazu (die erste Serie
-bekam so «Serie 1» in Titel und Titelbild). Jeder Schritt läuft
+bekam so «Serie 1» in Titel und Titelbild). Die übrigen Entwürfe aus dem Import bekamen
+Dateinamen («dateien») für PDFs aus Canva; ein Schritt korrigiert dazu Titel, Seitenzahlen und
+nimmt Halloween Logical und Halloween Portrait ins Paket Gruselgeschichten auf. Jeder Schritt läuft
 auf dem Server genau einmal, sobald seine
 Materialien da sind (vorher Sicherung, Vermerk in `daten/umbau-erledigt.json`); danach gilt nur
 noch, was in der Verwaltung eingestellt wird. Neue Schritte unten anhängen, mit neuem Namen.

@@ -3874,7 +3874,13 @@
             ],
             "preis": 0,
             "bild": "bilder/1505645.webp",
-            "bild_klein": false
+            "bild_klein": false,
+            "dateien": [
+                "1x1-Bingo Erklärung.pdf",
+                "1x1-Bingo Karten.pdf",
+                "1x1-Bingo Karten leer.pdf",
+                "1x1-Bingo Kugel-Kärtchen.pdf"
+            ]
         },
         {
             "quelle": "import-1504519",
@@ -3885,7 +3891,7 @@
                 "Mathematik"
             ],
             "typ": "Spiel",
-            "umfang": "4 Seiten",
+            "umfang": "5 Seiten",
             "zyklen": [
                 2
             ],
@@ -3908,7 +3914,11 @@
             ],
             "preis": 0,
             "bild": "bilder/1504519.webp",
-            "bild_klein": false
+            "bild_klein": false,
+            "dateien": [
+                "Einmaleins und Einsdurcheins Leiterspiel Spielfelder.pdf",
+                "Einmaleins und Einsdurcheins Leiterspiel Spielregeln.pdf"
+            ]
         },
         {
             "quelle": "import-2036183",
@@ -4077,7 +4087,10 @@
             ],
             "preis": 150,
             "bild": "bilder/1301457.webp",
-            "bild_klein": false
+            "bild_klein": false,
+            "dateien": [
+                "Beispiel-Satzanfänge Gruselgeschichten.pdf"
+            ]
         },
         {
             "quelle": "import-1637749",
@@ -5809,14 +5822,14 @@
         },
         {
             "quelle": "import-1767728",
-            "titel": "Weihnachtsmandalas - Sternformen kostenlos",
+            "titel": "Weihnachtsmandalas - Sternformen",
             "kurz": "Zehn Ausmalbilder mit Weihnachtssternen als kreative Auszeit in der Weihnachtszeit.",
             "beschreibung": "<p>Biete Deinen Schüler*innen eine kreative Auszeit in der besinnlichen Weihnachtszeit! Mit diesem Material erhältst Du 10 Weihnachtsstern-Bilder zum Ausmalen.</p>",
             "faecher": [
                 "Kunst"
             ],
             "typ": "Bastelvorlage",
-            "umfang": "11 Seiten",
+            "umfang": "10 Seiten",
             "zyklen": [
                 1,
                 2
@@ -5840,7 +5853,10 @@
             ],
             "preis": 199,
             "bild": "bilder/1767728.webp",
-            "bild_klein": true
+            "bild_klein": true,
+            "dateien": [
+                "Weihnachtsmandalas Sterne.pdf"
+            ]
         },
         {
             "quelle": "import-1753785",
@@ -8096,7 +8112,10 @@
             ],
             "preis": 150,
             "bild": "bilder/1477087.webp",
-            "bild_klein": false
+            "bild_klein": false,
+            "dateien": [
+                "Theorieblatt Brüche und Dezimalen.pdf"
+            ]
         },
         {
             "quelle": "import-1477099",
@@ -8479,7 +8498,12 @@
             ],
             "preis": 199,
             "bild": "bilder/1476273.webp",
-            "bild_klein": true
+            "bild_klein": true,
+            "dateien": [
+                "Unterrichtsvorschlag Meine eigene AI-Geschichte.pdf",
+                "Meine eigene AI-Geschichte.pdf",
+                "Grundgerüst AI-Geschichte.docx"
+            ]
         },
         {
             "quelle": "import-1467964",
@@ -8668,7 +8692,10 @@
             ],
             "preis": 150,
             "bild": "bilder/1465394.webp",
-            "bild_klein": true
+            "bild_klein": true,
+            "dateien": [
+                "Fernsehformate.pdf"
+            ]
         },
         {
             "quelle": "import-1465400",
@@ -8693,7 +8720,10 @@
             ],
             "preis": 299,
             "bild": "bilder/1465400.webp",
-            "bild_klein": true
+            "bild_klein": true,
+            "dateien": [
+                "Medientagebuch.pdf"
+            ]
         },
         {
             "quelle": "import-1465318",
@@ -8722,7 +8752,10 @@
             ],
             "preis": 150,
             "bild": "bilder/1465318.webp",
-            "bild_klein": true
+            "bild_klein": true,
+            "dateien": [
+                "Orcas in Gefangenschaft.pdf"
+            ]
         },
         {
             "quelle": "import-1465348",
@@ -8750,7 +8783,10 @@
             ],
             "preis": 150,
             "bild": "bilder/1465348.webp",
-            "bild_klein": true
+            "bild_klein": true,
+            "dateien": [
+                "Musikvideo erstellen - Planungsinstrument.pdf"
+            ]
         },
         {
             "quelle": "import-1465423",
@@ -8776,7 +8812,11 @@
             ],
             "preis": 150,
             "bild": "bilder/1465423.webp",
-            "bild_klein": true
+            "bild_klein": true,
+            "dateien": [
+                "Medium oder Botschaft.pdf",
+                "Medium oder Botschaft - Lösungen.pdf"
+            ]
         },
         {
             "quelle": "import-1465327",
@@ -8806,11 +8846,14 @@
             ],
             "preis": 150,
             "bild": "bilder/1465327.webp",
-            "bild_klein": true
+            "bild_klein": true,
+            "dateien": [
+                "Morgan - Ein Orca im Zoo.pdf"
+            ]
         },
         {
             "quelle": "import-1465362",
-            "titel": "Arbeitsauftrag - \"Unser eigenes Musikvideo\"",
+            "titel": "Arbeitsauftrag - «Unser eigenes Musikvideo»",
             "kurz": "Schritt-für-Schritt-Leitfaden für Gruppen von der Songauswahl über Storyboard und Dreh bis zum Schnitt.",
             "beschreibung": "<p><b>UNSER EIGENES MUSIKVIDEO</b></p><p>In diesem Projekt drehen die Kinder in Gruppen ihr eigenes Musikvideo. Dabei lernen sie nicht nur, kreativ zu sein, sondern auch, den Inhalt eines Songs zu verstehen und in ein Video umzusetzen. Dieser Arbeitsauftrag dient Leitfaden durchs Projekt</p><p><b>STEP BY STEP ANLEITUNG</b></p><ol><li><b>Songauswahl</b></li><li><b>Übersetzung</b></li><li><b>Planung</b></li><li><b>Storyboard</b></li><li><b>Feedback</b></li><li><b>Drehen</b></li><li><b>Schnitt</b></li></ol>",
             "faecher": [
@@ -8833,7 +8876,10 @@
             ],
             "preis": 150,
             "bild": "bilder/1465362.webp",
-            "bild_klein": true
+            "bild_klein": true,
+            "dateien": [
+                "Arbeitsauftrag Unser eigenes Musikvideo.pdf"
+            ]
         },
         {
             "quelle": "import-1465386",
@@ -8861,11 +8907,14 @@
             ],
             "preis": 150,
             "bild": "bilder/1465386.webp",
-            "bild_klein": true
+            "bild_klein": true,
+            "dateien": [
+                "Einmal im Netz, immer im Netz.pdf"
+            ]
         },
         {
             "quelle": "import-1465462",
-            "titel": "LZK Medienwelt inkl",
+            "titel": "Medienwelt: Lernzielkontrolle inkl. Lösungen und Lernzielen",
             "kurz": "Prüfung zu Medienkategorien, Medium und Botschaft, Passwortsicherheit, Konflikten und Bildveröffentlichung.",
             "beschreibung": "<p>Lernzielkontrolle Medienwelt</p><p><b>Lernzielkontrolle Medienwelt</b></p><p>Dieses Material bietet eine spannende Möglichkeit, das Wissen der Schüler*innen über deren Verständnis in der Medienwelt zu überprüfen. Die Lernzielkontrolle ist so gestaltet, dass sie die wichtigsten Aspekte der Medienwelt abdeckt und die Schüler*innen dazu anregt, kritisch über Medien nachzudenken.</p><p><b>Lernziele</b></p><ul><li>Verstehen der verschiedenen Medienkategorien (visuelle, digitale, audiovisuelle, Print- und Audiomedien).</li><li>Fähigkeit, Medien von Botschaften zu unterscheiden.</li><li>Bewertung der Sicherheit von Passwörtern und persönlichen Informationen.</li><li>Kritische Reflexion über den Umgang mit Medien und deren Auswirkungen auf das eigene Leben.</li><li>Entwicklung von Strategien zur Konfliktlösung in digitalen Räumen.</li></ul><p><b>Inhalt der Lernzielkontrolle</b></p><ol><li><b>Medienzuordnung:</b> Ordne verschiedene Medienausgabegeräte und Medienarten den richtigen Kategorien zu.</li><li><b>Medium oder Botschaft:</b> Entscheide, ob es sich um ein Medium oder eine Botschaft handelt.</li><li><b>Passwortbewertung:</b> Beurteile die Sicherheit von Passwörtern und gib in Stichworten an, wie du zu deiner Einschätzung kommst.</li><li><b>Konfliktsituationen:</b> Beschreibe, wie du in bestimmten Konfliktsituationen reagieren würdest.</li><li><b>Bildbewertung:</b> Beurteile, ob Bilder ohne Bedenken veröffentlicht werden können.</li><li><b>Persönliche Informationen:</b> Welche Informationen kannst du bedenkenlos in sozialen Medien teilen?</li></ol>",
             "faecher": [
@@ -8890,7 +8939,12 @@
             ],
             "preis": 399,
             "bild": "bilder/1465462.webp",
-            "bild_klein": true
+            "bild_klein": true,
+            "dateien": [
+                "LZK Medienwelt.pdf",
+                "LZK Medienwelt - Lösungen.pdf",
+                "Lernziele Medienwelt.pdf"
+            ]
         },
         {
             "quelle": "import-1465313",
@@ -8952,7 +9006,10 @@
             ],
             "preis": 150,
             "bild": "bilder/1465376.webp",
-            "bild_klein": true
+            "bild_klein": true,
+            "dateien": [
+                "Storyboard Musikvideo.pdf"
+            ]
         },
         {
             "quelle": "import-1357671",
@@ -9014,7 +9071,10 @@
             ],
             "preis": 150,
             "bild": "bilder/1301483.webp",
-            "bild_klein": false
+            "bild_klein": false,
+            "dateien": [
+                "Leseverstehen - Lesetipps.pdf"
+            ]
         },
         {
             "quelle": "import-1301384",
@@ -9041,7 +9101,11 @@
             ],
             "preis": 150,
             "bild": "bilder/1301384.webp",
-            "bild_klein": false
+            "bild_klein": false,
+            "dateien": [
+                "Halloween Logical.pdf",
+                "Halloween Logical - Lösung.pdf"
+            ]
         },
         {
             "quelle": "import-1301399",
@@ -9101,13 +9165,16 @@
             ],
             "preis": 150,
             "bild": "bilder/1301434.webp",
-            "bild_klein": false
+            "bild_klein": false,
+            "dateien": [
+                "Satzanfänge Gruselgeschichten.pdf"
+            ]
         },
         {
             "quelle": "import-1301417",
-            "titel": "Gruselbooklet: Wortspreicher für Gruselgeschichten",
+            "titel": "Gruselbooklet: Wortspeicher für Gruselgeschichten",
             "kurz": "Heft zum Sammeln von Wörtern für Gruselgeschichten, geordnet nach Orten, Figuren, Objekten, Verben, Adjektiven und Satzanfängen.",
-            "beschreibung": "<p>In diesem Gruselbookelt haben Schülerinnen und Schüler die Möglichkeit ihren Wortschatz im Bereich der Gruselgeschichten nach Wortarten zu strukturieren und zu sammeln.</p><p>Gesammelt werden Wörter zu Orten, Figuren, Objekten, Verben, Adjektive und Satzanfänge.</p>",
+            "beschreibung": "<p>In diesem Gruselbooklet haben Schülerinnen und Schüler die Möglichkeit ihren Wortschatz im Bereich der Gruselgeschichten nach Wortarten zu strukturieren und zu sammeln.</p><p>Gesammelt werden Wörter zu Orten, Figuren, Objekten, Verben, Adjektive und Satzanfänge.</p>",
             "faecher": [
                 "Deutsch"
             ],
@@ -9132,7 +9199,10 @@
             ],
             "preis": 199,
             "bild": "bilder/1301417.webp",
-            "bild_klein": true
+            "bild_klein": true,
+            "dateien": [
+                "Gruselbooklet Wortspeicher.pdf"
+            ]
         },
         {
             "quelle": "import-1301408",
@@ -9162,11 +9232,14 @@
             ],
             "preis": 150,
             "bild": "bilder/1301408.webp",
-            "bild_klein": false
+            "bild_klein": false,
+            "dateien": [
+                "Merkmale Gruselgeschichten.pdf"
+            ]
         },
         {
             "quelle": "import-914829",
-            "titel": "Hör- oder Lesetext \"Bär\" mit Fragen und Lösungen",
+            "titel": "Hör- oder Lesetext «Bär» mit Fragen und Lösungen",
             "kurz": "Kurztext über den Bären mit Arbeitsblatt und Lösungen, einsetzbar als Hör- oder Leseverstehen.",
             "beschreibung": "<p>Das Material besteht aus einem Kurztext, dem dazugehörigen Arbeitsblatt und den  Lösungen.</p><p><br></p><p>Die Übung kann sowohl als Hörverstehen (Vorlesen des Textes durch die Lehrperson), wie auch als Leseverstehen (selbständige Bearbeitung durch die Kinder) verwendet werden.</p>",
             "faecher": [
@@ -9190,11 +9263,15 @@
             ],
             "preis": 199,
             "bild": "bilder/914829.webp",
-            "bild_klein": false
+            "bild_klein": false,
+            "dateien": [
+                "Hör- oder Lesetext Bär.pdf",
+                "Hör- oder Lesetext Bär - Lösungen.pdf"
+            ]
         },
         {
             "quelle": "import-914833",
-            "titel": "Hör- oder Lesetext \"Schwertwal\" mit Fragen und Lösungen",
+            "titel": "Hör- oder Lesetext «Schwertwal» mit Fragen und Lösungen",
             "kurz": "Kurztext über den Schwertwal mit Arbeitsblatt und Lösungen, einsetzbar als Hör- oder Leseverstehen.",
             "beschreibung": "<p>Das Material besteht aus einem Kurztext, dem dazugehörigen Arbeitsblatt und den  Lösungen.</p><p><br></p><p>Die Übung kann sowohl als Hörverstehen (Vorlesen des Textes durch die Lehrperson), wie auch als Leseverstehen (selbständige Bearbeitung durch die Kinder) verwendet werden.</p>",
             "faecher": [
@@ -9219,11 +9296,15 @@
             ],
             "preis": 199,
             "bild": "bilder/914833.webp",
-            "bild_klein": true
+            "bild_klein": true,
+            "dateien": [
+                "Hör- oder Lesetext Schwertwal.pdf",
+                "Hör- oder Lesetext Schwertwal - Lösungen.pdf"
+            ]
         },
         {
             "quelle": "import-914836",
-            "titel": "Hör- oder Lesetext \"Smartphone mit Fragen und Lösungen",
+            "titel": "Hör- oder Lesetext «Smartphone» mit Fragen und Lösungen",
             "kurz": "Kurztext zum Smartphone mit Arbeitsblatt und Lösungen, einsetzbar als Hör- oder Leseverstehen.",
             "beschreibung": "<p>Das Material besteht aus einem Kurztext, dem dazugehörigen Arbeitsblatt und den  Lösungen.</p><p><br></p><p>Die Übung kann sowohl als Hörverstehen (Vorlesen des Textes durch die Lehrperson), wie auch als Leseverstehen (selbständige Bearbeitung durch die Kinder) verwendet werden.</p>",
             "faecher": [
@@ -9247,7 +9328,11 @@
             ],
             "preis": 199,
             "bild": "bilder/914836.webp",
-            "bild_klein": true
+            "bild_klein": true,
+            "dateien": [
+                "Hör- oder Lesetext Smartphone.pdf",
+                "Hör- oder Lesetext Smartphone - Lösungen.pdf"
+            ]
         },
         {
             "quelle": "import-2042025",
@@ -9652,7 +9737,7 @@
                 "Fachübergreifendes"
             ],
             "typ": "Arbeitsblatt",
-            "umfang": "3 Seiten",
+            "umfang": "2 Seiten",
             "zyklen": [
                 2
             ],
@@ -9674,7 +9759,11 @@
             ],
             "preis": 0,
             "bild": "bilder/1806929.webp",
-            "bild_klein": true
+            "bild_klein": true,
+            "dateien": [
+                "Labyrinth-Rätsel Blau-Rot.pdf",
+                "Labyrinth-Rätsel Erklärung.pdf"
+            ]
         },
         {
             "quelle": "import-1634920",
@@ -9685,7 +9774,7 @@
                 "Fachübergreifendes"
             ],
             "typ": "Tafelbilder",
-            "umfang": "9 Seiten",
+            "umfang": "8 Seiten",
             "zyklen": [
                 2
             ],
@@ -9708,7 +9797,12 @@
             ],
             "preis": 0,
             "bild": "bilder/1634920.webp",
-            "bild_klein": true
+            "bild_klein": true,
+            "dateien": [
+                "Schulfächer Vorlage.pdf",
+                "Zwischenzeiten.pdf",
+                "Tagesprogramm Titel.pdf"
+            ]
         },
         {
             "quelle": "import-1634906",
@@ -9719,7 +9813,7 @@
                 "Fachübergreifendes"
             ],
             "typ": "Tafelbilder",
-            "umfang": "3 Seiten",
+            "umfang": "2 Seiten",
             "zyklen": [
                 2
             ],
@@ -9736,7 +9830,11 @@
             ],
             "preis": 0,
             "bild": "bilder/1634906.webp",
-            "bild_klein": true
+            "bild_klein": true,
+            "dateien": [
+                "Wochentage Vorlage.pdf",
+                "Hausaufgabentafel Titel.pdf"
+            ]
         },
         {
             "quelle": "import-1583833",
@@ -9773,13 +9871,13 @@
         {
             "quelle": "import-1784875",
             "titel": "Weihnachtsmandalas - Schneemann",
-            "kurz": "Zehn Ausmalbilder mit Schneemann-Motiven als kreative Auszeit in der Weihnachtszeit.",
-            "beschreibung": "<p>Biete deinen Schüler*innen eine kreative Auszeit in der besinnlichen Weihnachtszeit! Mit diesem Material erhältst Du 10 Schneemann-Bilder zum Ausmalen.</p>",
+            "kurz": "Zwölf Ausmalbilder mit Schneemann-Motiven als kreative Auszeit in der Weihnachtszeit.",
+            "beschreibung": "<p>Biete deinen Schüler*innen eine kreative Auszeit in der besinnlichen Weihnachtszeit! Mit diesem Material erhältst Du 12 Schneemann-Bilder zum Ausmalen.</p>",
             "faecher": [
                 "Kunst"
             ],
             "typ": "Bastelvorlage",
-            "umfang": "13 Seiten",
+            "umfang": "12 Seiten",
             "zyklen": [
                 1,
                 2
@@ -9803,7 +9901,10 @@
             ],
             "preis": 0,
             "bild": "bilder/1784875.webp",
-            "bild_klein": true
+            "bild_klein": true,
+            "dateien": [
+                "Weihnachtsmandalas Schneemann.pdf"
+            ]
         },
         {
             "quelle": "import-1766722",

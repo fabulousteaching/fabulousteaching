@@ -518,6 +518,58 @@
      "bild": "877ff525b7ad01600a9544f5fae4600c"
     }
    }
+  },
+  {
+   "name": "entwuerfe-canva-dateien",
+   "hinweis": "Entwürfe mit Dateien aus Canva: Titel- und Textkorrekturen, Seitenzahlen passend zu den neuen PDFs, Paket Gruselgeschichten wie auf dem Ursprung mit Halloween Logical und Halloween Portrait",
+   "paket_dazu": {
+    "import-1465313": [
+     "import-1301384",
+     "import-1301399"
+    ]
+   },
+   "aus_import": {
+    "import-1301417": {
+     "titel": "11882c99a1d6635f147ae0b98c13b49b",
+     "beschreibung": "88748fb6dc37a2775ddb6060b22fc76a"
+    },
+    "import-1465462": {
+     "titel": "bc90538e69d00a51a7beeddd606f3ba7"
+    },
+    "import-1767728": {
+     "titel": "30ac8a34f4bfa7f74d5252d2a9a8e174",
+     "umfang": "3d3e8664f4325972f7601fe1210cc4ff"
+    },
+    "import-914829": {
+     "titel": "5a00125c0bb35ac36366d33b2f59ab23"
+    },
+    "import-914833": {
+     "titel": "9c5fbda813d8eba00c804a1056d9105b"
+    },
+    "import-914836": {
+     "titel": "b29a1aa174fa60f46fb51bd4b17bfffc"
+    },
+    "import-1465362": {
+     "titel": "6cd213b2047a4d8192ad5be50da6cc1e"
+    },
+    "import-1504519": {
+     "umfang": "a67250c44c414060b7a1ffcf49e72bc8"
+    },
+    "import-1806929": {
+     "umfang": "6892e040c96a807855b55241820dc304"
+    },
+    "import-1634920": {
+     "umfang": "466f7dc9a5f5645310f38129886f0dd1"
+    },
+    "import-1634906": {
+     "umfang": "6892e040c96a807855b55241820dc304"
+    },
+    "import-1784875": {
+     "umfang": "9ac1f0d773ed17359ccfb3462bc70373",
+     "kurz": "d01d54c69ca0f5e0912232f91a896e74",
+     "beschreibung": "34a1cd0cffe26a8e8c02611f5d994cf6"
+    }
+   }
   }
  ]
 }

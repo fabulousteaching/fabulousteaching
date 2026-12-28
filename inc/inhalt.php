@@ -1682,6 +1682,8 @@ function paket_vorbelegen(array $m, array $ids, array $alle): array
 /**
  * Einmalige Preisänderungen aus daten/import/preise.json (Herkunft → [alter Preis, neuer Preis]).
  * Ein Preis wird nur geändert, wenn noch der alte gesetzt ist (eigene Änderungen bleiben).
+ * Wird ein Gratis-Material kostenpflichtig, wandern seine Dateien in den geschützten Ordner
+ * (geht das nicht, bleibt es gratis und wird beim nächsten Aufruf wieder versucht).
  * Erledigte Herkünfte stehen in daten/preise-erledigt.json, damit nichts zweimal geändert wird.
  * Rückgabe: die geänderten (und gespeicherten) Materialien oder null.
  */
@@ -1707,20 +1709,53 @@ function preise_anpassen(array $faecher, array $materialien): ?array
         $fertig = $erledigt();
         $offen = array_diff_key($offen, array_flip($fertig));
         $n = 0;
+        $spaeter = [];   // Herkünfte, deren Dateien sich nicht schützen liessen
+        $zurueck = [];   // verschobene Dateien [neu, alt], falls das Speichern scheitert
         foreach ($materialien as &$m) {
             $p = $offen[$m['quelle']] ?? null;
-            if (is_array($p) && count($p) === 2 && (int) $m['preis'] === (int) $p[0] && (int) $p[1] >= PREIS_MIN) {
-                $m['preis'] = (int) $p[1];
-                $m['geaendert'] = date('c');
-                $n++;
+            if (!(is_array($p) && count($p) === 2 && (int) $m['preis'] === (int) $p[0] && (int) $p[1] >= PREIS_MIN)) {
+                continue;
             }
+            $neu = $m;
+            $neu['preis'] = (int) $p[1];
+            $teile = material_teile_verschieben($m['dateien'], material_geschuetzt($m), material_geschuetzt($neu));
+            if ($teile === null) {
+                $spaeter[] = $m['quelle'];
+                continue;
+            }
+            foreach ($teile as $k => $t) {
+                if (($t['datei'] ?? '') !== '' && isset($m['dateien'][$k])) {
+                    $zurueck[] = [teil_ort($t, material_geschuetzt($neu)), teil_ort($m['dateien'][$k], material_geschuetzt($m))];
+                }
+            }
+            $neu['dateien'] = $teile;
+            $neu['geaendert'] = date('c');
+            $m = $neu;
+            $n++;
         }
         unset($m);
         // zuerst als erledigt vermerken (inhalt_speichern lädt neu und kommt hier wieder vorbei)
-        if (@file_put_contents($datei, json_encode(array_values(array_unique(array_merge($fertig, array_keys($offen)))))) === false) {
+        $vermerk = fn(array $liste) => @file_put_contents($datei, json_encode(array_values(array_unique($liste)))) !== false;
+        $rueckgaengig = function () use ($zurueck) {
+            foreach ($zurueck as [$neu, $alt]) {
+                if ($neu !== $alt && is_file($neu) && !is_file($alt)) {
+                    @rename($neu, $alt);
+                }
+            }
+        };
+        if (!$vermerk(array_merge($fertig, array_diff(array_keys($offen), $spaeter)))) {
+            $rueckgaengig();
             return null; // ohne Vermerk lieber nichts ändern
         }
-        return $n && inhalt_speichern($faecher, $materialien) ? $materialien : null;
+        if (!$n) {
+            return null;
+        }
+        if (!inhalt_speichern($faecher, $materialien)) {
+            $rueckgaengig(); // Dateien wieder dorthin, wo die gespeicherten Angaben sie erwarten
+            $vermerk($fertig);
+            return null;
+        }
+        return $materialien;
     } finally {
         flock($lock, LOCK_UN);
         fclose($lock);

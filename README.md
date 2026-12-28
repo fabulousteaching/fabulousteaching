@@ -318,6 +318,10 @@ Eine Bestellung gilt erst als bezahlt, wenn Payrexx sie auf Nachfrage der Websit
 
 **Preise:** Beim Material unter «Wer darf herunterladen?» → «Kostenpflichtig» und Preis eingeben.
 Die Datei liegt dann geschützt in `daten/dateien/` und ist nur nach dem Kauf erhältlich.
+Einmalige Preisänderungen für übernommene Materialien stehen in `daten/import/preise.json`
+(Herkunft → [alter Preis, neuer Preis] in Rappen; gilt nur, solange noch der alte Preis gesetzt ist).
+Wird so ein Gratis-Material kostenpflichtig (z. B. das Paket «Einmaleins-Spiele» und seine Teile),
+wandern seine Dateien dabei in den geschützten Ordner.
 
 **Downloads:** Der Link gilt 60 Tage, jede Datei bis zu 20 Mal (`DOWNLOAD_TAGE`, `DOWNLOAD_MAX`
 in `inc/zahlung.php`). Die E-Mails gehen von `noreply@fabulousteaching.ch` aus.

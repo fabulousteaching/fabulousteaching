@@ -124,7 +124,8 @@ warten mit «wenn_da» (Liste von Herkünften), bis diese Materialien übernomme
 geänderte Texte nach («aus_import»: pro Herkunft Feld → Fingerabdruck des alten Werts; ersetzt wird
 nur, wenn das Feld noch genau den alten Import-Stand hat, von Hand Geändertes bleibt; beim Bild
 zählt die MD5-Prüfsumme der Datei). So kamen Wochenend-Tagebuch Version 4, die Ferien-Rückblicke
-Sommer/Herbst/Sportferien, «Diagrammarten zuordnen» und deren Pakete live dazu. Jeder Schritt läuft
+Sommer/Herbst/Sportferien, «Diagrammarten zuordnen», die Arbeitsblätter zur schriftlichen
+Multiplikation und Division und deren Pakete live dazu. Jeder Schritt läuft
 auf dem Server genau einmal, sobald seine
 Materialien da sind (vorher Sicherung, Vermerk in `daten/umbau-erledigt.json`); danach gilt nur
 noch, was in der Verwaltung eingestellt wird. Neue Schritte unten anhängen, mit neuem Namen.

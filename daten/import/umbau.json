@@ -405,6 +405,18 @@
      "beschreibung": "030db3d047ed99ced991e6d0fc9d1b58"
     }
    }
+  },
+  {
+   "name": "schriftlich-multiplikation-division",
+   "hinweis": "Arbeitsblätter zur schriftlichen Multiplikation und Division (je 3 Niveaus) als Entwurf anlegen, dazu das Materialpaket Multiplikation + Division.",
+   "wenn_da": [
+    "import-1753785"
+   ],
+   "anlegen": [
+    "schriftliche-multiplikation",
+    "schriftliche-division",
+    "schriftlich-mul-div-paket"
+   ]
   }
  ]
 }

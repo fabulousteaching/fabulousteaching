@@ -336,6 +336,10 @@
   "diagramme-paket": [
    "import-2035693",
    "diagrammarten-zuordnen"
+  ],
+  "schriftlich-mul-div-paket": [
+   "schriftliche-multiplikation",
+   "schriftliche-division"
   ]
  }
 }

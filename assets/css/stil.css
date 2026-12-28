@@ -1138,6 +1138,19 @@ body:has(.detail-fenster[open]){overflow:hidden}
 .mat-bearbeiten{position:absolute;top:8px;right:8px;z-index:3;width:34px;height:34px;display:grid;place-items:center;border-radius:50%;background:rgba(255,255,255,.95);border:1px solid var(--linie-stark);color:var(--tinte);box-shadow:var(--schatten);cursor:pointer;transition:transform .15s,background .15s,color .15s}
 .mat-bearbeiten:hover{background:var(--orange);color:#fff;transform:scale(1.08)}
 .mat-bearbeiten .icon{width:16px;height:16px}
+.mat-verschieben{right:48px}
+.verschieben-fenster{width:min(680px,calc(100vw - 24px))}
+.verschieben-fenster form{position:relative;display:grid;gap:14px;padding:26px 26px 22px}
+.verschieben-fenster .detail-zu{position:absolute;top:12px;right:12px;float:none;margin:0}
+.verschieben-fenster h2{display:flex;align-items:center;gap:10px;margin:0;font-size:1.35rem}
+.verschieben-fenster h2 .icon{width:1.1em;height:1.1em;color:var(--orange-text)}
+.verschieben-material{margin:-8px 0 0;font-weight:700;color:var(--tinte-weich)}
+.verschieben-fenster .feld{margin:0}
+.verschieben-hinweis{display:flex;align-items:center;gap:7px;margin:0;font-size:.9rem;color:var(--tinte-weich)}
+.verschieben-hinweis .icon{width:1em;height:1em;flex:none}
+.verschieben-fenster [data-verschieben-fehler][hidden]{display:none}
+.verschieben-knoepfe{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.verschieben-knoepfe .pfeil-link{margin-left:auto}
 .detail-admin{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin:0 52px 16px 0;padding:10px 12px;border:1px dashed var(--linie-stark);border-radius:var(--radius-klein);background:var(--creme)}
 .detail-admin form{margin:0}
 .detail-admin-status{display:inline-flex;align-items:center;gap:.4em;font-weight:800;font-size:.85rem}

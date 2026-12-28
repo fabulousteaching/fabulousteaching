@@ -404,6 +404,7 @@
     });
   }
 
+  document.addEventListener('materialien-geaendert', function () { anwenden(false); }); // z. B. nach «Verschieben»
   anwenden(false);
 })();
 
@@ -498,6 +499,117 @@ document.addEventListener('click', function (e) {
   var ziel = stift.getAttribute('data-bearbeiten');
   if (e.metaKey || e.ctrlKey) window.open(ziel, '_blank'); else location.href = ziel;
 }, true);
+
+// ---------- Für Administratoren: Material auf der Kachel verschieben (Fächer und Unterkategorien) ----------
+(function () {
+  var fenster = document.getElementById('verschieben-fenster');
+  if (!fenster || typeof fenster.showModal !== 'function') return;
+  var form = fenster.querySelector('[data-verschieben-form]');
+  var fehler = fenster.querySelector('[data-verschieben-fehler]');
+  var name = fenster.querySelector('[data-verschieben-name]');
+  var speichern = form.querySelector('button[type=submit]');
+  var kachel = null;
+  function alle(sel) { return Array.prototype.slice.call(form.querySelectorAll(sel)); }
+  function themenZeigen() {
+    alle('[data-themen-fach]').forEach(function (b) {
+      var f = form.querySelector('input[name="faecher[]"][value="' + b.getAttribute('data-themen-fach') + '"]');
+      b.hidden = !(f && f.checked);
+    });
+  }
+  // Steht alles, was die Kachel jetzt braucht, schon auf der Seite (Reiter, Unterkategorien)? Sonst neu laden.
+  function passtAufSeite(k) {
+    var faecher = (k.getAttribute('data-fach') || '').split(' ').filter(Boolean);
+    var ok = faecher.every(function (f) { return document.querySelector('.reiter-tab[data-fach="' + f + '"]'); });
+    (k.getAttribute('data-themen') || '').split(' ').filter(Boolean).forEach(function (t) {
+      var teil = t.split('/');
+      var da = document.querySelector('[data-themen-leiste="' + teil[0] + '"] [data-thema="' + teil[1] + '"], [data-unter-leiste^="' + teil[0] + '/"] [data-thema="' + teil[1] + '"]');
+      if (!da) ok = false;
+    });
+    faecher.forEach(function (s) { // in einer Sammlung (z. B. «Spiele»): ein Reiter pro Fach
+      var leiste = document.querySelector('[data-themen-leiste="' + s + '"][data-art="faecher"]');
+      var tab = document.querySelector('.reiter-tab.reiter-sammlung[data-fach="' + s + '"]');
+      if (!tab) return;
+      faecher.forEach(function (f) {
+        if (f === s || document.querySelector('.reiter-tab.reiter-sammlung[data-fach="' + f + '"]')) return;
+        if (!leiste || !leiste.querySelector('[data-thema="' + f + '"]')) ok = false;
+      });
+    });
+    return ok;
+  }
+  function zu() { if (fenster.open) fenster.close(); }
+
+  document.addEventListener('click', function (e) {
+    var knopf = e.target.closest && e.target.closest('[data-verschieben]');
+    if (!knopf) return;
+    e.preventDefault();
+    e.stopPropagation(); // nicht das Detailfenster öffnen
+    kachel = knopf.closest('.mat-kachel');
+    var faecher = ' ' + (kachel.getAttribute('data-fach') || '') + ' ';
+    var themen = ' ' + (kachel.getAttribute('data-themen') || '') + ' ';
+    form.elements.id.value = knopf.getAttribute('data-verschieben');
+    name.textContent = (kachel.querySelector('.mat-titel') || {}).textContent || '';
+    alle('input[name="faecher[]"]').forEach(function (c) { c.checked = faecher.indexOf(' ' + c.value + ' ') !== -1; });
+    alle('input[name="themen[]"]').forEach(function (c) { c.checked = themen.indexOf(' ' + c.value + ' ') !== -1; });
+    fehler.hidden = true;
+    speichern.disabled = false;
+    themenZeigen();
+    fenster.showModal();
+  }, true);
+  alle('[data-verschieben-zu]').forEach(function (b) { b.addEventListener('click', zu); });
+  fenster.addEventListener('click', function (e) { if (e.target === fenster) zu(); }); // Klick neben das Fenster
+  form.addEventListener('change', function (e) {
+    var t = e.target;
+    if (t.name === 'faecher[]') themenZeigen();
+    if (t.name !== 'themen[]') return;
+    // zweite Ebene gewählt → übergeordnete auch; übergeordnete abgewählt → genauere auch
+    if (t.checked && t.getAttribute('data-eltern')) {
+      var oben = form.querySelector('input[name="themen[]"][value="' + t.getAttribute('data-eltern') + '"]');
+      if (oben) oben.checked = true;
+    }
+    if (!t.checked) alle('input[name="themen[]"][data-eltern="' + t.value + '"]').forEach(function (k) { k.checked = false; });
+  });
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (!form.querySelector('input[name="faecher[]"]:checked')) {
+      fehler.textContent = 'Bitte wähle mindestens ein Fach.'; fehler.hidden = false; return;
+    }
+    speichern.disabled = true;
+    fetch(form.action, { method: 'POST', body: new FormData(form), credentials: 'same-origin' })
+      .then(function (r) { return r.json().catch(function () { return { ok: false, fehler: 'Antwort des Servers unklar. Bitte die Seite neu laden.' }; }); })
+      .then(function (j) {
+        speichern.disabled = false;
+        if (!j.ok) { fehler.textContent = j.fehler || 'Speichern hat nicht geklappt.'; fehler.hidden = false; return; }
+        // die Kachel bleibt dasselbe Element (der Filter kennt sie), bekommt aber Inhalt und Angaben der neuen
+        var neu = document.createElement('div');
+        neu.innerHTML = j.kachel.trim();
+        neu = neu.firstElementChild;
+        Array.prototype.slice.call(kachel.attributes).forEach(function (a) { if (!neu.hasAttribute(a.name)) kachel.removeAttribute(a.name); });
+        Array.prototype.slice.call(neu.attributes).forEach(function (a) { kachel.setAttribute(a.name, a.value); });
+        kachel.innerHTML = neu.innerHTML;
+        zu();
+        if (!passtAufSeite(kachel)) { location.reload(); return; }
+        document.dispatchEvent(new CustomEvent('materialien-geaendert'));
+        meldung('Verschoben: ' + j.ziel);
+      }, function () {
+        speichern.disabled = false;
+        fehler.textContent = 'Keine Verbindung zum Server. Bitte noch einmal versuchen.'; fehler.hidden = false;
+      });
+  });
+  function meldung(text) {
+    var box = document.querySelector('.korb-toast');
+    if (!box) {
+      box = document.createElement('div');
+      box.className = 'korb-toast';
+      box.setAttribute('role', 'status');
+      document.body.appendChild(box);
+    }
+    if (box.parentNode !== document.body) document.body.appendChild(box);
+    box.textContent = text;
+    box.classList.add('sichtbar');
+    clearTimeout(meldung.t);
+    meldung.t = setTimeout(function () { box.classList.remove('sichtbar'); }, 3500);
+  }
+})();
 
 // ---------- Detailbild als Slider: Titelbild, Seite 1 jeder PDF, verschwommene Seiten ----------
 (function () {
@@ -603,7 +715,7 @@ document.addEventListener('click', function (e) {
       var titel = document.createElement('span');
       titel.className = 'mat-folie titel';
       Array.prototype.slice.call(bild.childNodes).forEach(function (n) {
-        if (!(n.classList && (n.classList.contains('abzeichen') || n.classList.contains('mat-bearbeiten')))) titel.appendChild(n);
+        if (!(n.classList && (n.classList.contains('abzeichen') || n.classList.contains('mat-bearbeiten')))) titel.appendChild(n); // ohne Stift und Verschieben
       });
       spur.appendChild(titel);
       folien.forEach(function (f) {

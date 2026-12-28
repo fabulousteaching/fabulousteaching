@@ -102,7 +102,7 @@ require __DIR__ . '/inc/kopf.php';
       <?= meldung_ausgeben() ?>
       <?php if ($admin): ?>
         <div class="admin-leiste">
-          <span><?= icon('pencil') ?> Du bist angemeldet: Mit dem Stift auf einer Kachel oder «Bearbeiten» im Detailfenster passt du ein Material direkt an.</span>
+          <span><?= icon('pencil') ?> Du bist angemeldet: Mit dem Stift auf einer Kachel oder «Bearbeiten» im Detailfenster passt du ein Material an, mit dem Ordner daneben verschiebst du es in ein anderes Fach oder eine Unterkategorie.</span>
           <a class="knopf knopf-klein" href="verwaltung-material.php?zurueck=bibliothek"><?= icon('plus') ?> Material hochladen</a>
           <a class="pfeil-link" href="verwaltung.php">Zur Verwaltung</a>
         </div>
@@ -163,5 +163,7 @@ require __DIR__ . '/inc/kopf.php';
   <button class="detail-zu" type="button" data-detail-zu aria-label="Schliessen"><?= icon('x') ?></button>
   <div class="detail-inhalt" data-detail-inhalt></div>
 </dialog>
+
+<?php if ($admin) { echo verschieben_fenster_html($daten['faecher']); } ?>
 
 <?php require __DIR__ . '/inc/fuss.php'; ?>

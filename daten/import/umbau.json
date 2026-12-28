@@ -570,6 +570,56 @@
      "beschreibung": "34a1cd0cffe26a8e8c02611f5d994cf6"
     }
    }
+  },
+  {
+   "name": "kunst-unterkategorien",
+   "hinweis": "Kunst nach Anlass: Weihnachten, Halloween, Weitermalbilder, Ferien-Rückblick",
+   "nach": "Kunst",
+   "themen": [
+    {
+     "name": "Weihnachten",
+     "schluessel": "weihnachten",
+     "quellen": [
+      "import-1763442",
+      "import-1767728",
+      "import-1784875",
+      "import-1802751",
+      "import-1467633",
+      "import-1357671"
+     ]
+    },
+    {
+     "name": "Halloween",
+     "schluessel": "halloween",
+     "quellen": [
+      "import-1301399",
+      "import-1465313"
+     ]
+    },
+    {
+     "name": "Weitermalbilder",
+     "schluessel": "weitermalbilder",
+     "quellen": [
+      "import-1512433",
+      "import-1512467",
+      "import-1512456",
+      "import-1512448",
+      "import-1513381"
+     ]
+    },
+    {
+     "name": "Ferien-Rückblick",
+     "schluessel": "ferien-rueckblick",
+     "quellen": [
+      "import-1513514",
+      "import-1513523",
+      "ferien-rueckblick-sommer",
+      "ferien-rueckblick-herbst",
+      "ferien-rueckblick-sportferien",
+      "ferien-rueckblick-paket"
+     ]
+    }
+   ]
   }
  ]
 }

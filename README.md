@@ -128,7 +128,8 @@ Sommer/Herbst/Sportferien, «Diagrammarten zuordnen», die Arbeitsblätter zur s
 Multiplikation und Division, die Serie 2 aller vier Rechenarten und deren Pakete live dazu (die erste Serie
 bekam so «Serie 1» in Titel und Titelbild). Die übrigen Entwürfe aus dem Import bekamen
 Dateinamen («dateien») für PDFs aus Canva; ein Schritt korrigiert dazu Titel, Seitenzahlen und
-nimmt Halloween Logical und Halloween Portrait ins Paket Gruselgeschichten auf. Jeder Schritt läuft
+nimmt Halloween Logical und Halloween Portrait ins Paket Gruselgeschichten auf. Kunst bekam so die
+Unterkategorien «Weihnachten», «Halloween», «Weitermalbilder» und «Ferien-Rückblick». Jeder Schritt läuft
 auf dem Server genau einmal, sobald seine
 Materialien da sind (vorher Sicherung, Vermerk in `daten/umbau-erledigt.json`); danach gilt nur
 noch, was in der Verwaltung eingestellt wird. Neue Schritte unten anhängen, mit neuem Namen.
@@ -173,6 +174,10 @@ oben eine Leiste («Material hochladen», «Zur Verwaltung»), auf jeder Kachel 
 Detailfenster bzw. auf `material.php` die Knöpfe «Bearbeiten» und «Ausblenden (Entwurf)» /
 «Veröffentlichen». Nach dem Speichern geht es zurück in die Bibliothek (das Material öffnet
 sich wieder, `?zeige=ID`) bzw. zurück auf die Seite des Materials (`zurueck=bibliothek|material`).
+Neben dem Stift öffnet der Ordner das Fenster **«Verschieben»**: Fächer und deren Unterkategorien
+ankreuzen, speichern (`verwaltung-verschieben.php`, gleiche Regeln wie im Formular). Die Kachel
+wechselt sofort an den neuen Ort; fehlt dort noch ein Reiter oder eine Unterkategorie, lädt die
+Seite neu und bleibt bei derselben Auswahl. «Freebies» steht nicht zur Wahl (ergibt sich aus dem Preis).
 
 1. **Material hochladen** – in vier Schritten:
    1. *Dateien* hineinziehen oder auswählen – auch mehrere (PDF, Word, PowerPoint, Excel,

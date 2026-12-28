@@ -192,7 +192,7 @@ function material_kachel(array $m, array $faecher, bool $admin = false): string
 
     ob_start(); ?>
 <a class="mat-kachel<?= $paket ? ' ist-paket' : '' ?>" href="material.php?id=<?= e(rawurlencode($m['id'])) ?>" data-id="<?= e($m['id']) ?>"<?= $m['klassen'] ? ' data-klassen="' . e(implode(' ', $m['klassen'])) . '"' : '' ?><?= $folien ? ' data-folien="' . e(json_encode($folien, JSON_UNESCAPED_SLASHES)) . '"' : '' ?> style="--f:<?= e($fach['farbe']) ?>" data-fach="<?= e(implode(' ', $schluessel)) ?>"<?= $themenAlle ? ' data-themen="' . e(implode(' ', $themenAlle)) . '"' : '' ?> data-suche="<?= e($suche) ?>">
-  <span class="mat-bild"><?= $bild ?><?php if ($abzeichen): ?><span class="abzeichen links"><?= $abzeichen ?></span><?php endif; ?><?php if ($admin): ?><span class="mat-bearbeiten" data-bearbeiten="<?= e(material_bearbeiten_url($m['id'], 'bibliothek')) ?>" title="Bearbeiten"><?= icon('pencil') ?><span class="sr">Bearbeiten</span></span><?php endif; ?></span>
+  <span class="mat-bild"><?= $bild ?><?php if ($abzeichen): ?><span class="abzeichen links"><?= $abzeichen ?></span><?php endif; ?><?php if ($admin): ?><span class="mat-bearbeiten" data-bearbeiten="<?= e(material_bearbeiten_url($m['id'], 'bibliothek')) ?>" title="Bearbeiten"><?= icon('pencil') ?><span class="sr">Bearbeiten</span></span><span class="mat-bearbeiten mat-verschieben" data-verschieben="<?= e($m['id']) ?>" title="Verschieben (Fach und Unterkategorie)"><?= icon('folder-input') ?><span class="sr">Verschieben</span></span><?php endif; ?></span>
   <span class="mat-text">
     <span class="mat-fach"><?= e($fachText) ?></span>
     <strong class="mat-titel"><?= e($m['titel']) ?></strong>
@@ -270,6 +270,58 @@ function material_bild_slider(array $m, array $fach): string
 function material_bearbeiten_url(string $id, string $zurueck = ''): string
 {
     return 'verwaltung-material.php?id=' . rawurlencode($id) . ($zurueck !== '' ? '&zurueck=' . rawurlencode($zurueck) : '');
+}
+
+/**
+ * Nur für Administratoren: Fenster «Verschieben» in der Bibliothek – Fächer und Unterkategorien
+ * zum Ankreuzen (welche angekreuzt sind, setzt das Skript von der Kachel aus).
+ */
+function verschieben_fenster_html(array $faecher): string
+{
+    ob_start(); ?>
+<dialog class="detail-fenster verschieben-fenster" id="verschieben-fenster" aria-labelledby="verschieben-titel">
+  <form method="post" action="verwaltung-verschieben.php" data-verschieben-form>
+    <?= csrf_feld() ?><input type="hidden" name="id" value="">
+    <button class="detail-zu" type="button" data-verschieben-zu aria-label="Schliessen"><?= icon('x') ?></button>
+    <h2 id="verschieben-titel"><?= icon('folder-input') ?> Verschieben</h2>
+    <p class="verschieben-material" data-verschieben-name></p>
+    <div class="feld">
+      <span class="feld-titel">Fach <small>(eines oder mehrere)</small></span>
+      <div class="auswahl">
+        <?php foreach ($faecher as $k => $f): ?>
+          <label class="auswahl-chip" style="--f:<?= e($f['farbe']) ?>"><input type="checkbox" name="faecher[]" value="<?= e($k) ?>"><?= icon($f['icon']) ?><span><?= e($f['name']) ?></span></label>
+        <?php endforeach; ?>
+      </div>
+    </div>
+    <?php foreach ($faecher as $k => $f): if (!($themen = fach_themen($f))) { continue; } ?>
+      <div class="feld v-themen-wahl" data-themen-fach="<?= e($k) ?>" hidden>
+        <span class="feld-titel"><?= e($f['name']) ?>: Unterkategorie</span>
+        <div class="auswahl">
+          <?php foreach ($themen as $t): if ($t['eltern'] !== '') { continue; }
+            $wert = $k . '/' . $t['schluessel'];
+            $chip = '<label class="auswahl-chip"><input type="checkbox" name="themen[]" value="' . e($wert) . '"><span>' . e($t['name']) . '</span></label>';
+            if (!($kinder = themen_kinder($themen, $t['schluessel']))) { echo $chip; continue; } ?>
+            <span class="v-themen-gruppe" role="group" aria-label="<?= e($t['name']) ?>">
+              <?= $chip ?><span class="v-themen-pfeil" aria-hidden="true">›</span>
+              <?php foreach ($kinder as $c): ?>
+                <label class="auswahl-chip v-themen-kind"><input type="checkbox" name="themen[]" value="<?= e($k . '/' . $c['schluessel']) ?>" data-eltern="<?= e($wert) ?>"><span><?= e($c['name']) ?></span></label>
+              <?php endforeach; ?>
+            </span>
+          <?php endforeach; ?>
+        </div>
+      </div>
+    <?php endforeach; ?>
+    <p class="verschieben-hinweis"><?= icon('gift') ?> «Freebies» ergibt sich aus dem Preis: Alles Gratis steht automatisch dort.</p>
+    <p class="meldung meldung-fehler" data-verschieben-fehler role="alert" hidden></p>
+    <div class="verschieben-knoepfe">
+      <button class="knopf" type="submit">Speichern</button>
+      <button class="knopf knopf-hell" type="button" data-verschieben-zu>Abbrechen</button>
+      <a class="pfeil-link" href="verwaltung-faecher.php">Fächer und Unterkategorien verwalten</a>
+    </div>
+  </form>
+</dialog>
+<?php
+    return (string) ob_get_clean();
 }
 
 /** Nur für Administratoren: direkt aus der Bibliothek bearbeiten oder ein-/ausblenden. */

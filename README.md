@@ -200,8 +200,11 @@ sich wieder, `?zeige=ID`) bzw. zurück auf die Seite des Materials (`zurueck=bib
    **Herunterladen:** Eine Datei heisst beim Herunterladen so wie beim Hochladen. Mehrere
    Dateien kommen als ZIP-Datei mit dem Titel des Materials (auch nach dem Kauf).
 2. **Übersicht**: Klick auf «veröffentlicht» oder «Entwürfe» zeigt nur diese (nochmals
-   klicken: alle), die Fach-Reiter und die Suche grenzen weiter ein; die Auswahl bleibt nach
-   dem Bearbeiten erhalten. Bearbeiten, veröffentlichen/zurückziehen, Reihenfolge ändern,
+   klicken: alle), die Fach-Reiter und die Suche grenzen weiter ein. Die Auswahl und die
+   Häkchen bleiben nach dem Bearbeiten, Veröffentlichen, Zurückziehen und Löschen erhalten, bis
+   man «Auswahl aufheben» klickt. Passt ein Material danach nicht mehr zur Auswahl (z. B. ein
+   veröffentlichter Entwurf bei «Entwürfe»), geht es beim nächsten sichtbaren Material weiter.
+   Bearbeiten, veröffentlichen/zurückziehen, Reihenfolge ändern,
    löschen (die Dateien werden mitgelöscht). «Alle Beispiele löschen» entfernt die Platzhalter.
 3. **Fächer verwalten**: Name, Farbe und Symbol; die Reihenfolge ist die der Reiter.
    Ein Fach lässt sich erst löschen, wenn kein Material mehr dazugehört.

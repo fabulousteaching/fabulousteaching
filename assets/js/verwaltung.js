@@ -1556,14 +1556,23 @@
   zurueck.addEventListener('click', function () { zustand = { status: '', fach: '', suche: '' }; suche.value = ''; anwenden(); });
   anwenden();
 
-  // Nach dem Speichern zum bearbeiteten Material springen (auch wenn es gerade ausgeblendet wäre)
+  // Nach dem Speichern zum bearbeiteten Material springen. Die Auswahl bleibt dabei, wie sie ist:
+  // Passt das Material nicht mehr dazu (z. B. Entwurf veröffentlicht, während nur Entwürfe gezeigt
+  // werden), geht es beim nächsten sichtbaren Material weiter.
   if (location.hash.indexOf('#m-') === 0) {
     var ziel = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    if (ziel && ziel.hidden) {
+      var pos = eintraege.indexOf(ziel);
+      var danach = eintraege.slice(pos + 1).filter(function (el) { return !el.hidden; })[0];
+      var davor = eintraege.slice(0, Math.max(pos, 0)).filter(function (el) { return !el.hidden; }).pop();
+      ziel = danach || davor || null;
+    }
     if (ziel) {
-      if (ziel.hidden) { zustand = { status: '', fach: '', suche: '' }; suche.value = ''; anwenden(); }
       ziel.classList.add('v-markiert');
       setTimeout(function () { ziel.scrollIntoView({ block: 'center' }); }, 0);
       setTimeout(function () { ziel.classList.remove('v-markiert'); }, 2500);
+    } else if (leer && !leer.hidden) {
+      setTimeout(function () { leer.scrollIntoView({ block: 'center' }); }, 0);
     }
   }
 })();
@@ -1831,18 +1840,27 @@
   if (!leiste) return;
   var los = leiste.querySelector('[data-paket-los]');
   var anzahl = leiste.querySelector('[data-paket-anzahl]');
+  var SPEICHER = 'ft-verwaltung-paketwahl';
   function boxen() { return Array.prototype.slice.call(document.querySelectorAll('[data-paket-wahl]')); }
   function aktualisieren() {
     var ids = boxen().filter(function (b) { return b.checked; }).map(function (b) { return b.value; });
     leiste.hidden = !ids.length;
     anzahl.textContent = ids.length;
     los.href = 'verwaltung-material.php?paket=' + (ids.length ? ids.map(encodeURIComponent).join(',') : '1');
+    try { if (ids.length) sessionStorage.setItem(SPEICHER, JSON.stringify(ids)); else sessionStorage.removeItem(SPEICHER); } catch (e) {}
   }
+  // Angekreuztes bleibt angekreuzt, auch wenn die Seite nach «Veröffentlichen» usw. neu lädt
+  try {
+    var gemerkt = JSON.parse(sessionStorage.getItem(SPEICHER) || '[]');
+    if (gemerkt.length) boxen().forEach(function (b) { if (gemerkt.indexOf(b.value) !== -1) b.checked = true; });
+  } catch (e) {}
   document.addEventListener('change', function (e) { if (e.target.matches('[data-paket-wahl]')) aktualisieren(); });
   leiste.querySelector('[data-paket-leeren]').addEventListener('click', function () {
     boxen().forEach(function (b) { b.checked = false; });
     aktualisieren();
   });
+  // Mit dem Zusammenstellen ist die Auswahl erledigt
+  los.addEventListener('click', function () { try { sessionStorage.removeItem(SPEICHER); } catch (e) {} });
   aktualisieren(); // z. B. nach «Zurück» im Browser
 })();
 

@@ -4265,7 +4265,7 @@
             "quelle": "import-2178126",
             "titel": "Brüche Tafelmaterial",
             "kurz": "Karten zum Laminieren für die Wandtafel: Brüche bis zu Zwölfteln als Zahl, Wort, Kreis- und Rechteckbild.",
-            "beschreibung": "<p>Du suchst nach einer anschaulichen und  Möglichkeit, Brüche in deiner Klasse einzuführen oder zu festigen? Dann ist dieses Material genau das Richtige für dich und deine Lernenden!</p><p>Dieses umfassende Tafelmaterial bietet dir alles, was du zum Starten ins Thema Bruchrechnen brauchst:</p><ul><li><b>Klar strukturierte Karten:</b> Du erhältst Bennenungskarten für Zähler, Bruchstrich und Nenner. Diese sind farblich passend zu den Bruchzahlen gestaltet. So lernen deine Schüler*innen die Bestandteile eines Bruches sofort zu benennen.</li><li><b>Vielfältige Darstellungen:</b> Jede Bruchzahl kommt in vier Formen vor: als Zahl, als Wort (zum Beispiel „ein Zweitel“) und als anschauliches Bild (im Kreis sowie im Rechteck). Das fördert das Verständnis auf verschiedenen Ebenen.</li><li><b>Umfangreicher Bruchzahlenbereich:</b> Vom Ganzen bis  hin zu Zwölfteln sind alle wichtigen Brüche enthalten. Du findest sowohl einzelne Teile (wie ein Viertel) als auch ganze Einheiten (wie vier Viertel).</li><li><b>Sofort einsatzbereit:</b> Einfach ausdrucken, laminieren und ausschneiden – schon hast du robustes Material. Es eignet sich perfekt als Tafelmaterial.</li></ul>",
+            "beschreibung": "<p>Du suchst nach einer anschaulichen Möglichkeit, Brüche in deiner Klasse einzuführen oder zu festigen? Dann ist dieses Material genau das Richtige für dich und deine Lernenden!</p><p>Dieses umfassende Tafelmaterial bietet dir alles, was du zum Starten ins Thema Bruchrechnen brauchst:</p><ul><li><b>Klar strukturierte Karten:</b> Du erhältst Benennungskarten für Zähler, Bruchstrich und Nenner. Diese sind farblich passend zu den Bruchzahlen gestaltet. So lernen deine Schüler*innen die Bestandteile eines Bruches sofort zu benennen.</li><li><b>Vielfältige Darstellungen:</b> Jede Bruchzahl kommt in vier Formen vor: als Zahl, als Wort (zum Beispiel «ein Zweitel») und als anschauliches Bild (im Kreis sowie im Rechteck). Das fördert das Verständnis auf verschiedenen Ebenen.</li><li><b>Umfangreicher Bruchzahlenbereich:</b> Vom Ganzen bis hin zu Zwölfteln sind alle wichtigen Brüche enthalten. Du findest sowohl einzelne Teile (wie ein Viertel) als auch ganze Einheiten (wie vier Viertel).</li><li><b>Sofort einsatzbereit:</b> Einfach ausdrucken, laminieren und ausschneiden – schon hast du robustes Material. Es eignet sich perfekt als Tafelmaterial.</li></ul>",
             "faecher": [
                 "Mathematik"
             ],
@@ -4290,7 +4290,10 @@
             ],
             "preis": 150,
             "bild": "bilder/2178126.webp",
-            "bild_klein": false
+            "bild_klein": false,
+            "dateien": [
+                "Brüche Tafelmaterial.pdf"
+            ]
         },
         {
             "quelle": "import-2178152",
@@ -5138,7 +5141,10 @@
             ],
             "preis": 199,
             "bild": "bilder/1836283.webp",
-            "bild_klein": true
+            "bild_klein": true,
+            "dateien": [
+                "Schriftliche Subtraktion.pdf"
+            ]
         },
         {
             "quelle": "import-1836200",
@@ -5427,12 +5433,12 @@
             "quelle": "import-1753785",
             "titel": "Arbeitsblätter Schriftliche Addition dreifach differenziert",
             "kurz": "Je 18 Aufgaben auf drei Niveaus von drei- bis sechsstelligen Zahlen, mit und ohne Stellenwerttafel, mit Lösungen.",
-            "beschreibung": "<p>Du suchst nach Material, um die schriftliche Addition mit Deinen Schüler*innen zu üben und zu festigen? Dann bist Du hier genau richtig! Dieses Paket bietet Dir eine Sammlung an Arbeitsblättern, die auf unterschiedliche Lernstände abgestimmt sind.</p><p><b>Was Dich erwartet:</b></p><ul><li><b>Drei Differenzierungsstufen:</b> Von der Addition dreistelliger Zahlen bis hin zu komplexeren Aufgaben mit sechsstelligen Zahlen – Du findest fast jede*n Lernende*n die passende Herausforderung.</li><li><b>18 Aufgaben pro Stufe:</b> Jedes Arbeitsblatt enthält 18 abwechslungsreiche Aufgaben, die das sichere Anwenden der schriftlichen Addition trainieren.</li><li><b>Mit und ohne Stellenwerttafel:</b> Wähle zwischen Versionen mit farbiger Stellenwert-Kennzeichnung zur Unterstützung oder blanko Vorlagen für fortgeschrittene Schüler*innen.</li><li><b>Inklusive Lösungen:</b> Zu jeder Aufgabenreihe gibt es ein passendes Lösungsblatt. Das spart Dir Zeit beim Korrigieren und ermöglicht den Schüler*innen eine schnelle Selbstkontrolle.</li><li><b>Sofort einsatzbereit:</b> Einfach ausdrucken und loslegen! Das Material ist ideal für den Unterricht, die Hausaufgaben oder als zusätzliche Übung.</li></ul>",
+            "beschreibung": "<p>Du suchst nach Material, um die schriftliche Addition mit Deinen Schüler*innen zu üben und zu festigen? Dann bist Du hier genau richtig! Dieses Paket bietet Dir eine Sammlung an Arbeitsblättern, die auf unterschiedliche Lernstände abgestimmt sind.</p><p><b>Was Dich erwartet:</b></p><ul><li><b>Drei Differenzierungsstufen:</b> Von der Addition dreistelliger Zahlen bis hin zu komplexeren Aufgaben mit sechsstelligen Zahlen – Du findest für fast jede*n Lernende*n die passende Herausforderung.</li><li><b>18 Aufgaben pro Stufe:</b> Jedes Arbeitsblatt enthält 18 abwechslungsreiche Aufgaben, die das sichere Anwenden der schriftlichen Addition trainieren.</li><li><b>Mit und ohne Stellenwerttafel:</b> Wähle zwischen Versionen mit farbiger Stellenwert-Kennzeichnung zur Unterstützung oder blanko Vorlagen für fortgeschrittene Schüler*innen.</li><li><b>Inklusive Lösungen:</b> Zu jeder Aufgabenreihe gibt es ein passendes Lösungsblatt. Das spart Dir Zeit beim Korrigieren und ermöglicht den Schüler*innen eine schnelle Selbstkontrolle.</li><li><b>Sofort einsatzbereit:</b> Einfach ausdrucken und loslegen! Das Material ist ideal für den Unterricht, die Hausaufgaben oder als zusätzliche Übung.</li></ul>",
             "faecher": [
                 "Mathematik"
             ],
             "typ": "Arbeitsblatt",
-            "umfang": "9 Seiten",
+            "umfang": "10 Seiten",
             "zyklen": [
                 2
             ],
@@ -5454,7 +5460,10 @@
             ],
             "preis": 199,
             "bild": "bilder/1753785.webp",
-            "bild_klein": false
+            "bild_klein": false,
+            "dateien": [
+                "Schriftliche Addition.pdf"
+            ]
         },
         {
             "quelle": "import-1741642",

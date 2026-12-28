@@ -392,6 +392,19 @@
      ]
     }
    ]
+  },
+  {
+   "name": "schriftlich-rechnen-brueche-tafel",
+   "hinweis": "Schriftliche Addition: 10 Seiten statt 9; Tippfehler in den Beschreibungen von Addition und Brüche-Tafelmaterial (nur wo noch der Import-Stand gilt).",
+   "aus_import": {
+    "import-2178126": {
+     "beschreibung": "6dd785ad2be6d3d0d3aa8d4aec639a13"
+    },
+    "import-1753785": {
+     "umfang": "466f7dc9a5f5645310f38129886f0dd1",
+     "beschreibung": "030db3d047ed99ced991e6d0fc9d1b58"
+    }
+   }
   }
  ]
 }

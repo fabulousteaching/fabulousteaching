@@ -129,7 +129,10 @@ Multiplikation und Division, die Serie 2 aller vier Rechenarten und deren Pakete
 bekam so «Serie 1» in Titel und Titelbild). Die übrigen Entwürfe aus dem Import bekamen
 Dateinamen («dateien») für PDFs aus Canva; ein Schritt korrigiert dazu Titel, Seitenzahlen und
 nimmt Halloween Logical und Halloween Portrait ins Paket Gruselgeschichten auf. Kunst bekam so die
-Unterkategorien «Weihnachten», «Halloween», «Weitermalbilder» und «Ferien-Rückblick». Jeder Schritt läuft
+Unterkategorien «Weihnachten», «Halloween», «Weitermalbilder» und «Ferien-Rückblick». Deutsch ist eingeteilt in
+«Zeitformen» (› Theorieblätter, Merkposter, Arbeitsblätter), «Zeichensetzung», «Lesen & Hören», «Schreiben»
+(› Wochenend-Tagebuch, Ferien-Rückblick, Gruselgeschichten) und «Rätsel & Logicals»; NMG hat zusätzlich
+«Epochen und Zeitalter» (› Steinzeit, Römer, Wikinger, Mittelalter). Jeder Schritt läuft
 auf dem Server genau einmal, sobald seine
 Materialien da sind (vorher Sicherung, Vermerk in `daten/umbau-erledigt.json`); danach gilt nur
 noch, was in der Verwaltung eingestellt wird. Neue Schritte unten anhängen, mit neuem Namen.

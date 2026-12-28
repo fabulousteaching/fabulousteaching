@@ -620,6 +620,213 @@
      ]
     }
    ]
+  },
+  {
+   "name": "deutsch-unterkategorien",
+   "hinweis": "Deutsch: Zeitformen (Theorieblätter, Merkposter, Arbeitsblätter), Zeichensetzung, Lesen & Hören, Schreiben (Wochenend-Tagebuch, Ferien-Rückblick, Gruselgeschichten), Rätsel & Logicals",
+   "nach": "Deutsch",
+   "themen": [
+    {
+     "name": "Zeitformen",
+     "schluessel": "zeitformen",
+     "quellen": [
+      "import-1741692"
+     ]
+    },
+    {
+     "name": "Theorieblätter",
+     "schluessel": "theorieblaetter",
+     "eltern": "zeitformen",
+     "quellen": [
+      "import-1674104",
+      "import-1674109",
+      "import-1674112",
+      "import-1674118",
+      "import-1674120",
+      "import-1674133",
+      "import-1674156",
+      "import-1674191",
+      "import-1691834"
+     ]
+    },
+    {
+     "name": "Merkposter",
+     "schluessel": "merkposter",
+     "eltern": "zeitformen",
+     "quellen": [
+      "import-1674123",
+      "import-1674129",
+      "import-1674176",
+      "import-1674179",
+      "import-1674173",
+      "import-1674133",
+      "import-1674181",
+      "import-1674191",
+      "import-1691834"
+     ]
+    },
+    {
+     "name": "Arbeitsblätter",
+     "schluessel": "arbeitsblaetter",
+     "eltern": "zeitformen",
+     "quellen": [
+      "import-1691729",
+      "import-1691760",
+      "import-1691767",
+      "import-1691784",
+      "import-1691798",
+      "import-1691804",
+      "import-1691834"
+     ]
+    },
+    {
+     "name": "Zeichensetzung",
+     "schluessel": "zeichensetzung",
+     "quellen": [
+      "import-1689131",
+      "import-1477099"
+     ]
+    },
+    {
+     "name": "Lesen & Hören",
+     "schluessel": "lesen-hoeren",
+     "quellen": [
+      "import-914829",
+      "import-914833",
+      "import-914836",
+      "import-1465334",
+      "import-1301483"
+     ]
+    },
+    {
+     "name": "Schreiben",
+     "schluessel": "schreiben",
+     "quellen": [
+      "import-2036241",
+      "import-1476273"
+     ]
+    },
+    {
+     "name": "Wochenend-Tagebuch",
+     "schluessel": "wochenend-tagebuch",
+     "eltern": "schreiben",
+     "quellen": [
+      "import-1479717",
+      "import-1479764",
+      "import-1512904",
+      "import-1481281",
+      "wochenend-tagebuch-v4"
+     ]
+    },
+    {
+     "name": "Ferien-Rückblick",
+     "schluessel": "ferien-rueckblick",
+     "eltern": "schreiben",
+     "quellen": [
+      "import-1513514",
+      "import-1513523",
+      "ferien-rueckblick-sommer",
+      "ferien-rueckblick-herbst",
+      "ferien-rueckblick-sportferien",
+      "ferien-rueckblick-paket"
+     ]
+    },
+    {
+     "name": "Gruselgeschichten",
+     "schluessel": "gruselgeschichten",
+     "eltern": "schreiben",
+     "quellen": [
+      "import-1465313",
+      "import-1301457",
+      "import-1301434",
+      "import-1301417",
+      "import-1301408"
+     ]
+    },
+    {
+     "name": "Rätsel & Logicals",
+     "schluessel": "raetsel-logicals",
+     "quellen": [
+      "import-1785117",
+      "import-1836200",
+      "import-1301384",
+      "import-2040336",
+      "import-2040366",
+      "import-1895115",
+      "import-1894959",
+      "import-1806929"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "nmg-epochen-zeitalter",
+   "hinweis": "NMG: Epochen und Zeitalter mit Steinzeit, Römer, Wikinger, Mittelalter (Weitermalbilder; Ritter → Mittelalter, Paket überall)",
+   "nach": "NMG",
+   "themen": [
+    {
+     "name": "Epochen und Zeitalter",
+     "schluessel": "epochen-zeitalter",
+     "quellen": []
+    },
+    {
+     "name": "Steinzeit",
+     "schluessel": "steinzeit",
+     "eltern": "epochen-zeitalter",
+     "quellen": [
+      "import-1512448",
+      "import-1513381"
+     ]
+    },
+    {
+     "name": "Römer",
+     "schluessel": "roemer",
+     "eltern": "epochen-zeitalter",
+     "quellen": [
+      "import-1512456",
+      "import-1513381"
+     ]
+    },
+    {
+     "name": "Wikinger",
+     "schluessel": "wikinger",
+     "eltern": "epochen-zeitalter",
+     "quellen": [
+      "import-1512433",
+      "import-1513381"
+     ]
+    },
+    {
+     "name": "Mittelalter",
+     "schluessel": "mittelalter",
+     "eltern": "epochen-zeitalter",
+     "quellen": [
+      "import-1512467",
+      "import-1513381"
+     ]
+    }
+   ],
+   "auch_nach": [
+    "import-1513381",
+    "import-1512433",
+    "import-1512467",
+    "import-1512456",
+    "import-1512448"
+   ]
+  },
+  {
+   "name": "mathe-dreiecks-raetsel",
+   "hinweis": "Mathematik: Dreiecks-Rätsel zu Knobeln & Logik",
+   "nach": "Mathematik",
+   "themen": [
+    {
+     "name": "Knobeln & Logik",
+     "schluessel": "knobeln-logik",
+     "quellen": [
+      "import-1500641"
+     ]
+    }
+   ]
   }
  ]
 }

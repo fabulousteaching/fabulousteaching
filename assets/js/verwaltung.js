@@ -1909,7 +1909,7 @@
       if (unbekannt.length) probleme.push((unbekannt.length === 1 ? 'Diese Datei gehört' : unbekannt.length + ' Dateien gehören') + ' zu keinem Material in der Liste: ' + unbekannt.slice(0, 5).join(', ') + (unbekannt.length > 5 ? ' …' : ''));
       if (probleme.length) { unbekanntFeld.textContent = probleme.join(' '); unbekanntFeld.hidden = false; }
       if (!arbeit.length) {
-        stand.textContent = schonDa ? 'Diese Dateien sind schon auf dem Server.' : 'Keine passende PDF gefunden.';
+        stand.textContent = schonDa ? (schonDa === 1 ? 'Diese Datei ist' : 'Alle ' + schonDa + ' Dateien sind') + ' schon auf dem Server und den Materialien zugeordnet. Du musst sie nicht nochmals hochladen.' : 'Keine passende PDF gefunden.';
         return;
       }
       window.addEventListener('beforeunload', warnen);
@@ -1930,7 +1930,7 @@
         });
       }, Promise.resolve()).then(function () {
         window.removeEventListener('beforeunload', warnen);
-        if (!schlecht && !probleme.length) { location.href = 'verwaltung-dateien.php'; return; } // zeigt den nächsten Schritt
+        if (!schlecht && !probleme.length) { location.href = 'verwaltung-dateien.php?hochgeladen=' + gut; return; } // bestätigt und zeigt den nächsten Schritt
         stand.textContent = gut + (gut === 1 ? ' Datei' : ' Dateien') + ' hochgeladen' + (schlecht ? ', ' + schlecht + ' mit Problem (siehe Liste). Lege dieselben Dateien noch einmal ab: Es fehlen nur noch diese.' : '.');
       });
     }).then(function () {

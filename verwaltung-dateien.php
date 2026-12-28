@@ -60,6 +60,16 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['aktion'] ?? '') === 'veroe
     exit;
 }
 
+if (isset($_GET['hochgeladen'])) {
+    // Rückmeldung nach dem Sammel-Upload (der Browser lädt die Seite danach neu)
+    $n = max(0, (int) $_GET['hochgeladen']);
+    if ($n) {
+        meldung_setzen(($n === 1 ? '1 Datei wurde' : $n . ' Dateien wurden') . ' hochgeladen und den Materialien zugeordnet.');
+    }
+    header('Location: verwaltung-dateien.php');
+    exit;
+}
+
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     // ---------- Eine Datei annehmen (Anfrage aus dem Browser) ----------
     header('Content-Type: application/json; charset=utf-8');

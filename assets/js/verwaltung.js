@@ -968,8 +968,57 @@
   function schriftBereit() {
     return document.fonts && document.fonts.load ? document.fonts.load('900 40px "Nunito"').catch(function () {}) : Promise.resolve();
   }
+
+  // ---------- Regel: Ist Seite 1 dasselbe Bild wie das Titelbild? Dann sind auch die nächsten zwei Seiten lesbar ----------
+  var RASTER_B = 24;          // Vergleich auf einem groben Raster (24 Punkte breit)
+  // mittlere Abweichung pro Farbwert (0–255): dieselbe Seite 1.5–5, leicht geänderte Fassung um 15, andere Seiten ab 23
+  var GLEICH_SCHWELLE = 18;
+  function bildLaden(quelle) {
+    return new Promise(function (ok, fehler) {
+      var i = new Image();
+      i.onload = function () { ok(i); };
+      i.onerror = function () { fehler(new Error('Titelbild')); };
+      i.src = quelle;
+    });
+  }
+  function rasterPunkte(q, b, h) {
+    // in zwei Schritten verkleinern, damit feine Muster das Ergebnis nicht verfälschen
+    var z = document.createElement('canvas');
+    z.width = b * 4; z.height = h * 4;
+    var x = z.getContext('2d');
+    x.fillStyle = '#fff';
+    x.fillRect(0, 0, z.width, z.height);
+    x.imageSmoothingEnabled = true; x.imageSmoothingQuality = 'high';
+    x.drawImage(q, 0, 0, z.width, z.height);
+    var k = document.createElement('canvas');
+    k.width = b; k.height = h;
+    var y = k.getContext('2d');
+    y.imageSmoothingEnabled = true; y.imageSmoothingQuality = 'high';
+    y.drawImage(z, 0, 0, b, h);
+    return y.getImageData(0, 0, b, h).data;
+  }
+  // Abweichung zwischen einer PDF-Seite (sonst Seite 1) und dem Titelbild: 0 = gleich, Infinity = anderes Seitenverhältnis
+  function titelbildAbweichung(doc, quelle, nr) {
+    return Promise.all([rendern(doc, nr || 1, 120), bildLaden(quelle)]).then(function (r) {
+      var c = r[0], bild = r[1];
+      var a1 = c.height / c.width, a2 = bild.naturalHeight / Math.max(1, bild.naturalWidth);
+      if (!bild.naturalWidth || Math.abs(a1 - a2) / a1 > 0.05) return Infinity;
+      var h = Math.max(8, Math.round(RASTER_B * a1));
+      var p = rasterPunkte(c, RASTER_B, h), q = rasterPunkte(bild, RASTER_B, h), s = 0;
+      for (var k = 0; k < p.length; k += 4) s += Math.abs(p[k] - q[k]) + Math.abs(p[k + 1] - q[k + 1]) + Math.abs(p[k + 2] - q[k + 2]);
+      return s / (RASTER_B * h * 3);
+    });
+  }
+  function wieTitelbild(doc, quelle) {
+    if (!quelle) return Promise.resolve(false);
+    return titelbildAbweichung(doc, quelle).then(function (d) { return d <= GLEICH_SCHWELLE; }, function () { return false; });
+  }
+  // lesbare Seiten nach der Regel: Seite 1 (= Titelbild) und die zwei folgenden; mindestens eine Seite bleibt verschwommen
+  function regelScharf(anzahl) { return anzahl >= 4 ? [1, 2, 3] : anzahl === 3 ? [1, 2] : [1]; }
+
   window.ftPdf = { MAX_UNSCHARF: MAX_UNSCHARF, pdfjs: pdfjs, pdfLib: pdfLib, oeffnen: oeffnen, rendern: rendern,
-    ersteSeite: ersteSeite, scharfeSeite: scharfeSeite, unscharfeSeite: unscharfeSeite, einblick: einblick, unscharfProPdf: unscharfProPdf, schriftBereit: schriftBereit };
+    ersteSeite: ersteSeite, scharfeSeite: scharfeSeite, unscharfeSeite: unscharfeSeite, einblick: einblick, unscharfProPdf: unscharfProPdf, schriftBereit: schriftBereit,
+    titelbildAbweichung: titelbildAbweichung, wieTitelbild: wieTitelbild, regelScharf: regelScharf };
 })();
 
 // ---------- Dateien des Materials: mehrere Dateien, Seitenvorschau, Seiten entfernen, Einblick ----------
@@ -991,6 +1040,7 @@
   var pdfjs = window.ftPdf.pdfjs, pdfLib = window.ftPdf.pdfLib, oeffnen = window.ftPdf.oeffnen;
   var rendern = window.ftPdf.rendern;
   var scharfFeld = form.elements.seiten_scharf;
+  var titelbildGespeichert = liste.getAttribute('data-titelbild') || '';
   var AUGE = '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg>';
   var AUGE_ZU = '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.747 10.747 0 0 1-1.444 2.49"/><path d="M14.084 14.158a3 3 0 0 1-4.242-4.242"/><path d="M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143"/><path d="m2 2 20 20"/></svg>';
 
@@ -1157,8 +1207,34 @@
       + ' · im Einblick lesbar: ' + (scharf.length ? (scharf.length === 1 ? 'Seite ' : 'Seiten ') + scharf.join(', ') : 'keine');
   }
   function seitenZaehlen(e) {
-    docHolen(e).then(umfangVorschlagen).catch(function () { meldung(e, 'Diese PDF lässt sich nicht lesen. Sie wird trotzdem so gespeichert.', true); });
+    docHolen(e).then(umfangVorschlagen).then(function () { return regelPruefen(e); }).catch(function () { meldung(e, 'Diese PDF lässt sich nicht lesen. Sie wird trotzdem so gespeichert.', true); });
   }
+
+  // ---------- Regel: Ist Seite 1 einer neuen PDF dasselbe Bild wie das Titelbild, sind auch die Seiten 2 und 3 lesbar ----------
+  function titelbildQuelle() {
+    var d = form.elements.bild && form.elements.bild.files && form.elements.bild.files[0];
+    if (d) return URL.createObjectURL(d);
+    var weg = document.getElementById('bild_entfernen');
+    return weg && weg.checked ? '' : titelbildGespeichert;
+  }
+  function regelPruefen(e) {
+    // nur neue PDFs, bei denen noch die Vorgabe gilt (Seite 1 lesbar) und die noch nicht geprüft sind
+    if (!e.datei || !e.pdf || e.geprueft || entfernt(e) || sortiert(e.scharf).join(',') !== '1') return Promise.resolve();
+    var quelle = titelbildQuelle();
+    if (!quelle) return Promise.resolve();
+    return docHolen(e).then(function (doc) { return window.ftPdf.wieTitelbild(doc, quelle); }).then(function (gleich) {
+      e.geprueft = true;
+      if (!gleich || sortiert(e.scharf).join(',') !== '1') return;
+      e.scharf = new Set(window.ftPdf.regelScharf(e.anzahl));
+      if (e.raster) alle('.v-seite', e.raster).forEach(function (s) { markierungZeigen(e, s); });
+      zahlZeigen(e);
+      if (grossOffen === e) grossAktualisieren();
+    }).catch(function () {}).then(function () {
+      if (quelle.indexOf('blob:') === 0) URL.revokeObjectURL(quelle);
+    });
+  }
+  // neues Titelbild gewählt: noch nicht geprüfte PDFs jetzt prüfen
+  if (form.elements.bild) form.elements.bild.addEventListener('change', function () { eintraege.forEach(function (e) { if (e.anzahl) regelPruefen(e); }); });
   function meldung(e, text, fehler) {
     e.status.hidden = !text;
     e.status.textContent = text || '';
@@ -1434,10 +1510,10 @@
 
   // Auswahl «scharf» pro PDF fürs Speichern: {"alt": {Nr: [Seiten]}, "neu": [[Seiten], …]}
   function scharfEintragen() {
-    var daten = { alt: {}, neu: [] };
+    var daten = { alt: {}, neu: [], neu_geprueft: [] };
     eintraege.forEach(function (e) {
       if (e.gespeichert != null) { if (e.pdf) daten.alt[e.gespeichert] = sortiert(e.scharf); }
-      else if (e.datei) daten.neu.push(e.pdf ? sortiert(e.scharf) : [1]);
+      else if (e.datei) { daten.neu.push(e.pdf ? sortiert(e.scharf) : [1]); daten.neu_geprueft.push(!!e.geprueft); }
     });
     if (scharfFeld) scharfFeld.value = JSON.stringify(daten);
   }
@@ -1465,11 +1541,12 @@
     ev.stopImmediatePropagation();
     knopfText(mitWeg.length ? 'Seiten werden entfernt …' : 'Einblick wird vorbereitet …');
     var fehlerBei = null;
+    var regel = einblick ? eintraege.reduce(function (p, e) { return p.then(function () { return regelPruefen(e); }); }, Promise.resolve()) : Promise.resolve();
     mitWeg.reduce(function (p, e) {
       return p.then(function () {
         return seitenEntfernen(e).then(function () { e.weg.clear(); }, function (f) { if (window.console) console.warn('Seiten entfernen:', f); fehlerBei = e; throw new Error('Seiten'); });
       });
-    }, Promise.resolve()).then(function () {
+    }, regel).then(function () {
       if (!einblick) return;
       knopfText('Einblick wird vorbereitet …');
       return einblickErzeugen();
@@ -1588,6 +1665,7 @@
   var balken = bereich.querySelector('[data-einblick-balken]');
   var csrf = bereich.querySelector('input[name="csrf"]').value;
   var eintraege = Array.prototype.slice.call(bereich.querySelectorAll('li[data-material]'));
+  var alleNeu = bereich.hasAttribute('data-alle'); // «Alle Einblicke neu erstellen»
   var laeuft = false;
 
   function status(li, text, art) {
@@ -1596,36 +1674,73 @@
     li.querySelector('.v-einblick-zeichen').textContent = art === 'fertig' ? '✓' : art === 'fehler' ? '!' : art === 'arbeit' ? '…' : '•';
   }
 
+  // Ein Material: zuerst die Regel prüfen (Seite 1 = Titelbild → Seiten 1–3 lesbar), dann bei Bedarf den Einblick
+  // neu erstellen. Rückgabe: { pdfs, regel: Anzahl PDFs mit mehr lesbaren Seiten, neu: Einblick erstellt? }
   function material(li) {
     var id = li.getAttribute('data-material');
     var pdfs = JSON.parse(li.getAttribute('data-pdfs') || '[]');
-    var form = new FormData();
-    var info = [];
-    var nr = 0;
-    form.append('csrf', csrf);
-    form.append('id', id);
-    return pdfs.reduce(function (kette, pdf) {
+    var bild = li.getAttribute('data-bild') || '';
+    var regel = { scharf: {}, geprueft: [] };
+    var mehr = 0;
+    var vorrat = {}; // schon geladene PDFs (für den Einblick nicht zweimal laden)
+    function laden(pdf) {
+      if (vorrat[pdf.nr]) return Promise.resolve(vorrat[pdf.nr]);
+      return fetch('verwaltung-material.php?id=' + encodeURIComponent(id) + '&pdf=' + pdf.nr, { credentials: 'same-origin' })
+        .then(function (r) { if (!r.ok) throw new Error('Laden'); return r.arrayBuffer(); })
+        .then(function (b) { return new Uint8Array(b); });
+    }
+    var pruefen = bild ? pdfs.filter(function (p) { return p.regel; }) : [];
+    return pruefen.reduce(function (kette, pdf) {
       return kette.then(function () {
-        return fetch('verwaltung-material.php?id=' + encodeURIComponent(id) + '&pdf=' + pdf.nr, { credentials: 'same-origin' })
-          .then(function (r) { if (!r.ok) throw new Error('Laden'); return r.arrayBuffer(); })
-          .then(function (b) { return P.oeffnen(new Uint8Array(b)); })
-          .then(function (doc) {
-            return P.einblick(doc, pdf.scharf, P.unscharfProPdf(pdfs.length)).then(function (e) {
-              var d = { name: pdf.name, anzahl: e.anzahl, bilder: [] };
-              e.bilder.forEach(function (b) { d.bilder.push({ k: nr, nr: b.nr, scharf: b.scharf }); form.append('einblick[]', b.blob, 'seite.jpg'); nr++; });
-              info.push(d);
+        return laden(pdf).then(function (bytes) {
+          vorrat[pdf.nr] = bytes;
+          return P.oeffnen(bytes).then(function (doc) {
+            return P.wieTitelbild(doc, bild).then(function (gleich) {
+              regel.geprueft.push(pdf.nr);
+              var wahl = gleich ? P.regelScharf(doc.numPages) : [1];
+              if (wahl.join(',') !== '1') { pdf.scharf = wahl; regel.scharf[pdf.nr] = wahl; mehr++; }
               if (doc.loadingTask) doc.loadingTask.destroy();
             });
-          })
-          .catch(function () { /* diese PDF lässt sich nicht lesen – ohne sie weiter */ });
+          });
+        }).catch(function () { /* nicht lesbar: ungeprüft lassen */ });
       });
     }, Promise.resolve()).then(function () {
-      if (!info.length) throw new Error('Die PDF lässt sich nicht lesen (vielleicht geschützt).');
-      form.append('einblick_info', JSON.stringify(info));
-      return fetch('verwaltung-einblick.php', { method: 'POST', body: form, credentials: 'same-origin' })
-        .then(function (r) { return r.json().catch(function () { return { ok: false, fehler: 'Antwort des Servers unklar.' }; }); })
-        .then(function (j) { if (!j.ok) throw new Error(j.fehler || 'Fehler'); return info.length; });
+      var form = new FormData();
+      form.append('csrf', csrf);
+      form.append('id', id);
+      form.append('regel', JSON.stringify(regel));
+      // Einblick vorhanden und nichts geändert: nur vermerken, dass geprüft ist
+      if (li.hasAttribute('data-einblick') && !alleNeu && !mehr) {
+        form.append('nur_regel', '1');
+        return senden(form).then(function () { return { pdfs: 0, regel: 0, neu: false }; });
+      }
+      var info = [];
+      var nr = 0;
+      return pdfs.reduce(function (kette, pdf) {
+        return kette.then(function () {
+          return laden(pdf)
+            .then(function (b) { delete vorrat[pdf.nr]; return P.oeffnen(b); })
+            .then(function (doc) {
+              return P.einblick(doc, pdf.scharf, P.unscharfProPdf(pdfs.length)).then(function (e) {
+                var d = { name: pdf.name, anzahl: e.anzahl, bilder: [] };
+                e.bilder.forEach(function (b) { d.bilder.push({ k: nr, nr: b.nr, scharf: b.scharf }); form.append('einblick[]', b.blob, 'seite.jpg'); nr++; });
+                info.push(d);
+                if (doc.loadingTask) doc.loadingTask.destroy();
+              });
+            })
+            .catch(function () { /* diese PDF lässt sich nicht lesen – ohne sie weiter */ });
+        });
+      }, Promise.resolve()).then(function () {
+        if (!info.length) throw new Error('Die PDF lässt sich nicht lesen (vielleicht geschützt).');
+        form.append('einblick_info', JSON.stringify(info));
+        return senden(form).then(function () { return { pdfs: info.length, regel: mehr, neu: true }; });
+      });
     });
+  }
+  function senden(form) {
+    return fetch('verwaltung-einblick.php', { method: 'POST', body: form, credentials: 'same-origin' })
+      .then(function (r) { return r.json().catch(function () { return { ok: false, fehler: 'Antwort des Servers unklar.' }; }); })
+      .then(function (j) { if (!j.ok) throw new Error(j.fehler || 'Fehler'); return j; });
   }
 
   start.addEventListener('click', function () {
@@ -1633,7 +1748,7 @@
     laeuft = true;
     start.disabled = true;
     balken.hidden = false;
-    var fertig = 0, fehler = 0;
+    var fertig = 0, geprueft = 0, mitRegel = 0, fehler = 0;
     window.addEventListener('beforeunload', warnen);
     P.schriftBereit().then(function () {
       return eintraege.reduce(function (kette, li, i) {
@@ -1641,9 +1756,11 @@
           stand.textContent = 'Material ' + (i + 1) + ' von ' + eintraege.length + ' …';
           status(li, 'wird erstellt …', 'arbeit');
           li.scrollIntoView({ block: 'nearest' });
-          return material(li).then(function (n) {
+          return material(li).then(function (r) {
+            if (r.regel) mitRegel++;
+            if (!r.neu) { geprueft++; status(li, 'geprüft, bleibt wie er ist', 'fertig'); return; }
             fertig++;
-            status(li, n === 1 ? 'fertig' : 'fertig (' + n + ' PDFs)', 'fertig');
+            status(li, (r.regel ? 'fertig, Seite 1 ist das Titelbild: Seiten 2 und 3 lesbar' : 'fertig') + (r.pdfs > 1 ? ' (' + r.pdfs + ' PDFs)' : ''), 'fertig');
           }, function (f) {
             fehler++;
             status(li, f.message, 'fehler');
@@ -1655,7 +1772,10 @@
     }).then(function () {
       window.removeEventListener('beforeunload', warnen);
       laeuft = false;
-      stand.textContent = 'Fertig: ' + fertig + (fertig === 1 ? ' Einblick erstellt' : ' Einblicke erstellt') + (fehler ? ', ' + fehler + ' mit Problem (siehe Liste).' : '.');
+      stand.textContent = 'Fertig: ' + fertig + (fertig === 1 ? ' Einblick erstellt' : ' Einblicke erstellt')
+        + (mitRegel ? ' (davon ' + mitRegel + ' mit lesbaren Seiten 2 und 3)' : '')
+        + (geprueft ? ', ' + geprueft + ' geprüft und unverändert' : '')
+        + (fehler ? ', ' + fehler + ' mit Problem (siehe Liste).' : '.');
       start.innerHTML = 'Zu meinen Materialien';
       start.disabled = false;
       start.addEventListener('click', function () { location.href = 'verwaltung.php'; }, { once: true });

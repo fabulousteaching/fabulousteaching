@@ -5112,7 +5112,7 @@
         },
         {
             "quelle": "import-1836283",
-            "titel": "Arbeitsblätter Schriftliche Subtraktion 3 Niveaus",
+            "titel": "Arbeitsblätter Schriftliche Subtraktion 3 Niveaus – Serie 1",
             "kurz": "Je 18 Aufgaben auf drei Niveaus von drei- bis sechsstelligen Zahlen, mit und ohne Stellenwerttafel, inkl. Lösungswegen.",
             "beschreibung": "<p>Du suchst nach Material, um die schriftliche Subtraktion mit deinen Schüler*innen zu üben und zu festigen? Dann bist Du hier genau richtig! Dieses Paket bietet Dir eine Sammlung an Arbeitsblättern, die auf unterschiedliche Lernstände abgestimmt sind.</p><p><b>Was Dich erwartet:</b></p><ul><li><b>Drei Differenzierungsstufen:</b> Von der Subtraktion dreistelliger Zahlen bis hin zu komplexeren Aufgaben mit sechsstelligen Zahlen – Du findest für fast jede*n Lernende*n die passende Herausforderung.</li><li><b>18 Aufgaben pro Stufe:</b> Jedes Arbeitsblatt enthält 18 abwechslungsreiche Aufgaben, die das sichere Anwenden der schriftlichen Subtraktion trainieren.</li><li><b>Mit und ohne Stellenwerttafel:</b> Wähle zwischen Versionen mit farbiger Stellenwert-Kennzeichnung zur Unterstützung oder blanko Vorlagen für fortgeschrittene Schüler*innen.</li><li><b>Inklusive Lösungen:</b> Zu jeder Aufgabenreihe gibt es ein passendes Lösungsblatt inkl. schriftlichem Lösungsweg. Das spart Dir Zeit beim Korrigieren und ermöglicht den Schüler*innen eine schnelle Selbstkontrolle.</li><li><b>Sofort einsatzbereit:</b> Einfach ausdrucken und loslegen! Das Material ist ideal für den Unterricht, die Hausaufgaben oder als zusätzliche Übung.</li></ul>",
             "faecher": [
@@ -5140,9 +5140,12 @@
                 "niveaus"
             ],
             "preis": 199,
-            "bild": "bilder/1836283.webp",
-            "bild_klein": true,
+            "bild": "bilder/schriftliche-subtraktion-serie-1.webp",
+            "bild_klein": false,
             "dateien": [
+                "Schriftliche Subtraktion Serie 1.pdf"
+            ],
+            "dateien_alt": [
                 "Schriftliche Subtraktion.pdf"
             ]
         },
@@ -5178,7 +5181,7 @@
         },
         {
             "quelle": "import-1836295",
-            "titel": "Materialpaket schriftliche Addition + Subtraktion",
+            "titel": "Materialpaket schriftliche Addition + Subtraktion – Serie 1",
             "kurz": "Bündelt die dreifach differenzierten Arbeitsblätter zur schriftlichen Addition und Subtraktion, mit Lösungen.",
             "beschreibung": "<p>Du suchst nach Material, um die schriftliche Addition + Subtraktion mit Deinen Schüler*innen zu üben und zu festigen? Dann bist Du hier genau richtig! Dieses Paket bietet Dir eine Sammlung an Arbeitsblättern, die auf unterschiedliche Lernstände abgestimmt sind.</p><p><b>Was Dich erwartet:</b></p><ul><li><b>Drei Differenzierungsstufen:</b> Von der Addition + Subtraktion dreistelliger Zahlen bis hin zu komplexeren Aufgaben mit sechsstelligen Zahlen – Du findest fast jede*n Lernende*n die passende Herausforderung.</li><li><b>18 Aufgaben pro Stufe:</b> Jedes Arbeitsblatt enthält 18 abwechslungsreiche Aufgaben, die das sichere Anwenden der schriftlichen Addition + Subtraktion trainieren.</li><li><b>Mit und ohne Stellenwerttafel:</b> Wähle zwischen Versionen mit farbiger Stellenwert-Kennzeichnung zur Unterstützung oder blanko Vorlagen für fortgeschrittene Schüler*innen.</li><li><b>Inklusive Lösungen:</b> Zu jeder Aufgabenreihe gibt es ein passendes Lösungsblatt inkl. schriftlichem Rechenweg. Das spart Dir Zeit beim Korrigieren und ermöglicht den Schüler*innen eine schnelle Selbstkontrolle.</li><li><b>Sofort einsatzbereit:</b> Einfach ausdrucken und loslegen! Das Material ist ideal für den Unterricht, die Hausaufgaben oder als zusätzliche Übung.</li></ul>",
             "faecher": [
@@ -5207,12 +5210,12 @@
                 "losungen"
             ],
             "preis": 249,
-            "bild": "bilder/1836295.webp",
+            "bild": "bilder/schriftlich-add-sub-paket-serie-1.webp",
             "bild_klein": false
         },
         {
             "quelle": "schriftliche-multiplikation",
-            "titel": "Arbeitsblätter Schriftliche Multiplikation dreifach differenziert",
+            "titel": "Arbeitsblätter Schriftliche Multiplikation dreifach differenziert – Serie 1",
             "kurz": "Drei Niveaus von dreistellig mal einstellig bis vierstellig mal dreistellig, Lösungen mit allen Teilprodukten und Behalteziffern.",
             "beschreibung": "<p>Du suchst nach Material, um die schriftliche Multiplikation mit Deinen Schüler*innen zu üben und zu festigen? Dann bist Du hier genau richtig! Diese Arbeitsblätter sind auf unterschiedliche Lernstände abgestimmt.</p><p><b>Was Dich erwartet:</b></p><ul><li><b>Drei Differenzierungsstufen:</b> Niveau 1 mit dreistelligen Zahlen mal einstellige Zahlen (18 Aufgaben), Niveau 2 mit dreistelligen mal zweistelligen Zahlen (15 Aufgaben) und Niveau 3 mit vierstelligen mal dreistelligen Zahlen (15 Aufgaben).</li><li><b>Wie im Heft:</b> Jede Aufgabe steht in einem Häuschenfeld, mit Strichen für die Teilprodukte und das Ergebnis.</li><li><b>Inklusive Lösungen:</b> Zu jedem Niveau gibt es ein Lösungsblatt mit allen Teilprodukten und Behalteziffern. Das spart Dir Zeit beim Korrigieren und ermöglicht den Schüler*innen eine schnelle Selbstkontrolle.</li><li><b>Sofort einsatzbereit:</b> Einfach ausdrucken und loslegen! Das Material ist ideal für den Unterricht, die Hausaufgaben oder als zusätzliche Übung.</li></ul>",
             "faecher": [
@@ -5240,15 +5243,18 @@
                 "teilprodukte"
             ],
             "preis": 199,
-            "bild": "bilder/schriftliche-multiplikation.webp",
+            "bild": "bilder/schriftliche-multiplikation-serie-1.webp",
             "bild_klein": false,
             "dateien": [
+                "Schriftliche Multiplikation Serie 1.pdf"
+            ],
+            "dateien_alt": [
                 "Schriftliche Multiplikation.pdf"
             ]
         },
         {
             "quelle": "schriftliche-division",
-            "titel": "Arbeitsblätter Schriftliche Division dreifach differenziert",
+            "titel": "Arbeitsblätter Schriftliche Division dreifach differenziert – Serie 1",
             "kurz": "Drei Niveaus von dreistellig durch einstellig mit vorgezeichneter Treppe bis fünfstellig durch zweistellig, teils mit Rest, mit Lösungen.",
             "beschreibung": "<p>Du suchst nach Material, um die schriftliche Division mit Deinen Schüler*innen zu üben und zu festigen? Dann bist Du hier genau richtig! Diese Arbeitsblätter sind auf unterschiedliche Lernstände abgestimmt.</p><p><b>Was Dich erwartet:</b></p><ul><li><b>Drei Differenzierungsstufen:</b> Niveau 1 mit dreistelligen Zahlen durch einstellige Zahlen ohne Rest und vorgezeichneter Treppe (10 Aufgaben), Niveau 2 mit vierstelligen Zahlen durch einstellige Zahlen, teils mit Rest (8 Aufgaben), und Niveau 3 mit fünfstelligen Zahlen durch zweistellige Zahlen, teils mit Rest (8 Aufgaben).</li><li><b>Wie im Heft:</b> Jede Aufgabe steht in einem Häuschenfeld mit genug Platz für die Treppe. Auf Niveau 1 sind Striche und Minuszeichen schon vorgezeichnet, die Kinder tragen nur noch die Zahlen ein.</li><li><b>Inklusive Lösungen:</b> Zu jedem Niveau gibt es ein Lösungsblatt mit der vollständigen Treppe und dem Rest. Das spart Dir Zeit beim Korrigieren und ermöglicht den Schüler*innen eine schnelle Selbstkontrolle.</li><li><b>Sofort einsatzbereit:</b> Einfach ausdrucken und loslegen! Das Material ist ideal für den Unterricht, die Hausaufgaben oder als zusätzliche Übung.</li></ul>",
             "faecher": [
@@ -5277,15 +5283,18 @@
                 "treppe"
             ],
             "preis": 199,
-            "bild": "bilder/schriftliche-division.webp",
+            "bild": "bilder/schriftliche-division-serie-1.webp",
             "bild_klein": false,
             "dateien": [
+                "Schriftliche Division Serie 1.pdf"
+            ],
+            "dateien_alt": [
                 "Schriftliche Division.pdf"
             ]
         },
         {
             "quelle": "schriftlich-mul-div-paket",
-            "titel": "Materialpaket schriftliche Multiplikation + Division",
+            "titel": "Materialpaket schriftliche Multiplikation + Division – Serie 1",
             "kurz": "Bündelt die dreifach differenzierten Arbeitsblätter zur schriftlichen Multiplikation und Division, mit Lösungen.",
             "beschreibung": "<p>Du suchst nach Material, um die schriftliche Multiplikation und Division mit Deinen Schüler*innen zu üben und zu festigen? Dieses Paket vereint beide Sammlungen, jeweils in drei Niveaus.</p><p><b>Im Paket enthalten</b></p><ul><li>Arbeitsblätter Schriftliche Multiplikation dreifach differenziert</li><li>Arbeitsblätter Schriftliche Division dreifach differenziert</li></ul><p><b>Was Dich erwartet:</b></p><ul><li><b>Drei Differenzierungsstufen pro Rechenart:</b> von dreistellig mal einstellig bis vierstellig mal dreistellig und von dreistellig durch einstellig bis fünfstellig durch zweistellig.</li><li><b>Inklusive Lösungen:</b> mit Teilprodukten und Behalteziffern bei der Multiplikation, mit der ganzen Treppe und dem Rest bei der Division.</li><li><b>Sofort einsatzbereit:</b> Einfach ausdrucken und loslegen! Das Material ist ideal für den Unterricht, die Hausaufgaben oder als zusätzliche Übung.</li></ul>",
             "faecher": [
@@ -5313,12 +5322,12 @@
                 "materialpaket"
             ],
             "preis": 249,
-            "bild": "bilder/schriftlich-mul-div-paket.webp",
+            "bild": "bilder/schriftlich-mul-div-paket-serie-1.webp",
             "bild_klein": false
         },
         {
             "quelle": "schriftlich-rechnen-paket",
-            "titel": "Materialpaket schriftlich rechnen: Addition, Subtraktion, Multiplikation und Division",
+            "titel": "Materialpaket schriftlich rechnen: Addition, Subtraktion, Multiplikation und Division – Serie 1",
             "kurz": "Alle vier schriftlichen Rechenarten in einem Paket: Addition, Subtraktion, Multiplikation und Division, je drei Niveaus mit Lösungen.",
             "beschreibung": "<p>Du möchtest alle vier schriftlichen Rechenarten mit Deinen Schüler*innen üben und festigen? Dieses Paket vereint die dreifach differenzierten Arbeitsblätter zur schriftlichen Addition, Subtraktion, Multiplikation und Division.</p><p><b>Im Paket enthalten</b></p><ul><li>Arbeitsblätter Schriftliche Addition dreifach differenziert</li><li>Arbeitsblätter Schriftliche Subtraktion 3 Niveaus</li><li>Arbeitsblätter Schriftliche Multiplikation dreifach differenziert</li><li>Arbeitsblätter Schriftliche Division dreifach differenziert</li></ul><p><b>Was Dich erwartet:</b></p><ul><li><b>Drei Differenzierungsstufen pro Rechenart:</b> Addition und Subtraktion von drei- bis sechsstelligen Zahlen, Multiplikation von dreistellig mal einstellig bis vierstellig mal dreistellig, Division von dreistellig durch einstellig bis fünfstellig durch zweistellig.</li><li><b>Alles aus einem Guss:</b> Alle Blätter sind im gleichen Stil gestaltet, die Aufgaben stehen in Häuschenfeldern wie im Heft.</li><li><b>Inklusive Lösungen:</b> Zu jedem Niveau gibt es ein Lösungsblatt mit dem vollständigen Rechenweg. Das spart Dir Zeit beim Korrigieren und ermöglicht den Schüler*innen eine schnelle Selbstkontrolle.</li><li><b>Sofort einsatzbereit:</b> Einfach ausdrucken und loslegen! Das Material ist ideal für den Unterricht, die Hausaufgaben oder als zusätzliche Übung.</li></ul>",
             "faecher": [
@@ -5349,7 +5358,7 @@
                 "materialpaket"
             ],
             "preis": 399,
-            "bild": "bilder/schriftlich-rechnen-paket.webp",
+            "bild": "bilder/schriftlich-rechnen-paket-serie-1.webp",
             "bild_klein": false
         },
         {
@@ -5835,7 +5844,7 @@
         },
         {
             "quelle": "import-1753785",
-            "titel": "Arbeitsblätter Schriftliche Addition dreifach differenziert",
+            "titel": "Arbeitsblätter Schriftliche Addition dreifach differenziert – Serie 1",
             "kurz": "Je 18 Aufgaben auf drei Niveaus von drei- bis sechsstelligen Zahlen, mit und ohne Stellenwerttafel, mit Lösungen.",
             "beschreibung": "<p>Du suchst nach Material, um die schriftliche Addition mit Deinen Schüler*innen zu üben und zu festigen? Dann bist Du hier genau richtig! Dieses Paket bietet Dir eine Sammlung an Arbeitsblättern, die auf unterschiedliche Lernstände abgestimmt sind.</p><p><b>Was Dich erwartet:</b></p><ul><li><b>Drei Differenzierungsstufen:</b> Von der Addition dreistelliger Zahlen bis hin zu komplexeren Aufgaben mit sechsstelligen Zahlen – Du findest für fast jede*n Lernende*n die passende Herausforderung.</li><li><b>18 Aufgaben pro Stufe:</b> Jedes Arbeitsblatt enthält 18 abwechslungsreiche Aufgaben, die das sichere Anwenden der schriftlichen Addition trainieren.</li><li><b>Mit und ohne Stellenwerttafel:</b> Wähle zwischen Versionen mit farbiger Stellenwert-Kennzeichnung zur Unterstützung oder blanko Vorlagen für fortgeschrittene Schüler*innen.</li><li><b>Inklusive Lösungen:</b> Zu jeder Aufgabenreihe gibt es ein passendes Lösungsblatt. Das spart Dir Zeit beim Korrigieren und ermöglicht den Schüler*innen eine schnelle Selbstkontrolle.</li><li><b>Sofort einsatzbereit:</b> Einfach ausdrucken und loslegen! Das Material ist ideal für den Unterricht, die Hausaufgaben oder als zusätzliche Übung.</li></ul>",
             "faecher": [
@@ -5863,9 +5872,12 @@
                 "niveaus"
             ],
             "preis": 199,
-            "bild": "bilder/1753785.webp",
+            "bild": "bilder/schriftliche-addition-serie-1.webp",
             "bild_klein": false,
             "dateien": [
+                "Schriftliche Addition Serie 1.pdf"
+            ],
+            "dateien_alt": [
                 "Schriftliche Addition.pdf"
             ]
         },

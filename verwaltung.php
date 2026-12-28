@@ -82,6 +82,7 @@ $dateienStand   = import_dateien_stand($materialien);
 $anzahlOhneDatei = count(array_filter($dateienStand, fn($s) => (bool) $s['fehlt']));
 $anzahlBereit   = count(array_filter($dateienStand, fn($s, $i) => !$s['fehlt'] && $materialien[$i]['status'] === 'entwurf', ARRAY_FILTER_USE_BOTH));
 $anzahlEinblick = count(array_filter($materialien, 'einblick_fehlt'));
+$anzahlRegel = count(array_filter($materialien, fn($m) => !einblick_fehlt($m) && einblick_regel_offen($m)));
 $vorschlagOffen = unterkategorien_offen($faecher);
 $spieleOffen    = spiele_offen($faecher, $materialien);
 // Materialpakete, die nicht günstiger sind als ihre Teile einzeln (dann zeigt die Website keine Ersparnis)
@@ -187,11 +188,12 @@ require __DIR__ . '/inc/kopf.php';
       </div>
     <?php endif; ?>
 
-    <?php if ($anzahlEinblick): ?>
+    <?php if ($anzahlEinblick || $anzahlRegel): ?>
       <div class="meldung meldung-info v-beispiele">
         <?= icon('sparkles') ?>
-        <span><?= $anzahlEinblick === 1 ? 'Bei 1 Material mit PDF fehlt' : 'Bei ' . $anzahlEinblick . ' Materialien mit PDF fehlt' ?> noch der Einblick (Seite 1 mit Schriftzug, weitere Seiten verschwommen).</span>
-        <a class="knopf knopf-klein" href="verwaltung-einblick.php">Einblick erstellen</a>
+        <span><?php if ($anzahlEinblick): ?><?= $anzahlEinblick === 1 ? 'Bei 1 Material mit PDF fehlt' : 'Bei ' . $anzahlEinblick . ' Materialien mit PDF fehlt' ?> noch der Einblick (Seite 1 mit Schriftzug, weitere Seiten verschwommen).<?php endif; ?>
+          <?php if ($anzahlRegel): ?><?= $anzahlRegel === 1 ? '1 Einblick ist' : $anzahlRegel . ' Einblicke sind' ?> noch nicht nach der Regel geprüft: Ist Seite 1 dasselbe Bild wie das Titelbild, werden auch die Seiten 2 und 3 lesbar gezeigt.<?php endif; ?></span>
+        <a class="knopf knopf-klein" href="verwaltung-einblick.php"><?= $anzahlEinblick ? 'Einblick erstellen' : 'Einblicke prüfen' ?></a>
       </div>
     <?php endif; ?>
 

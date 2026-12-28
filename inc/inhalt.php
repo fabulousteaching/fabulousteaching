@@ -86,6 +86,9 @@ function material_normalisieren(array $m, int $i = 0): array
             if (isset($t['scharf']) && is_array($t['scharf'])) {
                 $eintrag['scharf'] = seiten_nummern($t['scharf']); // Seiten, die im Einblick lesbar sind (sonst nur Seite 1)
             }
+            if (!empty($t['geprueft'])) {
+                $eintrag['geprueft'] = true; // Regel «Seite 1 = Titelbild → Seiten 2 und 3 lesbar» ist angewendet
+            }
             $dateien[] = $eintrag;
         }
     }
@@ -1005,10 +1008,34 @@ function material_pdfs(array $m): array
     foreach ($m['dateien'] as $nr => $t) {
         $pfad = material_teil_pfad($m, $t);
         if ($pfad && is_file($pfad) && strtolower(pathinfo($pfad, PATHINFO_EXTENSION)) === 'pdf') {
-            $liste[] = ['nr' => $nr, 'name' => $t['datei_name'], 'scharf' => $t['scharf'] ?? [1]];
+            $liste[] = ['nr' => $nr, 'name' => $t['datei_name'], 'scharf' => $t['scharf'] ?? [1], 'regel' => einblick_regel_offen_teil($t)];
         }
     }
     return $liste;
+}
+
+/**
+ * Regel für den Einblick: Ist Seite 1 einer PDF dasselbe Bild wie das Titelbild, sind auch die Seiten 2 und 3 lesbar.
+ * Geprüft wird im Browser (PDF.js); offen ist die Regel bei PDFs, die noch nicht geprüft sind und bei denen noch
+ * die Vorgabe gilt (nur Seite 1 lesbar). Von Hand gewählte Seiten bleiben, wie sie sind.
+ */
+function einblick_regel_offen_teil(array $t): bool
+{
+    return empty($t['geprueft']) && ($t['scharf'] ?? [1]) === [1];
+}
+
+/** Muss bei diesem Material die Einblick-Regel noch geprüft werden (Titelbild und PDF vorhanden, Einblick an)? */
+function einblick_regel_offen(array $m): bool
+{
+    if ($m['bild'] === '' || $m['einblick_aus'] || $m['link'] !== '') {
+        return false;
+    }
+    foreach (material_pdfs($m) as $p) {
+        if ($p['regel']) {
+            return true;
+        }
+    }
+    return false;
 }
 
 /** Fehlt bei diesem Material der Einblick (PDF vorhanden, Einblick nicht abgeschaltet)? */

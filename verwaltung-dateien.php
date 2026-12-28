@@ -100,6 +100,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $abbruch(400, 'Das ist keine gültige PDF-Datei.');
     }
     $neu = [];      // abgelegte Dateien (falls das Speichern scheitert, wieder löschen)
+    $alt = [];      // ersetzte Dateien (nach dem Speichern löschen)
     $quelle = null; // die hochgeladene Datei; für weitere Materialien wird sie kopiert
     foreach ($betroffen as $i => [$name, $soll]) {
         $m = $materialien[$i];
@@ -126,6 +127,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $neu[] = teil_ort($teil, $geschuetzt);
         // Einträge, deren Datei auf dem Server fehlt, ersetzen; danach in der Reihenfolge des Pakets
         $teile = array_values(array_filter($m['dateien'], fn($t) => import_dateiname($t['datei_name']) !== $schluessel));
+        // neue Fassung einer Datei unter neuem Namen («dateien_alt»): die alte Datei fällt weg
+        $ersetzt = array_map('import_dateiname', array_map('strval', (array) (import_eintrag($m['quelle'])['dateien_alt'] ?? [])));
+        foreach ($teile as $k => $t) {
+            if ($ersetzt && in_array(import_dateiname($t['datei_name']), $ersetzt, true)) {
+                $alt[] = teil_ort($t, $geschuetzt);
+                unset($teile[$k]);
+            }
+        }
+        $teile = array_values($teile);
         $teile[] = $teil;
         $rang = array_flip(array_map('import_dateiname', $soll));
         usort($teile, fn($a, $b) => ($rang[import_dateiname($a['datei_name'])] ?? 999) <=> ($rang[import_dateiname($b['datei_name'])] ?? 999));
@@ -140,6 +150,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             eigene_datei_loeschen($pfad);
         }
         $abbruch(500, 'Speichern hat nicht geklappt.');
+    }
+    foreach (array_unique($alt) as $pfad) {
+        eigene_datei_loeschen($pfad);
     }
     exit(json_encode(['ok' => true, 'materialien' => count($betroffen)]));
 }

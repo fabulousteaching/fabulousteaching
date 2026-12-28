@@ -178,6 +178,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && empty($_POST) && (int) ($_SERVER['C
                     $scharf = json_decode((string) ($_POST['seiten_scharf'] ?? ''), true);
                     $scharfAlt = is_array($scharf['alt'] ?? null) ? $scharf['alt'] : [];
                     $scharfNeu = is_array($scharf['neu'] ?? null) ? array_values($scharf['neu']) : [];
+                    $geprueftNeu = is_array($scharf['neu_geprueft'] ?? null) ? array_values($scharf['neu_geprueft']) : [];
                     foreach ($teile as $k => $t) {
                         if (isset($scharfAlt[$k]) && is_array($scharfAlt[$k])) {
                             $teile[$k]['scharf'] = seiten_nummern($scharfAlt[$k]);
@@ -208,7 +209,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && empty($_POST) && (int) ($_SERVER['C
                         $r = material_datei_annehmen($u, $m['id'], $geschuetzt);
                         if ($r['ok']) {
                             $teile[] = ['datei' => $r['datei'], 'datei_pfad' => $r['datei_pfad'], 'datei_name' => $r['datei_name']]
-                                + (isset($scharfNeu[$nr]) && is_array($scharfNeu[$nr]) ? ['scharf' => seiten_nummern($scharfNeu[$nr])] : []);
+                                + (isset($scharfNeu[$nr]) && is_array($scharfNeu[$nr]) ? ['scharf' => seiten_nummern($scharfNeu[$nr])] : [])
+                                + (!empty($geprueftNeu[$nr]) ? ['geprueft' => true] : []); // Regel «Seite 1 = Titelbild» schon angewendet
                             $dateienGeaendert = true;
                         } else {
                             $hinweise[] = $r['fehler'];
@@ -372,7 +374,7 @@ require __DIR__ . '/inc/kopf.php';
               </label>
 
               <!-- Dateien des Materials; bei PDFs: Seiten ansehen und einzelne Seiten entfernen -->
-              <div class="v-dateien" data-dateien data-material="<?= $neu ? '' : e($m['id']) ?>" data-vendor="assets/vendor/"<?= $m['seiten'] ? ' data-einblick' : '' ?>>
+              <div class="v-dateien" data-dateien data-material="<?= $neu ? '' : e($m['id']) ?>" data-vendor="assets/vendor/" data-titelbild="<?= e($m['bild']) ?>"<?= $m['seiten'] ? ' data-einblick' : '' ?>>
                 <?php foreach ($m['dateien'] as $nr => $t):
                   $pfad = material_teil_pfad($m, $t);
                   $da = $pfad && is_file($pfad);

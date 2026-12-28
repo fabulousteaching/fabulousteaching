@@ -475,6 +475,49 @@
     "schriftlich-mul-div-paket-serie-2",
     "schriftlich-rechnen-paket-serie-2"
    ]
+  },
+  {
+   "name": "schriftlich-rechnen-serie-1",
+   "hinweis": "Erste Serie schriftlich rechnen: «Serie 1» im Titel und auf dem Titelbild; die PDFs heissen neu «… Serie 1.pdf» (beim Hochladen ersetzen sie die bisherigen)",
+   "wenn_da": [
+    "import-1753785",
+    "import-1836283",
+    "schriftliche-multiplikation",
+    "schriftliche-division",
+    "import-1836295",
+    "schriftlich-mul-div-paket",
+    "schriftlich-rechnen-paket"
+   ],
+   "aus_import": {
+    "import-1753785": {
+     "titel": "1cf7e468e8b3567c0d20e351a197324b",
+     "bild": "299b73f64e74ea97a3713b91e611c0bc"
+    },
+    "import-1836283": {
+     "titel": "797c873951a0356b1b057f32d1c75f3d",
+     "bild": "e703417b9adad7bf89a7150d6dcc1f9d"
+    },
+    "schriftliche-multiplikation": {
+     "titel": "f227fd46fc0b46345fa60f67c880b14e",
+     "bild": "2bbfdeedecae8d6043b93e4cb5d5d022"
+    },
+    "schriftliche-division": {
+     "titel": "d8c1a0e4c6810c6ace4ee5490c133605",
+     "bild": "e4aaf3afd2c246562927e272aed793f4"
+    },
+    "import-1836295": {
+     "titel": "c176db74ac14107f12e3c1ad2d29c3c7",
+     "bild": "8d28927dedca0f0d22ccd05ccc429740"
+    },
+    "schriftlich-mul-div-paket": {
+     "titel": "b85dacd01d759d88f1766ffa59d2bdc1",
+     "bild": "43633b3a1728d378c7e852173b0e8b82"
+    },
+    "schriftlich-rechnen-paket": {
+     "titel": "270bd896c4488f4c2aa0de87a87f5823",
+     "bild": "877ff525b7ad01600a9544f5fae4600c"
+    }
+   }
   }
  ]
 }

@@ -125,7 +125,8 @@ geänderte Texte nach («aus_import»: pro Herkunft Feld → Fingerabdruck des a
 nur, wenn das Feld noch genau den alten Import-Stand hat, von Hand Geändertes bleibt; beim Bild
 zählt die MD5-Prüfsumme der Datei). So kamen Wochenend-Tagebuch Version 4, die Ferien-Rückblicke
 Sommer/Herbst/Sportferien, «Diagrammarten zuordnen», die Arbeitsblätter zur schriftlichen
-Multiplikation und Division, die Serie 2 aller vier Rechenarten und deren Pakete live dazu. Jeder Schritt läuft
+Multiplikation und Division, die Serie 2 aller vier Rechenarten und deren Pakete live dazu (die erste Serie
+bekam so «Serie 1» in Titel und Titelbild). Jeder Schritt läuft
 auf dem Server genau einmal, sobald seine
 Materialien da sind (vorher Sicherung, Vermerk in `daten/umbau-erledigt.json`); danach gilt nur
 noch, was in der Verwaltung eingestellt wird. Neue Schritte unten anhängen, mit neuem Namen.
@@ -188,6 +189,14 @@ sich wieder, `?zeige=ID`) bzw. zurück auf die Seite des Materials (`zurueck=bib
    Häkchen «Einblick zeigen». Für Materialien, die schon vorher eine PDF hatten, zeigt die
    Übersicht «Einblick erstellen» (`verwaltung-einblick.php`): ein Klick erstellt ihn für alle
    (Seite offen lassen, bis «Fertig» erscheint); «Alle Einblicke neu erstellen» ersetzt bestehende.
+   **Regel «Seite 1 = Titelbild»:** Ist Seite 1 einer PDF dasselbe Bild wie das Titelbild, sind auch
+   die Seiten 2 und 3 lesbar (bei 3 Seiten nur Seite 2; mindestens eine Seite bleibt verschwommen).
+   Der Browser vergleicht beide Bilder auf einem groben Raster (`ftPdf.wieTitelbild`, Grenze
+   `GLEICH_SCHWELLE` in `assets/js/verwaltung.js`: dieselbe Seite liegt bei 1.5–5, leicht geänderte
+   Fassungen um 15, andere Seiten ab 23). Das gilt für neue PDFs im Formular und auf der Seite
+   «Einblick erstellen»; dort stehen auch bestehende Materialien, bei denen es noch nicht geprüft ist
+   (PDF mit der Vorgabe «nur Seite 1», ohne Vermerk `dateien[].geprueft`). Von Hand gewählte Seiten
+   bleiben, wie sie sind.
    Bildschirmfotos lassen sich technisch nie ganz verhindern –
    der Schriftzug macht sie aber unbrauchbar.
 
@@ -221,7 +230,9 @@ sich wieder, `?zeige=ID`) bzw. zurück auf die Seite des Materials (`zurueck=bib
 5. **Dateien für übernommene Materialien** (`verwaltung-dateien.php`): Nennt das Paket die
    Dateinamen (Feld `dateien`), lädst du alle PDFs auf einmal hoch – einzeln oder als ZIP.
    Jede Datei wird anhand ihres Namens dem richtigen Material zugeordnet (auch mehreren, z. B.
-   Einzelmaterial und Materialpaket). Schon hochgeladene Dateien blendet die Liste aus. Danach
+   Einzelmaterial und Materialpaket). Schon hochgeladene Dateien blendet die Liste aus. Kommt eine
+   neue Fassung unter neuem Namen, nennt das Feld `dateien_alt` die bisherigen Namen: Die neue Datei
+   ersetzt dann beim Hochladen die alte (so bei «Schriftliche Addition Serie 1.pdf»). Danach
    lassen sich alle Entwürfe, deren Dateien vollständig sind, gemeinsam veröffentlichen – samt
    den Materialpaketen aus dem Paket, deren Teile damit alle veröffentlicht sind. **Die PDFs selbst gehören nie ins Repository** (es ist
    öffentlich, und bezahlte Dateien wären dort gratis zu haben).

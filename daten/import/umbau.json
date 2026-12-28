@@ -417,6 +417,24 @@
     "schriftliche-division",
     "schriftlich-mul-div-paket"
    ]
+  },
+  {
+   "name": "schriftlich-mul-div-ohne-stellenwerte",
+   "hinweis": "Multiplikation und Division ohne Stellenwerte: 7 Seiten, Texte ohne «Mit und ohne Stellenwerte» (nur wo noch der erste Stand gilt).",
+   "aus_import": {
+    "schriftliche-multiplikation": {
+     "kurz": "14890d4d9fea7efdac0c6073d0b11683",
+     "beschreibung": "8340f8eedb72824158676e46302e0253",
+     "umfang": "09f0814b10f22e06dfaa6c645f0fac9c"
+    },
+    "schriftliche-division": {
+     "beschreibung": "a6662d213fb894388a2c6ed7dc786868",
+     "umfang": "09f0814b10f22e06dfaa6c645f0fac9c"
+    },
+    "schriftlich-mul-div-paket": {
+     "beschreibung": "fccef180b44252f980c85d966b5dbe9e"
+    }
+   }
   }
  ]
 }

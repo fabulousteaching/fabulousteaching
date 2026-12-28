@@ -140,6 +140,12 @@ Welche Materialien Spiele sind, steht in `daten/import/spiele.json` (nach Herkun
 entsteht erst mit «Reiter «Spiele» anlegen» unter *Fächer verwalten*. Danach übernommene Spiele
 kommen automatisch dazu.
 
+**Reiter «Freebies» (automatisch):** Zuoberst bei den Unterrichtsmaterialien stehen alle
+Gratis-Materialien (Preis 0 und eine Datei, ein Link oder ein Paket mit Teilen), innen nach Fach
+(`?fach=freebies`, direkter Link für Instagram usw.). Nichts davon wird gespeichert: Wer einen Preis
+auf 0 setzt, erscheint dort, wer einen Preis bekommt, verschwindet wieder. Ohne Gratis-Material
+fehlt der Reiter. Die Suche findet sie auch mit «gratis».
+
 **Klassenstufen:** Jedes Material hat Klassenstufen (Kindergarten, 1.–9. Klasse; Schritt 3). Die
 Bibliothek filtert danach, auch nach mehreren auf einmal (`?klasse=3,4`). Material ohne Klassenstufe
 erscheint dann nicht. Für übernommene Materialien gilt der Vorschlag aus `daten/import/klassen.json`

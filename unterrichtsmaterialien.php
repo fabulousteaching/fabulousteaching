@@ -3,18 +3,19 @@ require __DIR__ . '/inc/start.php';
 
 $seite        = 'materialien';
 $titel        = 'Unterrichtsmaterialien';
-$beschreibung = 'Unterrichtsmaterialien zum Herunterladen – nach Fach, Klassenstufe und Thema, dazu Spiele und Materialpakete.';
+$beschreibung = 'Unterrichtsmaterialien zum Herunterladen – nach Fach, Klassenstufe und Thema, dazu Spiele, Materialpakete und Freebies (gratis).';
 
 $daten       = materialien_laden();
 $faecher     = $daten['faecher'];
 $zyklen      = $daten['zyklen'];
 $materialien = $daten['materialien'];
 $admin       = ist_admin();
+[$faecher, $materialien] = freebies_dazu($faecher, $materialien); // Reiter «Freebies»: alles Gratis
 
 // Materialpakete zuerst (sonst bleibt die Reihenfolge aus der Verwaltung)
 usort($materialien, fn($a, $b) => (int) material_ist_paket($b) <=> (int) material_ist_paket($a));
 
-// Sammlungen (z. B. «Spiele») stehen oben, darunter die Fächer
+// Sammlungen (z. B. «Freebies», «Spiele») stehen oben, darunter die Fächer
 $sammlungen = array_filter($faecher, 'fach_ist_sammlung');
 $normaleFaecher = array_diff_key($faecher, $sammlungen);
 

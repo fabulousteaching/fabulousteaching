@@ -1484,6 +1484,36 @@ function fach_ist_sammlung(array $f): bool
     return !empty($f['sammlung']);
 }
 
+// ---------- Freebies: Reiter mit allen Gratis-Materialien (ergibt sich aus dem Preis) ----------
+
+const FREEBIES = 'freebies';
+
+/** Gratis zum Herunterladen: Preis 0 und etwas zum Öffnen (Datei, Link oder Teile eines Pakets). */
+function material_ist_gratis(array $m): bool
+{
+    return $m['preis'] <= 0 && (material_hat_dateien($m) || $m['link'] !== '');
+}
+
+/**
+ * Für die Bibliothek: Reiter «Freebies» zuoberst bei den Sammlungen, jedes Gratis-Material zusätzlich darin.
+ * Nichts davon wird gespeichert – wer einen Preis auf 0 setzt, landet automatisch hier.
+ */
+function freebies_dazu(array $faecher, array $materialien): array
+{
+    $da = false;
+    foreach ($materialien as &$m) {
+        if (material_ist_gratis($m) && !in_array(FREEBIES, $m['faecher'], true)) {
+            $m['faecher'][] = FREEBIES;
+            $da = true;
+        }
+    }
+    unset($m);
+    if ($da && !isset($faecher[FREEBIES])) {
+        $faecher = [FREEBIES => ['name' => 'Freebies', 'icon' => 'gift', 'farbe' => '#3aa856', 'sammlung' => true, 'themen' => []]] + $faecher;
+    }
+    return [$faecher, $materialien];
+}
+
 /** Schlüssel des Reiters «Spiele» (falls angelegt). */
 function spiele_fach(array $faecher): ?string
 {

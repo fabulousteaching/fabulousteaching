@@ -170,7 +170,7 @@ function material_kachel(array $m, array $faecher, bool $admin = false): string
     $vorteil = $m['paket'] ? paket_vorteil($m) : null;
     $suche = mb_strtolower(implode(' ', [
         $m['titel'], $kurz, text_formatiert_klartext($m['beschreibung']), $fachText, implode(' ', $themenNamen), $m['typ'], implode(' ', $m['schlagwoerter']),
-        $klassenText, $paket ? 'materialpaket paket' : '',
+        $klassenText, $paket ? 'materialpaket paket' : '', material_ist_gratis($m) ? 'gratis freebie freebies kostenlos' : '',
     ]), 'UTF-8');
     $bild = $m['bild'] !== '' ? vorschaubild_html($m['bild']) : icon($fach['icon']);
     if ($m['preis'] > 0 && $vorteil) {

@@ -339,6 +339,59 @@
     "Natur & Technik"
    ],
    "nach": "NMG"
+  },
+  {
+   "name": "raetsel-unterkategorien",
+   "hinweis": "In «Fachübergreifendes» unter «Rätsel & Knobeleien»: «Suchsel», «Finde die Unterschiede» und «Kreuzworträtsel». Die Suchsel und das Kreuzworträtsel aus Deutsch kommen zusätzlich zu «Fachübergreifendes».",
+   "nach": "Fachübergreifendes",
+   "auch_nach": [
+    "import-2040336",
+    "import-2040366",
+    "import-1895115",
+    "import-1894959"
+   ],
+   "themen": [
+    {
+     "name": "Rätsel & Knobeleien",
+     "schluessel": "raetsel-knobeleien",
+     "quellen": []
+    },
+    {
+     "name": "Suchsel",
+     "schluessel": "suchsel",
+     "eltern": "raetsel-knobeleien",
+     "eltern_ersetzen": true,
+     "quellen": [
+      "import-2042025",
+      "import-2041901",
+      "import-2040336",
+      "import-2040366",
+      "import-1895115"
+     ]
+    },
+    {
+     "name": "Finde die Unterschiede",
+     "schluessel": "finde-die-unterschiede",
+     "eltern": "raetsel-knobeleien",
+     "eltern_ersetzen": true,
+     "quellen": [
+      "import-2039812",
+      "import-2039789",
+      "import-2039803",
+      "import-2039796",
+      "import-2039808"
+     ]
+    },
+    {
+     "name": "Kreuzworträtsel",
+     "schluessel": "kreuzwortraetsel",
+     "eltern": "raetsel-knobeleien",
+     "eltern_ersetzen": true,
+     "quellen": [
+      "import-1894959"
+     ]
+    }
+   ]
   }
  ]
 }

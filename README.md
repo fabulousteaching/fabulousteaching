@@ -111,8 +111,13 @@ ITG» → «Medien & Informatik», «Pädagogik (Schulfach)» → «Fachübergre
 «Digitale Bildung» → «Medien & Informatik», «Natur & Technik» → NMG und «Rätsel & Knobeleien» →
 «Fachübergreifendes» mit
 den Unterkategorien «Rätsel & Knobeleien», «Spiele für zwischendurch», «Klassenalltag &
-Organisation» und «Sport & Bewegung». Eine Unterkategorie mit `"von_fach": true` bekommen
-zusätzlich alle Materialien, die aus einem «von»-Fach kommen (auch eigene ohne Herkunft).
+Organisation» und «Sport & Bewegung»; unter «Rätsel & Knobeleien» liegen «Suchsel», «Finde die
+Unterschiede» und «Kreuzworträtsel» (die Suchsel und das Kreuzworträtsel aus Deutsch stehen
+zusätzlich in «Fachübergreifendes»). Eine Unterkategorie mit `"von_fach": true` bekommen
+zusätzlich alle Materialien, die aus einem «von»-Fach kommen (auch eigene ohne Herkunft);
+`"auch_nach"` (Liste von Herkünften) nimmt Materialien zusätzlich ins Ziel-Fach auf, ihre
+bisherigen Fächer bleiben; `"eltern_ersetzen": true` bei einer Unterkategorie der zweiten Ebene
+entfernt bei ihren Materialien die übergeordnete (sie gilt im Filter ohnehin mit).
 Weitere Schritte legen neue Materialien aus dem Import-Paket als Entwurf an («anlegen»: Liste von
 Herkünften, nur was noch fehlt; ein neues Materialpaket bekommt seine Teile aus `pakete.json`),
 warten mit «wenn_da» (Liste von Herkünften), bis diese Materialien übernommen sind, und tragen

@@ -12,8 +12,9 @@ $materialien = $daten['materialien'];
 $admin       = ist_admin();
 [$faecher, $materialien] = freebies_dazu($faecher, $materialien); // Reiter «Freebies»: alles Gratis
 
-// Materialpakete zuerst (sonst bleibt die Reihenfolge aus der Verwaltung)
-usort($materialien, fn($a, $b) => (int) material_ist_paket($b) <=> (int) material_ist_paket($a));
+// Thematisch geordnet: Fach → Unterkategorie → Materialpaket mit seinen Materialien → Titel
+// («Alle Fächer» in dieser Reihenfolge; pro Fach steht der Platz in data-rang auf der Kachel)
+[$materialien, $rang] = materialien_ordnen($materialien, $faecher);
 
 // Sammlungen (z. B. «Freebies», «Spiele») stehen oben, darunter die Fächer
 $sammlungen = array_filter($faecher, 'fach_ist_sammlung');
@@ -143,7 +144,7 @@ require __DIR__ . '/inc/kopf.php';
       <?php endforeach; ?>
 
       <div class="mat-raster" id="raster">
-        <?php foreach ($materialien as $m) { echo material_kachel($m, $faecher, $admin); } ?>
+        <?php foreach ($materialien as $m) { echo material_kachel($m, $faecher, $admin, $rang[$m['id']] ?? []); } ?>
       </div>
 
       <div class="leer" id="leer" hidden>

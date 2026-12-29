@@ -1484,6 +1484,205 @@ function fach_ist_sammlung(array $f): bool
     return !empty($f['sammlung']);
 }
 
+// ---------- Reihenfolge in der Bibliothek ----------
+
+/** Sortierschlüssel eines Titels: klein, ohne Akzente und Satzzeichen; «10'000» und «1 Million» als Zahlen. */
+function ordnung_titel(string $titel): string
+{
+    $t = mb_strtolower(str_replace("\u{00a0}", ' ', $titel), 'UTF-8');
+    $t = strtr($t, ['ä' => 'a', 'ö' => 'o', 'ü' => 'u', 'à' => 'a', 'â' => 'a', 'é' => 'e', 'è' => 'e', 'ê' => 'e', 'ë' => 'e',
+        'î' => 'i', 'ï' => 'i', 'ô' => 'o', 'û' => 'u', 'ç' => 'c', 'ß' => 'ss']);
+    $t = (string) preg_replace("/(\\d)['’](?=\\d{3})/u", '$1', $t);
+    $t = (string) preg_replace_callback('/(\d+)\s*(?:millionen|million|mio\.?)/u', fn($x) => (string) ((int) $x[1] * 1000000), $t);
+    return trim((string) preg_replace('/[^a-z0-9]+/', ' ', $t)); // «Materialpaket: …» wie «Materialpaket …»
+}
+
+/** Genaueste Unterkategorie eines Materials in einem Fach (für die Reihenfolge), oder null. */
+function material_ordnungs_thema(array $m, string $fach, array $pos, array $eltern): ?string
+{
+    $s = [];
+    foreach ($m['themen'] as $t) {
+        [$f, $k] = explode('/', $t, 2) + [1 => ''];
+        if ($f === $fach && isset($pos[$k])) {
+            $s[$k] = true;
+        }
+    }
+    $s = array_keys($s);
+    // übergeordnete weglassen, wenn eine genauere dabei ist
+    $s = array_values(array_filter($s, fn($k) => !array_filter($s, fn($o) => $eltern[$o] === $k)));
+    if (!$s) {
+        return null;
+    }
+    usort($s, fn($a, $b) => $pos[$a] <=> $pos[$b]);
+    $obere = array_values(array_unique(array_map(fn($k) => $eltern[$k], $s)));
+    // passt zu mehreren genaueren derselben übergeordneten (z. B. Schall und Licht): zur übergeordneten
+    return count($s) > 1 && count($obere) === 1 && $obere[0] !== '' ? $obere[0] : $s[0];
+}
+
+/**
+ * Thematische Reihenfolge der Bibliothek. In jedem Fach: nach Unterkategorien (Reihenfolge des Fachs).
+ * Darin zuerst die Materialpakete (die kleineren innerhalb der grösseren), jedes direkt gefolgt von seinen
+ * Materialien in der Reihenfolge des Pakets; danach Einzelnes nach Titel. Tiefere Klassenstufen zuerst.
+ * Rückgabe: [Materialien für «Alle Fächer» (nach Fach geordnet), [id => [fach => Platz im Fach]]]
+ */
+function materialien_ordnen(array $materialien, array $faecher): array
+{
+    $nachId = array_column($materialien, null, 'id');
+    $titel = $kmin = $teile = [];
+    foreach ($materialien as $m) {
+        $titel[$m['id']] = ordnung_titel($m['titel']);
+        $kmin[$m['id']] = $m['klassen'] ? min($m['klassen']) : 99;
+        $teile[$m['id']] = array_values(array_filter((array) $m['paket'], fn($id) => isset($nachId[$id]) && $id !== $m['id']));
+    }
+    $flach = function (string $id, int $tiefe = 0) use (&$flach, $teile): array {
+        $alle = [];
+        foreach ($teile[$id] ?? [] as $t) {
+            $alle[$t] = true;
+            if ($tiefe < 3) {
+                $alle += $flach($t, $tiefe + 1);
+            }
+        }
+        return $alle;
+    };
+    $inhalt = []; // Paket → alle enthaltenen Materialien (auch über enthaltene Pakete)
+    foreach ($materialien as $m) {
+        if (material_ist_paket($m)) {
+            $inhalt[$m['id']] = $flach($m['id']);
+        }
+    }
+    $vergleich = fn(array $a, array $b) => [$a[0], $a[1], $a[2]] <=> [$b[0], $b[1], $b[2]] ?: strnatcmp($a[3], $b[3]);
+
+    // Reihenfolge der Materialien eines Pakets: wie im Paket gespeichert – ausser sie verteilen sich in einem
+    // Fach genau auf die genaueren Unterkategorien einer übergeordneten (z. B. NMG › Epochen: Steinzeit,
+    // Römer, Wikinger, Mittelalter); dann in deren Reihenfolge, und zwar in allen Fächern gleich
+    $reihe = array_intersect_key($teile, $inhalt);
+    $sortiert = [];
+    foreach ($faecher as $fk => $f) {
+        if (fach_ist_sammlung($f)) {
+            continue;
+        }
+        $themen = fach_themen($f);
+        $pos = array_flip(array_column($themen, 'schluessel'));
+        $eltern = array_column($themen, 'eltern', 'schluessel');
+        foreach ($reihe as $p => $ts) {
+            if (isset($sortiert[$p]) || count($ts) < 2) {
+                continue;
+            }
+            $spez = [];
+            foreach ($ts as $t) {
+                $spez[$t] = material_ordnungs_thema($nachId[$t], (string) $fk, $pos, $eltern);
+            }
+            $obere = array_unique(array_map(fn($s) => $s === null ? '' : $eltern[$s], $spez));
+            if (count($obere) === 1 && reset($obere) !== '') {
+                usort($ts, fn($a, $b) => $pos[$spez[$a]] <=> $pos[$spez[$b]]);
+                $reihe[$p] = $ts;
+                $sortiert[$p] = true;
+            }
+        }
+    }
+
+    $rang = [];
+    $proFach = [];
+    foreach ($faecher as $fk => $f) {
+        if (fach_ist_sammlung($f)) {
+            continue;
+        }
+        $fk = (string) $fk;
+        $themen = fach_themen($f);
+        $pos = array_flip(array_column($themen, 'schluessel'));
+        $eltern = array_column($themen, 'eltern', 'schluessel');
+        $gruppen = [];
+        foreach ($materialien as $m) {
+            if (in_array($fk, $m['faecher'], true)) {
+                $s = material_ordnungs_thema($m, $fk, $pos, $eltern);
+                $gruppen[$s === null ? PHP_INT_MAX : $pos[$eltern[$s] !== '' ? $eltern[$s] : $s]][$m['id']] = $s;
+            }
+        }
+        ksort($gruppen);
+        $liste = [];
+        foreach ($gruppen as $g => $spez) {
+            $oben = $g === PHP_INT_MAX ? null : $themen[$g]['schluessel'];
+            $hatKinder = $oben !== null && in_array($oben, $eltern, true);
+            $spos = fn(string $id) => $spez[$id] === null ? PHP_INT_MAX : $pos[$spez[$id]];
+            $pakete = array_values(array_filter(array_keys($spez), fn($id) => isset($inhalt[$id])));
+            // Paket $q steckt ganz in Paket $p (IDs nur aus Ziffern sind als Array-Schlüssel Zahlen)
+            $unter = fn(string $q, string $p) => $q !== $p && $inhalt[$q] && count($inhalt[$q]) < count($inhalt[$p])
+                && !array_diff_key($inhalt[$q], $inhalt[$p] + [$p => true]);
+            $gesetzt = $platz = [];
+            $setze = function (string $id, int $tiefe = 0) use (&$setze, &$gesetzt, &$platz, $spez, $reihe, $inhalt, $pakete, $unter): void {
+                if (isset($gesetzt[$id])) {
+                    return;
+                }
+                $gesetzt[$id] = true;
+                $platz[] = $id;
+                if (!isset($inhalt[$id]) || $tiefe > 4) {
+                    return;
+                }
+                foreach ($reihe[$id] as $t) {
+                    if (!array_key_exists($t, $spez)) {
+                        continue; // nicht in diesem Fach
+                    }
+                    if (isset($gesetzt[$t])) {
+                        continue;
+                    }
+                    // ein kleineres Paket mit diesem Material, das ganz in diesem steckt: zuerst jenes, mit seinen Materialien
+                    $qs = array_values(array_filter($pakete, fn($q) => !isset($gesetzt[$q]) && isset($inhalt[$q][$t]) && $unter($q, $id)));
+                    if ($qs) {
+                        usort($qs, fn($a, $b) => count($inhalt[$b]) <=> count($inhalt[$a]));
+                        $setze($qs[0], $tiefe + 1);
+                    }
+                    $setze($t, $tiefe + 1);
+                }
+            };
+            $einheiten = [];
+            $wurzeln = array_values(array_filter($pakete, fn($p) => !array_filter($pakete, fn($q) => $unter($p, $q))));
+            usort($wurzeln, fn($a, $b) => $vergleich([$spos($a), 0, $kmin[$a], $titel[$a]], [$spos($b), 0, $kmin[$b], $titel[$b]]));
+            foreach ($wurzeln as $w) {
+                $vorher = count($platz);
+                $setze($w);
+                $einheiten[] = [[$spos($w), 0, $kmin[$w], $titel[$w]], array_slice($platz, $vorher)];
+            }
+            foreach (array_keys($spez) as $id) {
+                if (!isset($gesetzt[$id])) {
+                    // nur der übergeordneten zugeordnet (z. B. «Schreiben»): nach den genaueren
+                    $sp = $hatKinder && $spez[$id] === $oben ? PHP_INT_MAX - 1 : $spos($id);
+                    $vorher = count($platz);
+                    $setze($id);
+                    $einheiten[] = [[$sp, 1, 0, $titel[$id]], array_slice($platz, $vorher)];
+                }
+            }
+            usort($einheiten, fn($a, $b) => $vergleich($a[0], $b[0]));
+            foreach ($einheiten as [, $ids]) {
+                array_push($liste, ...$ids);
+            }
+        }
+        foreach ($liste as $n => $id) {
+            $rang[$id][$fk] = $n;
+        }
+        $proFach[$fk] = $liste;
+    }
+
+    // «Alle Fächer»: jedes Material beim ersten seiner Fächer (Reihenfolge der Reiter)
+    $alle = $drin = [];
+    foreach ($proFach as $fk => $liste) {
+        foreach ($liste as $id) {
+            if (!isset($drin[$id]) && array_key_first($rang[$id]) === $fk) {
+                $drin[$id] = true;
+                $alle[] = $nachId[$id];
+            }
+        }
+    }
+    $rest = array_values(array_filter($materialien, fn($m) => !isset($drin[$m['id']])));
+    usort($rest, fn($a, $b) => (int) material_ist_paket($b) <=> (int) material_ist_paket($a) ?: strnatcmp($titel[$a['id']], $titel[$b['id']]));
+    return [array_merge($alle, $rest), $rang];
+}
+
+/** Platz pro Fach für data-rang auf der Kachel: «deutsch:3 kunst:12». */
+function material_rang_text(array $rang): string
+{
+    return implode(' ', array_map(fn($f, $n) => $f . ':' . $n, array_keys($rang), $rang));
+}
+
 // ---------- Freebies: Reiter mit allen Gratis-Materialien (ergibt sich aus dem Preis) ----------
 
 const FREEBIES = 'freebies';

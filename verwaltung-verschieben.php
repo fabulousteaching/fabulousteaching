@@ -55,12 +55,15 @@ if (!inhalt_speichern($faecher, $materialien)) {
 // Kachel wie in der Bibliothek (mit «Freebies», falls gratis)
 [$mitFreebies, $alle] = freebies_dazu($faecher, $materialien);
 $m = material_normalisieren($alle[$i]);
+// neuer Platz in der thematischen Reihenfolge der Bibliothek (dort stehen nur veröffentlichte)
+[, $rang] = materialien_ordnen(array_values(array_filter($alle, fn($x) => $x['status'] === 'veroeffentlicht')), $mitFreebies);
 $ziel = array_map(fn($k) => $faecher[$k]['name'], $m['faecher']);
 if ($themen = material_themen_namen($m, $faecher)) {
     $ziel[] = implode(', ', $themen);
 }
 $antwort(200, [
     'ok'     => true,
-    'kachel' => material_kachel($m, $mitFreebies, true),
+    'kachel' => material_kachel($m, $mitFreebies, true, $rang[$m['id']] ?? []),
+    'raenge' => array_map('material_rang_text', $rang), // neue Plätze aller Kacheln (die übrigen rücken nach)
     'ziel'   => implode(' · ', $ziel),
 ]);

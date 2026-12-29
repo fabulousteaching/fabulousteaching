@@ -230,10 +230,36 @@
   }
   if (suchfeld) suchfeld.value = zustand.suche;
 
+  // Reihenfolge: in einem Fach nach dem Platz aus data-rang (thematisch geordnet),
+  // sonst nach Fach (wie die Reiter) und dort nach dem Platz
+  var anfang = new Map();
+  karten.forEach(function (k, i) { anfang.set(k, i); });
+  var faecherReihe = fachKnoepfe.filter(function (b) { return b.getAttribute('data-fach') && !b.classList.contains('reiter-sammlung'); })
+    .map(function (b) { return { schluessel: b.getAttribute('data-fach'), name: (b.querySelector('.reiter-name') || b).textContent.trim() }; });
+  function ordnen() {
+    var wert = new Map();
+    karten.forEach(function (k) {
+      var r = Object.create(null);
+      (k.getAttribute('data-rang') || '').split(' ').forEach(function (x) {
+        var i = x.lastIndexOf(':');
+        if (i > 0) r[x.slice(0, i)] = Number(x.slice(i + 1));
+      });
+      var heim = faecherReihe.map(function (f) { return f.schluessel; }).filter(function (f) { return f in r; });
+      if (zustand.fach in r) wert.set(k, [0, r[zustand.fach]]);
+      else if (heim.length) wert.set(k, [1 + faecherReihe.findIndex(function (f) { return f.schluessel === heim[0]; }), r[heim[0]]]);
+      else wert.set(k, [1e9, 0]);
+    });
+    karten.sort(function (a, b) {
+      var x = wert.get(a), y = wert.get(b);
+      return (x[0] - y[0]) || (x[1] - y[1]) || (anfang.get(a) - anfang.get(b));
+    });
+  }
+
   function anwenden(urlAktualisieren) {
     if (urlAktualisieren && innen) innen.scrollTop = 0; // andere Auswahl: Materialien von oben
     var begriffe = zustand.suche.toLowerCase().trim().split(/\s+/).filter(Boolean);
     var sichtbar = 0;
+    ordnen();
 
     var leiste = null;
     leisten.forEach(function (l) { var an = l.getAttribute('data-themen-leiste') === zustand.fach; l.hidden = !an; if (an) leiste = l; });
@@ -285,9 +311,11 @@
         b.classList.toggle('ist-leer', n === 0);
       });
     }
-    if (leiste && !zustand.thema) gruppieren(themen, leiste, null);
-    else if (leiste && gewaehlt && !gewaehlt.eltern && unterKinder.length) gruppieren(unterKinder, leiste, elternInfo);
-    else gruppieren(null, leiste, null);
+    var passtLeiste = function (k, t) { return passtZu(k, leiste, t); };
+    if (leiste && !zustand.thema) gruppieren(themen, passtLeiste, null);
+    else if (leiste && gewaehlt && !gewaehlt.eltern && unterKinder.length) gruppieren(unterKinder, passtLeiste, elternInfo);
+    else if (!zustand.fach && faecherReihe.length > 1) gruppieren(faecherReihe, hatFach, null, 'data-fach-sprung'); // «Alle Fächer»: nach Fach
+    else gruppieren(null);
 
     fachKnoepfe.forEach(function (b) {
       var aktiv = b.getAttribute('data-fach') === zustand.fach;
@@ -316,18 +344,18 @@
   // Fach mit Unterkategorien, «Alle» gewählt: Kacheln nach Unterkategorie geordnet, mit Zwischentiteln
   // (ein Material in mehreren Unterkategorien steht bei der ersten; mit dem Filter erscheint es überall).
   // Übergeordnete gewählt (rest = sie selbst): nach den genaueren geordnet; was zu mehreren passt
-  // (z. B. Schall und Licht), steht am Schluss unter ihrem Namen.
-  function gruppieren(themen, leiste, rest) {
+  // (z. B. Schall und Licht), steht am Schluss unter ihrem Namen. «Alle Fächer»: nach Fach (beim ersten).
+  function gruppieren(themen, passt, rest, sprung) {
     Array.prototype.forEach.call(raster.querySelectorAll('.themen-titel'), function (h) { h.remove(); });
     if (!themen || !themen.length) {
-      karten.forEach(function (k) { raster.appendChild(k); }); // ursprüngliche Reihenfolge
+      karten.forEach(function (k) { raster.appendChild(k); }); // geordnet (siehe ordnen)
       return;
     }
     var gruppen = themen.map(function (t) { return { t: t, karten: [] }; });
     var weitere = [], versteckt = [];
     karten.forEach(function (k) {
       if (k.hidden) { versteckt.push(k); return; }
-      var passend = gruppen.filter(function (g) { return passtZu(k, leiste, g.t.schluessel); });
+      var passend = gruppen.filter(function (g) { return passt(k, g.t.schluessel); });
       var g = rest ? (passend.length === 1 ? passend[0] : null) : passend[0];
       (g ? g.karten : weitere).push(k);
     });
@@ -339,7 +367,7 @@
       if (g.t.schluessel) {
         var b = document.createElement('button');
         b.type = 'button';
-        b.setAttribute('data-thema-sprung', g.t.schluessel);
+        b.setAttribute(sprung || 'data-thema-sprung', g.t.schluessel);
         b.textContent = g.t.name;
         h.appendChild(b);
       } else {
@@ -362,9 +390,10 @@
     });
   });
   raster.addEventListener('click', function (e) {
-    var b = e.target.closest && e.target.closest('[data-thema-sprung]');
+    var b = e.target.closest && e.target.closest('[data-thema-sprung], [data-fach-sprung]');
     if (!b) return;
-    zustand.thema = b.getAttribute('data-thema-sprung');
+    if (b.hasAttribute('data-fach-sprung')) { zustand.fach = b.getAttribute('data-fach-sprung'); zustand.thema = ''; }
+    else zustand.thema = b.getAttribute('data-thema-sprung');
     anwenden(true);
     var l = leisten.filter(function (x) { return !x.hidden; })[0];
     if (l) l.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
@@ -586,6 +615,11 @@ document.addEventListener('click', function (e) {
         Array.prototype.slice.call(kachel.attributes).forEach(function (a) { if (!neu.hasAttribute(a.name)) kachel.removeAttribute(a.name); });
         Array.prototype.slice.call(neu.attributes).forEach(function (a) { kachel.setAttribute(a.name, a.value); });
         kachel.innerHTML = neu.innerHTML;
+        // die übrigen Kacheln rücken in der thematischen Reihenfolge nach
+        if (j.raenge) Array.prototype.forEach.call(document.querySelectorAll('#raster .mat-kachel'), function (k) {
+          var r = j.raenge[k.getAttribute('data-id')];
+          if (r) k.setAttribute('data-rang', r); else if (k !== kachel) k.removeAttribute('data-rang');
+        });
         zu();
         if (!passtAufSeite(kachel)) { location.reload(); return; }
         document.dispatchEvent(new CustomEvent('materialien-geaendert'));

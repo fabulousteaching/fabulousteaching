@@ -98,6 +98,18 @@ passenden Unterkategorie, solange es sie noch gibt (Umbenennen schadet nicht).
 zum Anwählen (`?fach=nmg&thema=schall`); wer «Schall» hat, zählt automatisch auch zu «Schall
 und Licht». Was zu beiden passt, steht bei «Schall und Licht» am Schluss.
 
+**Reihenfolge in der Bibliothek** (automatisch, `materialien_ordnen()` in `inc/inhalt.php`):
+In jedem Fach nach den Unterkategorien (Reihenfolge wie unter *Fächer verwalten*). Darin zuerst
+die Materialpakete, jedes direkt gefolgt von seinen Materialien in der Reihenfolge des Pakets
+(so, wie sie beim Paket stehen – meist die Unterrichtsreihenfolge). Steckt ein kleineres Paket
+ganz in einem grösseren (z. B. «XXL Zeitformen» → «Zeitformen Theorieblätter»), steht es direkt
+vor seinen Materialien. Tiefere Klassenstufen zuerst (Plus & Minus bis 10 → bis 20 → bis 100),
+danach Einzelnes nach Titel (Zahlen der Grösse nach: 10'000 vor 100'000). Was nur der
+übergeordneten Unterkategorie zugeordnet ist (z. B. nur «Schreiben»), kommt nach den genaueren;
+ohne Unterkategorie am Schluss. «Alle Fächer» zeigt die Fächer nacheinander mit Zwischentiteln
+(ein Material beim ersten seiner Fächer, Klick auf den Titel öffnet das Fach). Die Kacheln tragen
+ihren Platz pro Fach in `data-rang`; die Pfeile in der Verwaltung ändern nur noch die Liste dort.
+
 **Einmalige Umbauten** (`daten/import/umbau.json`, Liste «umbauten»): «Physik» und
 «Sachunterricht» wurden zu NMG verschoben und gelöscht, «Unser Auge» und das Paket «Licht &
 Optik» stehen nur noch in NMG, dazu die Unterkategorien «Schall und Licht» (mit «Schall»,

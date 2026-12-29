@@ -298,7 +298,7 @@ require __DIR__ . '/inc/kopf.php';
         </span>
       </div>
       <div class="leer" data-v-leer hidden><?= icon('search') ?><h3>Nichts gefunden</h3><p>Zu dieser Auswahl gibt es kein Material.</p></div>
-      <p class="v-hinweis">Die Reihenfolge hier ist auch die Reihenfolge auf der Website. Entwürfe sind nur für dich sichtbar.</p>
+      <p class="v-hinweis">Auf der Website sind die Materialien automatisch thematisch geordnet (Fach → Unterkategorie → Materialpaket mit seinen Materialien → Titel); die Pfeile hier ordnen nur diese Liste. Entwürfe sind nur für dich sichtbar.</p>
     <?php endif; ?>
   </div>
 </section>

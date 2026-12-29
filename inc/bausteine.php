@@ -155,8 +155,8 @@ function material_knopf(array $m): string
         . ($mehrere ? ' Alle Dateien herunterladen (ZIP)' : ' Herunterladen') . '</a>';
 }
 
-/** Kleine Kachel für die Bibliothek: Titelbild, Titel, Kurzbeschreibung, Preis. */
-function material_kachel(array $m, array $faecher, bool $admin = false): string
+/** Kleine Kachel für die Bibliothek: Titelbild, Titel, Kurzbeschreibung, Preis. $rang: [fach => Platz] (Reihenfolge im Fach). */
+function material_kachel(array $m, array $faecher, bool $admin = false, array $rang = []): string
 {
     $m = material_normalisieren($m);
     $schluessel = array_values(array_filter($m['faecher'], fn($k) => isset($faecher[$k])));
@@ -191,7 +191,7 @@ function material_kachel(array $m, array $faecher, bool $admin = false): string
     $folien = array_map(fn($f) => [$f['src'], $f['unscharf'] ? 1 : 0], array_slice(material_folien($m), 0, 10));
 
     ob_start(); ?>
-<a class="mat-kachel<?= $paket ? ' ist-paket' : '' ?>" href="material.php?id=<?= e(rawurlencode($m['id'])) ?>" data-id="<?= e($m['id']) ?>"<?= $m['klassen'] ? ' data-klassen="' . e(implode(' ', $m['klassen'])) . '"' : '' ?><?= $folien ? ' data-folien="' . e(json_encode($folien, JSON_UNESCAPED_SLASHES)) . '"' : '' ?> style="--f:<?= e($fach['farbe']) ?>" data-fach="<?= e(implode(' ', $schluessel)) ?>"<?= $themenAlle ? ' data-themen="' . e(implode(' ', $themenAlle)) . '"' : '' ?> data-suche="<?= e($suche) ?>">
+<a class="mat-kachel<?= $paket ? ' ist-paket' : '' ?>" href="material.php?id=<?= e(rawurlencode($m['id'])) ?>" data-id="<?= e($m['id']) ?>"<?= $m['klassen'] ? ' data-klassen="' . e(implode(' ', $m['klassen'])) . '"' : '' ?><?= $folien ? ' data-folien="' . e(json_encode($folien, JSON_UNESCAPED_SLASHES)) . '"' : '' ?> style="--f:<?= e($fach['farbe']) ?>" data-fach="<?= e(implode(' ', $schluessel)) ?>"<?= $rang ? ' data-rang="' . e(material_rang_text($rang)) . '"' : '' ?><?= $themenAlle ? ' data-themen="' . e(implode(' ', $themenAlle)) . '"' : '' ?> data-suche="<?= e($suche) ?>">
   <span class="mat-bild"><?= $bild ?><?php if ($abzeichen): ?><span class="abzeichen links"><?= $abzeichen ?></span><?php endif; ?><?php if ($admin): ?><span class="mat-bearbeiten" data-bearbeiten="<?= e(material_bearbeiten_url($m['id'], 'bibliothek')) ?>" title="Bearbeiten"><?= icon('pencil') ?><span class="sr">Bearbeiten</span></span><span class="mat-bearbeiten mat-verschieben" data-verschieben="<?= e($m['id']) ?>" title="Verschieben (Fach und Unterkategorie)"><?= icon('folder-input') ?><span class="sr">Verschieben</span></span><?php endif; ?></span>
   <span class="mat-text">
     <span class="mat-fach"><?= e($fachText) ?></span>

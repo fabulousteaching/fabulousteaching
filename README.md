@@ -328,7 +328,8 @@ wandern seine Dateien dabei in den geschützten Ordner.
 
 **Zahlungsprotokoll:** Verwaltung → Zahlungen zeigt die letzten Meldungen von Payrexx und Zahlungen
 (`daten/zahlung.log`); bricht die Verarbeitung einer Meldung ab, steht die Ursache dort, und Payrexx
-bekommt HTTP 500 (und versucht es später nochmals). Fehlt nach dem Bezahlen die E-Mail mit dem
+bekommt HTTP 500 (und versucht es später nochmals). Ein Fehler beim Versand der Kauf-E-Mail bricht
+nichts ab, sondern steht mit Ursache im Protokoll. Fehlt nach dem Bezahlen die E-Mail mit dem
 Download-Link, holen die nächste Meldung oder die Bestellseite sie nach (höchstens 3 Versuche,
 die Verkaufsmeldung an dich nur beim ersten).
 

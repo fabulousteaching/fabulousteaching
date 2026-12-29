@@ -424,9 +424,21 @@ function bestellung_mail_nachholen(array $b): array
     }
     $b['mail_versuche'] = $versuche + 1;
     bestellung_speichern($b);
-    $b['mail'] = kauf_mail_senden($b, $versuche === 0);
+    $b['mail'] = kauf_mail_sicher($b, $versuche === 0);
     bestellung_speichern($b);
     return $b;
+}
+
+/** kauf_mail_senden(), aber ein Fehler beim Versand bricht nichts ab, sondern steht mit Ursache im Protokoll. */
+function kauf_mail_sicher(array $b, bool $meldung = true): bool
+{
+    try {
+        return kauf_mail_senden($b, $meldung);
+    } catch (Throwable $t) {
+        zahlung_log(($b['nr'] ?? '?') . ' E-Mail: Fehler – ' . get_class($t) . ': ' . $t->getMessage()
+            . ' (' . basename($t->getFile()) . ':' . $t->getLine() . ')');
+        return false;
+    }
 }
 
 // ---------- Warenkorb (Cookie mit Material-IDs, ohne Login) ----------
@@ -552,9 +564,13 @@ function kauf_mail_senden(array $b, bool $meldung = true): bool
         . "Die Materialien sind für deinen eigenen Unterricht bestimmt (siehe AGB: " . seiten_url() . "/agb.php).\n\n"
         . $fragen . "\n\n"
         . "Herzliche Grüsse\nfabulousteaching\n";
+    if (!function_exists('mail') && !getenv('FT_MAIL_ORDNER')) {
+        zahlung_log($b['nr'] . ' E-Mail: Fehler – die PHP-Funktion mail() ist auf dem Server abgeschaltet');
+        return false;
+    }
     $ok = mail_senden((string) $b['email'], 'Deine Materialien von fabulousteaching (' . $b['nr'] . ')', $text, $e['kontakt']);
     if (!$ok) {
-        zahlung_log($b['nr'] . ' E-Mail an die Käuferin konnte nicht verschickt werden');
+        zahlung_log($b['nr'] . ' E-Mail an die Käuferin konnte nicht verschickt werden (mail() meldet Fehler)');
     }
     if ($meldung && $e['meldung_an'] !== '') {
         mail_senden($e['meldung_an'], 'Neuer Verkauf: ' . chf((int) $b['betrag']) . ' (' . $b['nr'] . ')',

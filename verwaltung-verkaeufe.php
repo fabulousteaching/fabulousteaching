@@ -14,10 +14,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         meldung_setzen($b && $b['status'] === 'bezahlt' ? $nr . ' ist bezahlt. Die E-Mail mit dem Download-Link ist verschickt.' : $nr . ': Payrexx meldet (noch) keine Zahlung.', $b && $b['status'] === 'bezahlt' ? 'ok' : 'info');
     } elseif (($_POST['aktion'] ?? '') === 'mail') {
         $b = bestellung_laden($nr);
-        if ($b && $b['status'] === 'bezahlt' && kauf_mail_senden($b, false)) {
+        if ($b && $b['status'] === 'bezahlt' && kauf_mail_sicher($b, false)) {
+            if (empty($b['mail'])) {
+                $b['mail'] = true;
+                bestellung_speichern($b);
+            }
             meldung_setzen('Die E-Mail mit dem Download-Link wurde nochmals an ' . $b['email'] . ' geschickt.');
         } else {
-            meldung_setzen('Die E-Mail konnte nicht verschickt werden.', 'fehler');
+            meldung_setzen('Die E-Mail konnte nicht verschickt werden. Die Ursache steht unter Zahlungen im Zahlungsprotokoll.', 'fehler');
         }
     }
     header('Location: verwaltung-verkaeufe.php');

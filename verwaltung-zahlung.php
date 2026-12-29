@@ -174,7 +174,7 @@ require __DIR__ . '/inc/kopf.php';
           <label for="smtp_passwort">Passwort des Postfachs</label>
           <input id="smtp_passwort" name="smtp_passwort" type="password" maxlength="200" autocomplete="new-password"
                  placeholder="<?= $e['smtp_passwort'] !== '' ? 'gespeichert – leer lassen zum Behalten' : 'Passwort des Postfachs' ?>">
-          <small>Das gleiche Passwort wie beim Anmelden im Webmail. Es wird nur auf dem Server gespeichert.</small>
+          <small>Das Passwort der E-Mail-Adresse, wie du es in einem Mailprogramm (z. B. auf dem Handy) eingibst – nicht das Passwort deines Infomaniak-Kontos. Es wird nur auf dem Server gespeichert.</small>
           <?php if ($e['smtp_passwort'] !== ''): ?>
             <label class="v-check"><input type="checkbox" name="smtp_passwort_loeschen" value="1"> Gespeichertes Passwort löschen</label>
           <?php endif; ?>

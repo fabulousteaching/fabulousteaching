@@ -23,7 +23,8 @@ const DOWNLOAD_MAX   = 20;   // so oft darf jede gekaufte Datei heruntergeladen 
 const PREIS_MIN      = 100;  // CHF 1.00
 const PREIS_MAX      = 50000; // CHF 500.00
 const KORB_COOKIE    = 'ft_korb';
-const ABSENDER       = 'noreply@fabulousteaching.ch';
+const ABSENDER       = 'noreply@fabulousteaching.ch'; // nur für mail(), falls kein Postfach eingetragen ist
+const SMTP_SERVER    = 'mail.infomaniak.com';
 const SEITEN_URL     = 'https://fabulousteaching.ch';
 const SEITEN_HOSTS   = ['fabulousteaching.ch', 'www.fabulousteaching.ch'];
 
@@ -47,7 +48,19 @@ function zahlung_einstellungen(bool $neu = false): array
         'adresse'    => (string) ($e['adresse'] ?? ''),
         'kontakt'    => (string) ($e['kontakt'] ?? ''),
         'meldung_an' => (string) ($e['meldung_an'] ?? ''),
+        // Postfach für den Versand der E-Mails (SMTP mit Anmeldung, wie von Infomaniak empfohlen)
+        'smtp_benutzer' => (string) ($e['smtp_benutzer'] ?? ''),
+        'smtp_passwort' => (string) ($e['smtp_passwort'] ?? ''),
+        'smtp_server'   => (string) (($e['smtp_server'] ?? '') ?: SMTP_SERVER),
+        'smtp_port'     => in_array((int) ($e['smtp_port'] ?? 0), [465, 587], true) ? (int) $e['smtp_port'] : 465,
     ];
+}
+
+/** Ist ein Postfach für den Versand eingetragen? */
+function smtp_eingerichtet(): bool
+{
+    $e = zahlung_einstellungen();
+    return $e['smtp_benutzer'] !== '' && $e['smtp_passwort'] !== '';
 }
 
 function zahlung_speichern(array $e): bool
@@ -55,7 +68,8 @@ function zahlung_speichern(array $e): bool
     if (!ordner_sicherstellen(dirname(ZAHLUNG_DATEI))) {
         return false;
     }
-    $daten = array_intersect_key($e, array_flip(['instanz', 'schluessel', 'modus', 'name', 'adresse', 'kontakt', 'meldung_an']));
+    $daten = array_intersect_key($e, array_flip(['instanz', 'schluessel', 'modus', 'name', 'adresse', 'kontakt', 'meldung_an',
+        'smtp_benutzer', 'smtp_passwort', 'smtp_server', 'smtp_port']));
     $php = "<?php\n// Einstellungen für den Verkauf – nur auf dem Server, nie ins Repository.\nreturn " . var_export($daten, true) . ";\n";
     $tmp = ZAHLUNG_DATEI . '.tmp';
     if (file_put_contents($tmp, $php, LOCK_EX) === false) {
@@ -518,31 +532,188 @@ function kasse_gedrosselt(): bool
 
 // ---------- E-Mails ----------
 
-/** Einfache Text-E-Mail über den Webserver (Absender noreply@fabulousteaching.ch). */
+/** Grund, warum die letzte E-Mail nicht verschickt werden konnte (für das Zahlungsprotokoll). */
+function mail_letzter_fehler(?string $neu = null): string
+{
+    static $fehler = '';
+    if ($neu !== null) {
+        $fehler = $neu;
+    }
+    return $fehler;
+}
+
+/**
+ * Einfache Text-E-Mail. Ist in Verwaltung → Zahlungen ein Postfach eingetragen, geht sie angemeldet über
+ * dessen Mailserver (SMTP) und mit dieser Adresse als Absender; sonst über die PHP-Funktion mail().
+ */
 function mail_senden(string $an, string $betreff, string $text, string $antwortAn = ''): bool
 {
+    mail_letzter_fehler('');
     if (!filter_var($an, FILTER_VALIDATE_EMAIL)) {
+        mail_letzter_fehler('ungültige Empfängeradresse');
         return false;
     }
-    $kopf = [
-        'From'                      => 'fabulousteaching <' . ABSENDER . '>',
-        'MIME-Version'              => '1.0',
-        'Content-Type'              => 'text/plain; charset=UTF-8',
-        'Content-Transfer-Encoding' => '8bit',
-    ];
-    if ($antwortAn !== '' && filter_var($antwortAn, FILTER_VALIDATE_EMAIL)) {
-        $kopf['Reply-To'] = $antwortAn;
+    $e = zahlung_einstellungen();
+    $smtp = smtp_eingerichtet();
+    $von = $smtp ? $e['smtp_benutzer'] : ABSENDER;
+    if ($antwortAn === '' || !filter_var($antwortAn, FILTER_VALIDATE_EMAIL) || strcasecmp($antwortAn, $von) === 0) {
+        $antwortAn = '';
     }
-    $betreff = '=?UTF-8?B?' . base64_encode(str_replace(["\r", "\n"], ' ', $betreff)) . '?=';
+    $betreff = str_replace(["\r", "\n"], ' ', $betreff);
     $text = str_replace(["\r\n", "\r"], "\n", $text);
 
     // Nur zum Testen auf dem eigenen Rechner: E-Mails als Datei ablegen statt verschicken.
     $testOrdner = getenv('FT_MAIL_ORDNER');
     if ($testOrdner) {
         return (bool) @file_put_contents(rtrim($testOrdner, '/') . '/' . date('His') . '-' . bin2hex(random_bytes(3)) . '.txt',
-            "An: $an\nBetreff: $betreff\n" . print_r($kopf, true) . "\n" . $text);
+            "An: $an\nBetreff: $betreff\nVon: $von\nReply-To: $antwortAn\nWeg: " . ($smtp ? 'Postfach' : 'mail()') . "\n\n" . $text);
     }
-    return @mail($an, $betreff, $text, $kopf, '-f' . ABSENDER);
+
+    if ($smtp) {
+        $r = smtp_senden($e, $von, $an, mail_nachricht($von, $an, $betreff, $text, $antwortAn));
+        if (!$r['ok']) {
+            mail_letzter_fehler($r['fehler']);
+        }
+        return $r['ok'];
+    }
+    if (!function_exists('mail')) {
+        mail_letzter_fehler('die PHP-Funktion mail() ist auf dem Server abgeschaltet, und unter Zahlungen ist kein Postfach für den Versand eingetragen');
+        return false;
+    }
+    $kopf = [
+        'From'                      => 'fabulousteaching <' . $von . '>',
+        'MIME-Version'              => '1.0',
+        'Content-Type'              => 'text/plain; charset=UTF-8',
+        'Content-Transfer-Encoding' => '8bit',
+    ];
+    if ($antwortAn !== '') {
+        $kopf['Reply-To'] = $antwortAn;
+    }
+    $ok = @mail($an, '=?UTF-8?B?' . base64_encode($betreff) . '?=', $text, $kopf, '-f' . $von);
+    if (!$ok) {
+        mail_letzter_fehler('mail() meldet einen Fehler');
+    }
+    return $ok;
+}
+
+/** Vollständige Nachricht (Kopfzeilen und Text) für den Versand per SMTP, Zeilenenden CRLF. */
+function mail_nachricht(string $von, string $an, string $betreff, string $text, string $antwortAn = ''): string
+{
+    $kopf = [
+        'Date: ' . date('r'),
+        'From: fabulousteaching <' . $von . '>',
+        'To: <' . $an . '>',
+        'Subject: ' . mb_encode_mimeheader($betreff, 'UTF-8', 'B', "\r\n"),
+        'Message-ID: <' . bin2hex(random_bytes(12)) . '@' . substr((string) strrchr($von, '@'), 1) . '>',
+        'MIME-Version: 1.0',
+        'Content-Type: text/plain; charset=UTF-8',
+        'Content-Transfer-Encoding: quoted-printable',
+    ];
+    if ($antwortAn !== '') {
+        $kopf[] = 'Reply-To: <' . $antwortAn . '>';
+    }
+    return implode("\r\n", $kopf) . "\r\n\r\n" . quoted_printable_encode(str_replace("\n", "\r\n", $text));
+}
+
+/**
+ * Verschickt eine fertige Nachricht per SMTP mit Anmeldung (Port 465 verschlüsselt, oder 587 mit STARTTLS).
+ * Das Zertifikat des Servers wird geprüft. Fehlermeldungen enthalten nie das Passwort.
+ */
+function smtp_senden(array $e, string $von, string $an, string $nachricht): array
+{
+    $server = $e['smtp_server'];
+    $port = (int) $e['smtp_port'];
+    $ctx = stream_context_create(['ssl' => [
+        'verify_peer'       => true,
+        'verify_peer_name'  => true,
+        'peer_name'         => $server,
+        'SNI_enabled'       => true,
+    ]]);
+    $fehlerNr = 0;
+    $fehlerText = '';
+    $warnungen = '';
+    set_error_handler(function (int $nr, string $text) use (&$warnungen): bool {
+        $warnungen .= $text . ' ';
+        return true;
+    });
+    try {
+        $s = stream_socket_client(($port === 465 ? 'ssl://' : 'tcp://') . $server . ':' . $port, $fehlerNr, $fehlerText, 15, STREAM_CLIENT_CONNECT, $ctx);
+    } finally {
+        restore_error_handler();
+    }
+    if (!$s) {
+        $alles = $warnungen . ' ' . $fehlerText;
+        $grund = match (true) {
+            (bool) preg_match('/certificate|peer name/i', $alles)              => 'Zertifikat des Mailservers ungültig',
+            (bool) preg_match('/getaddrinfo|getaddresses|not known/i', $alles) => 'Servername nicht gefunden',
+            (bool) preg_match('/refused/i', $alles)                            => 'Verbindung abgelehnt',
+            (bool) preg_match('/timed out/i', $alles)                          => 'Zeitüberschreitung',
+            default                                                            => trim((string) $fehlerText),
+        };
+        return ['ok' => false, 'fehler' => 'keine Verbindung zum Mailserver ' . $server . ':' . $port . ($grund !== '' ? ' (' . $grund . ')' : '')];
+    }
+    stream_set_timeout($s, 20);
+    $lesen = function () use ($s): array {
+        $alles = '';
+        while (($zeile = fgets($s, 1024)) !== false) {
+            $alles .= $zeile;
+            if (strlen($zeile) < 4 || $zeile[3] !== '-') {
+                return [(int) substr($zeile, 0, 3), trim((string) preg_replace('/\s+/', ' ', $alles))];
+            }
+        }
+        return [0, 'keine Antwort vom Mailserver'];
+    };
+    $befehl = function (string $zeile, array $erwartet, string $schritt) use ($s, $lesen): string {
+        if (@fwrite($s, $zeile . "\r\n") === false) {
+            throw new RuntimeException($schritt . ': Verbindung unterbrochen');
+        }
+        [$code, $antwort] = $lesen();
+        if (!in_array($code, $erwartet, true)) {
+            throw new RuntimeException($schritt . ' abgelehnt (' . mb_substr($antwort, 0, 200) . ')');
+        }
+        return $antwort;
+    };
+    try {
+        [$code, $antwort] = $lesen();
+        if ($code !== 220) {
+            throw new RuntimeException('Mailserver antwortet nicht wie erwartet (' . mb_substr($antwort, 0, 200) . ')');
+        }
+        $name = (string) (parse_url(SEITEN_URL, PHP_URL_HOST) ?: 'fabulousteaching.ch');
+        $ehlo = $befehl('EHLO ' . $name, [250], 'Begrüssung');
+        if ($port !== 465) {
+            if (!preg_match('/\bSTARTTLS\b/i', $ehlo)) {
+                throw new RuntimeException('der Mailserver bietet keine Verschlüsselung (STARTTLS) an');
+            }
+            $befehl('STARTTLS', [220], 'Verschlüsselung');
+            if (!@stream_socket_enable_crypto($s, true, STREAM_CRYPTO_METHOD_TLSv1_2_CLIENT | STREAM_CRYPTO_METHOD_TLSv1_3_CLIENT)) {
+                throw new RuntimeException('Verschlüsselung mit dem Mailserver hat nicht geklappt (Zertifikat?)');
+            }
+            $ehlo = $befehl('EHLO ' . $name, [250], 'Begrüssung');
+        }
+        try {
+            if (preg_match('/\bAUTH[ =][^\r\n]*\bPLAIN\b/i', $ehlo)) {
+                $befehl('AUTH PLAIN ' . base64_encode("\0" . $e['smtp_benutzer'] . "\0" . $e['smtp_passwort']), [235], 'Anmeldung');
+            } else {
+                $befehl('AUTH LOGIN', [334], 'Anmeldung');
+                $befehl(base64_encode($e['smtp_benutzer']), [334], 'Anmeldung');
+                $befehl(base64_encode($e['smtp_passwort']), [235], 'Anmeldung');
+            }
+        } catch (RuntimeException $x) {
+            throw new RuntimeException($x->getMessage() . ' – stimmen Postfach-Adresse und Passwort?');
+        }
+        $befehl('MAIL FROM:<' . $von . '>', [250], 'Absender');
+        $befehl('RCPT TO:<' . $an . '>', [250, 251], 'Empfänger');
+        $befehl('DATA', [354], 'Nachricht');
+        // Zeilen, die mit einem Punkt beginnen, verdoppeln den Punkt (sonst wäre das das Ende der Nachricht)
+        $daten = (string) preg_replace('/^\./m', '..', rtrim($nachricht, "\r\n"));
+        $befehl($daten . "\r\n.", [250], 'Nachricht');
+        @fwrite($s, "QUIT\r\n");
+        return ['ok' => true, 'fehler' => ''];
+    } catch (RuntimeException $x) {
+        return ['ok' => false, 'fehler' => $x->getMessage()];
+    } finally {
+        fclose($s);
+    }
 }
 
 /** E-Mail an die Käuferin (Download-Link) und, falls gewünscht ($meldung), eine Meldung an die Anbieterin. */
@@ -564,18 +735,17 @@ function kauf_mail_senden(array $b, bool $meldung = true): bool
         . "Die Materialien sind für deinen eigenen Unterricht bestimmt (siehe AGB: " . seiten_url() . "/agb.php).\n\n"
         . $fragen . "\n\n"
         . "Herzliche Grüsse\nfabulousteaching\n";
-    if (!function_exists('mail') && !getenv('FT_MAIL_ORDNER')) {
-        zahlung_log($b['nr'] . ' E-Mail: Fehler – die PHP-Funktion mail() ist auf dem Server abgeschaltet');
-        return false;
-    }
     $ok = mail_senden((string) $b['email'], 'Deine Materialien von fabulousteaching (' . $b['nr'] . ')', $text, $e['kontakt']);
     if (!$ok) {
-        zahlung_log($b['nr'] . ' E-Mail an die Käuferin konnte nicht verschickt werden (mail() meldet Fehler)');
+        zahlung_log($b['nr'] . ' E-Mail an die Käuferin: Fehler – ' . mail_letzter_fehler());
     }
     if ($meldung && $e['meldung_an'] !== '') {
-        mail_senden($e['meldung_an'], 'Neuer Verkauf: ' . chf((int) $b['betrag']) . ' (' . $b['nr'] . ')',
+        $meldungOk = mail_senden($e['meldung_an'], 'Neuer Verkauf: ' . chf((int) $b['betrag']) . ' (' . $b['nr'] . ')',
             "Neuer Verkauf auf fabulousteaching.ch\n\nBestellung: {$b['nr']}\nBetrag: " . chf((int) $b['betrag'])
             . "\nKäuferin: {$b['email']}\n\n" . $liste . "\n\nAlle Verkäufe: " . seiten_url() . "/verwaltung-verkaeufe.php\n");
+        if (!$meldungOk) {
+            zahlung_log($b['nr'] . ' Verkaufsmeldung an dich: Fehler – ' . mail_letzter_fehler());
+        }
     }
     return $ok;
 }

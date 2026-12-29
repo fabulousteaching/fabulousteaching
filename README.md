@@ -326,6 +326,12 @@ Einmalige Preisänderungen für übernommene Materialien stehen in `daten/import
 Wird so ein Gratis-Material kostenpflichtig (z. B. das Paket «Einmaleins-Spiele» und seine Teile),
 wandern seine Dateien dabei in den geschützten Ordner.
 
+**E-Mail-Versand:** Infomaniak schaltet die PHP-Funktion mail() ab. Die Kauf-E-Mails gehen deshalb
+angemeldet über ein Postfach (SMTP, `mail.infomaniak.com`, Port 465 SSL oder 587 STARTTLS, Zertifikat
+wird geprüft). Adresse und Passwort trägst du in Verwaltung → Zahlungen ein; sie liegen nur auf dem
+Server (`daten/zahlung.php`). Absender ist die Postfach-Adresse, Antworten gehen an die Kontakt-E-Mail.
+«Test-E-Mail schicken» prüft den Versand. Ohne Postfach versucht die Website mail().
+
 **Zahlungsprotokoll:** Verwaltung → Zahlungen zeigt die letzten Meldungen von Payrexx und Zahlungen
 (`daten/zahlung.log`); bricht die Verarbeitung einer Meldung ab, steht die Ursache dort, und Payrexx
 bekommt HTTP 500 (und versucht es später nochmals). Ein Fehler beim Versand der Kauf-E-Mail bricht

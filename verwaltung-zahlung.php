@@ -9,12 +9,25 @@ verwaltung_erforderlich();
 $e = zahlung_einstellungen();
 $fehler = [];
 $pruefung = null;
+$mailTest = null;
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if (!csrf_pruefen()) {
         $fehler[] = 'Das Formular ist abgelaufen. Bitte noch einmal speichern.';
     } elseif (($_POST['aktion'] ?? '') === 'pruefen') {
         $pruefung = payrexx_verbindung_pruefen();
+    } elseif (($_POST['aktion'] ?? '') === 'mailtest') {
+        $an = $e['kontakt'] !== '' ? $e['kontakt'] : $e['smtp_benutzer'];
+        if ($an === '') {
+            $mailTest = ['ok' => false, 'an' => '', 'fehler' => 'Es ist noch keine E-Mail-Adresse eingetragen.'];
+        } else {
+            $ok = mail_senden($an, 'Test-E-Mail von fabulousteaching',
+                "Grüezi\n\nDiese Test-E-Mail kommt von deiner Website (Verwaltung → Zahlungen).\n"
+                . "Wenn du sie liest, kommen auch die Kauf-E-Mails mit dem Download-Link an.\n\nfabulousteaching\n");
+            $mailTest = ['ok' => $ok, 'an' => $an, 'fehler' => mail_letzter_fehler()];
+            zahlung_log($ok ? 'Test-E-Mail verschickt' . (smtp_eingerichtet() ? ' (über das Postfach)' : ' (über mail())')
+                : 'Test-E-Mail: Fehler – ' . mail_letzter_fehler());
+        }
     } else {
         $text = fn(string $feld, int $max) => trim(mb_substr((string) ($_POST[$feld] ?? ''), 0, $max));
         $neu = $e;
@@ -33,6 +46,16 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $neu['adresse']    = trim(str_replace("\r", '', mb_substr((string) ($_POST['adresse'] ?? ''), 0, 300)));
         $neu['kontakt']    = $text('kontakt', 200);
         $neu['meldung_an'] = $text('meldung_an', 200);
+        $neu['smtp_benutzer'] = strtolower($text('smtp_benutzer', 200));
+        $passwort = mb_substr((string) ($_POST['smtp_passwort'] ?? ''), 0, 200); // Leerzeichen gehören zum Passwort
+        if ($passwort !== '') {
+            $neu['smtp_passwort'] = $passwort;
+        }
+        if (!empty($_POST['smtp_passwort_loeschen']) || $neu['smtp_benutzer'] === '') {
+            $neu['smtp_passwort'] = '';
+        }
+        $neu['smtp_server'] = strtolower($text('smtp_server', 120)) ?: SMTP_SERVER;
+        $neu['smtp_port'] = (int) ($_POST['smtp_port'] ?? 465) === 587 ? 587 : 465;
         $modus = (string) ($_POST['modus'] ?? 'aus');
         $neu['modus'] = in_array($modus, ['aus', 'test', 'an'], true) ? $modus : 'aus';
 
@@ -42,7 +65,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         if ($schluessel !== '' && !preg_match('/^[A-Za-z0-9._-]{10,200}$/', $schluessel)) {
             $fehler[] = 'Der API-Schlüssel sieht nicht richtig aus. Bitte kopiere ihn noch einmal vollständig aus Payrexx.';
         }
-        foreach (['kontakt' => 'Kontakt-E-Mail', 'meldung_an' => 'E-Mail für Verkaufsmeldungen'] as $feld => $name) {
+        if (!preg_match('/^[a-z0-9]([a-z0-9-]*[a-z0-9])?(\.[a-z0-9]([a-z0-9-]*[a-z0-9])?)*$/', $neu['smtp_server'])) {
+            $fehler[] = 'Der Postausgangsserver sieht nicht richtig aus (bei Infomaniak: mail.infomaniak.com).';
+        }
+        if ($neu['smtp_benutzer'] !== '' && $neu['smtp_passwort'] === '' && empty($_POST['smtp_passwort_loeschen'])) {
+            $fehler[] = 'Für das Postfach braucht es auch das Passwort.';
+        }
+        foreach (['kontakt' => 'Kontakt-E-Mail', 'meldung_an' => 'E-Mail für Verkaufsmeldungen', 'smtp_benutzer' => 'Postfach für den Versand'] as $feld => $name) {
             if ($neu[$feld] !== '' && !filter_var($neu[$feld], FILTER_VALIDATE_EMAIL)) {
                 $fehler[] = $name . ': Bitte eine gültige E-Mail-Adresse eingeben.';
             }
@@ -79,6 +108,13 @@ require __DIR__ . '/inc/kopf.php';
     <?= meldung_ausgeben() ?>
     <?php if ($fehler): ?>
       <div class="meldung meldung-fehler" role="alert"><?= icon('x') ?><span><?= implode('<br>', array_map('e', $fehler)) ?></span></div>
+    <?php endif; ?>
+    <?php if ($mailTest !== null): ?>
+      <?php if ($mailTest['ok']): ?>
+        <div class="meldung meldung-ok" role="status"><?= icon('mail') ?><span>Die Test-E-Mail ist an <?= e($mailTest['an']) ?> verschickt. Schau in deinem Posteingang nach (auch im Spam-Ordner).</span></div>
+      <?php else: ?>
+        <div class="meldung meldung-fehler" role="alert"><?= icon('x') ?><span>Die Test-E-Mail konnte nicht verschickt werden: <?= e($mailTest['fehler']) ?></span></div>
+      <?php endif; ?>
     <?php endif; ?>
     <?php if ($pruefung !== null): ?>
       <?php if ($pruefung['ok']): ?>
@@ -127,6 +163,36 @@ require __DIR__ . '/inc/kopf.php';
           <input id="meldung_an" name="meldung_an" type="email" maxlength="200" value="<?= e($e['meldung_an']) ?>">
         </div>
 
+        <h2><?= icon('mail') ?> E-Mail-Versand</h2>
+        <p class="v-erklaerung">Über dieses Postfach verschickt die Website die Kauf-E-Mails mit dem Download-Link. Käuferinnen und Käufer sehen diese Adresse als Absender.</p>
+        <div class="feld">
+          <label for="smtp_benutzer">E-Mail-Adresse des Postfachs</label>
+          <input id="smtp_benutzer" name="smtp_benutzer" type="email" maxlength="200" autocomplete="off" value="<?= e($e['smtp_benutzer']) ?>" placeholder="z. B. info@fabulousteaching.ch">
+          <small>Ein Postfach bei Infomaniak. Ohne Postfach versucht die Website die PHP-Funktion mail(), die bei Infomaniak abgeschaltet ist.</small>
+        </div>
+        <div class="feld">
+          <label for="smtp_passwort">Passwort des Postfachs</label>
+          <input id="smtp_passwort" name="smtp_passwort" type="password" maxlength="200" autocomplete="new-password"
+                 placeholder="<?= $e['smtp_passwort'] !== '' ? 'gespeichert – leer lassen zum Behalten' : 'Passwort des Postfachs' ?>">
+          <small>Das gleiche Passwort wie beim Anmelden im Webmail. Es wird nur auf dem Server gespeichert.</small>
+          <?php if ($e['smtp_passwort'] !== ''): ?>
+            <label class="v-check"><input type="checkbox" name="smtp_passwort_loeschen" value="1"> Gespeichertes Passwort löschen</label>
+          <?php endif; ?>
+        </div>
+        <div class="feld-reihe">
+          <div class="feld">
+            <label for="smtp_server">Postausgangsserver</label>
+            <input id="smtp_server" name="smtp_server" type="text" maxlength="120" autocomplete="off" value="<?= e($e['smtp_server']) ?>">
+          </div>
+          <div class="feld">
+            <label for="smtp_port">Port</label>
+            <select id="smtp_port" name="smtp_port">
+              <option value="465"<?= $e['smtp_port'] === 465 ? ' selected' : '' ?>>465 (SSL)</option>
+              <option value="587"<?= $e['smtp_port'] === 587 ? ' selected' : '' ?>>587 (STARTTLS)</option>
+            </select>
+          </div>
+        </div>
+
         <h2><?= icon('shopping-cart') ?> Verkauf</h2>
         <div class="v-umschalter v-umschalter-senkrecht">
           <label><input type="radio" name="modus" value="aus"<?= $e['modus'] === 'aus' ? ' checked' : '' ?>> Aus – Materialien mit Preis zeigen «Bald erhältlich»</label>
@@ -146,6 +212,14 @@ require __DIR__ . '/inc/kopf.php';
           <form method="post" action="verwaltung-zahlung.php">
             <?= csrf_feld() ?><input type="hidden" name="aktion" value="pruefen">
             <button class="knopf knopf-klein knopf-hell" type="submit"<?= zahlung_eingerichtet() ? '' : ' disabled' ?>>Verbindung prüfen</button>
+          </form>
+        </div>
+        <div class="box">
+          <h2><?= icon('mail') ?> E-Mail-Versand prüfen</h2>
+          <p>Schickt eine Test-E-Mail an <?= $e['kontakt'] !== '' ? 'deine Kontakt-Adresse' : 'das Postfach' ?>, <?= smtp_eingerichtet() ? 'über das eingetragene Postfach' : '<strong>noch ohne Postfach</strong> (über mail())' ?>.</p>
+          <form method="post" action="verwaltung-zahlung.php">
+            <?= csrf_feld() ?><input type="hidden" name="aktion" value="mailtest">
+            <button class="knopf knopf-klein knopf-hell" type="submit"<?= ($e['kontakt'] !== '' || $e['smtp_benutzer'] !== '') ? '' : ' disabled' ?>>Test-E-Mail schicken</button>
           </form>
         </div>
         <div class="box">
@@ -171,6 +245,7 @@ require __DIR__ . '/inc/kopf.php';
           <h2><?= icon('sparkles') ?> So probierst du es aus</h2>
           <ol class="zahlung-schritte">
             <li>Oben Instanz und API-Schlüssel eintragen, speichern, «Verbindung prüfen».</li>
+            <li>Unter «E-Mail-Versand» dein Postfach eintragen, speichern, «Test-E-Mail schicken».</li>
             <li>In Payrexx beim Zahlungsanbieter den <strong>Testmodus</strong> einschalten.</li>
             <li>Hier «Test – nur ich» wählen und bei einem Material einen Preis setzen.</li>
             <li>Material in den Warenkorb legen, bezahlen, herunterladen.</li>

@@ -586,6 +586,8 @@ button.werkzeug-logo{padding:0;cursor:pointer;font:inherit}
 .v-schritt legend{display:flex;align-items:center;gap:10px;font-family:var(--schrift-titel);font-weight:600;font-size:1.25rem;padding:0 6px;margin-left:-6px}
 .v-nr{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--orange-zart);color:var(--orange-text);font-weight:700;font-size:1rem}
 .v-schritt .feld:last-child{margin-bottom:0}
+.feld > select{font:inherit;width:100%;min-height:3.2em;padding:.75em .95em;border-radius:var(--radius-klein);border:1px solid var(--linie-stark);background:var(--creme);color:var(--tinte);cursor:pointer}
+.feld > select:focus{outline:none;border-color:var(--orange-text);box-shadow:0 0 0 4px rgba(247,161,92,.3);background:#fff}
 .feld textarea{font:inherit;width:100%;padding:.75em .95em;border-radius:var(--radius-klein);border:1px solid var(--linie-stark);background:var(--creme);color:var(--tinte);resize:vertical}
 .feld textarea:focus{outline:none;border-color:var(--orange-text);box-shadow:0 0 0 4px rgba(247,161,92,.3);background:#fff}
 .feld input[type="file"]{font:inherit;font-size:.95rem;padding:10px;border:2px dashed var(--linie);border-radius:var(--radius-klein);background:var(--creme)}

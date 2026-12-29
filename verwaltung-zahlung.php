@@ -154,6 +154,20 @@ require __DIR__ . '/inc/kopf.php';
           <p class="zahlung-adresse"><code><?= e($webhook) ?></code></p>
         </div>
         <div class="box">
+          <h2><?= icon('list') ?> Zahlungsprotokoll</h2>
+          <?php $protokoll = zahlung_log_letzte(15); ?>
+          <?php if (!$protokoll): ?>
+            <p>Noch keine Einträge. Hier erscheint jede Meldung von Payrexx und jede Zahlung, bei einem Fehler mit der Ursache.</p>
+          <?php else: ?>
+            <p>Die letzten Meldungen von Payrexx und Zahlungen, neueste zuerst:</p>
+            <ol class="zahlung-protokoll">
+              <?php foreach ($protokoll as [$zeit, $text]): $ts = strtotime($zeit); ?>
+                <li class="<?= preg_match('/Fehler|Abbruch|fehlgeschlagen|nicht verschickt/u', $text) ? 'ist-fehler' : '' ?>"><time datetime="<?= e($zeit) ?>"><?= $ts ? e(date('d.m. H:i', $ts)) : '' ?></time> <?= e($text) ?></li>
+              <?php endforeach; ?>
+            </ol>
+          <?php endif; ?>
+        </div>
+        <div class="box">
           <h2><?= icon('sparkles') ?> So probierst du es aus</h2>
           <ol class="zahlung-schritte">
             <li>Oben Instanz und API-Schlüssel eintragen, speichern, «Verbindung prüfen».</li>

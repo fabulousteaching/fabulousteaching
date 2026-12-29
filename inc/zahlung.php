@@ -217,6 +217,20 @@ function zahlung_log(string $text): void
     }
 }
 
+/** Die letzten Einträge im Zahlungsprotokoll, neueste zuerst: [[Zeit, Text], …] */
+function zahlung_log_letzte(int $anzahl = 15): array
+{
+    if (!is_file(ZAHLUNG_LOG) || !($f = @fopen(ZAHLUNG_LOG, 'r'))) {
+        return [];
+    }
+    $groesse = (int) filesize(ZAHLUNG_LOG);
+    fseek($f, max(0, $groesse - 16384));
+    $text = (string) stream_get_contents($f);
+    fclose($f);
+    $zeilen = array_slice(array_values(array_filter(explode("\n", $text), fn($z) => preg_match('/^\d{4}-\d\d-\d\dT/', $z))), -$anzahl);
+    return array_reverse(array_map(fn($z) => [(string) strtok($z, ' '), (string) substr($z, strpos($z, ' ') + 1)], $zeilen));
+}
+
 // ---------- Bestellungen ----------
 
 function bestellung_pfad(string $nr): ?string
@@ -351,7 +365,10 @@ function bestellung_bestaetigen(string $nr, int $mindestAbstand = 0): ?array
     }
     try {
         $b = bestellung_laden($nr);
-        if ($b === null || $b['status'] === 'bezahlt' || empty($b['payrexx']['gateway'])) {
+        if ($b !== null && $b['status'] === 'bezahlt') {
+            return bestellung_mail_nachholen($b); // falls der Versand beim Bezahlen abbrach
+        }
+        if ($b === null || empty($b['payrexx']['gateway'])) {
             return $b;
         }
         if ($mindestAbstand > 0 && isset($b['geprueft']) && time() - (int) $b['geprueft'] < $mindestAbstand) {
@@ -381,10 +398,7 @@ function bestellung_bestaetigen(string $nr, int $mindestAbstand = 0): ?array
             $b['bezahlt_am'] = date('c');
             bestellung_speichern($b);
             zahlung_log($nr . ' bezahlt (' . chf((int) $b['betrag']) . ')');
-            if (!$b['mail']) {
-                $b['mail'] = kauf_mail_senden($b);
-                bestellung_speichern($b);
-            }
+            $b = bestellung_mail_nachholen($b);
         } else {
             bestellung_speichern($b);
         }
@@ -395,6 +409,24 @@ function bestellung_bestaetigen(string $nr, int $mindestAbstand = 0): ?array
             fclose($lock);
         }
     }
+}
+
+/**
+ * Schickt die E-Mail mit dem Download-Link, falls sie noch fehlt. Der Versuch wird vorher vermerkt:
+ * Bricht er ab, folgt beim nächsten Aufruf (Bestellseite, erneute Meldung von Payrexx) ein weiterer,
+ * höchstens drei. Die Meldung an die Anbieterin geht nur beim ersten Versuch mit.
+ */
+function bestellung_mail_nachholen(array $b): array
+{
+    $versuche = (int) ($b['mail_versuche'] ?? 0);
+    if (!empty($b['mail']) || $versuche >= 3) {
+        return $b;
+    }
+    $b['mail_versuche'] = $versuche + 1;
+    bestellung_speichern($b);
+    $b['mail'] = kauf_mail_senden($b, $versuche === 0);
+    bestellung_speichern($b);
+    return $b;
 }
 
 // ---------- Warenkorb (Cookie mit Material-IDs, ohne Login) ----------
@@ -501,8 +533,8 @@ function mail_senden(string $an, string $betreff, string $text, string $antwortA
     return @mail($an, $betreff, $text, $kopf, '-f' . ABSENDER);
 }
 
-/** E-Mail an die Käuferin (Download-Link) und, falls gewünscht, eine Meldung an die Anbieterin. */
-function kauf_mail_senden(array $b): bool
+/** E-Mail an die Käuferin (Download-Link) und, falls gewünscht ($meldung), eine Meldung an die Anbieterin. */
+function kauf_mail_senden(array $b, bool $meldung = true): bool
 {
     $e = zahlung_einstellungen();
     $liste = implode("\n", array_map(fn($p) => '- ' . $p['titel'] . ' (' . chf((int) $p['preis']) . ')', $b['positionen']));
@@ -524,7 +556,7 @@ function kauf_mail_senden(array $b): bool
     if (!$ok) {
         zahlung_log($b['nr'] . ' E-Mail an die Käuferin konnte nicht verschickt werden');
     }
-    if ($e['meldung_an'] !== '') {
+    if ($meldung && $e['meldung_an'] !== '') {
         mail_senden($e['meldung_an'], 'Neuer Verkauf: ' . chf((int) $b['betrag']) . ' (' . $b['nr'] . ')',
             "Neuer Verkauf auf fabulousteaching.ch\n\nBestellung: {$b['nr']}\nBetrag: " . chf((int) $b['betrag'])
             . "\nKäuferin: {$b['email']}\n\n" . $liste . "\n\nAlle Verkäufe: " . seiten_url() . "/verwaltung-verkaeufe.php\n");

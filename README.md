@@ -326,6 +326,12 @@ Einmalige Preisänderungen für übernommene Materialien stehen in `daten/import
 Wird so ein Gratis-Material kostenpflichtig (z. B. das Paket «Einmaleins-Spiele» und seine Teile),
 wandern seine Dateien dabei in den geschützten Ordner.
 
+**Zahlungsprotokoll:** Verwaltung → Zahlungen zeigt die letzten Meldungen von Payrexx und Zahlungen
+(`daten/zahlung.log`); bricht die Verarbeitung einer Meldung ab, steht die Ursache dort, und Payrexx
+bekommt HTTP 500 (und versucht es später nochmals). Fehlt nach dem Bezahlen die E-Mail mit dem
+Download-Link, holen die nächste Meldung oder die Bestellseite sie nach (höchstens 3 Versuche,
+die Verkaufsmeldung an dich nur beim ersten).
+
 **Downloads:** Der Link gilt 60 Tage, jede Datei bis zu 20 Mal (`DOWNLOAD_TAGE`, `DOWNLOAD_MAX`
 in `inc/zahlung.php`). Die E-Mails gehen von `noreply@fabulousteaching.ch` aus.
 

@@ -28,6 +28,8 @@ if (!bestellung_schluessel_ok($b, $k)) {
 // Noch offen? Bei Payrexx nachfragen (höchstens alle 3 Sekunden).
 if ($b['status'] === 'offen') {
     $b = bestellung_bestaetigen($nr, 3) ?? $b;
+} elseif ($b['status'] === 'bezahlt' && empty($b['mail']) && (int) ($b['mail_versuche'] ?? 0) < 3) {
+    $b = bestellung_bestaetigen($nr) ?? $b; // E-Mail fehlt (Versand brach ab): nachholen
 }
 $bezahlt = $b['status'] === 'bezahlt';
 $versuch = max(0, (int) ($_GET['w'] ?? 0));

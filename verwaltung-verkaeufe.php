@@ -14,7 +14,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         meldung_setzen($b && $b['status'] === 'bezahlt' ? $nr . ' ist bezahlt. Die E-Mail mit dem Download-Link ist verschickt.' : $nr . ': Payrexx meldet (noch) keine Zahlung.', $b && $b['status'] === 'bezahlt' ? 'ok' : 'info');
     } elseif (($_POST['aktion'] ?? '') === 'mail') {
         $b = bestellung_laden($nr);
-        if ($b && $b['status'] === 'bezahlt' && kauf_mail_senden($b)) {
+        if ($b && $b['status'] === 'bezahlt' && kauf_mail_senden($b, false)) {
             meldung_setzen('Die E-Mail mit dem Download-Link wurde nochmals an ' . $b['email'] . ' geschickt.');
         } else {
             meldung_setzen('Die E-Mail konnte nicht verschickt werden.', 'fehler');
